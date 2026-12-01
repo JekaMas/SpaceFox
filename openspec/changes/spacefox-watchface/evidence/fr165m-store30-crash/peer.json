@@ -1,0 +1,67 @@
+{
+  "kind": "low-display-stm-independent-peer",
+  "status": "GREEN",
+  "version": "0.2.22",
+  "native_id": "21a95ff7",
+  "source_revision": "21d7ae45f37e1e118c96b996af1dc0e4240b0f8c",
+  "base_revision": "d6e79d9f3adf64ca0bd1753ab58e4027f219966c",
+  "reviewer": "independent current-task peer",
+  "proof_boundary": "Independent source and evidence review of notification, reentrant subscription teardown/acquisition, timer cancellation and recoverable SDK effect failures. Retained SDK 9.3 simulator observations exercise production owners on FR165 and FR165 Music with fake clock, display, provider, timer, drawing and selected optional-effect ports. The peer reparsed original logs and checked changed compiled-input bindings. These observations establish controlled software properties. Physical crash reproduction, firmware or VM root cause, physical-device qualification and native-speaker review remain unverified. Historical five-primary locale observations retain their original execution identity and apply through the exact reviewed lifecycle-only View delta.",
+  "findings": [],
+  "production_repairs": [],
+  "retained_sdk_executions": 52,
+  "retained_unique_selectors": 26,
+  "generated_lifecycle_effects": {
+    "seeds_per_profile": 64,
+    "events_per_profile": 2732,
+    "checks": "after each event and at trace end",
+    "external_timer": "fake"
+  },
+  "peer_inspection": {
+    "reviewed_revision": "21d7ae45f37e1e118c96b996af1dc0e4240b0f8c",
+    "compiled_input_paths": [
+      "watchface/manifest.xml",
+      "watchface/source/FieldSources.mc",
+      "watchface/source/SpaceFoxView.mc",
+      "watchface/source/generated/NativeVersion.mc",
+      "watchface/stm-property-tests/GeneratedOwners.mc",
+      "watchface/stm-property-tests/ReentrantEffects.mc"
+    ],
+    "profiles": [
+      {
+        "profile": "fr165",
+        "retained_pass_count": 26,
+        "compiled_changed_inputs_match": true,
+        "program_matches_receipt": true,
+        "raw_public_private_identical": true
+      },
+      {
+        "profile": "fr165m",
+        "retained_pass_count": 26,
+        "compiled_changed_inputs_match": true,
+        "program_matches_receipt": true,
+        "raw_public_private_identical": true
+      }
+    ],
+    "retained_locale_delta_exact": true
+  },
+  "retained_host_controls": {
+    "locale_admission": 10,
+    "runtime_parser_inventory_argv": 4
+  },
+  "retained_openspec": "repair-fr165m-notification strict validation passed",
+  "evidence": {
+    "author": "author.json",
+    "incident": "effects-results.json",
+    "related": "related-results.json",
+    "locale_applicability": "current-language-admission.json"
+  },
+  "new_sdk_executions": 0,
+  "new_paid_api_calls": 0,
+  "external_holds": [
+    "Root judgment and public-main merge",
+    "Full signed release build and GitHub publication",
+    "Garmin upload and observed Store publication status",
+    "Physical-device acceptance and physical failure cause"
+  ]
+}
