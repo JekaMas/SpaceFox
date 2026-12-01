@@ -53,3 +53,22 @@ The native selection included `oldSourceCannotClearFailedAdmission`,
 `lowPointRetainedAcrossLifecycle`. Existing unrelated primary routines were
 outside this affected batch. Real device, phone delivery and Store acceptance
 remain separate observations.
+
+## Independent review
+
+The peer reviewed source revision `b91518f14edf101bb0848d6eb66e5d4acd6a81d6`
+and found the published code, tests, and source owners consistent with the
+recovery requirements. Five selected host checks passed, including the actual
+sparse checkout's acceptance of the checked-in workflow and rejection of missing
+or changed workflow inputs. The [whole recovery rerun](peer-whole-recovery.log)
+passed from process start to successful exit in 124.571 seconds. It exercised the
+real CLI and Git journal against local service doubles, including recovery from
+an armed intent, a sidecar read failure before POST, and withholding a retry when
+a Pages deployment may already exist.
+
+The peer replayed the captured Actions run `46198774409`, deploy job
+`141147479092`, and exact Git origin `ed703dec8fd76b4c0df6fcaddf49f0b3b9da6bed`
+and independently classified the recorded HTTP 503 at 22:58:34 UTC as pre-POST.
+The authored native receipts were checked for all ten exact selectors on both
+profiles, full framework verdicts, and native ID `9e7ca911`. The
+[release binding](PEER.json) records the source and proof limits.

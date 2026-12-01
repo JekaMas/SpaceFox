@@ -2,10 +2,12 @@
 
 ## Production incident
 
-Public `feed.json` and `watch.json` served generation 308, last validated
-2026-11-28 21:41:55 UTC. Git retained the armed intent for generation 309.
+Public `feed.json` and `watch.json` served generation 308. Its publisher last
+validated the selection on 2026-11-28 at 21:39:14 UTC. The HTTP Last-Modified
+header was 21:41:55 UTC. Git retained the armed intent for generation 309.
 The [first failed deploy](https://github.com/JekaMas/SpaceFox/actions/runs/46198774409/job/141147479092)
-ended with code 2 before its Pages POST when `feed.json.txt` returned HTTP 503.
+received HTTP 503 for `feed.json.txt` at 22:58:34 UTC and ended with code 2
+before its Pages POST.
 The diagnostic's kind was `mutable-root`. The old proof recognized only an
 `immutable-file` 503. The exact build status was empty and its uploaded artifact
 expired. Later dispatches reached the workflow, which preserved the same armed

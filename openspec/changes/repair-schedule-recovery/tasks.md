@@ -5,9 +5,9 @@
 
 ## 2. Repair and verify
 
-- [ ] 2.1 Recover proven pre-POST failures while preserving ambiguous-outcome fencing and exact readback.
-- [ ] 2.2 Recover the same source pointer and missing selected slot on the watch within the existing lifecycle and budgets.
-- [ ] 2.3 Verify all affected publisher and native boundaries, then independently review the exact batch.
+- [x] 2.1 Recover proven pre-POST failures while preserving ambiguous-outcome fencing and exact readback.
+- [x] 2.2 Recover the same source pointer and missing selected slot on the watch within the existing lifecycle and budgets.
+- [x] 2.3 Verify all affected publisher and native boundaries, then independently review the exact batch.
 
 ## 3. Publish and observe
 
