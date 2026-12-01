@@ -45,7 +45,7 @@ class StalePrePost(unittest.TestCase):
         self.assertTrue(p.never_started(INTENT))
         for mutation in ('status', 'after_post', 'duplicate', 'workflow'):
             q=FakePages();q.log=p.log;q.job['steps'][0].update(p.job['steps'][0])
-            if mutation=='status': q.log=q.log.replace('"status":503','"status":200')
+            if mutation=='status': q.log=q.log.replace('"status":503','"status":700')
             if mutation=='after_post': q.sources['tools/spacefox/cloud.py']=q.sources['tools/spacefox/cloud.py'].replace('pages.create(intent, id_token)  # Exactly one POST; no transport retry.', 'pages.create(intent, id_token)\n    site.observe(pub)')
             if mutation=='duplicate': q.log+=q.log
             if mutation=='workflow': q.sources['.github/workflows/update-feed.yml']+='\n# unknown workflow change\n'

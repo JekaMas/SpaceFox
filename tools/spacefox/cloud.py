@@ -41,12 +41,59 @@ class CloudError(StateError):
     """An exact observation or async finality could not be established."""
 
 
+class PrePostFailure(CloudError):
+    """The deploy owner failed before asking Pages to create a deployment."""
+
+
+PREPOST_MESSAGE = 'deployment stopped before Pages POST'
+# The old CLI/deploy pair did not mark that boundary. Recognize its exact
+# reviewed source for the outstanding origin and its typed Site diagnostics.
+PREPOST_UNMARKED_SOURCE = {
+    'main': '900c7f7d1aa6dc41f733de469c98c756b02ccba63ed067bb3e11439228ec10be',
+    'deploy': '8f5e739f1daebd851e3b2d268197599a4bd3ead3838a6ca84ce275887d209354',
+}
+
+
 class DeploymentNotFound(CloudError):
     """Missing Pages status is uncertain without a separate trusted witness."""
 
 
 class DeploymentStatusEmpty(CloudError):
     """Every bounded Pages poll was empty; a separate trusted witness is needed."""
+
+
+def _prepost_readback_witness(message):
+    """Recognize the exact diagnostics emitted by the bound Site.observe."""
+    reasons = {
+        'live feed unavailable; retain active/pending': 'root',
+        'live immutable file missing, mixed or corrupt': 'closure',
+        'live feed changed during exact closure observation': 'after-closure',
+    }
+    reason, delimiter, raw = message.partition('; readback=')
+    if not delimiter or reason not in reasons:
+        return False
+    data = bounded_json(raw.encode('utf-8'))
+    if type(data) is not dict or set(data) != {'path', 'kind', 'phase', 'status', 'expected', 'actual'}:
+        return False
+    path, phase, status = data['path'], data['phase'], data['status']
+    _path(path)
+    if (phase != reasons[reason] or type(status) is not int or not 200 <= status <= 599
+            or data['kind'] != ('mutable-root' if path in ('feed.json', 'feed.json.txt', 'watch.json')
+                               else 'immutable-file')
+            or (path == 'feed.json') != (phase != 'closure')):
+        return False
+
+    def file_metadata(value):
+        return (type(value) is dict and set(value) == {'bytes', 'sha256'}
+                and type(value['bytes']) is int and 0 <= value['bytes'] <= MAX_ARTIFACT_BYTES
+                and type(value['sha256']) is str and re.fullmatch(r'[0-9a-f]{64}', value['sha256']))
+
+    expected, actual = data['expected'], data['actual']
+    if not file_metadata(actual):
+        return False
+    if phase == 'root':
+        return expected is None and status != 200
+    return bool(file_metadata(expected) and (status != 200 or actual != expected))
 
 
 def endpoint(url, *, local_http=False, base=False):
@@ -249,27 +296,20 @@ class Pages:
                 when = datetime.fromisoformat(match.group(1).replace('Z', '+00:00'))
                 return start <= when < end + timedelta(seconds=1)
             lines = log.splitlines()
-            # A structured immutable-file 503 from Site.observe is also a
-            # pre-POST refusal in the bound deploy function below. Require the
-            # exact machine-produced shape, one occurrence and the step exit.
-            prefix = 'cloud-feed: live immutable file missing, mixed or corrupt; readback='
-            readbacks = []
-            for line in lines:
-                if prefix in line and in_step(line, line[line.index(prefix):]):
-                    data = json.loads(line.split(prefix, 1)[1])
-                    if (type(data) is dict and set(data) == {'path', 'kind', 'phase', 'status', 'expected', 'actual'}
-                            and data['kind'] == 'immutable-file' and data['phase'] == 'closure'
-                            and type(data['status']) is int and data['status'] == 503
-                            and type(data['path']) is str and data['path']
-                            and all(type(data[x]) is dict and set(data[x]) == {'bytes', 'sha256'}
-                                    and type(data[x]['bytes']) is int and data[x]['bytes'] >= 0
-                                    and type(data[x]['sha256']) is str
-                                    and re.fullmatch(r'[0-9a-f]{64}', data[x]['sha256'])
-                                    for x in ('expected', 'actual'))):
-                        readbacks.append(data)
-            matches = sum(in_step(line, message) for line in lines) + len(readbacks)
-            if (matches != 1 or
-                    sum(in_step(line, '##[error]Process completed with exit code 2.') for line in lines) != 1):
+            # Only the bound pre-POST call can produce these Site diagnostics.
+            # HTTP errors shared with the Pages POST/poll path are ambiguous.
+            site_messages = {'complete closure observation deadline exceeded',
+                             'live feed is neither exact durable active nor pending',
+                             'prePOST live is not exact active'}
+            marker = 'cloud-feed: '
+            candidates = [(i, line.partition(marker)[2]) for i, line in enumerate(lines)
+                          if marker in line and in_step(line, line[line.index(marker):])]
+            matches = [(i, candidate) for i, candidate in candidates
+                       if candidate == PREPOST_MESSAGE or marker + candidate == message
+                       or candidate in site_messages or _prepost_readback_witness(candidate)]
+            exits = [i for i, line in enumerate(lines)
+                     if in_step(line, '##[error]Process completed with exit code 2.')]
+            if len(matches) != 1 or len(exits) != 1 or matches[0][0] >= exits[0]:
                 return False
             root = Path(__file__).resolve().parents[2]
             # The same Python error can follow an earlier successful invocation
@@ -286,19 +326,29 @@ class Pages:
                     ('Pages', 'status'), ('Pages', 'call'), ('Pages', 'repo_call'), ('HTTP', 'request')),
                 'tools/spacefox/publisher.py': (('Publisher', '_context'),),
             }
+            pinned_source = set()
+            current_source = set()
             for name, entries in functions.items():
                 historical = self._source_text(name, intent['source'])
                 if type(historical) is not str:
                     return False
                 old, current = ast.parse(historical), ast.parse((root / name).read_text())
                 for owner, function in entries:
-                    def shape(tree):
+                    def function_node(tree):
                         scope = tree if owner is None else next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == owner)
-                        node = next(node for node in scope.body if isinstance(node, ast.FunctionDef) and node.name == function)
-                        return ast.dump(node, include_attributes=False)
-                    if shape(old) != shape(current):
+                        return next(node for node in scope.body if isinstance(node, ast.FunctionDef) and node.name == function)
+                    original = function_node(old)
+                    exact = ast.dump(original, include_attributes=False) == ast.dump(function_node(current), include_attributes=False)
+                    if owner is None and function in PREPOST_UNMARKED_SOURCE:
+                        if exact:
+                            current_source.add(function)
+                        elif _sha(ast.get_source_segment(historical, original).encode('utf-8')) == PREPOST_UNMARKED_SOURCE[function]:
+                            pinned_source.add(function)
+                    elif not exact:
                         return False
-            return True
+            required = PREPOST_UNMARKED_SOURCE.keys()
+            return (current_source == required or
+                    (pinned_source == required and matches[0][1] != PREPOST_MESSAGE))
         except (OSError, ValueError, TypeError, KeyError, UnicodeError, SyntaxError, StopIteration,
                 subprocess.SubprocessError, CloudError):
             return False
@@ -668,19 +718,23 @@ def arm(pub, *, expected, repository, run_id, run_attempt, artifact_id, now):
 
 
 def deploy(pub, pages, site, *, expected, repository, run_id, run_attempt, id_token, polls=60):
-    pub._context(expected)
-    value = journal(pub)
-    if value is None or value['status'] != 'armed':
-        raise CloudError('exact persisted intent required before POST')
-    intent = value['intent']
-    if (intent['repository'], intent['source'], intent['runId'], intent['runAttempt']) != (
-            repository, pub.running_code, run_id, run_attempt):
-        raise CloudError('deployment belongs to a different source/run/attempt')
-    live = site.observe(pub)
-    active = pub.ledger['active']
-    if live != (None if active is None else LiveRevision(active['generation'], active['artifact_revision'])):
-        raise CloudError('prePOST live is not exact active')
-    pub._context(expected)
+    try:
+        pub._context(expected)
+        value = journal(pub)
+        if value is None or value['status'] != 'armed':
+            raise CloudError('exact persisted intent required before POST')
+        intent = value['intent']
+        if (intent['repository'], intent['source'], intent['runId'], intent['runAttempt']) != (
+                repository, pub.running_code, run_id, run_attempt):
+            raise CloudError('deployment belongs to a different source/run/attempt')
+        live = site.observe(pub)
+        active = pub.ledger['active']
+        if live != (None if active is None else LiveRevision(active['generation'], active['artifact_revision'])):
+            raise CloudError('prePOST live is not exact active')
+        pub._context(expected)
+    except Exception as error:
+        message = str(error) if isinstance(error, StateError) else type(error).__name__
+        raise PrePostFailure(message) from error
     pages.create(intent, id_token)  # Exactly one POST; no transport retry.
     try:
         return pages.wait(intent['buildVersion'], polls=polls)

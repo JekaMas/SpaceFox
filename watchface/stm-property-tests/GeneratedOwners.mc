@@ -206,7 +206,16 @@ import Toybox.System;
     s.onTemporalEvent();
    }else if(event==1||event==5){
     if(sentIds.size()>0){var index=arg%sentIds.size();var current=state==1&&sentIds[index]==serial;var code=200;if(event==5){code=503;}
-     if(current){state=0;if(millis-started>=22000){coverage["timeout_applied"]+=1;}else if(code==200){reads+=1;writes+=4;slots+=1;pointers+=1;success=true;future=1795041780l;accepted=1795042200l+seed*60;logs+=1;coverage["reply_success"]+=1;}else{coverage["reply_failure"]+=1;}state=2;serial+=1;arms+=1;exits+=1;}
+     if(current){
+      state=0;
+      if(millis-started>=22000){coverage["timeout_applied"]+=1;}
+      else if(code==200){
+       reads+=1;writes+=1;success=true;future=1795041780l;logs+=1;coverage["reply_success"]+=1;
+       if(accepted==null){writes+=3;slots+=1;pointers+=1;accepted=1795042200l+seed*60;}
+       else{reads+=1;recordCoverage({"temporal_immutable_duplicate"=>1});}
+      }else{coverage["reply_failure"]+=1;}
+      state=2;serial+=1;arms+=1;exits+=1;
+     }
      else{coverage["reply_no"]+=1;}
      if(code==200){s.sent[index].invoke(200,{"data"=>pbtSnapshot(seed,1795042200l+seed*60)});}else{s.sent[index].invoke(503,null);}
     }
@@ -864,12 +873,36 @@ import Toybox.System;
  var app=new PbtForegroundApp(store);app.getInitialView();app.performReload();var view=app.view as PbtView;view.onShow();
  Test.assert(disk.save(pbtSnapshot(2,1795042320l)));store.failSlotRead=true;app.performReload();
  Test.assertMessage(app.failedToken!=null,"controlled slot read must establish the failed admission checkpoint");var before=app.failedToken;
+ Test.assertMessage(view.context!=null&&view.context.displayTarget==1795042260l&&view.mapDecision.pointVisible(true),"a failed slot read must retain the admitted target and LOW map point");
  app.onBackgroundData({"base"=>"https://other.invalid","volatileSnapshot"=>pbtSnapshot(3,1795042380l)});
  Test.assertMessage(app.failedToken==before,"old-source delivery must not clear the current admission failure");
  var frames=app.frameRequests;app.onBackgroundData({});
  Test.assertMessage(app.failedToken==before&&app.frameRequests==frames,"duplicate notification must not clear or redraw a failed admission");
- store.failSlotRead=false;Test.assert(disk.save(pbtSnapshot(3,1795042380l)));app.onBackgroundData({});
+ store.failSlotRead=false;app.now+=299;app.onBackgroundData({});
+ Test.assertMessage(app.failedToken==before&&app.frameRequests==frames,"same-pointer retry must remain bounded");
+ app.now+=1;app.onBackgroundData({});
+ Test.assertMessage(app.failedToken==null&&app.trustedToken==before&&view.context!=null&&view.context.displayTarget==1795042320l,
+   "a later background event must retry a transient failure without a new durable pointer");
+ Test.assert(disk.save(pbtSnapshot(3,1795042380l)));app.onBackgroundData({});
  Test.assertMessage(app.failedToken==null&&view.context!=null&&view.context.displayTarget==1795042380l,"new durable pointer must still admit facts");return true;
+}
+
+(:test,:typecheck(false)) function missingSnapshotSlotRecoversWithoutRollback(logger){
+ var store=new PbtMemoryStore();var disk=new NativeTrustedStore(store,"https://pbt.invalid");
+ Test.assert(disk.save(pbtSnapshot(1,1795042260l)));Test.assert(disk.save(pbtSnapshot(2,1795042320l)));
+ var marker=disk.marker();store.remove(disk.slotKey(marker["slot"]));
+ Test.assert(disk.load()==null);Test.assert(!disk.save(pbtSnapshot(1,1795042260l)));
+ Test.assert(!disk.save(pbtSnapshot(2,1795042380l)));
+ Test.assertEqual(disk.marker()["sequence"],marker["sequence"]);
+ store.fail=2;var failed=false;try{disk.save(pbtSnapshot(3,1795042380l));}catch(e){failed=true;}
+ Test.assertMessage(failed,"repair must encounter the injected pointer interruption");
+ Test.assertEqual(disk.marker()["sequence"],marker["sequence"]);
+ store.fail=0;Test.assert(disk.save(pbtSnapshot(3,1795042380l)));
+ Test.assertEqual(disk.marker()["sequence"],marker["sequence"]+1);
+ Test.assertEqual(disk.load()[1]["generation"],3l);
+ Test.assert(!disk.save(pbtSnapshot(3,1795042440l)));
+ Test.assertEqual(disk.marker()["sequence"],marker["sequence"]+1);
+ return true;
 }
 
 (:test,:typecheck(false)) function peerReminderContinuityReplay(logger){

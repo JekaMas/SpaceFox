@@ -13,7 +13,7 @@ if __package__ in (None, ''):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools.spacefox.catalog import build_catalog, canonical_bytes
-from tools.spacefox.cloud import (CloudError, Pages, Site, arm, delivery, delivery_files,
+from tools.spacefox.cloud import (CloudError, Pages, PrePostFailure, PREPOST_MESSAGE, Site, arm, delivery, delivery_files,
                                   deploy, git_credentials, journal, oidc_token, recover, write_scheduling_witness,
                                   SCHEDULING_WITNESS, JOURNAL)
 from tools.spacefox.visual_bridge import sha
@@ -264,6 +264,7 @@ def main(argv=None):
     metadata.add_argument('--max-requests', type=int, default=4)
     args = p.parse_args(argv)
     store = None
+    deploy_entered = False
     try:
         root = Path(__file__).resolve().parents[1]
         code = source_revision(root)
@@ -317,9 +318,11 @@ def main(argv=None):
                 raise CloudError('state must be adopted/reconciled by the writer first')
             pub.adopt_code(pub.head)
         if args.command == 'deploy':
+            run_id, attempt = int(os.environ['GITHUB_RUN_ID']), int(os.environ['GITHUB_RUN_ATTEMPT'])
+            token = oidc_token()
+            deploy_entered = True
             result = deploy(pub, pages, site, expected=args.expected_base, repository=args.repository,
-                            run_id=int(os.environ['GITHUB_RUN_ID']), run_attempt=int(os.environ['GITHUB_RUN_ATTEMPT']),
-                            id_token=oidc_token())
+                            run_id=run_id, run_attempt=attempt, id_token=token)
             outputs({'status': result})
         elif args.command == 'arm':
             pub, intent = arm(pub, expected=args.expected_base, repository=args.repository,
@@ -354,10 +357,17 @@ def main(argv=None):
                 result['exportedBytes'] = sum(map(len, files.values()))
             outputs(dict(result, head=pub.head, pending=str(pending).lower()))
         return 0
-    except (ValueError, OSError, subprocess.SubprocessError, KeyError) as error:
+    except Exception as error:
+        prepost = args.command == 'deploy' and (not deploy_entered or isinstance(error, PrePostFailure))
+        if not prepost and not isinstance(error, (ValueError, OSError, subprocess.SubprocessError, KeyError)):
+            raise
         # Exception text from HTTP workers/servers is intentionally never echoed.
         message = str(error) if isinstance(error, StateError) else type(error).__name__
-        print('cloud-feed: ' + message, file=sys.stderr)
+        if prepost:
+            print('cloud-feed: ' + PREPOST_MESSAGE, file=sys.stderr)
+            print('cloud-feed detail: ' + json.dumps(message), file=sys.stderr)
+        else:
+            print('cloud-feed: ' + message, file=sys.stderr)
         return 2
     finally:
         if store is not None:

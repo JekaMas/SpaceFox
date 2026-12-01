@@ -137,7 +137,13 @@ class ScheduleProducerWholeTest(unittest.TestCase):
                 if candidate['id']=='16d0c02e-0bb1-45d5-a3f5-7c4ff6cf6de1':row=deepcopy(candidate);break
             if row is not None:break
         self.assertIsNotNone(row);self.assertEqual(row['mission']['name'],'Türksat 5B')
-        row['status']['id']=1  # Technical eligibility mutation, not a source-status claim.
+        # Preserve the captured Unicode facts. Rebase the historical launch
+        # into a controlled future window so the desktop/native projection
+        # does not correctly drop the 2021 event under the retention rule.
+        row['status']['id']=1
+        row['net']='2026-11-15T03:58:39Z'
+        row['window_start']='2026-11-15T03:58:00Z'
+        row['window_end']='2026-11-15T05:28:00Z'
         at=1794576343;record=normalize_launch(row,at)
         state=merge_schedule(ScheduleState(),(record,),at)
         files,_=build_artifact(state,build_catalog(ROOT),at,

@@ -1,0 +1,17 @@
+test_exact_selectors_exist_once_in_compiled_runtime_sources (tests.test_runtime_regression_inventory.RuntimeRegressionInventory.test_exact_selectors_exist_once_in_compiled_runtime_sources) ... FAIL
+test_runner_rejects_missing_and_late_failure (tests.test_runtime_regression_inventory.RuntimeRegressionInventory.test_runner_rejects_missing_and_late_failure) ... ok
+test_real_utf8_launch_survives_current_projection (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_real_utf8_launch_survives_current_projection) ... ok
+
+======================================================================
+FAIL: test_exact_selectors_exist_once_in_compiled_runtime_sources (tests.test_runtime_regression_inventory.RuntimeRegressionInventory.test_exact_selectors_exist_once_in_compiled_runtime_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/test_runtime_regression_inventory.py", line 32, in test_exact_selectors_exist_once_in_compiled_runtime_sources
+    self.assertEqual(len(re.findall(r'(?m)^.*\(:test(?:,|\)).*\bfunction\s+'+re.escape(selector)+r'\s*\(', source)), 1, selector)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : fields018CapabilityInventory
+
+----------------------------------------------------------------------
+Ran 3 tests in 10.443s
+
+FAILED (failures=1)

@@ -52,7 +52,8 @@ def reference_times(record):
     """Input-only reference bounds for the generated exact/window/coarse cases.
 
     No production countdown_utc/ordering_utc property is used by the oracle.
-    A sourced MIN can affect retention/reminders without becoming EXACT.
+    A sourced minute participates in countdown and reminder decisions. A
+    wider announced NET can still expire the visible launch without becoming exact.
     """
     t=record.timing
     eligible=t.exact_utc
@@ -414,8 +415,9 @@ class SourceCase(BudgetCase):
         if self.evaluated is not None:
             for key,entry in self.records.items():
                 r=entry['record'];target,anchor=reference_times(r)
+                display=r.timing.exact_utc if r.timing.exact_utc is not None else r.timing.nominal_utc
                 if (r.status not in (domain.LaunchStatus.COMPLETED,domain.LaunchStatus.CANCELLED)
-                        and (target is None or self.evaluated<target+900)
+                        and (display is None or self.evaluated<display+900)
                         and (r.status is not domain.LaunchStatus.STARTED or target is not None and target<=self.evaluated)):
                     eligible.append((anchor is None,0 if anchor is None else anchor,r.launch_id.namespace,r.launch_id.value))
         observed=domain.select_next(prod._schedule(MemoryGit(self.remote)._ledger_at(self.remote.refs[prod.STATE_REF])['accepted']))
@@ -437,7 +439,8 @@ class SourceCase(BudgetCase):
             t=expected_record.timing;eligibility,ordering=reference_times(expected_record)
             minute=t.precision is domain.TimePrecision.SOURCE_COARSE and t.source_precision_id==1
             precision='minute' if minute else t.precision.value
-            deadline=None if eligibility is None else eligibility+900
+            display=t.exact_utc if t.exact_utc is not None else t.nominal_utc
+            deadline=None if display is None else display+900
             reminder=expected_record.status is domain.LaunchStatus.PENDING and eligibility is not None
             if t.window_start_utc is not None:reminder=reminder and eligibility>=t.window_start_utc
             if t.window_end_utc is not None:reminder=reminder and eligibility<=t.window_end_utc

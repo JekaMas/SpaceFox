@@ -1,0 +1,3 @@
+PASS exact observed job/step metadata and raw run log against Git origin ed703dec8fd76b4c0df6fcaddf49f0b3b9da6bed
+run 46198774409 attempt 1 job 141147479092
+deploy	UNKNOWN STEP	2026-11-28T22:58:34.1694674Z cloud-feed: live immutable file missing, mixed or corrupt; readback={"actual":{"bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},"expected":{"bytes":6193,"sha256":"b6663c95c5db14150e7843d8802c8320cfb19bba93f21b517e81eae12c89abcd"},"kind":"mutable-root","path":"feed.json.txt","phase":"closure","status":503}

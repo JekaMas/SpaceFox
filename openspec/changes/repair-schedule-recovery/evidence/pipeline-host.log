@@ -1,0 +1,155 @@
+test_guard_counts_metadata_and_nanosecond_clocks (tests.test_host_stm_pbt.CampaignAccountingTest.test_guard_counts_metadata_and_nanosecond_clocks) ... ok
+test_productive_budget_excludes_control_gaps (tests.test_host_stm_pbt.CampaignAccountingTest.test_productive_budget_excludes_control_gaps) ... ok
+test_source_coarse_witness_and_replay (tests.test_host_stm_pbt.CampaignAccountingTest.test_source_coarse_witness_and_replay) ... FAIL
+test_source_model_requires_status_and_selection_evidence (tests.test_host_stm_pbt.CampaignAccountingTest.test_source_model_requires_status_and_selection_evidence) ... ok
+test_all_owners_arbitrary_parallel_threads (tests.test_host_stm_pbt.HostStateProperties.test_all_owners_arbitrary_parallel_threads) ... FAIL
+test_concrete_trace_replays_independent_model (tests.test_host_stm_pbt.HostStateProperties.test_concrete_trace_replays_independent_model) ... FAIL
+test_forbidden_effects_detect_even_if_caught (tests.test_host_stm_pbt.HostStateProperties.test_forbidden_effects_detect_even_if_caught) ... ok
+test_scheduling_witness_entropy_regression (tests.test_host_stm_pbt.HostStateProperties.test_scheduling_witness_entropy_regression) ... ok
+test_shrink_control_preserves_causal_predicate (tests.test_host_stm_pbt.HostStateProperties.test_shrink_control_preserves_causal_predicate) ... ok
+test_cadence_negative (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_cadence_negative) ... ok
+test_cadence_positive (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_cadence_positive) ... ok
+test_current_projection_deterministic (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_current_projection_deterministic) ... ok
+test_current_projection_preserves_timing_phase (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_current_projection_preserves_timing_phase) ... ok
+test_decoded_boundary_negative (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_decoded_boundary_negative) ... ok
+test_decoded_boundary_positive (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_decoded_boundary_positive) ... ok
+test_detail_mode_negative (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_detail_mode_negative) ... ok
+test_detail_mode_positive (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_detail_mode_positive) ... ok
+test_earlier_target_stale_and_unchanged_validation (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_earlier_target_stale_and_unchanged_validation) ... ok
+test_empty_future_retries_without_duplicate_inflight (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_empty_future_retries_without_duplicate_inflight) ... ok
+test_fractional_source_modification_is_exact_and_monotonic (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_fractional_source_modification_is_exact_and_monotonic) ... ok
+test_identity_omission_revalidation_and_atomic_rejection (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_identity_omission_revalidation_and_atomic_rejection) ... ok
+test_local_http_due_origin_304_and_429 (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_local_http_due_origin_304_and_429) ... ok
+test_missing_art_and_point_do_not_filter_launch_negative (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_missing_art_and_point_do_not_filter_launch_negative) ... ok
+test_missing_optional_context_current_artifact (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_missing_optional_context_current_artifact) ... ok
+test_normalized_atomic_admission_negative (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_normalized_atomic_admission_negative) ... ok
+test_normalized_identity_and_immutable_state_positive (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_normalized_identity_and_immutable_state_positive) ... ok
+test_omitted_pending_detail_and_terminal_no_detail (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_omitted_pending_detail_and_terminal_no_detail) ... ok
+test_origin_age_and_future_rejection (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_origin_age_and_future_rejection) ... ok
+test_real_utf8_launch_survives_current_projection (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_real_utf8_launch_survives_current_projection) ... ERROR
+test_record_omission_negative (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_record_omission_negative) ... ok
+test_record_omission_positive (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_record_omission_positive) ... ok
+test_stale_latch_after_near_window_with_literal_epoch (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_stale_latch_after_near_window_with_literal_epoch) ... ok
+test_stale_thresholds_and_skipped_near_window (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_stale_thresholds_and_skipped_near_window) ... ok
+test_unknown_identity_current_artifact_positive (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_unknown_identity_current_artifact_positive) ... ok
+test_runtime_only_two_generations_finality_and_exact_readback (tests.test_autonomous_publisher_whole.AutonomousPublisherWholeTest.test_runtime_only_two_generations_finality_and_exact_readback) ... FAIL
+test_current_live_root_and_immutable_negative (tests.test_autonomous_publisher_whole.AutonomousPublisherWholeTest.test_current_live_root_and_immutable_negative) ... ok
+test_empty_pages_exact_witness_and_nonempty_uncertainty (tests.test_autonomous_publisher_whole.AutonomousPublisherWholeTest.test_empty_pages_exact_witness_and_nonempty_uncertainty) ... ok
+test_pages_empty_identity_and_uncertainty_negative (tests.test_autonomous_publisher_whole.AutonomousPublisherWholeTest.test_pages_empty_identity_and_uncertainty_negative) ... ok
+test_terminal_failed_attempt_preserves_active_then_new_intent_posts_once (tests.test_durable_delivery_whole.DurableDeliveryWholeTest.test_terminal_failed_attempt_preserves_active_then_new_intent_posts_once) ... ok
+
+======================================================================
+ERROR: test_real_utf8_launch_survives_current_projection (tests.test_schedule_producer_whole.ScheduleProducerWholeTest.test_real_utf8_launch_survives_current_projection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/test_schedule_producer_whole.py", line 146, in test_real_utf8_launch_survives_current_projection
+    self.assertEqual(feed['launch']['launch_id'],'ll2:launch:16d0c02e-0bb1-45d5-a3f5-7c4ff6cf6de1')
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+FAIL: test_source_coarse_witness_and_replay (tests.test_host_stm_pbt.CampaignAccountingTest.test_source_coarse_witness_and_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/host_stm_properties.py", line 843, in run_trace
+    for index,event in enumerate(events):case.execute(event)
+                                         ~~~~~~~~~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/host_stm_properties.py", line 208, in execute
+    self.assert_all()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/host_stm_properties.py", line 445, in assert_all
+    assert tuple(row[n] for n in (10,11,13,14,20,21))==expected,'source_precision_projection'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: source_precision_projection
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/test_host_stm_pbt.py", line 108, in test_source_coarse_witness_and_replay
+    actual=run_trace('source',9127,fixture)
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/host_stm_properties.py", line 856, in run_trace
+    raise TraceFailure(dict(machine=machine,seed=seed,event_index=index,events=events,
+        error=type(error).__name__+': '+str(error),failure_property=(str(error.args[0][0]) if error.args and isinstance(error.args[0],tuple) else str(error).split(':',1)[0]),model=None if case is None else model_summary(case),
+        sut=None if case is None else sut_summary(case),forbidden=scope.forbidden)) from error
+tests.host_stm_properties.TraceFailure: AssertionError: source_precision_projection
+
+======================================================================
+FAIL: test_all_owners_arbitrary_parallel_threads (tests.test_host_stm_pbt.HostStateProperties.test_all_owners_arbitrary_parallel_threads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/host_stm_properties.py", line 843, in run_trace
+    for index,event in enumerate(events):case.execute(event)
+                                         ~~~~~~~~~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/host_stm_properties.py", line 208, in execute
+    self.assert_all()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/host_stm_properties.py", line 445, in assert_all
+    assert tuple(row[n] for n in (10,11,13,14,20,21))==expected,'source_precision_projection'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: source_precision_projection
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/test_host_stm_pbt.py", line 21, in test_all_owners_arbitrary_parallel_threads
+    result=execute(traces=4,seed=1)
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tools/run_host_stm_pbt.py", line 101, in execute
+    results=[future.result() for future in as_completed(futures)]
+             ~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tools/run_host_stm_pbt.py", line 79, in worker
+    try:receipt=run_trace(machine,seed+cases,fixture)
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/host_stm_properties.py", line 856, in run_trace
+    raise TraceFailure(dict(machine=machine,seed=seed,event_index=index,events=events,
+        error=type(error).__name__+': '+str(error),failure_property=(str(error.args[0][0]) if error.args and isinstance(error.args[0],tuple) else str(error).split(':',1)[0]),model=None if case is None else model_summary(case),
+        sut=None if case is None else sut_summary(case),forbidden=scope.forbidden)) from error
+tests.host_stm_properties.TraceFailure: AssertionError: source_precision_projection
+
+======================================================================
+FAIL: test_concrete_trace_replays_independent_model (tests.test_host_stm_pbt.HostStateProperties.test_concrete_trace_replays_independent_model)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/host_stm_properties.py", line 843, in run_trace
+    for index,event in enumerate(events):case.execute(event)
+                                         ~~~~~~~~~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/host_stm_properties.py", line 208, in execute
+    self.assert_all()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/host_stm_properties.py", line 445, in assert_all
+    assert tuple(row[n] for n in (10,11,13,14,20,21))==expected,'source_precision_projection'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: source_precision_projection
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/test_host_stm_pbt.py", line 33, in test_concrete_trace_replays_independent_model
+    first=run_trace('source',9127,self.fixture)
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/host_stm_properties.py", line 856, in run_trace
+    raise TraceFailure(dict(machine=machine,seed=seed,event_index=index,events=events,
+        error=type(error).__name__+': '+str(error),failure_property=(str(error.args[0][0]) if error.args and isinstance(error.args[0],tuple) else str(error).split(':',1)[0]),model=None if case is None else model_summary(case),
+        sut=None if case is None else sut_summary(case),forbidden=scope.forbidden)) from error
+tests.host_stm_properties.TraceFailure: AssertionError: source_precision_projection
+
+======================================================================
+FAIL: test_runtime_only_two_generations_finality_and_exact_readback (tests.test_autonomous_publisher_whole.AutonomousPublisherWholeTest.test_runtime_only_two_generations_finality_and_exact_readback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/test_autonomous_publisher_whole.py", line 476, in test_runtime_only_two_generations_finality_and_exact_readback
+    self.assertTrue(all(s.files[name]==raw for name,raw in first.items() if name not in ('feed.json','feed.json.txt')))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 39 tests in 458.580s
+
+FAILED (failures=4, errors=1)

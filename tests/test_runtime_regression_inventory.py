@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class RuntimeRegressionInventory(unittest.TestCase):
     def test_exact_selectors_exist_once_in_compiled_runtime_sources(self):
-        names = ('stm-property-tests', 'activity-menu-tests', 'health-incident-tests', 'countdown-tests', 'physical-six-tests')
+        names = ('stm-property-tests', 'activity-menu-tests', 'health-incident-tests', 'countdown-tests',
+                 'physical-six-tests', 'fields018-tests')
         source = '\n'.join(p.read_text() for name in names for p in (ROOT / 'watchface' / name).glob('*.mc'))
         self.assertEqual(PROFILES, ('fr165', 'fr165m'))
         self.assertEqual(len(SELECTORS), len(set(SELECTORS)))
@@ -20,11 +21,17 @@ class RuntimeRegressionInventory(unittest.TestCase):
             'countdownAffectedBatch', 'generatedViewLifecycle', 'generatedFitnessOwners',
             'foregroundArtTimerBudget', 'cadenceNoPeriodicTimers', 'coldLowAcquiresOneFieldSnapshot',
             'generatedForegroundCadence', 'anchoredModelFrame', 'stepsCountdownBatch',
-    'offToLowReentersAod', 'offLowEventSequences', 'offLateSettingsAndFirstFrame', 'generatedDisplayOwners', 'lowPointRetainedAcrossLifecycle',
-    'generatedSourceSwitch', 'generatedForegroundDelivery', 'lateLayoutAndColdBootstrap',
+            'offToLowReentersAod', 'offLowEventSequences', 'offLateSettingsAndFirstFrame', 'generatedDisplayOwners', 'lowPointRetainedAcrossLifecycle',
+            'generatedSourceSwitch', 'generatedForegroundDelivery', 'lateLayoutAndColdBootstrap',
+            'generatedFieldCatalog', 'generatedLocalFieldCatalog', 'generatedCatalogViewLifecycle',
+            'generatedLocalViewLifecycle', 'generatedBuiltinSlotMatrix', 'fields018CapabilityInventory',
+            'fields018ObservedProviderSizes', 'fields018ChangedIdAndSharedSlots',
+            'oldSourceCannotClearFailedAdmission', 'missingSnapshotSlotRecoversWithoutRollback',
+            'generatedTemporalService', 'generatedServiceFailure',
         })
         for selector in SELECTORS:
-            self.assertEqual(len(re.findall(r'(?m)^.*\(:test(?:,|\)).*\bfunction\s+'+re.escape(selector)+r'\s*\(', source)), 1, selector)
+            declaration = r'(?m)^[ \t]*\(:test\b[^\r\n]*\)[ \t]*(?:\r?\n[ \t]*)?function\s+'
+            self.assertEqual(len(re.findall(declaration+re.escape(selector)+r'\s*\(', source)), 1, selector)
 
     def test_runner_rejects_missing_and_late_failure(self):
         raw = 'Executing test one...\nPASS\n===\nRESULTS\nTest: Status:\none PASS\nRan 1 test\nPASSED (passed=1, failed=0, errors=0)\n'

@@ -1,0 +1,274 @@
+
+### fr165/oldSourceCannotClearFailedAdmission
+------------------------------------------------------------------------------
+Executing test oldSourceCannotClearFailedAdmission...
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+oldSourceCannotClearFailedAdmission PASS
+Ran 1 test
+
+PASSED (passed=1, failed=0, errors=0)
+
+### fr165/missingSnapshotSlotRecoversWithoutRollback
+------------------------------------------------------------------------------
+Executing test missingSnapshotSlotRecoversWithoutRollback...
+PASS
+
+==============================================================================
+RESULTS
+Test:                                      Status:
+missingSnapshotSlotRecoversWithoutRollback PASS
+Ran 1 test
+
+PASSED (passed=1, failed=0, errors=0)
+
+### fr165/foregroundRegressions
+------------------------------------------------------------------------------
+Executing test foregroundRegressions...
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+foregroundRegressions               PASS
+Ran 1 test
+
+PASSED (passed=1, failed=0, errors=0)
+
+### fr165/generatedForegroundDelivery
+------------------------------------------------------------------------------
+Executing test generatedForegroundDelivery...
+DEBUG (11:27): GENERATED_FOREGROUNDDELIVERY seeds=32 events=1494 after_each=true end=true
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+generatedForegroundDelivery         PASS
+Ran 1 test
+
+PASSED (passed=1, failed=0, errors=0)
+
+### fr165/generatedSourceSwitch
+------------------------------------------------------------------------------
+Executing test generatedSourceSwitch...
+DEBUG (11:27): GENERATED_SOURCESWITCH seeds=32 events=1174 after_each=true end=true
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+generatedSourceSwitch               PASS
+Ran 1 test
+
+PASSED (passed=1, failed=0, errors=0)
+
+### fr165/generatedStorageOwners
+------------------------------------------------------------------------------
+Executing test generatedStorageOwners...
+DEBUG (11:27): GENERATED_STORAGEOWNERS seeds=64 events=2376 after_each=true end=true
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+generatedStorageOwners              PASS
+Ran 1 test
+
+PASSED (passed=1, failed=0, errors=0)
+
+### fr165/generatedTemporalService
+------------------------------------------------------------------------------
+Executing test generatedTemporalService...
+DEBUG (11:27): GENERATED_TEMPORALSERVICE seeds=32 events=1366 after_each=true end=true
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+generatedTemporalService            PASS
+Ran 1 test
+
+PASSED (passed=1, failed=0, errors=0)
+
+### fr165/generatedServiceFailure
+------------------------------------------------------------------------------
+Executing test generatedServiceFailure...
+DEBUG (11:27): GENERATED_SERVICE_FAILURE seeds=16 events=1209 fake_ports=true after_each=true end=true
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+generatedServiceFailure             PASS
+Ran 1 test
+
+PASSED (passed=1, failed=0, errors=0)
+
+### fr165/lateLayoutAndColdBootstrap
+------------------------------------------------------------------------------
+Executing test lateLayoutAndColdBootstrap...
+DEBUG (11:28): LAYOUT_BOUNDARY hidden_and_raw_off_no_acquire=true cold_HIGH_canonical=true cold_LOW_point=true menu_rebind=true queued_old_HIGH_no_paint=true
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+lateLayoutAndColdBootstrap          PASS
+Ran 1 test
+
+PASSED (passed=1, failed=0, errors=0)
+
+### fr165/lowPointRetainedAcrossLifecycle
+------------------------------------------------------------------------------
+Executing test lowPointRetainedAcrossLifecycle...
+DEBUG (11:28): LOW_POINT cold menu OFF_LOW admission=true unknown=false; draw intent with actual map owner
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+lowPointRetainedAcrossLifecycle     PASS
+Ran 1 test
+
+PASSED (passed=1, failed=0, errors=0)
+
+### fr165m/oldSourceCannotClearFailedAdmission
+------------------------------------------------------------------------------
+Executing test oldSourceCannotClearFailedAdmission...
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+oldSourceCannotClearFailedAdmission PASS
+Ran 1 test
+
+PASSED (passed=1, failed=0, errors=0)
+
+### fr165m/missingSnapshotSlotRecoversWithoutRollback
+------------------------------------------------------------------------------
+Executing test missingSnapshotSlotRecoversWithoutRollback...
+PASS
+
+==============================================================================
+RESULTS
+Test:                                      Status:
+missingSnapshotSlotRecoversWithoutRollback PASS
+Ran 1 test
+
+PASSED (passed=1, failed=0, errors=0)
+
+### fr165m/foregroundRegressions
+------------------------------------------------------------------------------
+Executing test foregroundRegressions...
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+foregroundRegressions               PASS
+Ran 1 test
+
+PASSED (passed=1, failed=0, errors=0)
+
+### fr165m/generatedForegroundDelivery
+------------------------------------------------------------------------------
+Executing test generatedForegroundDelivery...
+DEBUG (11:29): GENERATED_FOREGROUNDDELIVERY seeds=32 events=1494 after_each=true end=true
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+generatedForegroundDelivery         PASS
+Ran 1 test
+
+PASSED (passed=1, failed=0, errors=0)
+
+### fr165m/generatedSourceSwitch
+------------------------------------------------------------------------------
+Executing test generatedSourceSwitch...
+DEBUG (11:29): GENERATED_SOURCESWITCH seeds=32 events=1174 after_each=true end=true
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+generatedSourceSwitch               PASS
+Ran 1 test
+
+PASSED (passed=1, failed=0, errors=0)
+
+### fr165m/generatedStorageOwners
+------------------------------------------------------------------------------
+Executing test generatedStorageOwners...
+DEBUG (11:29): GENERATED_STORAGEOWNERS seeds=64 events=2376 after_each=true end=true
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+generatedStorageOwners              PASS
+Ran 1 test
+
+PASSED (passed=1, failed=0, errors=0)
+
+### fr165m/generatedTemporalService
+------------------------------------------------------------------------------
+Executing test generatedTemporalService...
+DEBUG (11:30): GENERATED_TEMPORALSERVICE seeds=32 events=1366 after_each=true end=true
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+generatedTemporalService            PASS
+Ran 1 test
+
+PASSED (passed=1, failed=0, errors=0)
+
+### fr165m/generatedServiceFailure
+------------------------------------------------------------------------------
+Executing test generatedServiceFailure...
+DEBUG (11:30): GENERATED_SERVICE_FAILURE seeds=16 events=1209 fake_ports=true after_each=true end=true
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+generatedServiceFailure             PASS
+Ran 1 test
+
+PASSED (passed=1, failed=0, errors=0)
+
+### fr165m/lateLayoutAndColdBootstrap
+------------------------------------------------------------------------------
+Executing test lateLayoutAndColdBootstrap...
+DEBUG (11:30): LAYOUT_BOUNDARY hidden_and_raw_off_no_acquire=true cold_HIGH_canonical=true cold_LOW_point=true menu_rebind=true queued_old_HIGH_no_paint=true
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+lateLayoutAndColdBootstrap          PASS
+Ran 1 test
+
+PASSED (passed=1, failed=0, errors=0)
+
+### fr165m/lowPointRetainedAcrossLifecycle
+------------------------------------------------------------------------------
+Executing test lowPointRetainedAcrossLifecycle...
+DEBUG (11:30): LOW_POINT cold menu OFF_LOW admission=true unknown=false; draw intent with actual map owner
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+lowPointRetainedAcrossLifecycle     PASS
+Ran 1 test
+
+PASSED (passed=1, failed=0, errors=0)

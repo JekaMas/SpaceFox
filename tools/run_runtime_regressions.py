@@ -24,6 +24,8 @@ SELECTORS = (
     'generatedForegroundCadence', 'anchoredModelFrame', 'stepsCountdownBatch',
     'offToLowReentersAod', 'offLowEventSequences', 'offLateSettingsAndFirstFrame', 'generatedDisplayOwners', 'lowPointRetainedAcrossLifecycle',
     'generatedSourceSwitch', 'generatedForegroundDelivery', 'lateLayoutAndColdBootstrap', 'generatedFieldCatalog', 'generatedLocalFieldCatalog', 'generatedCatalogViewLifecycle', 'generatedLocalViewLifecycle', 'generatedBuiltinSlotMatrix', 'fields018CapabilityInventory', 'fields018ObservedProviderSizes', 'fields018ChangedIdAndSharedSlots',
+    'oldSourceCannotClearFailedAdmission', 'missingSnapshotSlotRecoversWithoutRollback',
+    'generatedTemporalService', 'generatedServiceFailure',
 )
 PROFILES = ('fr165', 'fr165m')
 

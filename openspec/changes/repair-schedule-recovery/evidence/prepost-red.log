@@ -1,0 +1,57 @@
+test_changed_origin_does_not_authorize_repost (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_changed_origin_does_not_authorize_repost) ... ok
+test_exact_readback_failures_and_unrelated_ambiguity (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_exact_readback_failures_and_unrelated_ambiguity) ... 
+  test_exact_readback_failures_and_unrelated_ambiguity (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_exact_readback_failures_and_unrelated_ambiguity) (path='feed.json', phase='root') ... FAIL
+  test_exact_readback_failures_and_unrelated_ambiguity (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_exact_readback_failures_and_unrelated_ambiguity) (path='watch.json', phase='closure') ... FAIL
+  test_exact_readback_failures_and_unrelated_ambiguity (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_exact_readback_failures_and_unrelated_ambiguity) (path='feed.json', phase='after-closure') ... FAIL
+  test_exact_readback_failures_and_unrelated_ambiguity (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_exact_readback_failures_and_unrelated_ambiguity) (line='2026-11-28T22:58:34.1694674Z cloud-feed: live immutable file missing, mixed or corrupt; readback={"actual":{"bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},"expected":{"bytes":6193,"sha256":"b6663c95c5db14150e7843d8802c8320cfb19bba93f21b517e81eae12c89abcd"},"kind":"immutable-file","path":"feed.json.txt","phase":"closure","status":503}') ... FAIL
+test_exact_recorded_feed_sidecar_unavailable (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_exact_recorded_feed_sidecar_unavailable) ... FAIL
+
+======================================================================
+FAIL: test_exact_readback_failures_and_unrelated_ambiguity (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_exact_readback_failures_and_unrelated_ambiguity) (path='feed.json', phase='root')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/test_schedule_prepost_recovery.py", line 65, in test_exact_readback_failures_and_unrelated_ambiguity
+    self.assertTrue(self.witness(f'2026-11-28T22:58:34Z cloud-feed: {diagnostic}', STEP_EXIT))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_exact_readback_failures_and_unrelated_ambiguity (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_exact_readback_failures_and_unrelated_ambiguity) (path='watch.json', phase='closure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/test_schedule_prepost_recovery.py", line 65, in test_exact_readback_failures_and_unrelated_ambiguity
+    self.assertTrue(self.witness(f'2026-11-28T22:58:34Z cloud-feed: {diagnostic}', STEP_EXIT))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_exact_readback_failures_and_unrelated_ambiguity (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_exact_readback_failures_and_unrelated_ambiguity) (path='feed.json', phase='after-closure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/test_schedule_prepost_recovery.py", line 65, in test_exact_readback_failures_and_unrelated_ambiguity
+    self.assertTrue(self.witness(f'2026-11-28T22:58:34Z cloud-feed: {diagnostic}', STEP_EXIT))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_exact_readback_failures_and_unrelated_ambiguity (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_exact_readback_failures_and_unrelated_ambiguity) (line='2026-11-28T22:58:34.1694674Z cloud-feed: live immutable file missing, mixed or corrupt; readback={"actual":{"bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},"expected":{"bytes":6193,"sha256":"b6663c95c5db14150e7843d8802c8320cfb19bba93f21b517e81eae12c89abcd"},"kind":"immutable-file","path":"feed.json.txt","phase":"closure","status":503}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/test_schedule_prepost_recovery.py", line 75, in test_exact_readback_failures_and_unrelated_ambiguity
+    self.assertFalse(self.witness(line, STEP_EXIT))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_exact_recorded_feed_sidecar_unavailable (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_exact_recorded_feed_sidecar_unavailable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/test_schedule_prepost_recovery.py", line 54, in test_exact_recorded_feed_sidecar_unavailable
+    self.assertTrue(self.witness(HISTORICAL_LINE, STEP_EXIT))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.053s
+
+FAILED (failures=5)

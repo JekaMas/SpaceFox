@@ -34,7 +34,7 @@ module NativeForegroundApp {
         if(!(generation instanceof Number||generation instanceof Long)||!(publisher["instance"] instanceof String)||!(publisher["selectionValidatedUtc"] instanceof Number||publisher["selectionValidatedUtc"] instanceof Long)){return;}
         var selected=bindSource(app,url);
         if(!selected.queueVolatile(value)){return;}
-        app.failedToken=null;
+        app.failedToken=null;app.failedAt=null;
         if(app.view!=null&&app.view.canAcceptBackground()){flushVolatile(app,selected);}
     }
     function flushVolatile(app,selected){
@@ -55,25 +55,30 @@ module NativeForegroundApp {
         var selected=app.feed;
         if(!(selected instanceof NativeCache)||!selected.base.equals(url)){
             if(app.view!=null){app.view.releaseRenderer();app.view.setPacket(null);app.view.resetRollover();}
-            selected=app.createCache(url);app.feed=selected;app.trustedToken=null;app.failedToken=null;
+            selected=app.createCache(url);app.feed=selected;app.trustedToken=null;app.failedToken=null;app.failedAt=null;
         }
         return selected;
     }
     // The background service publishes one complete projected snapshot. Read
     // the pointer first; a later wake with the same pointer need not allocate a
     // second scene or disturb a running optional artwork job.
+    function shouldAdmit(app,sequence,now){
+        if(!(sequence instanceof Number||sequence instanceof Long)||sequence==app.trustedToken){return false;}
+        var failed=app.failedAt;
+        return sequence!=app.failedToken||failed==null||now<failed||now-failed>=300;
+    }
     function reload(app) {
         var url=app.createForegroundTransfer(app.feedUrl(),null).base;var now=app.currentUtc();var selected=bindSource(app,url);
         if(app.view!=null&&app.view.canAcceptBackground()&&selected.pendingVolatile!=null){flushVolatile(app,selected);}
-        var marker=new NativeTrustedStore(selected.store,url).marker();var sequence=marker instanceof Dictionary&&marker["base"] instanceof String&&marker["base"].equals(url)?marker["sequence"]:null;
-        if(sequence!=null&&sequence!=app.trustedToken&&sequence!=app.failedToken&&app.view!=null){
+        var disk=new NativeTrustedStore(selected.store,url);var marker=disk.marker();var sequence=marker instanceof Dictionary&&marker["base"] instanceof String&&marker["base"].equals(url)?marker["sequence"]:null;
+        if(app.view!=null&&shouldAdmit(app,sequence,now)){
             if(selected.packet!=null&&selected.ramState!=selected.VOLATILE){try{new NativeUpcomingCache(selected.store,url,selected.packet.document["publisher"]["instance"]).save(app.view.queueSnapshots());}catch(e){app.traceMessage("SF_FG queue_save_error");}}
             app.view.beginAdmission();if(selected.ramState!=selected.VOLATILE){selected.packet=null;}
             try{
-                var value=new NativeTrustedStore(selected.store,url).load();
+                var value=disk.loadMarker(marker);
                 if(value!=null){var incoming=new NativeTrustedPacket(value);value=null;if(selected.acceptDurable(incoming)){app.view.admissionPending=false;display(app,selected);savePlan(selected,app.view);}
-                    app.trustedToken=sequence;app.failedToken=null;}else{app.failedToken=sequence;}
-            }catch(e){app.failedToken=sequence;app.traceMessage("SF_FG snapshot_error");}
+                    app.trustedToken=sequence;app.failedToken=null;app.failedAt=null;}else{app.failedToken=sequence;app.failedAt=now;}
+            }catch(e){app.failedToken=sequence;app.failedAt=now;app.traceMessage("SF_FG snapshot_error");}
             app.view.admissionPending=false;app.view.resumeAfterAdmission();
         }else if(selected.packet!=null){if(selected.ramState!=selected.VOLATILE){display(app,selected);savePlan(selected,app.view);}else if(app.view.packet!=selected.packet){app.view.setPacket(selected.packet);}}
         if(app.view!=null&&app.view.canForegroundWork()){app.view.prepareVisual();}

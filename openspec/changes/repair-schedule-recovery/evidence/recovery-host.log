@@ -1,0 +1,23 @@
+test_guard_counts_metadata_and_nanosecond_clocks (tests.test_host_stm_pbt.CampaignAccountingTest.test_guard_counts_metadata_and_nanosecond_clocks) ... ok
+test_productive_budget_excludes_control_gaps (tests.test_host_stm_pbt.CampaignAccountingTest.test_productive_budget_excludes_control_gaps) ... ok
+test_source_coarse_witness_and_replay (tests.test_host_stm_pbt.CampaignAccountingTest.test_source_coarse_witness_and_replay) ... ok
+test_source_model_requires_status_and_selection_evidence (tests.test_host_stm_pbt.CampaignAccountingTest.test_source_model_requires_status_and_selection_evidence) ... ok
+test_all_owners_arbitrary_parallel_threads (tests.test_host_stm_pbt.HostStateProperties.test_all_owners_arbitrary_parallel_threads) ... ok
+test_concrete_trace_replays_independent_model (tests.test_host_stm_pbt.HostStateProperties.test_concrete_trace_replays_independent_model) ... ok
+test_forbidden_effects_detect_even_if_caught (tests.test_host_stm_pbt.HostStateProperties.test_forbidden_effects_detect_even_if_caught) ... ok
+test_scheduling_witness_entropy_regression (tests.test_host_stm_pbt.HostStateProperties.test_scheduling_witness_entropy_regression) ... ok
+test_shrink_control_preserves_causal_predicate (tests.test_host_stm_pbt.HostStateProperties.test_shrink_control_preserves_causal_predicate) ... ok
+test_changed_origin_does_not_authorize_repost (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_changed_origin_does_not_authorize_repost) ... ok
+test_exact_readback_failures_and_unrelated_ambiguity (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_exact_readback_failures_and_unrelated_ambiguity) ... ok
+test_exact_recorded_feed_sidecar_unavailable (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_exact_recorded_feed_sidecar_unavailable) ... ok
+test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous) ... ok
+test_exact_prepost_failure_recovers_but_ambiguous_cases_refuse (tests.test_pages_stale_prepost.StalePrePost.test_exact_prepost_failure_recovers_but_ambiguous_cases_refuse) ... ok
+test_readback_503_prepost_requires_matching_control_flow_and_exact_error (tests.test_pages_stale_prepost.StalePrePost.test_readback_503_prepost_requires_matching_control_flow_and_exact_error) ... ok
+test_503_witness_reaches_owned_not_started_transition (tests.test_pages_stale_prepost.StalePrePost.test_503_witness_reaches_owned_not_started_transition) ... ok
+test_post_then_stale_second_command_is_not_unstarted (tests.test_pages_stale_prepost.StalePrePost.test_post_then_stale_second_command_is_not_unstarted) ... ok
+test_missing_workflow_source_remains_armed (tests.test_pages_stale_prepost.StalePrePost.test_missing_workflow_source_remains_armed) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 16.502s
+
+OK

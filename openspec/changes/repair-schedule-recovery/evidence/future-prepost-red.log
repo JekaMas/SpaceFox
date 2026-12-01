@@ -1,0 +1,46 @@
+test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous) ... 
+  test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous) (owner="<Mock name='mock._context' id='4322097344'>") ... FAIL
+  test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous) (owner="<Mock name='mock.observe' id='4322097008'>") ... FAIL
+  test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous) (owner="<Mock name='mock.create' id='4322097680'>") ... FAIL
+  test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous) (owner="<MagicMock name='oidc_token' id='4322088944'>") ... FAIL
+
+======================================================================
+FAIL: test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous) (owner="<Mock name='mock._context' id='4322097344'>")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/test_schedule_prepost_recovery.py", line 116, in test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous
+    self.assertEqual(PREPOST in lines, posts == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous) (owner="<Mock name='mock.observe' id='4322097008'>")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/test_schedule_prepost_recovery.py", line 116, in test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous
+    self.assertEqual(PREPOST in lines, posts == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous) (owner="<Mock name='mock.create' id='4322097680'>")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/test_schedule_prepost_recovery.py", line 115, in test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous
+    self.assertEqual(pages.create.call_count, posts)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous (tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous) (owner="<MagicMock name='oidc_token' id='4322088944'>")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/tests/test_schedule_prepost_recovery.py", line 116, in test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous
+    self.assertEqual(PREPOST in lines, posts == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (failures=4)

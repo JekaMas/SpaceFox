@@ -66,6 +66,7 @@ class Service:
         self.page_fault = None
         self.after_root = None
         self.root_reads = 0
+        self.unavailable_site_file = None
         candidate, files = captured()
         self.metadata = {}
         # Literal real Starship/SpaceX/Orbital Launch Pad2/USA source closure.
@@ -86,12 +87,16 @@ class Service:
         self.calls.append((method, path, dict(headers), body))
         if path.startswith('/site/'):
             name = path[len('/site/'):]
+            if name == self.unavailable_site_file:
+                return 503, b'', {}
             if name == 'feed.json':
                 self.root_reads += 1
                 if self.after_root and self.root_reads > 1:
                     return 200, self.after_root, {}
             raw = self.files.get(name)
-            return (404, b'', {}) if raw is None else (200, raw, {})
+            if raw is None:
+                return 404, b'', {}
+            return 200, raw, {'Content-Type': 'text/plain'} if name.endswith('.txt') else {}
         if '/actions/runs/' in path:
             value = self.jobs if '/jobs?' in path else self.run
             return (404, b'', {}) if value is None else (200, _canonical(value), {})
@@ -473,7 +478,9 @@ sys.exit(m.main())'''
             self.assertEqual(journal(pub)['status'],'succeed'); self.assertEqual(pub.ledger['selection_validated_utc'],preserved_source)
             self.assertEqual(len(pub.ledger['requests']),1)
             self.assertEqual(snapshot_files(store,pub.head,pub.ledger['active']['generation'])[1],second)
-            self.assertTrue(all(s.files[name]==raw for name,raw in first.items() if name not in ('feed.json','feed.json.txt')))
+            roots={'feed.json','feed.json.txt','watch.json'}
+            self.assertTrue(all(s.files[name]==raw for name,raw in first.items() if name not in roots))
+            self.assertEqual(s.files['watch.json'],second['watch.json'])
             self.assertEqual(s.files['feed.json'],second['feed.json'])
             self.assertEqual(s.files['feed.json.txt'],second['feed.json'])
             before=pub.head; calls=len(s.calls)
@@ -570,9 +577,23 @@ sys.exit(m.main())'''
             s.statuses=[''];s.status_code=503;count=len(s.calls)
             with self.assertRaises(CloudError):old_wait(intent['buildVersion'],polls=2,delay=0)
             self.assertFalse(any('/actions/' in c[1] for c in s.calls[count:]));s.status_code=200
-            # Empty-only plus the unchanged completed skipped deploy witness
-            # writes only cloud journal; accepted/pending bytes and quota survive.
-            pub=recover(pub,Site(s.url+'/site',local_http=True),pages)
+            # Reproduce the actual pre-POST transport fault through the CLI,
+            # then pass that failed step into originating-run verification.
+            s.unavailable_site_file='feed.json.txt'
+            failed=self.cli(source,remote,s,'deploy','--expected-base',before,now=NOW+1,success=False)
+            self.assertIn('deployment stopped before Pages POST',failed.stderr)
+            self.assertIn('feed.json.txt',failed.stderr)
+            self.assertFalse(any(c[0]=='POST' for c in s.calls))
+            s.unavailable_site_file=None
+            step='POST once, then bound async polling and cancellation finality'
+            s.jobs['jobs'][0].update(id=55,conclusion='failure',steps=[dict(
+                name=step,status='completed',conclusion='failure',
+                started_at='2026-11-28T22:58:17Z',completed_at='2026-11-28T22:58:34Z')])
+            log='\n'.join('2026-11-28T22:58:34Z '+line for line in failed.stderr.splitlines())
+            log+='\n2026-11-28T22:58:34.1Z ##[error]Process completed with exit code 2.'
+            with patch.object(pages,'_job_log',return_value=log), \
+                 patch.object(pages,'_source_text',side_effect=lambda name,_: (source/name).read_text()):
+                pub=recover(pub,Site(s.url+'/site',local_http=True),pages)
             self.assertEqual(journal(pub)['status'],'not_started');self.assertEqual(pub.ledger,ledger)
             self.assertEqual(pub.pending_files(),pending);self.assertEqual(snapshot_files(store,pub.head,pub.ledger['active']['generation'])[1],first)
             old_post=sum(c[0]=='POST' for c in s.calls)

@@ -9,7 +9,7 @@ import Toybox.Timer;
 (:background)
 class SpaceFoxApp extends Application.AppBase {
     var view as SpaceFoxView or Null;
-    var feed as NativeCache or Null=null;var trustedToken as Number or Long or Null=null;var failedToken as Number or Long or Null=null;
+    var feed as NativeCache or Null=null;var trustedToken as Number or Long or Null=null;var failedToken as Number or Long or Null=null;var failedAt as Long or Null=null;
     function initialize(){AppBase.initialize();view=null;}
     // Default ports preserve Garmin behavior; event tests override them before
     // application startup so time, source, scheduling and storage are fake.
@@ -49,13 +49,12 @@ class SpaceFoxApp extends Application.AppBase {
             return;
         }
         var current=view;if(current==null||!current.displayPermitsFrame()){return;}
-        // A notification carries no source identity. Only a genuinely new
-        // complete pointer for the currently bound source may trigger work.
-        // Repeated or late notifications must not clear a failed admission.
+        // A notification carries no source identity. Consult the current
+        // source pointer and the same admission policy used when reopening.
         if(feed!=null){try{var bound=feed as NativeCache;var marker=new NativeTrustedStore(bound.store,bound.base).marker();
             if(!(marker instanceof Dictionary)||!(marker["base"] instanceof String)||!(marker["base"] as String).equals(bound.base as String)){return;}
             var sequence=marker["sequence"];
-            if(!(sequence instanceof Number||sequence instanceof Long)||sequence==trustedToken||sequence==failedToken){return;}
+            if(!NativeForegroundApp.shouldAdmit(self,sequence,currentUtc())){return;}
         }catch(e){return;}}
         if(current.canAcceptBackground()){try{reloadFeed();}catch(e){}}if(current.displayPermitsFrame()){requestForegroundFrame();}
     }

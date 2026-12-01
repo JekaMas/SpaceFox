@@ -1,0 +1,92 @@
+
+### red/oldSourceCannotClearFailedAdmission
+------------------------------------------------------------------------------
+Executing test oldSourceCannotClearFailedAdmission...
+
+Error: Unhandled Exception
+Exception: ASSERTION FAILED: a later background event must retry a transient failure without a new durable pointer
+Stack: 
+  - API code 0x30000203 
+  - oldSourceCannotClearFailedAdmission() at /Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/watchface/stm-property-tests/GeneratedOwners.mc:874 0x1000c98b 
+  - evaluate_test_entries_90_to_120() at /private/tmp/spacefox-native-recovery.Y1byk3/red/gen/006-B4432-00/source/UnitTests.mcgen:420 0x1001b8c4 
+  - runTest() at /private/tmp/spacefox-native-recovery.Y1byk3/red/gen/006-B4432-00/source/UnitTests.mcgen:509 0x1001cb9d 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                               Status:
+oldSourceCannotClearFailedAdmission ERROR
+Ran 1 test
+
+FAILED (passed=0, failed=0, errors=1)
+
+### red/missingSnapshotSlotRecoversWithoutRollback
+------------------------------------------------------------------------------
+Executing test missingSnapshotSlotRecoversWithoutRollback...
+
+Error: Unhandled Exception
+Exception: ASSERTION FAILED: repair must encounter the injected pointer interruption
+Stack: 
+  - API code 0x30000203 
+  - missingSnapshotSlotRecoversWithoutRollback() at /Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/watchface/stm-property-tests/GeneratedOwners.mc:887 0x1000b108 
+  - evaluate_test_entries_90_to_120() at /private/tmp/spacefox-native-recovery.Y1byk3/red/gen/006-B4432-00/source/UnitTests.mcgen:422 0x1001b8df 
+  - runTest() at /private/tmp/spacefox-native-recovery.Y1byk3/red/gen/006-B4432-00/source/UnitTests.mcgen:509 0x1001cb9d 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                                      Status:
+missingSnapshotSlotRecoversWithoutRollback ERROR
+Ran 1 test
+
+FAILED (passed=0, failed=0, errors=1)
+
+### red/generatedTemporalService
+------------------------------------------------------------------------------
+Executing test generatedTemporalService...
+STM_FAIL owner=temporal seed=7 index=26 trace=[[0, 0], [0, 0], [3, 22000], [0, 0], [1, 0], [0, 0], [3, 22000], [1, 1], [0, 0], [1, 0], [1, 2], [0, 0], [4, 3600], [0, 0], [2, 0], [1, 3], [0, 0], [5, 4], [2, 3], [0, 3], [1, 1], [5, 4], [6, 3], [1, 1], [3, 11000], [6, 1], [1, 5]] expected=[2, 20, 6, 21, 14, 2, 2, 13, 7, 7, 7, 2, 0, 2] actual=[2, 20, 6, 22, 11, 1, 1, 13, 7, 7, 7, 2, 0, 2]
+
+Error: Unhandled Exception
+Exception: ASSERTION FAILED
+Stack: 
+  - API code 0x30000203 
+  - API code 0x30000174 
+  - ownerCheck() at /Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/watchface/stm-property-tests/GeneratedOwners.mc:16 0x1000f383 
+  - runGeneratedTemporalService() at /Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/watchface/stm-property-tests/GeneratedOwners.mc:219 0x1000f051 
+  - generatedTemporalService() at /Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/watchface/stm-property-tests/GeneratedOwners.mc:231 0x1000e4b9 
+  - evaluate_test_entries_60_to_90() at /private/tmp/spacefox-native-recovery.Y1byk3/red/gen/006-B4432-00/source/UnitTests.mcgen:328 0x1001c63a 
+  - runTest() at /private/tmp/spacefox-native-recovery.Y1byk3/red/gen/006-B4432-00/source/UnitTests.mcgen:505 0x1001cb81 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                               Status:
+generatedTemporalService            ERROR
+Ran 1 test
+
+FAILED (passed=0, failed=0, errors=1)
+
+### green/fr165/generatedTemporalService
+------------------------------------------------------------------------------
+Executing test generatedTemporalService...
+STM_FAIL owner=temporal seed=7 index=26 trace=[[0, 0], [0, 0], [3, 22000], [0, 0], [1, 0], [0, 0], [3, 22000], [1, 1], [0, 0], [1, 0], [1, 2], [0, 0], [4, 3600], [0, 0], [2, 0], [1, 3], [0, 0], [5, 4], [2, 3], [0, 3], [1, 1], [5, 4], [6, 3], [1, 1], [3, 11000], [6, 1], [1, 5]] expected=[2, 20, 6, 21, 14, 2, 2, 13, 7, 7, 7, 2, 0, 2] actual=[2, 20, 6, 22, 11, 1, 1, 13, 7, 7, 7, 2, 0, 2]
+
+Error: Unhandled Exception
+Exception: ASSERTION FAILED
+Stack: 
+  - API code 0x30000203 
+  - API code 0x30000174 
+  - ownerCheck() at /Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/watchface/stm-property-tests/GeneratedOwners.mc:16 0x1000f38e 
+  - runGeneratedTemporalService() at /Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/watchface/stm-property-tests/GeneratedOwners.mc:219 0x1000f05c 
+  - generatedTemporalService() at /Users/jekamas/projects/SpaceFox-worktrees/fix-schedule-self-recovery-20261201/watchface/stm-property-tests/GeneratedOwners.mc:231 0x1000e4c4 
+  - evaluate_test_entries_60_to_90() at /private/tmp/spacefox-native-recovery.Y1byk3/green/fr165/gen/006-B4432-00/source/UnitTests.mcgen:328 0x1001c645 
+  - runTest() at /private/tmp/spacefox-native-recovery.Y1byk3/green/fr165/gen/006-B4432-00/source/UnitTests.mcgen:505 0x1001cb8c 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                               Status:
+generatedTemporalService            ERROR
+Ran 1 test
+
+FAILED (passed=0, failed=0, errors=1)
