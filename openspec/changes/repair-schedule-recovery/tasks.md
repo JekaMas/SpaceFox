@@ -19,6 +19,8 @@ The Garmin update is staged for submission.
 
 ## 4. Pages retry and live freshness
 
-- [ ] 4.1 Add bounded transient public GET retries and verify exhaust, deadline and unchanged deployment finality.
-- [ ] 4.2 Wire a read-only freshness alert and verify thresholds, stale HTTP 200, malformed feeds and recovery.
+- [x] 4.1 Add bounded transient public GET retries and verify exhaust, deadline and unchanged deployment finality.
+- [x] 4.2 Wire a read-only freshness alert and verify thresholds, stale HTTP 200, malformed feeds and recovery.
 - [ ] 4.3 Independently review the hosted batch and observe the freshness workflow in GitHub Actions.
+
+See [PAGES-RESILIENCE.md](evidence/PAGES-RESILIENCE.md) for the author verification.
