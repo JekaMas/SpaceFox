@@ -11,5 +11,8 @@
 
 ## 3. Publish and observe
 
-- [ ] 3.1 Publish and observe the repaired live schedule from GitHub Actions and Pages.
+- [x] 3.1 Publish and observe the repaired live schedule from GitHub Actions and Pages.
 - [ ] 3.2 Build and publish the next signed native package and record actual Garmin submission and availability status.
+
+The GitHub release and live schedule receipts are in [PUBLICATION.md](evidence/PUBLICATION.md).
+The Garmin update is staged for submission.

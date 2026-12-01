@@ -5,17 +5,17 @@
   "public_key_spki_sha256": "84e95bea4f3052a7c93f297e25605dc374a02f946b8011c65eec950b284146cc",
   "status": "local_production_custody_restored",
   "latest_release": {
-    "version": "0.2.20",
-    "package_sha256": "010de6e1536283eb9b5f0e8a26f7d22260d7d84a6686700bc4eaba3234a507cb",
+    "version": "0.2.21",
+    "package_sha256": "ac0b1d7f1037be27c0a74eb27c203562ab3c492447c866d678d916b89356a7ef",
     "kind": "github_release",
-    "tag": "v0.2.20",
-    "url": "https://github.com/JekaMas/SpaceFox/releases/tag/v0.2.20",
-    "source_revision": "7ef3775fe164d89fecdbe69756b71b0663b3eb5a",
-    "tag_revision": "7ef3775fe164d89fecdbe69756b71b0663b3eb5a",
-    "original_receipt_sha256": "8a71022d57f6e16b367e31b807309779c2405464afc84a8b79d1af07a40cd64a",
-    "proof_boundary": "Signed IQ, 42 profiles and regular GitHub release with 53 assets; 52 checksum entries matched GitHub metadata. Garmin 0.2.20 was not submitted at this observation; the update form awaited action-time confirmation. Physical watch and phone behavior not observed."
+    "tag": "v0.2.21",
+    "url": "https://github.com/JekaMas/SpaceFox/releases/tag/v0.2.21",
+    "source_revision": "551ff440adb5e96be013fc2eed5b509e16ddf4a7",
+    "tag_revision": "551ff440adb5e96be013fc2eed5b509e16ddf4a7",
+    "original_receipt_sha256": "8b810f93f766de9891e89d6333900f5ae4459529527fa2845bc09e38deb18ad8",
+    "proof_boundary": "Signed IQ, 42 profiles, regular GitHub release with 53 uploaded assets and 52 matching manifest digests. Garmin delivery observations are recorded in openspec/changes/repair-schedule-recovery/evidence/PUBLICATION.md."
   },
-  "note": "Stable production UUID/key. The next update uses the original published 0.2.20 receipt and matching IQ.",
+  "note": "Stable production UUID/key. The next update uses the original published 0.2.21 receipt and matching IQ.",
   "local_custody": {
     "encrypted_backup_sha256": "863f743d0c3966bc67c38aa2cf91d254e4aab0d0a4334ca4de340f8a608312f6",
     "public_evidence": "openspec/changes/spacefox-watchface/evidence/production-signing/round1/custody-initialization.json",
@@ -328,5 +328,16 @@
     "tag_revision": "990069261b20cbb91de865aadcc9b21fd50b86a2",
     "original_receipt_sha256": "e60bdf959fda2370df68e8bc8ad7fa0f280de9f68694559e5f0f8ecee447f0f3",
     "proof_boundary": "Signed IQ, 42 profiles, 53 GitHub assets and 52 matching manifest digest entries. Garmin verified signature and version and accepted Submit; listing displayed 0.2.18/Internal 27. Approval, public availability, physical watch and phone behavior not observed."
+  },
+  "prior_0220_release": {
+    "version": "0.2.20",
+    "package_sha256": "010de6e1536283eb9b5f0e8a26f7d22260d7d84a6686700bc4eaba3234a507cb",
+    "kind": "github_release",
+    "tag": "v0.2.20",
+    "url": "https://github.com/JekaMas/SpaceFox/releases/tag/v0.2.20",
+    "source_revision": "7ef3775fe164d89fecdbe69756b71b0663b3eb5a",
+    "tag_revision": "7ef3775fe164d89fecdbe69756b71b0663b3eb5a",
+    "original_receipt_sha256": "8a71022d57f6e16b367e31b807309779c2405464afc84a8b79d1af07a40cd64a",
+    "proof_boundary": "Signed IQ, 42 profiles and regular GitHub release with 53 assets; 52 checksum entries matched GitHub metadata. Garmin 0.2.20 was not submitted at this observation; the update form awaited action-time confirmation. Physical watch and phone behavior not observed."
   }
 }
