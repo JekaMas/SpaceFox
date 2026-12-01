@@ -19,3 +19,23 @@ and therefore received urllib's default `text/plain`. The fixture now sends
 an explicit wrong `text/html` header. The initial sparse test also used the
 previous Git HEAD against a modified worktree; the committed-source rerun
 passed. The focused run above includes both corrected checks.
+
+## Independent review
+
+Reviewed author revision `a764f65112660efb3616d2fe1d5b4cadb1dc3ff7`
+against base `4eff463e2`. A fresh source timestamp previously passed with a
+missing compact bridge version. `NativeTrustedStore.normalize` needs that
+field before saving the snapshot. The new regression first failed with
+`AssertionError: True is not false`. The monitor now checks the version and
+the healthy test fixtures originate in the watch snapshot encoder.
+
+| Check | Result |
+| --- | --- |
+| `python3 -B -m unittest -v tests.test_pages_readback_freshness tests.test_schedule_prepost_recovery tests.test_pages_stale_prepost` | 19 passed in 2.760s after the review fix. |
+| Exact historical evidence | Replayed the stored deploy log and recorded step timing for job `141147479092` through `_stale_prepost` with exact Git sources from `ed703dec8fd76b4c0df6fcaddf49f0b3b9da6bed`. The 503 witness passed. A changed status of 700 correctly failed. |
+| Health CLI and real loopback transport | Stale HTTP 200 and a fresher malformed bridge each returned 1 and emitted an error annotation. A 503 followed by a fresh HTTP 200 returned 0. Across the three checks, the adapter issued four `GET /watch.json` requests. |
+| Public source and workflow | The health entry point read generation 311, with age 3217 seconds against a 7200-second limit. YAML validation confirmed the `requested` trigger, `main` filter and contents-read permission outside the publisher lock. The guarded publisher workflow and native source had no diff. Strict OpenSpec and `git diff --check` passed. |
+
+The monitor-only review fix has no effect on the earlier whole-publisher
+qualification or on the signed IQ. The author receipts for those boundaries
+remain valid. Hosted delivery of the workflow event is tracked in task 4.3.

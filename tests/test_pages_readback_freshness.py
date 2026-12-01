@@ -11,6 +11,8 @@ from unittest.mock import patch
 from tests.test_basic_publisher_clock import http_site
 from tools import check_feed_freshness
 from tools.spacefox import cloud
+from tools.spacefox.schedule import RefreshPolicy
+from tools.spacefox.watch_snapshot import encode_snapshot
 
 
 NOW = 1796100000
@@ -111,7 +113,8 @@ class ReadbackRetries(unittest.TestCase):
 class FreshnessAlert(unittest.TestCase):
     def snapshot(self, epoch, *, generation=310):
         publisher = {'instance': 'a' * 64, 'generation': generation, 'selectionValidatedUtc': epoch}
-        return json.dumps({'data': [1, publisher, {}, None, [], [], {}]}).encode()
+        return encode_snapshot({'publisher': publisher, 'refreshPolicy': vars(RefreshPolicy()), 'launch': None,
+                                'catalogDigest': 'b' * 64, 'visualSelection': None, 'nativeTransfer': None}, {})
 
     def check(self, response):
         requests = []
@@ -146,6 +149,13 @@ class FreshnessAlert(unittest.TestCase):
                 self.assertFalse(ok)
                 self.assertIn(description, message)
         self.assertTrue(self.check((200, self.snapshot(NOW)))[0])
+
+    def test_fresh_timestamp_cannot_hide_a_missing_bridge_version(self):
+        broken = json.loads(self.snapshot(NOW))
+        del broken['data'][6]['version']
+        ok, message = self.check((200, json.dumps(broken).encode()))
+        self.assertFalse(ok)
+        self.assertIn('malformed', message)
 
     def test_cli_returns_one_and_an_actionable_annotation_for_failed_health(self):
         output = StringIO()

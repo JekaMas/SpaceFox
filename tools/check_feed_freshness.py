@@ -26,6 +26,10 @@ def watch_publisher(raw, now):
             or any(type(row) is not list or len(row) != len(FIELDS)
                    for row in ([rows[3]] if rows[3] is not None else []) + rows[4])):
         raise ValueError('invalid compact watch snapshot shape')
+    # NativeTrustedStore normalizes the bridge version before accepting a snapshot.
+    version = rows[6].get('version')
+    if type(version) is not int or version != 3:
+        raise ValueError('invalid compact watch bridge version')
     publisher = rows[1]
     _validate_publisher(publisher, now)
     return publisher
