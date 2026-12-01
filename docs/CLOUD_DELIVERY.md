@@ -98,8 +98,12 @@ status and Actions read for the exact completed-attempt recovery witness. Artifa
 OIDC or Git token enters stdout, command arguments, Git URLs or a persisted file.
 The Git authentication header exists only in the worker environment. HTTP
 credentials enter a bounded worker through stdin; errors never echo its stderr
-or remote response body. HTTP uses one attempt, no proxy/redirect/compression,
-10second socket and a killable20second total deadline. Non-success error
+or remote response body. Each HTTP attempt has no proxy/redirect/compression,
+a ten-second socket limit and a killable twenty-second deadline. Public Pages
+GETs may make up to two retries for 429, 502, 503, 504, timeouts or disconnects.
+Retry-After takes precedence over one- and two-second defaults when the delay
+fits the existing observation deadline. The Pages API POST remains a single
+attempt. Non-success error
 bodies are closed unread; a standard oversized Pages404 HTML body can establish
 only the status, never an accepted feed. Successful feed bodies still have the
 strict8192byte bound and exact declared-length check. Polling is bounded to
@@ -130,8 +134,8 @@ The first bootstrap observed service acceptance and successful status lookup for
 its unique version. Cancel lookup/finality and fault recovery still require their
 own authentic observations before operational qualification.
 
-The deploy step executes once for the exact armed run/attempt, without HTTP
-retries. A re-run has another attempt identity and cannot POST an older armed
+The deploy step may retry public readback and sends at most one Pages POST for
+the exact armed run/attempt. A re-run has another attempt identity and cannot POST an older armed
 intent. Only a trusted single serialized workflow invokes this permission; this
 is not a distributed server-side conditional-write primitive. A crash after
 arming but before POST is ambiguous until reconciled. A404, unknown status,
@@ -143,8 +147,9 @@ status is still required. When Pages returns404, or every response in the bounde
 recovery poll window is HTTP200 with a literal empty status string, recovery may
 instead authenticate the exact saved
 repository/source/workflow/run/attempt through the Actions API. Only a completed
-attempt and its unique completed deploy job with an explicitly skipped whole job
-or the explicitly skipped POST step establish `not_started`. Missing, truncated,
+attempt and its unique completed deploy job with an explicitly skipped whole job,
+an explicitly skipped POST step, or a confirmed failure before the POST call
+establish `not_started`. Missing, truncated,
 wrong-identity, still-running or merely cancelled records do not. A new unique
 attempt then reuses the exact same pending bytes, quota and source age. Historical
 record expiry or an uncertain started step still needs actual service

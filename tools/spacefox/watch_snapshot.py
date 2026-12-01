@@ -10,6 +10,7 @@ import re
 
 # Order is shared with the native decoder. New values are appended only when
 # the publisher and watch are released together.
+MAX_SNAPSHOT_BYTES = 8192
 FIELDS=('id','rocket','operator','operatorShort','purpose','site','modelId',
         'operatorId','siteId','point','target','precision','date',
         'retentionDeadline','orderingUtc','sourceValidated','freshnessPolicy',
@@ -94,7 +95,8 @@ def snapshot(feed,catalog):
 
 def encode_snapshot(feed,catalog):
     encoded=json.dumps({'data':snapshot(feed,catalog)},ensure_ascii=False,separators=(',',':'),allow_nan=False).encode('utf-8')
-    if len(encoded)>8192:raise ValueError('watch snapshot exceeds 8192 bytes')
+    if len(encoded) > MAX_SNAPSHOT_BYTES:
+        raise ValueError(f'watch snapshot exceeds {MAX_SNAPSHOT_BYTES} bytes')
     return encoded
 
 def matches_accepted_projection(raw, feed, catalog):

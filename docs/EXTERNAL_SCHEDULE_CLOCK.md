@@ -145,6 +145,23 @@ Only after source review and explicit deployment authority:
    Actions and publisher state. Delete the secret and Worker if retiring the clock.
    GitHub/manual recovery remains available under its normal authorization.
 
+## Schedule freshness alerts
+
+The separate **SpaceFox schedule freshness** workflow observes the public
+`watch.json` when the normal publisher workflow is requested. It has read-only
+access, runs outside the publisher's concurrency group and can also be started
+manually from Actions. It reports an error for an unavailable or malformed
+snapshot, a missing source-validation time, or a validation age of at least two
+hours. A healthy later check succeeds automatically. The annotation directs the
+reader to the publisher run and Pages availability. A changing generation or
+a successful HTTP request alone does not establish freshness.
+
+GitHub delivers workflow notifications to the triggering actor according to
+their GitHub notification preferences. Enable Actions notifications for failed
+runs if alerts should also arrive through GitHub web or email. The health check
+requires a publisher request or manual dispatch to reach GitHub and an Actions
+runner to start. [GitHub notifications for workflow runs](https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs)
+
 Alternative considered: [cron-job.org](https://cron-job.org/en/faq/) offers free
 HTTP jobs and custom headers, but its [privacy policy](https://cron-job.org/en/privacy/)
 states HTTP authentication credentials are stored unencrypted. This is a material

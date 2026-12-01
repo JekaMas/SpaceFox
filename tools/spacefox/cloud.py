@@ -7,7 +7,8 @@ Unknown async finality blocks all later work, even if its feed is already visibl
 import ast
 import base64
 from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError as FuturesTimeout
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 import json
 import os
 import time
@@ -17,8 +18,7 @@ import resource
 import subprocess
 import sys
 import tempfile
-import time
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlsplit
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
@@ -41,6 +41,10 @@ class CloudError(StateError):
     """An exact observation or async finality could not be established."""
 
 
+class HTTPUnavailable(CloudError):
+    """Transport timed out or disconnected without a usable response."""
+
+
 class PrePostFailure(CloudError):
     """The deploy owner failed before asking Pages to create a deployment."""
 
@@ -51,6 +55,14 @@ PREPOST_MESSAGE = 'deployment stopped before Pages POST'
 PREPOST_UNMARKED_SOURCE = {
     'main': '900c7f7d1aa6dc41f733de469c98c756b02ccba63ed067bb3e11439228ec10be',
     'deploy': '8f5e739f1daebd851e3b2d268197599a4bd3ead3838a6ca84ce275887d209354',
+}
+# Either all of the current readback functions or this exact prior group must
+# match. Publishing a new reader must not strand an already armed deployment.
+PREPOST_PRE_RETRY_READBACK = {
+    '_http_direct': '2cf2f7bba3fed447906c8fc52b5b24ca8899ca75b617cc5ce46e2e24c2901561',
+    'request': '11f9c93650eef15131fa5498eda87147cb865af454707a8d51c0aff69474e372',
+    'get': 'c336391c78ffa046e09c622a906447a53b76776068adc3362418a1c1dde23357',
+    '_get_before': 'eb8256e783c2396f6b54f2a545d7b6b07bd83e9551e05c032d8aa83297bc71ed',
 }
 
 
@@ -122,33 +134,41 @@ def _http_direct(document):
     req = Request(url, data=None if body is None else base64.b64decode(body),
                   headers=headers, method=method)
     try:
-        response = opener.open(req, timeout=10)
-    except HTTPError as error:
-        response = error
-    with response:
-        # A missing GitHub Pages site has an HTML error body larger than the
-        # feed budget. Error content is never an accepted document or authority;
-        # close without reading it. Successful bodies retain their exact bound.
-        if response.status >= 400:
-            return [response.status, '']
-        if response.status >= 300:
-            raise CloudError('redirect response refused')
-        if response.headers.get('Content-Encoding', 'identity') != 'identity':
-            raise CloudError('encoded response refused')
-        if url.endswith('.txt') and response.headers.get_content_type() != 'text/plain':
-            raise CloudError('native text transport response must be text/plain')
-        length = response.headers.get('Content-Length')
-        if length is not None and (not length.isascii() or not length.isdigit() or int(length) > limit):
-            raise CloudError('response length exceeds exact bound')
-        data = response.read(limit + 1)
-        if len(data) > limit or length is not None and len(data) != int(length):
-            raise CloudError('response truncated or exceeds bound')
-        return [response.status, base64.b64encode(data).decode('ascii')]
+        try:
+            response = opener.open(req, timeout=10)
+        except HTTPError as error:
+            response = error
+        with response:
+            # Error bodies are never accepted documents or authority.
+            if response.status >= 400:
+                delays = response.headers.get_all('Retry-After', [])
+                retry_after = delays[0] if len(delays) == 1 and len(delays[0]) <= 128 else None
+                return [response.status, '', retry_after]
+            if response.status >= 300:
+                raise CloudError('redirect response refused')
+            if response.headers.get('Content-Encoding', 'identity') != 'identity':
+                raise CloudError('encoded response refused')
+            if url.endswith('.txt') and response.headers.get_content_type() != 'text/plain':
+                raise CloudError('native text transport response must be text/plain')
+            length = response.headers.get('Content-Length')
+            if length is not None and (not length.isascii() or not length.isdigit() or int(length) > limit):
+                raise CloudError('response length exceeds exact bound')
+            data = response.read(limit + 1)
+            if len(data) > limit or length is not None and len(data) != int(length):
+                raise CloudError('response truncated or exceeds bound')
+            return [response.status, base64.b64encode(data).decode('ascii'), None]
+    except (TimeoutError, ConnectionError):
+        return [None, '', None]
+    except URLError as error:
+        if isinstance(error.reason, (TimeoutError, ConnectionError)):
+            return [None, '', None]
+        raise
 
 
 class HTTP:
     """One attempt; killable20s total DNS/TLS/body deadline,10s socket timeout."""
-    def request(self, method, url, *, headers=None, document=None, limit=MAX_ARTIFACT_BYTES, timeout=20):
+    def request(self, method, url, *, headers=None, document=None, limit=MAX_ARTIFACT_BYTES,
+                timeout=20, include_retry_after=False):
         fields = {'Accept': 'application/json', 'Accept-Encoding': 'identity',
                   'Cache-Control': 'no-cache', 'User-Agent': 'SpaceFox/1'}
         fields.update(headers or {})
@@ -165,11 +185,18 @@ class HTTP:
                                     cwd=Path(__file__).resolve().parents[2], timeout=min(20, timeout))
             if result.returncode or len(result.stdout) > 2 * limit + 1024:
                 raise CloudError('bounded HTTP worker failed; remote outcome may be unknown')
-            status, encoded = json.loads(result.stdout)
+            status, encoded, retry_after = json.loads(result.stdout)
+            if status is None and encoded == '' and retry_after is None:
+                raise HTTPUnavailable('HTTP deadline/transport failed; remote outcome may be unknown')
             data = base64.b64decode(encoded, validate=True)
-            if type(status) is not int or len(data) > limit:
+            if (type(status) is not int or len(data) > limit or
+                    retry_after is not None and (type(retry_after) is not str or len(retry_after) > 128)):
                 raise ValueError('worker envelope')
-            return status, data
+            return (status, data, retry_after) if include_retry_after else (status, data)
+        except HTTPUnavailable:
+            raise
+        except subprocess.TimeoutExpired as error:
+            raise HTTPUnavailable('HTTP deadline/transport failed; remote outcome may be unknown') from error
         except (OSError, subprocess.SubprocessError, ValueError, TypeError) as error:
             raise CloudError('HTTP deadline/transport failed; remote outcome may be unknown') from error
 
@@ -321,13 +348,16 @@ class Pages:
             functions = {
                 'tools/cloud_feed.py': ((None, 'main'),),
                 'tools/spacefox/cloud.py': ((None, 'deploy'), (None, '_http_direct'),
-                    (None, '_readback_error'), ('Site', 'observe'), ('Site', '_get_before'),
+                    (None, '_readback_error'), ('Site', '__init__'), ('Site', 'observe'),
+                    ('Site', 'get'), ('Site', '_get_before'),
                     ('Pages', 'create'), ('Pages', 'wait'), ('Pages', 'cancel'),
                     ('Pages', 'status'), ('Pages', 'call'), ('Pages', 'repo_call'), ('HTTP', 'request')),
                 'tools/spacefox/publisher.py': (('Publisher', '_context'),),
             }
             pinned_source = set()
             current_source = set()
+            prior_readback = set()
+            current_readback = set()
             for name, entries in functions.items():
                 historical = self._source_text(name, intent['source'])
                 if type(historical) is not str:
@@ -344,11 +374,18 @@ class Pages:
                             current_source.add(function)
                         elif _sha(ast.get_source_segment(historical, original).encode('utf-8')) == PREPOST_UNMARKED_SOURCE[function]:
                             pinned_source.add(function)
+                    elif function in PREPOST_PRE_RETRY_READBACK:
+                        if exact:
+                            current_readback.add(function)
+                        elif _sha(ast.get_source_segment(historical, original).encode('utf-8')) == PREPOST_PRE_RETRY_READBACK[function]:
+                            prior_readback.add(function)
                     elif not exact:
                         return False
             required = PREPOST_UNMARKED_SOURCE.keys()
-            return (current_source == required or
-                    (pinned_source == required and matches[0][1] != PREPOST_MESSAGE))
+            readback = PREPOST_PRE_RETRY_READBACK.keys()
+            return ((current_readback == readback or prior_readback == readback) and
+                    (current_source == required or
+                     (pinned_source == required and matches[0][1] != PREPOST_MESSAGE)))
         except (OSError, ValueError, TypeError, KeyError, UnicodeError, SyntaxError, StopIteration,
                 subprocess.SubprocessError, CloudError):
             return False
@@ -619,28 +656,54 @@ class Site:
         self.http = http or HTTP()
 
     def get(self, path, limit):
-        _path(path)
-        return self.http.request('GET', self.base + '/' + quote(path, safe='/'), limit=limit)
+        return self._get_before(path, limit, time.monotonic() + 20)
 
     def _get_before(self, path, limit, deadline):
-        remaining = deadline - time.monotonic()
-        if remaining <= 0:
-            raise CloudError('complete closure observation deadline exceeded')
+        def delay_for(value, default):
+            if value is not None:
+                value = value.strip()
+                if value.isascii() and value.isdigit():
+                    return int(value)
+                try:
+                    date = parsedate_to_datetime(value)
+                    if date.tzinfo is None:
+                        date = date.replace(tzinfo=timezone.utc)
+                    return max(0, date.timestamp() - time.time())
+                except (ValueError, TypeError, OverflowError, OSError):
+                    pass
+            return default
+
         _path(path)
-        try:
-            if isinstance(self.http, HTTP):
-                result = self.http.request('GET', self.base + '/' + quote(path, safe='/'),
-                                           limit=limit, timeout=remaining)
-            else:
-                # Injected transports remain supported for deterministic tests.
-                result = self.get(path, limit)
-        except CloudError as error:
-            if time.monotonic() >= deadline:
-                raise CloudError('complete closure observation deadline exceeded') from error
-            raise
-        if time.monotonic() >= deadline:
-            raise CloudError('complete closure observation deadline exceeded')
-        return result
+        url = self.base + '/' + quote(path, safe='/')
+        for attempt in range(3):
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise CloudError('complete closure observation deadline exceeded')
+            failure = None
+            retry_after = None
+            try:
+                if isinstance(self.http, HTTP):
+                    status, raw, retry_after = self.http.request('GET', url, limit=limit,
+                                                                 timeout=remaining, include_retry_after=True)
+                else:
+                    status, raw = self.http.request('GET', url, limit=limit)
+            except HTTPUnavailable as error:
+                failure = error
+            except CloudError as error:
+                if time.monotonic() >= deadline:
+                    raise CloudError('complete closure observation deadline exceeded') from error
+                raise
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise CloudError('complete closure observation deadline exceeded') from failure
+            if failure is None and status not in (429, 502, 503, 504):
+                return status, raw
+            delay = delay_for(retry_after, 1 << attempt)
+            if attempt == 2 or delay >= remaining:
+                if failure is not None:
+                    raise failure
+                return status, raw
+            time.sleep(delay)
 
     def observe(self, pub, full_manifest=None):
         deadline = time.monotonic() + READBACK_DEADLINE_SECONDS

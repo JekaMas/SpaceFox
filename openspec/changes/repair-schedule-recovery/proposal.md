@@ -16,6 +16,9 @@ remainder of a foreground process.
 - Record the ordinary and faulted source-to-watch paths, their evidence and
   external limits. Release the hosted repair and native recovery together as
   SpaceFox 0.2.21.
+- Absorb temporary public Pages read errors within the current attempt, then
+  alert from the public watch snapshot when no source validation is visible
+  for two normal refresh intervals.
 
 ## Capabilities
 

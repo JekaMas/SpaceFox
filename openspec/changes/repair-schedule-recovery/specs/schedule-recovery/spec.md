@@ -25,6 +25,38 @@ evidence. Publish and promotion SHALL still require complete exact readback.
 - **THEN** the exact originating step SHALL report a before-POST outcome that a later run can verify
 - **AND** a POST call or its subsequent polling SHALL NOT emit that outcome
 
+### Requirement: Temporary Pages read faults are retried within the observation deadline
+
+Public Pages GETs SHALL retry up to twice for temporary upstream failures using
+bounded delays. The retry SHALL honor a valid Retry-After delay when it fits the
+shared observation deadline. The existing exact content and deployment authority
+checks SHALL still apply.
+
+#### Scenario: An existing public sidecar responds with a temporary error
+
+- **WHEN** a Pages GET receives HTTP 503 and the deadline permits another attempt
+- **THEN** the reader SHALL retry the same file within the same observation
+- **AND** only exact readback at the expected revision SHALL permit the deployment to proceed
+
+#### Scenario: An observation exhausts its time or attempts
+
+- **WHEN** available retry attempts or the observation deadline are exhausted
+- **THEN** the observation SHALL fail without accepting changed or missing content
+- **AND** a confirmed pre-POST failure SHALL remain eligible for a later attempt
+
+### Requirement: Alert when the watch schedule stops receiving source updates
+
+The publisher's normal trigger SHALL cause an independent read-only check of the
+public compact watch snapshot. The check SHALL use the embedded source-validation
+time and SHALL report a failing health job for an unavailable, malformed or
+unvalidated snapshot or one that reaches twice the normal source request interval.
+
+#### Scenario: GitHub Pages serves a stale snapshot successfully
+
+- **WHEN** public `watch.json` returns HTTP 200 after two normal source refresh intervals have elapsed since its last source validation
+- **THEN** the freshness check SHALL fail with the observed generation, validation time and age
+- **AND** a subsequent healthy observation SHALL pass
+
 ### Requirement: An accepted schedule can recover on the watch
 
 The watch SHALL retain the current source identity and admitted facts through a

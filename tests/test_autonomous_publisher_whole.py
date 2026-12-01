@@ -580,9 +580,11 @@ sys.exit(m.main())'''
             # Reproduce the actual pre-POST transport fault through the CLI,
             # then pass that failed step into originating-run verification.
             s.unavailable_site_file='feed.json.txt'
+            start_calls=len(s.calls)
             failed=self.cli(source,remote,s,'deploy','--expected-base',before,now=NOW+1,success=False)
             self.assertIn('deployment stopped before Pages POST',failed.stderr)
             self.assertIn('feed.json.txt',failed.stderr)
+            self.assertEqual(sum(call[:2]==('GET','/site/feed.json.txt') for call in s.calls[start_calls:]),3)
             self.assertFalse(any(c[0]=='POST' for c in s.calls))
             s.unavailable_site_file=None
             step='POST once, then bound async polling and cancellation finality'
