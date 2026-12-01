@@ -31,8 +31,9 @@ The compact record contained the coordinates 40.969117 N, 100.343333 E.
 
 ## Garmin
 
-The signed 0.2.21 package is selected on the existing SpaceFox developer
-update form. Submission awaits action-time consent to the terms displayed
-beside the upload button. The public [Connect IQ listing](https://apps.garmin.com/apps/7ef095e4-72fe-44cd-bc39-8987b6ab49e3)
-returned HTTP 200 and reported version 0.2.20 at this observation. Physical
-delivery to a paired phone and watch remains unverified.
+On 2026-12-01 at 09:54 UTC, the existing SpaceFox developer update form
+reported `Status: Verified`, `Signature: Verified`, and `Version: 0.2.21`
+for the signed package above. Submit returned to the owner listing, where
+Garmin reported `Version update pending`. The public [Connect IQ listing](https://apps.garmin.com/apps/7ef095e4-72fe-44cd-bc39-8987b6ab49e3)
+returned HTTP 200 and reported version 0.2.20 immediately after submission.
+Physical delivery to a paired phone and watch remains unverified.
