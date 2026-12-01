@@ -15,13 +15,14 @@
 - [x] 3.2 Build and publish the next signed native package and record actual Garmin submission and availability status.
 
 The GitHub release and live schedule receipts are in [PUBLICATION.md](evidence/PUBLICATION.md).
-Garmin verified the signature and accepted the update for review. The
-publication receipt records observed Store availability separately.
+Garmin verified the signature, accepted the update for review and made
+version 0.2.21 available in the public Connect IQ listing.
 
 ## 4. Pages retry and live freshness
 
 - [x] 4.1 Add bounded transient public GET retries and verify exhaust, deadline and unchanged deployment finality.
 - [x] 4.2 Wire a read-only freshness alert and verify thresholds, stale HTTP 200, malformed feeds and recovery.
-- [ ] 4.3 Independently review the hosted batch and observe the freshness workflow in GitHub Actions.
+- [x] 4.3 Independently review the hosted batch and observe the freshness workflow in GitHub Actions.
 
-See [PAGES-RESILIENCE.md](evidence/PAGES-RESILIENCE.md) for the author verification.
+See [PAGES-RESILIENCE.md](evidence/PAGES-RESILIENCE.md) for author, independent,
+and hosted verification.

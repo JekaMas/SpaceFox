@@ -39,3 +39,21 @@ the healthy test fixtures originate in the watch snapshot encoder.
 The monitor-only review fix has no effect on the earlier whole-publisher
 qualification or on the signed IQ. The author receipts for those boundaries
 remain valid. Hosted delivery of the workflow event is tracked in task 4.3.
+
+## Hosted observation
+
+`main` at `1e4d798881a6b747fa0d81048f9fa13182589267` requested a publisher
+run. That request automatically triggered the independent [freshness workflow](https://github.com/JekaMas/SpaceFox/actions/runs/46623434090).
+The `watch-feed` job ran and succeeded at 2026-12-01 10:07:46 UTC while the
+[publisher run](https://github.com/JekaMas/SpaceFox/actions/runs/46623419305)
+was still pending. Its live watch snapshot was generation 311, source
+validation 09:11:49 UTC, with age 3,357 seconds out of 7,200 allowed.
+The negative alert paths are exercised through the loopback tests above.
+
+The publisher then completed preparation, arm, deploy and exact HTTPS
+promotion. Public `watch.json`, `feed.json` and `feed.json.txt` all returned
+HTTP 200 with generation 312, provider validation at 10:15:06 UTC, and the
+same Kuaizhou 11 launch. The rich feed and its text sidecar matched byte for
+byte. This confirms live publication after the readback retry change.
+The next normal clock dispatch also triggered a successful [freshness check](https://github.com/JekaMas/SpaceFox/actions/runs/46625854415).
+At 10:22:21 UTC it read generation 312, with age 435 seconds out of 7,200.

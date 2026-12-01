@@ -36,4 +36,6 @@ reported `Status: Verified`, `Signature: Verified`, and `Version: 0.2.21`
 for the signed package above. Submit returned to the owner listing, where
 Garmin reported `Version update pending`. The public [Connect IQ listing](https://apps.garmin.com/apps/7ef095e4-72fe-44cd-bc39-8987b6ab49e3)
 returned HTTP 200 and reported version 0.2.20 immediately after submission.
+An unauthenticated read on 2026-12-01 at 10:17 UTC returned HTTP 200 and
+reported 0.2.21 as the current public version.
 Physical delivery to a paired phone and watch remains unverified.
