@@ -41,4 +41,8 @@ The independent peer reviewed clean source `21d7ae45f37e1e118c96b996af1dc0e4240b
 
 ## Delivery
 
-Public main and tag `v0.2.22` contain the accepted frozen source. The signed SDK export and GitHub release are complete. All 52 manifest digests match the 53-asset release metadata. Garmin is prepared and awaiting the tool-required action-time confirmation. [Delivery record](PUBLICATION.md).
+Public main and tag `v0.2.22` contain the accepted frozen source. The signed SDK export and GitHub release are complete. All 52 manifest digests match the 53-asset release metadata. Garmin verified and accepted version0.2.22/internal31. The subsequent unauthenticated public readback confirms version0.2.22. [Delivery record](PUBLICATION.md).
+
+## Final closure
+
+All 13 tasks in `repair-fr165m-notification` are complete. The signed release, GitHub source/tag/assets and Garmin public package 0.2.22 are delivered. The author and peer GREEN receipts remain valid. This final documentation-only update does not invalidate behavior proofs. Physical-device acceptance retains its explicit separate boundary.

@@ -8,7 +8,13 @@ The official SDK exported one signed IQ. Its inspector verified all 91 program v
 
 ## Garmin
 
-The authenticated SpaceFox update form has the exact signed IQ selected and version 0.2.22 entered. Upload and publish is enabled. Garmin couples that action to the Developer License Agreement and Terms of Use. The CUA tool requires action-time confirmation for accepting that agreement even with standing authorization. A single request covers Upload and publish and the subsequent Submit for this version. That confirmation is pending, so no Garmin submission or approval is claimed.
+The user explicitly directed final publication and confirmed authority for the prepared form. Upload and publish and Submit completed for the same signed IQ. Garmin showed Status Verified, Signature Verified and Version 0.2.22 for application ec8b7c8a8ea54ee9ac91ee6e7a674d15. The accepted owner card identifies version 0.2.22, internal31, with a pending-approval banner. English release notes were prepended, retaining the existing 0.2.21 and 0.2.20 notes.
+
+A separate unauthenticated in-app-browser readback still showed package Version 0.2.21 in both version labels immediately after submission. Updated 0.2.22 release notes were already visible. This mixed state establishes accepted submission and pending binary promotion. This initial observation is retained separately from the completed promotion below.
+
+## Public promotion completed
+
+A later reload in the separate unauthenticated in-app browser displayed `Version 0.2.22` in both the What's New header and Additional Information. The public package is now available from [Connect IQ](https://apps.garmin.com/apps/7ef095e4-72fe-44cd-bc39-8987b6ab49e3). The existing verified submission identified internal version31. The machine-readable observation records the readback time and distinguishes the earlier pending state. All 13 delivery tasks for this incident batch are complete.
 
 ## Verification boundary
 

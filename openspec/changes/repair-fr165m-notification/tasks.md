@@ -12,4 +12,4 @@
 - [x] Record author self-GREEN and commit the stable batch.
 - [x] Complete one independent peer review and any repairs through GREEN.
 - [x] Merge to public main, build the full signed IQ, tag and publish the GitHub release.
-- [ ] Upload and publish the signed release in Garmin and record its observed Store status.
+- [x] Upload and publish the signed release in Garmin and record its observed Store status.
