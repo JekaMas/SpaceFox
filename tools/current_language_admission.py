@@ -6,6 +6,7 @@ applicability record; the release peer/source fence remains independent.
 """
 from __future__ import annotations
 import hashlib
+import difflib
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -13,7 +14,7 @@ import re
 PRIMARY = ['en', 'ru', 'de', 'fr', 'es']
 # Updated only with the reviewed canonical record; it is not derived from an
 # untrusted caller-provided catalog, so a repinned manifest cannot grant access.
-CURRENT_PROOF_SHA256 = '4e9185ca5491c13ddecbae968be3512e4eade52bf85e1f355ca2b756d60657f7'
+CURRENT_PROOF_SHA256 = '8959ee010c2e31e33baf255a27b2a69185d3a8dea845f2ee197accc8c8e8334f'
 
 
 UI_KEYS = ('hour', 'minute', 'day', 'second', 'noSchedule', 'dateOnly', 'window',
@@ -189,7 +190,18 @@ def validate(root, catalog):
     require(isinstance(relevant,dict) and set(relevant) == native_semantic_paths(current),
             'native semantic input closure differs')
     for name, expected in relevant.items():
-        checked(root, {'path':name,'sha256':expected})
+        if name == 'watchface/source/SpaceFoxView.mc':
+            # Retain the measured input and the complete reviewed lifecycle
+            # diff. This is source applicability, not a new locale execution.
+            historical = checked(root, proof['historicalViewInput'])
+            require(hashlib.sha256(historical).hexdigest() == expected, 'historical view differs from native observation')
+            current_view = (root/name).read_text()
+            delta = ''.join(difflib.unified_diff(historical.decode().splitlines(keepends=True),
+                current_view.splitlines(keepends=True), fromfile='SpaceFoxView-0221.mc',
+                tofile='SpaceFoxView-0222.mc')).encode()
+            require(checked(root, proof['viewLifecycleDelta']) == delta, 'view locale applicability delta differs')
+        else:
+            checked(root, {'path':name,'sha256':expected})
         if name.startswith('watchface/'):
             require(compiled.get(name) == expected, 'native semantic source was not compiled: '+name)
     from tools.current_language_probe import build_resource_plan, probe_source

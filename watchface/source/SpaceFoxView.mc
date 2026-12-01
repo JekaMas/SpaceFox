@@ -17,6 +17,20 @@ class ClockSnapshot {
     function initialize(local as String, launch as String) { localTime=local;countdown=launch; }
 }
 
+// The SDK may deliver an already queued callback after stop. Canceling a
+// delivery releases its view reference before the external timer is stopped.
+class ViewTimerDelivery {
+    private var callback as Method or Null;
+    private var repeating as Boolean;
+    function initialize(next as Method,repeat as Boolean){callback=next;repeating=repeat;}
+    function cancel() as Void {callback=null;}
+    function fire() as Void {
+        var next=callback;if(next==null){return;}
+        if(!repeating){callback=null;}
+        next.invoke();
+    }
+}
+
 class SpaceFoxView extends WatchUi.WatchFace {
     private var _clock as WatchClock;
     private var _schedule as ScheduleState;
@@ -26,6 +40,7 @@ class SpaceFoxView extends WatchUi.WatchFace {
     private var lifecycle as NativeDisplayLifecycle;
     private var _resumePending as Boolean = false;
     private var _resumeTimer as Timer.Timer or Null = null;
+    private var _resumeDelivery as ViewTimerDelivery or Null=null;
     var bootstrapPending as Boolean=false;var lowNeedsLoader as Boolean=false;
     var admissionPending as Boolean=false;var cancelAdmission as Method or Null=null;
     var presentation as LocalePresentation;
@@ -37,6 +52,7 @@ class SpaceFoxView extends WatchUi.WatchFace {
     var downloaded as NativeVisualRenderer or Null=null;
     var assetCache as NativeRenderSource or Null=null;
     var sfrBuild as NativeSfrBuild or Null=null;var sfrTimer as Timer.Timer or Null=null;
+    private var sfrDelivery as ViewTimerDelivery or Null=null;
     var sfrDeferred as Boolean=false;var sfrFallbackPrepared as Boolean=false;var sfrBundled as Boolean=false;
     var sceneLifecycle as SceneLifecycle;var mapDecision as MapPresentation;var sfrGeneration as Number=0;
     var pendingLoader as Method or Null=null;
@@ -85,9 +101,13 @@ class SpaceFoxView extends WatchUi.WatchFace {
         if(lifecycle.mode()!=NOT_LOW){lowNeedsLoader=true;}
     }
     function resumeAfterAdmission() as Void {_resumePending=true;requestVisibleFrame();}
-    function stopResume() as Void {if(_resumeTimer!=null){_resumeTimer.stop();_resumeTimer=null;}}
+    function stopResume() as Void {
+        var old=_resumeTimer;_resumeTimer=null;
+        if(_resumeDelivery!=null){_resumeDelivery.cancel();_resumeDelivery=null;}
+        if(old!=null){try{old.stop();}catch(e){}}
+    }
     function resumeAfterFrame() as Void {
-        _resumeTimer=null;syncDisplayMode(deviceMode());if(!lifecycle.permitsActive()){return;}
+        _resumeTimer=null;_resumeDelivery=null;syncDisplayMode(deviceMode());if(!lifecycle.permitsActive()){return;}
         try{refreshLocale();}catch(e){}
         // First frame precedes optional work. Acquire the independently selected
         // health values before a new snapshot can suspend provider resources.
@@ -98,7 +118,15 @@ class SpaceFoxView extends WatchUi.WatchFace {
         try{refreshFitness();}catch(e){}prepareVisual();
     }
     function queueResumeAfterFrame() as Void {
-        if(lifecycle.permitsActive() && _resumePending && _resumeTimer==null){_resumePending=false;_resumeTimer=newViewTimer();_resumeTimer.start(method(:resumeAfterFrame),50,false);}
+        if(lifecycle.permitsActive() && _resumePending && _resumeTimer==null){
+            _resumePending=false;
+            try{
+                var delivery=new ViewTimerDelivery(method(:resumeAfterFrame),false);
+                _resumeDelivery=delivery;
+                _resumeTimer=newViewTimer();
+                _resumeTimer.start(delivery.method(:fire),50,false);
+            }catch(e){stopResume();_resumePending=lifecycle.permitsActive();}
+        }
     }
     (:extendedCode)
     function refreshFitness() as Void {refreshFitnessIfDue(false);}
@@ -115,7 +143,10 @@ class SpaceFoxView extends WatchUi.WatchFace {
         selectedFields.read(settings.language);values=fitness.sample(now);
     }
     function fieldsChanged(id as Complications.Id) as Void {
-        syncDisplayMode(deviceMode());if(!lifecycle.permitsActive()||admissionPending){return;}
+        // Never tear down subscriptions inside their notification stack.
+        // A subsequent OS display event or LOW frame owns the transition.
+        if(deviceMode()!=System.DISPLAY_MODE_HIGH_POWER){return;}
+        if(!lifecycle.permitsActive()||admissionPending){return;}
         try{if(!selectedFields.includes(id)){return;}selectedFields.readChanged(settings.language,id);
         if(id.getType()==2&&settings.slots.indexOf("steps")>=0){values["steps"]=fitness.sampleSteps();}
         var roles=["energy","heart","stress"];var kinds=[23,18,22];for(var i=0;i<roles.size();i+=1){var role=roles[i];if(id.getType()==kinds[i]&&settings.slots.indexOf(role)>=0){values[role]=selectedFields.healthValue(role);fitness.status[role]=selectedFields.healthState(role);fitness.reason[role]=selectedFields.healthReason(role);}}requestVisibleFrame();}catch(e){}
@@ -369,9 +400,21 @@ class SpaceFoxView extends WatchUi.WatchFace {
     (:typecheck(false))
     // Fixed SDK-minimum cadence; repeated preparation cannot postpone a pending
     // slice. Each decoder slice still has its existing18ms/16row work budget.
-    function startSfrTimer() as Void {syncDisplayMode(deviceMode());if(!lifecycle.permitsActive()||(!layoutReady&&sfrBuild==null&&!sfrFallbackPrepared)){return;}if(sfrTimer==null){sfrTimer=newViewTimer();sfrTimer.start(method(:sfrStep),50,true);}}
+    function startSfrTimer() as Void {syncDisplayMode(deviceMode());if(!lifecycle.permitsActive()||(!layoutReady&&sfrBuild==null&&!sfrFallbackPrepared)){return;}if(sfrTimer==null){armSfrTimer(50);}}
+    function armSfrTimer(period as Number) as Void {
+        try{
+            var delivery=new ViewTimerDelivery(method(:sfrStep),true);
+            sfrDelivery=delivery;
+            sfrTimer=newViewTimer();
+            sfrTimer.start(delivery.method(:fire),period,true);
+        }catch(e){stopSfrTimer();}
+    }
     (:typecheck(false))
-    function stopSfrTimer() as Void {if(sfrTimer!=null){sfrTimer.stop();sfrTimer=null;}sfrDeferred=false;}
+    function stopSfrTimer() as Void {
+        var old=sfrTimer;sfrTimer=null;sfrDeferred=false;
+        if(sfrDelivery!=null){sfrDelivery.cancel();sfrDelivery=null;}
+        if(old!=null){try{old.stop();}catch(e){}}
+    }
     (:typecheck(false))
     function cancelSfrBuild() as Void {
         stopSfrTimer();if(sfrBuild!=null){sfrBuild.dispose();}sfrBuild=null;sfrFallbackPrepared=false;sceneLifecycle.cancel();
@@ -390,8 +433,8 @@ class SpaceFoxView extends WatchUi.WatchFace {
         if(sfrBuild!=null&&sfrBuild.closureChecked&&sfrBuild.closureAt<sfrBuild.expected.size()){var largest=0;for(var i=sfrBuild.closureAt;i<sfrBuild.expected.size()&&i<sfrBuild.closureAt+4;i+=1){if(sfrBuild.expected[i][2]>largest){largest=sfrBuild.expected[i][2];}}return 2*largest+128*3+512;}
         return 2*4096+2*390*3+128*3+512;
     }
-    (:typecheck(false)) function deferSfr(){stopSfrTimer();sfrDeferred=true;sfrTimer=newViewTimer();sfrTimer.start(method(:sfrStep),5000,true);requestVisibleFrame();}
-    (:typecheck(false)) function resumeSfrCadence(){if(sfrDeferred){stopSfrTimer();sfrTimer=newViewTimer();sfrTimer.start(method(:sfrStep),50,true);}}
+    (:typecheck(false)) function deferSfr(){stopSfrTimer();sfrDeferred=true;armSfrTimer(5000);requestVisibleFrame();}
+    (:typecheck(false)) function resumeSfrCadence(){if(sfrDeferred){stopSfrTimer();armSfrTimer(50);}}
     (:typecheck(false))
     function sfrStep() as Void {
 

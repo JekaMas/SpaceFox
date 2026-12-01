@@ -84,7 +84,7 @@ def source_state(root: Path) -> dict:
                  ".github/workflows/update-feed.yml", ".github/spacefox-inputs.txt"}
     admission.update(proof["currentInputs"])
     admission.update(proof[key]["path"] for key in
-                     ("referencePeer", "referenceGate", "finiteReceipt", "corpus", "historicalToolchainLock"))
+                     ("referencePeer", "referenceGate", "finiteReceipt", "corpus", "historicalToolchainLock", "historicalViewInput", "viewLifecycleDelta"))
     receipt = json.loads((root / proof["finiteReceipt"]["path"]).read_bytes())
     admission.update(receipt["observations"])
     admission.add(proof["currentNativeObservation"]["path"])

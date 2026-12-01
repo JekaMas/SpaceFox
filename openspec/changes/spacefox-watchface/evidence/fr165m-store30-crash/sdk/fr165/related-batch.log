@@ -1,0 +1,120 @@
+------------------------------------------------------------------------------
+Executing test generatedSelectedFields...
+DEBUG (00:06): GENERATED_SELECTEDFIELDS seeds=64 events=2696 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test generatedViewLifecycle...
+DEBUG (00:06): GENERATED_VIEWLIFECYCLE seeds=32 events=1974 after_each=true end=true assertions=2780 skipped=0 coverage={hide_no=>90, low_paint=>75, sleep_applied=>110, hidden_wake_no=>47, timer_applied=>32, wake_applied=>196, timer_no=>121, hidden_frame_no=>96, wake_reconciles_low=>35, os_context_change=>375, same_minute_no=>35, sleep_no=>78, first_wake_without_sleep=>67, wake_no=>90, hide_applied=>134, show_no=>68, show_applied=>149}
+PASS
+------------------------------------------------------------------------------
+Executing test generatedFitnessOwners...
+DEBUG (00:06): GENERATED_FITNESSOWNERS seeds=64 events=3720 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test physicalHealthRearmRegressionBatch...
+DEBUG (00:06): Complication values, zero, per-source failure and stop/restart retention
+DEBUG (00:06): ACTUAL_PROVIDER energy=57/READY heart=167/READY stress=3/READY steps=0/READY
+DEBUG (00:06): metric callback preserves unrelated fields, scene job and LOW snapshot
+DEBUG (00:06): callback and missing subscription rearmed by bounded refresh
+DEBUG (00:06): HEALTH_REARM_BATCH cases=5 provider_and_view=true
+PASS
+------------------------------------------------------------------------------
+Executing test menuAffectedBatch...
+DEBUG (00:06): before icons=4 time=true values=4
+DEBUG (00:06): deferred icons=4 time=true values=4
+DEBUG (00:06): same immutable bitmap retained; replaced selection detaches previous bitmap
+DEBUG (00:06): optional map/art faults: canonical time and four identities retained
+DEBUG (00:06): ROOT_PROJECTION valid/maxSource accepted; missing/identity/role/provenance/duplicate/unknown refused
+DEBUG (00:06): HIDDEN_RESOURCE cycles=3 callbacks_released=true hidden_settings_no_reload=true
+DEBUG (00:06): COMPACT_CLOSURE byte_value_dedup/conflicts/order/corrupt_ref/canonical_durable passed
+DEBUG (00:06): RASTER_COMMIT failure retains old active/recovery and does not publish candidate
+DEBUG (00:06): SHARD_PROJECTION captured19 accepted; malformed digest and oversized input refused
+DEBUG (00:06): COMPACT_PIXEL valid accepted; wrong pixel hash refused
+DEBUG (00:06): MENU_GENERATED seeds=8 events=272 checks=2112 event_counts=[17, 92, 18, 12, 19, 14, 13, 13, 20, 14, 12, 13, 15] after_each=true
+DEBUG (00:06): custom icon missing/released: two markers
+DEBUG (00:06): MENU_SOURCES unchanged retained; changed ID cleared
+DEBUG (00:06): FONT_PREFLIGHT no paint on failure; canonical frame after retry
+DEBUG (00:06): LOW_MAP_FAULT point retained on four phases; graphics-call observer
+DEBUG (00:06): MENU_CANONICAL identical four icon placements, Time80, Metric32 across hide/show
+DEBUG (00:06): MENU_AFFECTED directed=15 generated=1
+PASS
+------------------------------------------------------------------------------
+Executing test menuPeerControls...
+DEBUG (00:06): healthy rebind time=true icons=4 values=4 metric_draw_calls=27
+DEBUG (00:06): mandatory paint failure clears partial frame; healthy canonical rebind
+DEBUG (00:06): SLOT_LOCALE source_change=one retained=three admission_reads=0 locale_cache_cleared=four
+PASS
+------------------------------------------------------------------------------
+Executing test menuCadenceFrames...
+DEBUG (00:06): MENU_CADENCE actual_renderer=3 frames countdown_and_four_positions=true
+PASS
+------------------------------------------------------------------------------
+Executing test foregroundArtTimerBudget...
+DEBUG (00:06): FOREGROUND_TIMER_BUDGET peak=2 violations=0 minute_reads=2
+PASS
+------------------------------------------------------------------------------
+Executing test cadenceNoPeriodicTimers...
+PASS
+------------------------------------------------------------------------------
+Executing test coldLowAcquiresOneFieldSnapshot...
+PASS
+------------------------------------------------------------------------------
+Executing test offToLowReentersAod...
+PASS
+------------------------------------------------------------------------------
+Executing test offLowEventSequences...
+DEBUG (00:06): OFF_LOW seeds=24 events=1263 off_no=37 hidden_no=76 low_paint=80 same_no=39 off_low=31 wake=131
+PASS
+------------------------------------------------------------------------------
+Executing test offLateSettingsAndFirstFrame...
+PASS
+------------------------------------------------------------------------------
+Executing test lowPointRetainedAcrossLifecycle...
+DEBUG (00:06): LOW_POINT cold menu OFF_LOW admission=true unknown=false; draw intent with actual map owner
+PASS
+------------------------------------------------------------------------------
+Executing test generatedCatalogViewLifecycle...
+DEBUG (00:06): CATALOG_VIEW kinds=42 slots=4 actual_view=true hide_reopen_callback=true controlled=true
+PASS
+------------------------------------------------------------------------------
+Executing test generatedLocalViewLifecycle...
+DEBUG (00:07): LOCAL_VIEW keys=24 slots=4 actual_view=true reopen_and_changed_id=true controlled=true
+PASS
+------------------------------------------------------------------------------
+Executing test generatedBuiltinSlotMatrix...
+DEBUG (00:07): BUILTIN_MATRIX roles=6 slots=4 view_frames=24 controlled=true
+PASS
+------------------------------------------------------------------------------
+Executing test fields018ChangedIdAndSharedSlots...
+DEBUG (00:07): CHANGED_ID sharedSlots=true otherProviderNotRead=true missingAndRecovery=true
+PASS
+------------------------------------------------------------------------------
+Executing test lateLayoutAndColdBootstrap...
+DEBUG (00:07): LAYOUT_BOUNDARY hidden_and_raw_off_no_acquire=true cold_HIGH_canonical=true cold_LOW_point=true menu_rebind=true queued_old_HIGH_no_paint=true
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+generatedSelectedFields             PASS
+generatedViewLifecycle              PASS
+generatedFitnessOwners              PASS
+physicalHealthRearmRegressionBatch  PASS
+menuAffectedBatch                   PASS
+menuPeerControls                    PASS
+menuCadenceFrames                   PASS
+foregroundArtTimerBudget            PASS
+cadenceNoPeriodicTimers             PASS
+coldLowAcquiresOneFieldSnapshot     PASS
+offToLowReentersAod                 PASS
+offLowEventSequences                PASS
+offLateSettingsAndFirstFrame        PASS
+lowPointRetainedAcrossLifecycle     PASS
+generatedCatalogViewLifecycle       PASS
+generatedLocalViewLifecycle         PASS
+generatedBuiltinSlotMatrix          PASS
+fields018ChangedIdAndSharedSlots    PASS
+lateLayoutAndColdBootstrap          PASS
+Ran 19 tests
+
+PASSED (passed=19, failed=0, errors=0)

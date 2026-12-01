@@ -4,7 +4,7 @@
 
 SpaceFox is a free, open-source watch face for Garmin. It puts the next scheduled rocket launch, a T−/T+ countdown and a launch-site map alongside the clock and four configurable activity fields. On compatible watches, Always-On keeps the countdown and launch point visible.
 
-**[Install from Connect IQ](https://apps.garmin.com/apps/7ef095e4-72fe-44cd-bc39-8987b6ab49e3)** · **[GitHub releases](https://github.com/JekaMas/SpaceFox/releases)** · **[FR165 / FR165 Music install ZIP](https://github.com/JekaMas/SpaceFox/releases/download/v0.2.21/SpaceFox-0.2.21-FR165-install.zip)**
+**[Install from Connect IQ](https://apps.garmin.com/apps/7ef095e4-72fe-44cd-bc39-8987b6ab49e3)** · **[GitHub releases](https://github.com/JekaMas/SpaceFox/releases)** · **[FR165 / FR165 Music install ZIP](https://github.com/JekaMas/SpaceFox/releases/download/v0.2.22/SpaceFox-0.2.22-FR165-install.zip)**
 
 ![SpaceFox Active and Always-On previews showing Falcon 9 and the Vandenberg launch site](docs/images/spacefox-launch-hero.png)
 

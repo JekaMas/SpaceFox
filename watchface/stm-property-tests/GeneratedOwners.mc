@@ -994,3 +994,52 @@ import Toybox.System;
  }
  logger.debug("LOCAL_FIELD_CATALOG kinds="+keys.size()+" slots=4 assertions="+checks+" controlled=true after_each=true");return true;
 }
+
+// A provider may invoke the registered callback synchronously while unsubscribing.
+(:test,:typecheck(false)) class ReentrantStopApi extends PbtComplicationApi {
+ var owner;var fired=false;var callback=null;
+ function register(cb){callback=cb;PbtComplicationApi.register(cb);}
+ function unsubscribe(id){unsubscriptions+=1;if(!fired){fired=true;owner.stop();owner.start(["custom1","custom2","custom3","custom4"],owner.method(:callback));}}
+}
+(:test,:typecheck(false)) class ReentrantStopFields extends PbtSelectedFields {
+ function initialize(){PbtSelectedFields.initialize();fakeApi=new ReentrantStopApi();fakeApi.owner=self;api=fakeApi;}
+}
+(:test,:typecheck(false)) function reentrantFitnessStop(logger){
+ var fields=new ReentrantStopFields();fields.start(["custom1","custom2","custom3","custom4"],fields.method(:callback));fields.stop();
+ Test.assertEqual(fields.fakeApi.unsubscriptions,4);Test.assertEqual(fields.fakeApi.unregistrations,1);Test.assertEqual(fields.fakeApi.subscriptions,4);Test.assert(!fields.active());
+ return true;
+}
+
+(:test,:typecheck(false)) class NotificationApi extends PbtComplicationApi {
+ var callback=null;
+ function register(cb){callback=cb;PbtComplicationApi.register(cb);}
+ function emit(id){if(callback!=null){callback.invoke(id);}}
+}
+(:test,:typecheck(false)) class NotificationFields extends PbtSelectedFields {
+ function initialize(){PbtSelectedFields.initialize();fakeApi=new NotificationApi();api=fakeApi;}
+}
+(:test,:typecheck(false)) class NotificationRaceView extends PbtView {
+ var flipAfterRead=false;
+ function initialize(){PbtView.initialize();}
+ function deviceMode() as Toybox.System.DisplayMode {var result=fakeMode;if(flipAfterRead){flipAfterRead=false;fakeMode=Toybox.System.DISPLAY_MODE_LOW_POWER;}return result;}
+}
+(:test,:typecheck(false)) function notificationDoesNotTearDown(logger){
+ var modes=[Toybox.System.DISPLAY_MODE_LOW_POWER,Toybox.System.DISPLAY_MODE_OFF];
+ for(var i=0;i<modes.size();i+=1){
+  var view=new PbtView();var fields=new NotificationFields();view.selectedFields=fields;view.fitness.selectedFields=fields;view.onShow();
+  fields.start(["custom1","custom2","custom3","custom4"],view.method(:fieldsChanged));
+  fields.fakeApi.emit(new Toybox.Complications.Id(2));Test.assertEqual(fields.fakeApi.gets,1);
+  var updates=view.updates;view.fakeMode=modes[i];fields.fakeApi.emit(new Toybox.Complications.Id(2));
+  Test.assertEqual(fields.fakeApi.gets,1);Test.assertEqual(fields.fakeApi.unsubscriptions,0);Test.assertEqual(fields.fakeApi.unregistrations,0);
+  Test.assertEqual(view.updates,updates);Test.assert(fields.active());
+  view.onEnterSleep();Test.assertEqual(fields.fakeApi.unsubscriptions,4);Test.assertEqual(fields.fakeApi.unregistrations,1);Test.assert(!fields.active());
+  view.fakeMode=Toybox.System.DISPLAY_MODE_HIGH_POWER;view.onExitSleep();fields.start(["custom1","custom2","custom3","custom4"],view.method(:fieldsChanged));
+  Test.assert(fields.active());Test.assertEqual(fields.fakeApi.subscriptions,8);fields.stop();
+ }
+ // HIGH is observed, then the OS changes to LOW before notification returns.
+ var race=new NotificationRaceView();var sources=new NotificationFields();race.selectedFields=sources;race.fitness.selectedFields=sources;race.onShow();
+ sources.start(["custom1","custom2","custom3","custom4"],race.method(:fieldsChanged));race.flipAfterRead=true;sources.fakeApi.emit(new Toybox.Complications.Id(2));
+ Test.assertEqual(sources.fakeApi.gets,1);Test.assertEqual(sources.fakeApi.unsubscriptions,0);Test.assertEqual(sources.fakeApi.unregistrations,0);
+ race.onEnterSleep();Test.assertEqual(sources.fakeApi.unsubscriptions,4);Test.assertEqual(sources.fakeApi.unregistrations,1);
+ return true;
+}

@@ -16,6 +16,9 @@ from tools.build_watchface import ROOT, BuildBlocked, build, discover
 from tools.run_native_tests import observe_program, parse_output
 
 SELECTORS = (
+    'stopDuringAcquisition', 'timerStopFailureKeepsCleanup', 'staleTimerCannotAffectSuccessor',
+    'timerStartFailureRecovers', 'generatedLifecycleEffects',
+    'reentrantFitnessStop', 'notificationDoesNotTearDown', 'generatedSelectedFields',
     'verifiedRocketDecode', 'incidentFreshHistory', 'incidentHistoryPolicy', 'incidentCustomDuplicateOrdering',
     'incidentFreshCacheTransientFailure', 'incidentGeneratedHistory', 'incidentFirstPaintExpiry',
     'physicalHealthRearmRegressionBatch', 'menuAffectedBatch', 'menuPeerControls', 'menuCadenceFrames',
@@ -30,7 +33,7 @@ SELECTORS = (
 PROFILES = ('fr165', 'fr165m')
 
 
-def parse_runtime_output(raw: str, raw_exit: int, selector: str) -> dict:
+def parse_runtime_output(raw: str, raw_exit: int, selector: str | tuple[str, ...]) -> dict:
     # These are the production lifecycle's precise diagnostics, not a general
     # allowance for unknown output. Any other line remains fail-closed.
     filtered = []
@@ -44,7 +47,8 @@ def parse_runtime_output(raw: str, raw_exit: int, selector: str) -> dict:
         if active and re.fullmatch(r'SF_VIEW mode=(HIGH|LOW|OFF) pending=(true|false)', text):
             continue
         filtered.append(line)
-    return parse_output(''.join(filtered), raw_exit, (selector,))
+    expected = (selector,) if isinstance(selector, str) else selector
+    return parse_output(''.join(filtered), raw_exit, expected)
 
 
 def reusable_build(root: Path, folder: Path, profile: str) -> dict | None:

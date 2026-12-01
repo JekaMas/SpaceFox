@@ -1,0 +1,11 @@
+# Design
+
+The display lifecycle remains the sole owner of transitions. A complication callback reads display mode once; on LOW or OFF it returns without requesting a frame. Neither path synchronizes the lifecycle or tears down subscriptions from the provider notification stack. An active callback still handles a selected ID; if mode changes after its observation it performs no display synchronization. The next OS display event or frame owns the transition. LOW/OFF notification delivery alone cannot guarantee when the OS invokes another event.
+
+SelectedFields detaches its selected IDs, callback ownership and subscription list before external teardown calls and rejects reentrant stop/start during teardown. Each distinct prior subscription receives at most one unsubscribe attempt; a provider failure is caught without blocking other attempts. An acquisition epoch invalidates registration or subscription results if stop arrives synchronously inside the provider call. An acquisition guard prevents a nested start from installing a successor before stale acquisition cleanup returns. The existing bounded field refresh can acquire a pending selection later. A later active lifecycle may reacquire the persisted four selections.
+
+Each existing resume or image timer receives a small delivery object. The object holds the view callback only while that delivery is current. Cancel clears that reference before SDK stop, including when SDK stop throws or a queued callback is delivered late. A one-shot delivery clears itself before invoking the owner. Timer-start failures cancel retained callbacks and detach the failed timer. Timer counts and cadences retain their existing policy.
+
+The retained locale observation compiled the pre-change View. Its exact source is preserved. The current admission binds the complete reviewed lifecycle-only diff and current View bytes. These edits change provider and timer ownership without changing text, font, layout or rendering methods. The historical native observation retains its original execution identity.
+
+The root authors the continuation under the user's explicit direction after the original author repeatedly failed at the collaboration-tool boundary. Completed work and all original red, green and timed-out receipts remain preserved. One independent peer reviews the stable batch after author GREEN.

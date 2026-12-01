@@ -162,8 +162,10 @@ class FieldComplicationApi {
 // persisted if a provider disappears; a failed subscription is polled on minute.
 (:extendedCode, :typecheck(false))
 class SelectedFields {
-    var step as Number or Null=null;var selected=[];var subscribed=[];var labels={};var text={};var icons={};var states={};var reasons={};var energy as Number or Null=null;var energyStatus="WAITING";var energyReason="no-sample";var heart as Number or Null=null;var heartStatus="WAITING";var heartReason="no-sample";var stress as Number or Null=null;var stressStatus="WAITING";var stressReason="no-sample";var previousRoles=null;var previousSources=null;var changeCallback=null;var callbackRegistered=false;var firstSubscriptionRead=false;var provider=null;var api=null;var customMask=0;var fittedMask=0;var numericMask=0;var healthClock=null;var historyQuery=[null,null];var historyCache=[null,null];var historyExpiry=[null,null];
+    var step as Number or Null=null;var selected=[];var subscribed=[];var labels={};var text={};var icons={};var states={};var reasons={};var energy as Number or Null=null;var energyStatus="WAITING";var energyReason="no-sample";var heart as Number or Null=null;var heartStatus="WAITING";var heartReason="no-sample";var stress as Number or Null=null;var stressStatus="WAITING";var stressReason="no-sample";var previousRoles=null;var previousSources=null;var changeCallback=null;var callbackRegistered=false;var stopping=false;var firstSubscriptionRead=false;var provider=null;var api=null;var customMask=0;var fittedMask=0;var numericMask=0;var healthClock=null;var historyQuery=[null,null];var historyCache=[null,null];var historyExpiry=[null,null];
     function initialize(){}
+    var subscriptionEpoch=0;
+    var acquiring=false;
     function bindClock(clock){healthClock=clock;}
     function savedField(slot){return FieldCatalog.saved(slot);}
     function iconSource(slot){return previousSources!=null&&previousSources.size()>=slot?previousSources[slot-1]:savedField(slot);}
@@ -196,28 +198,56 @@ class SelectedFields {
         }
     }
     function start(slots,onChange){
-        stop();select(slots);
+        if(stopping){return;}stop();select(slots);
         for(var i=0;i<4;i+=1){selected.add(previousSources[i]);}
-        changeCallback=onChange;ensureSubscriptions();firstSubscriptionRead=true;
+        changeCallback=onChange;ensureSubscriptions();firstSubscriptionRead=active();
     }
     // A failed registration or subscription can be retried at the existing
     // bounded metric refresh. Already subscribed IDs are never duplicated.
     function ensureSubscriptions(){
+        if(stopping||acquiring){return;}
         var hasComplication=false;for(var i=0;i<selected.size();i+=1){if(selected[i] instanceof Complications.Id){hasComplication=true;break;}}
         if(!hasComplication){return;}
-        if(!callbackRegistered){try{if(api==null){Complications.registerComplicationChangeCallback(changeCallback);}else{api.register(changeCallback);}callbackRegistered=true;}catch(e){}}
-        if(!callbackRegistered){return;}
-        var attempted=[];
-        for(var i=0;i<selected.size();i+=1){var id=selected[i];if(!(id instanceof Complications.Id)){continue;}var duplicate=false;
-            for(var j=0;j<subscribed.size();j+=1){if(id.equals(subscribed[j])){duplicate=true;break;}}
-            for(var j=0;j<attempted.size();j+=1){if(id.equals(attempted[j])){duplicate=true;break;}}
-            if(!duplicate){attempted.add(id);try{if(api==null?Complications.subscribeToUpdates(id):api.subscribe(id)){subscribed.add(id);}}catch(e){}}
-        }
+        acquiring=true;
+        var epoch=subscriptionEpoch;
+        try{
+            if(!callbackRegistered){
+                try{if(api==null){Complications.registerComplicationChangeCallback(changeCallback);}else{api.register(changeCallback);}}
+                catch(e){releaseCallback();return;}
+                // A synchronous stop cancels this acquisition. A nested start
+                // cannot register its replacement until this effect returns.
+                if(epoch!=subscriptionEpoch){releaseCallback();return;}
+                callbackRegistered=true;
+            }
+            var attempted=[];
+            for(var i=0;i<selected.size();i+=1){
+                var id=selected[i];if(!(id instanceof Complications.Id)){continue;}var duplicate=false;
+                for(var j=0;j<subscribed.size();j+=1){if(id.equals(subscribed[j])){duplicate=true;break;}}
+                for(var j=0;j<attempted.size();j+=1){if(id.equals(attempted[j])){duplicate=true;break;}}
+                if(duplicate){continue;}
+                attempted.add(id);
+                var accepted=false;
+                try{accepted=api==null?Complications.subscribeToUpdates(id):api.subscribe(id);}catch(e){}
+                if(epoch!=subscriptionEpoch){if(accepted){releaseSubscription(id);}return;}
+                if(accepted){subscribed.add(id);}
+            }
+        }finally{acquiring=false;}
     }
-    function stop(){for(var i=0;i<subscribed.size();i+=1){try{if(api==null){Complications.unsubscribeFromUpdates(subscribed[i]);}else{api.unsubscribe(subscribed[i]);}}catch(e){}}
-        if(callbackRegistered){try{if(api==null){Complications.registerComplicationChangeCallback(null);}else{api.register(null);}}catch(e){}}
-        // Suspending live sources must retain the last bounded presentation in LOW.
+    function releaseSubscription(id){
+        try{if(api==null){Complications.unsubscribeFromUpdates(id);}else{api.unsubscribe(id);}}catch(e){}
+    }
+    function releaseCallback(){
+        try{if(api==null){Complications.registerComplicationChangeCallback(null);}else{api.register(null);}}catch(e){}
+    }
+    function stop(){
+        if(stopping){return;}stopping=true;subscriptionEpoch+=1;
+        // Detach ownership before any provider call can reenter this object.
+        var oldSubscriptions=subscribed;var wasRegistered=callbackRegistered;
         subscribed=[];selected=[];icons={};callbackRegistered=false;firstSubscriptionRead=false;changeCallback=null;
+        try{
+            for(var i=0;i<oldSubscriptions.size();i+=1){releaseSubscription(oldSubscriptions[i]);}
+            if(wasRegistered){releaseCallback();}
+        }finally{stopping=false;}
     }
     // Selection/settings changes start a new snapshot; OS suspension does not.
     function clearSnapshot(){step=null;labels={};text={};icons={};states={};reasons={};clearHealth(18);clearHealth(22);clearHealth(23);historyQuery=[null,null];historyCache=[null,null];customMask=0;fittedMask=0;numericMask=0;}

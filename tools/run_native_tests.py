@@ -79,12 +79,12 @@ def parse_output(raw: str, raw_exit: int, expected: tuple[str, ...] = EXPECTED) 
             "launcher_nonzero_framework_pass": raw_exit == 1 and valid}
 
 
-def observe_program(package: str, output: Path, context: dict, test_filter: str | None = None, profile: str = "fr165") -> dict:
+def observe_program(package: str, output: Path, context: dict, test_filter: str | tuple[str, ...] | None = None, profile: str = "fr165") -> dict:
     command = [str(context["java"]), "-Dfile.encoding=UTF-8", "-classpath", str(context["compiler"]),
                "com.garmin.monkeybrains.monkeydodeux.MonkeyDoDeux", "-f", package,
                "-d", profile, "-s", str(context["sdk"] / "bin/shell"), "-t"]
     if test_filter:
-        command.append(test_filter)
+        command.extend((test_filter,) if isinstance(test_filter, str) else test_filter)
     output.mkdir(parents=True, exist_ok=True)
     try:
         result = run(command, output, timeout=45)

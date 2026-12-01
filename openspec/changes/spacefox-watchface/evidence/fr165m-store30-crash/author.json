@@ -1,0 +1,54 @@
+{
+  "status": "GREEN",
+  "version": "0.2.22",
+  "native_id": "21a95ff7",
+  "author": "root under explicit user direction",
+  "proof_boundary": "Production Monkey C SDK 9.3 simulator execution on FR165 and FR165 Music with controlled clock/display/provider/timers. Source-input-bound builds were made before the author commit. This does not reproduce or resolve every possible firmware/VM failure or establish physical-device acceptance.",
+  "native_executions": 52,
+  "unique_selectors": 26,
+  "generated_effect_events_per_profile": 2732,
+  "builds": [
+    {
+      "product": "fr165",
+      "status": "compiled",
+      "source_revision": "d6e79d9f3adf64ca0bd1753ab58e4027f219966c",
+      "source_dirty": true,
+      "sdk_version": "9.3.0",
+      "compiler_sha256": "e1a6f9018b0c2f7552e25a41b7a6e621e4322bda6916bfd7177e9f7538c385c8",
+      "java_version": "openjdk version \"11.0.21\" 2023-10-17\nOpenJDK Runtime Environment Homebrew (build 11.0.21+0)\nOpenJDK 64-Bit Server VM Homebrew (build 11.0.21+0, mixed mode)",
+      "profile_api": "5.2.0",
+      "profile_sha256": "ed45eb28ba928e2d2bda1bf8c567401232ab226889b87712fef5713e7f9a4fa8",
+      "simulator_profile_sha256": "c4e771539f1ccc68f1464ced980cd493d57d0cd8e46fa9e844ada36df9631fee",
+      "build_tool_sha256": "b3ca1b31b9edf57ece607237882b2431a0d4eb54327ca7587bd8b83d45d31394",
+      "compiledIncidentInputs": {
+        "watchface/source/FieldSources.mc": "24bd33968e03e7f93f1b37ce6a6e1e8fcca1efd1b2eae37189ed47fa25694119",
+        "watchface/source/SpaceFoxView.mc": "04d513f3af50f53f4fb41a45f03b7ed49867e7b53415a3477470cb58f265df5b",
+        "watchface/source/generated/NativeVersion.mc": "179dceec68c2ebbb433e593eac6482c0e588762ce80378b4f2a73d91b541de7c",
+        "watchface/manifest.xml": "deab759b7050d85c464a64cb2df01fffc49c3b50225ec413ec6941bc78f804c8",
+        "watchface/stm-property-tests/GeneratedOwners.mc": "ccc058d585e254546df8214dd78e105cb73a358f0729f5c75f276b176f268e00",
+        "watchface/stm-property-tests/ReentrantEffects.mc": "7ff8b0a9befe31a742db7c8d8de1ab345b5e3f933b73141ac870884d816368c1"
+      }
+    },
+    {
+      "product": "fr165m",
+      "status": "compiled",
+      "source_revision": "d6e79d9f3adf64ca0bd1753ab58e4027f219966c",
+      "source_dirty": true,
+      "sdk_version": "9.3.0",
+      "compiler_sha256": "e1a6f9018b0c2f7552e25a41b7a6e621e4322bda6916bfd7177e9f7538c385c8",
+      "java_version": "openjdk version \"11.0.21\" 2023-10-17\nOpenJDK Runtime Environment Homebrew (build 11.0.21+0)\nOpenJDK 64-Bit Server VM Homebrew (build 11.0.21+0, mixed mode)",
+      "profile_api": "5.2.0",
+      "profile_sha256": "4eefa90b3550e272402aeba6ed49be5e68773db11a46fb29c82ce0e26000d434",
+      "simulator_profile_sha256": "deed84d706cd045b21611819595b95458cffe6944488c93b4ba5f1218bb652c4",
+      "build_tool_sha256": "b3ca1b31b9edf57ece607237882b2431a0d4eb54327ca7587bd8b83d45d31394",
+      "compiledIncidentInputs": {
+        "watchface/source/FieldSources.mc": "24bd33968e03e7f93f1b37ce6a6e1e8fcca1efd1b2eae37189ed47fa25694119",
+        "watchface/source/SpaceFoxView.mc": "04d513f3af50f53f4fb41a45f03b7ed49867e7b53415a3477470cb58f265df5b",
+        "watchface/source/generated/NativeVersion.mc": "179dceec68c2ebbb433e593eac6482c0e588762ce80378b4f2a73d91b541de7c",
+        "watchface/manifest.xml": "deab759b7050d85c464a64cb2df01fffc49c3b50225ec413ec6941bc78f804c8",
+        "watchface/stm-property-tests/GeneratedOwners.mc": "ccc058d585e254546df8214dd78e105cb73a358f0729f5c75f276b176f268e00",
+        "watchface/stm-property-tests/ReentrantEffects.mc": "7ff8b0a9befe31a742db7c8d8de1ab345b5e3f933b73141ac870884d816368c1"
+      }
+    }
+  ]
+}

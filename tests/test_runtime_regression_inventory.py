@@ -15,6 +15,9 @@ class RuntimeRegressionInventory(unittest.TestCase):
         self.assertEqual(PROFILES, ('fr165', 'fr165m'))
         self.assertEqual(len(SELECTORS), len(set(SELECTORS)))
         self.assertEqual(set(SELECTORS), {
+            'stopDuringAcquisition', 'timerStopFailureKeepsCleanup', 'staleTimerCannotAffectSuccessor',
+            'timerStartFailureRecovers', 'generatedLifecycleEffects',
+            'reentrantFitnessStop', 'notificationDoesNotTearDown', 'generatedSelectedFields',
             'verifiedRocketDecode', 'incidentFreshHistory', 'incidentHistoryPolicy', 'incidentCustomDuplicateOrdering',
             'incidentFreshCacheTransientFailure', 'incidentGeneratedHistory', 'incidentFirstPaintExpiry',
             'physicalHealthRearmRegressionBatch', 'menuAffectedBatch', 'menuPeerControls', 'menuCadenceFrames',
@@ -43,5 +46,25 @@ class RuntimeRegressionInventory(unittest.TestCase):
         self.assertEqual(parse_runtime_output(observed.replace('pending=false', 'pending=unexpected'), 1, 'one')['status'], 'failed')
         self.assertEqual(parse_runtime_output(observed + 'ERROR\n', 1, 'one')['status'], 'failed')
         self.assertEqual(parse_output('', 124, ('one',))['status'], 'failed')
+
+    def test_batch_parser_requires_every_requested_identity_and_complete_summary(self):
+        raw = ('Executing test one...\nSF_VIEW mode=LOW pending=false\nPASS\n'
+               'Executing test two...\nPASS\n===\nRESULTS\nTest: Status:\n'
+               'one PASS\ntwo PASS\nRan 2 tests\nPASSED (passed=2, failed=0, errors=0)\n')
+        self.assertEqual(parse_runtime_output(raw, 1, ('one', 'two'))['status'], 'passed')
+        self.assertEqual(parse_runtime_output(raw, 1, ('one', 'three'))['status'], 'failed')
+        self.assertEqual(parse_runtime_output(raw + 'ERROR\n', 1, ('one', 'two'))['status'], 'failed')
+
+    def test_sdk_batch_names_are_separate_arguments(self):
+        import subprocess
+        import tempfile
+        from unittest.mock import patch
+        from tools.run_native_tests import observe_program
+        context = {'java': Path('/test/java'), 'compiler': Path('/test/compiler.jar'), 'sdk': Path('/test/sdk')}
+        with tempfile.TemporaryDirectory() as folder, patch('tools.run_native_tests.run') as run:
+            run.return_value = subprocess.CompletedProcess([], 1, 'test output')
+            for selection, arguments in [('one', ['one']), (('one', 'two'), ['one', 'two'])]:
+                result = observe_program('/test/program.prg', Path(folder), context, selection)
+                self.assertEqual(result['command'][-1-len(arguments):], ['-t', *arguments])
 
 if __name__ == '__main__': unittest.main()

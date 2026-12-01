@@ -21,7 +21,7 @@ class CurrentLanguageAdmission(unittest.TestCase):
         proof = json.loads((ROOT / pointer['path']).read_text())
         receipt = json.loads((ROOT / proof['finiteReceipt']['path']).read_text())
         names = set(proof['currentInputs']) | set(receipt['observations']) | {pointer['path']}
-        names.update(proof[k]['path'] for k in ('referencePeer', 'referenceGate', 'finiteReceipt', 'corpus', 'historicalToolchainLock'))
+        names.update(proof[k]['path'] for k in ('referencePeer', 'referenceGate', 'finiteReceipt', 'corpus', 'historicalToolchainLock', 'historicalViewInput', 'viewLifecycleDelta'))
         corpus_dir = Path(proof['corpus']['path']).parent
         collection = json.loads((ROOT / corpus_dir / 'collection.json').read_text())
         names.add(str(corpus_dir / 'collection.json'))
@@ -43,6 +43,27 @@ class CurrentLanguageAdmission(unittest.TestCase):
 
     def test_real_five_primary_observations_and_source_replay(self):
         self.assertEqual(validate(self.root, self.catalog), ['en', 'ru', 'de', 'fr', 'es'])
+
+    def test_historical_view_and_exact_delta_are_required(self):
+        import hashlib
+        from unittest.mock import patch
+        pointer = self.catalog['supportPolicy']['softwareQualificationProof']['currentProof']
+        proof_path = self.root / pointer['path']
+        proof = json.loads(proof_path.read_text())
+        original = self.root / proof['historicalViewInput']['path']
+        original.write_bytes(original.read_bytes() + b'\n')
+        with self.assertRaisesRegex(ValueError, 'qualification input changed'):
+            validate(self.root, self.catalog)
+        shutil.copyfile(ROOT / proof['historicalViewInput']['path'], original)
+        current = self.root / 'watchface/source/SpaceFoxView.mc'
+        current.write_bytes(current.read_bytes() + b'\n')
+        proof['currentInputs']['watchface/source/SpaceFoxView.mc'] = hashlib.sha256(current.read_bytes()).hexdigest()
+        proof_path.write_text(json.dumps(proof, indent=2, ensure_ascii=False) + '\n')
+        digest = hashlib.sha256(proof_path.read_bytes()).hexdigest()
+        pointer['sha256'] = digest
+        with patch('tools.current_language_admission.CURRENT_PROOF_SHA256', digest):
+            with self.assertRaisesRegex(ValueError, 'view locale applicability delta differs'):
+                validate(self.root, self.catalog)
 
     def test_committed_observation_reader_does_not_discover_sdk_or_run_tools(self):
         from unittest.mock import patch
