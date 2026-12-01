@@ -38,3 +38,7 @@ The canonical checklist is [the change task list](../../../repair-fr165m-notific
 ## Independent peer closure
 
 The independent peer reviewed clean source `21d7ae45f37e1e118c96b996af1dc0e4240b0f8c` through GREEN. No production or test repairs were required. All 52 retained SDK executions were independently reparsed and matched byte-for-byte to private raw logs. The six changed watchface compiler inputs, build helper and program bindings match both original build receipts. The exact locale lifecycle applicability delta was checked once. Existing valid greens were retained, with zero new SDK executions or paid API calls. [PEER.md](PEER.md) and [peer.json](peer.json) record the scope and physical-device uncertainty. Root owns merge, signed full release and publication.
+
+## Delivery
+
+Public main and tag `v0.2.22` contain the accepted frozen source. The signed SDK export and GitHub release are complete. All 52 manifest digests match the 53-asset release metadata. Garmin is prepared and awaiting the tool-required action-time confirmation. [Delivery record](PUBLICATION.md).
