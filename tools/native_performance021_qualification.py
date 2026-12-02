@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from tools.historical_replay import replay_destination
 import shutil
 import subprocess
 import sys
@@ -287,10 +288,10 @@ def validate(root, catalog):
                      'catalog', 'schemas', 'docs', 'release', 'prototype', '.github', 'licenses'):
             source = root / name
             if source.is_dir():
-                shutil.copytree(source, target / name, copy_function=os.link,
+                shutil.copytree(source, replay_destination(target, name), copy_function=os.link,
                                 ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
         for name, source in snapshots.items():
-            dst = target / name
+            dst = replay_destination(target, name)
             dst.parent.mkdir(parents=True, exist_ok=True)
             dst.unlink(missing_ok=True)
             shutil.copyfile(source, dst)

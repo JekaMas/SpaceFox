@@ -275,14 +275,12 @@ def initialize_signing_custody(custody: Path, backup: Path, recovery: Path,
     # genpkey DER is normalized explicitly to the SDK's unencrypted PKCS8.
     raw = custody / "generation.der"
     protected_write(raw, b"")
-    try:
-        custody_openssl(["genpkey", "-algorithm", "RSA", "-pkeyopt", "rsa_keygen_bits:4096",
-                         "-outform", "DER", "-out", str(raw)])
-        custody_openssl(["pkcs8", "-topk8", "-inform", "DER", "-outform", "DER", "-nocrypt",
-                         "-in", str(raw), "-out", str(key)])
-    finally:
-        raw.unlink(missing_ok=True)
+    custody_openssl(["genpkey", "-algorithm", "RSA", "-pkeyopt", "rsa_keygen_bits:4096",
+                     "-outform", "DER", "-out", str(raw)])
+    custody_openssl(["pkcs8", "-topk8", "-inform", "DER", "-outform", "DER", "-nocrypt",
+                     "-in", str(raw), "-out", str(key)])
     fingerprint = hashlib.sha256(public_key(key, root)).hexdigest()
+    raw.unlink(missing_ok=True)
     password = recovery / "recovery-password.txt"
     protected_write(password, os.urandom(48).hex().encode("ascii") + b"\n")
     encrypted = backup / "developer.encrypted.pk8"

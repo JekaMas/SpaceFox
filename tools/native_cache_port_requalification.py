@@ -8,6 +8,7 @@ import json
 import shutil
 import tempfile
 from pathlib import Path
+from tools.historical_replay import replay_destination
 
 
 def digest(path):
@@ -76,7 +77,7 @@ def validate(root, catalog):
         for folder in ('openspec', 'corpus', 'assets', 'catalog', 'schemas'):
             (target / folder).symlink_to(root / folder, target_is_directory=True)
         for name, item in record['priorSnapshots'].items():
-            destination = target / name
+            destination = replay_destination(target, name)
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(checked(item), destination)
         (target / 'locales/catalog.json').write_text(json.dumps(prior, indent=2) + '\n')

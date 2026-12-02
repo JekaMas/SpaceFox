@@ -1,6 +1,7 @@
 """Requalify only the DISPLAY03 LOW map delta against its retained predecessor."""
 import hashlib,json,math,shutil,tempfile
 from pathlib import Path
+from tools.historical_replay import replay_destination
 
 def validate(root,catalog):
  from tools.native_display03_probe import inputs
@@ -69,6 +70,6 @@ def validate(root,catalog):
   for folder in ('watchface','locales','tools','tests'):shutil.copytree(root/folder,target/folder,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
   for folder in ('openspec','corpus','assets','catalog','schemas'):(target/folder).symlink_to(root/folder,target_is_directory=True)
   for name,item in record['priorSnapshots'].items():
-   p=target/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(read(item))
+   p=replay_destination(target, name);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(read(item))
   if previous(target,old)!=old['supportPolicy']['softwareQualifiedLocales']:raise ValueError('prior DISPLAY03 admission did not reconstruct')
  return catalog['supportPolicy']['softwareQualifiedLocales']

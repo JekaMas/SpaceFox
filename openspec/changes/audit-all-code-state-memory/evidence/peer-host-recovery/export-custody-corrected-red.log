@@ -1,0 +1,30 @@
+FE
+======================================================================
+ERROR: test_failed_conversion_preserves_generated_private_material (tests.test_audit_host_recovery.SigningInitializationRecovery.test_failed_conversion_preserves_generated_private_material)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 225, in test_failed_conversion_preserves_generated_private_material
+    self.assertEqual((custody / "generation.der").read_bytes(), b"mock valid generated key")
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 777, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmp7hqah3vd/custody/generation.der'
+
+======================================================================
+FAIL: test_racing_destination_is_compared_before_success (tests.test_audit_host_recovery.MetadataExportRecovery.test_racing_destination_is_compared_before_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 197, in test_racing_destination_is_compared_before_success
+    with self.assertRaisesRegex(StateError, "different immutable bytes"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: StateError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.026s
+
+FAILED (failures=1, errors=1)
+{"bytes": 18, "head": "head", "output": "/private/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmpz5sgtvh7/candidate.json", "status": "exported"}

@@ -1,0 +1,57 @@
+test_external_mutation_destinations_are_rejected_before_io (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_external_mutation_destinations_are_rejected_before_io) ... 
+  test_external_mutation_destinations_are_rejected_before_io (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_external_mutation_destinations_are_rejected_before_io) (name='/private/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmpfxe0un_6/original/proof.txt') ... FAIL
+  test_external_mutation_destinations_are_rejected_before_io (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_external_mutation_destinations_are_rejected_before_io) (name='../original/proof.txt') ... FAIL
+  test_external_mutation_destinations_are_rejected_before_io (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_external_mutation_destinations_are_rejected_before_io) (name='assets/proof.txt') ... FAIL
+  test_external_mutation_destinations_are_rejected_before_io (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_external_mutation_destinations_are_rejected_before_io) (name='assets/new.txt') ... FAIL
+  test_external_mutation_destinations_are_rejected_before_io (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_external_mutation_destinations_are_rejected_before_io) (name='leaf') ... FAIL
+test_internal_nested_destination_remains_available (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_internal_nested_destination_remains_available) ... ok
+
+======================================================================
+FAIL: test_external_mutation_destinations_are_rejected_before_io (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_external_mutation_destinations_are_rejected_before_io) (name='/private/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmpfxe0un_6/original/proof.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 298, in test_external_mutation_destinations_are_rejected_before_io
+    with self.subTest(name=name), self.assertRaisesRegex(ValueError, "historical reconstruction destination"):
+                                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_external_mutation_destinations_are_rejected_before_io (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_external_mutation_destinations_are_rejected_before_io) (name='../original/proof.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 298, in test_external_mutation_destinations_are_rejected_before_io
+    with self.subTest(name=name), self.assertRaisesRegex(ValueError, "historical reconstruction destination"):
+                                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_external_mutation_destinations_are_rejected_before_io (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_external_mutation_destinations_are_rejected_before_io) (name='assets/proof.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 298, in test_external_mutation_destinations_are_rejected_before_io
+    with self.subTest(name=name), self.assertRaisesRegex(ValueError, "historical reconstruction destination"):
+                                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_external_mutation_destinations_are_rejected_before_io (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_external_mutation_destinations_are_rejected_before_io) (name='assets/new.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 298, in test_external_mutation_destinations_are_rejected_before_io
+    with self.subTest(name=name), self.assertRaisesRegex(ValueError, "historical reconstruction destination"):
+                                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_external_mutation_destinations_are_rejected_before_io (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_external_mutation_destinations_are_rejected_before_io) (name='leaf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 298, in test_external_mutation_destinations_are_rejected_before_io
+    with self.subTest(name=name), self.assertRaisesRegex(ValueError, "historical reconstruction destination"):
+                                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+FAILED (failures=5)

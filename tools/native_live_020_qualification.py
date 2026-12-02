@@ -8,6 +8,7 @@ import json
 import os
 import re
 from pathlib import Path
+from tools.historical_replay import replay_destination
 import shutil
 import subprocess
 import sys
@@ -46,9 +47,9 @@ def run_prior(root, catalog, snapshots):
             if p.is_file(): os.link(p,target/p.name)
         for name in ('tools','watchface','locales','openspec','tests','assets','corpus','catalog','schemas','docs','release','prototype','.github','licenses'):
             source=root/name
-            if source.is_dir(): shutil.copytree(source,target/name,copy_function=os.link,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
+            if source.is_dir(): shutil.copytree(source,replay_destination(target, name),copy_function=os.link,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
         for name,ref in snapshots.items():
-            destination=target/name;destination.parent.mkdir(parents=True,exist_ok=True);destination.unlink(missing_ok=True);shutil.copyfile(root/ref['path'],destination)
+            destination=replay_destination(target, name);destination.parent.mkdir(parents=True,exist_ok=True);destination.unlink(missing_ok=True);shutil.copyfile(root/ref['path'],destination)
         (target/'tools/native_live_020_qualification.py').unlink(missing_ok=True)
         prior=json.loads(json.dumps(catalog));prior['supportPolicy']['softwareQualificationProof'].pop('liveRuntime020Proof')
         destination=target/'locales/catalog.json';destination.unlink();destination.write_text(json.dumps(prior,indent=2,ensure_ascii=False)+'\n')

@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from tools.historical_replay import replay_destination
 
 
 def validate(root, catalog):
@@ -82,7 +83,7 @@ def validate(root, catalog):
         for folder in ('openspec','corpus','assets','catalog','schemas'):
             (target/folder).symlink_to(root/folder,target_is_directory=True)
         for name,item in record['priorSnapshots'].items():
-            path=target/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(read(item))
+            path=replay_destination(target, name);path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(read(item))
         (target/'locales/catalog.json').write_bytes(read(record['priorCatalog']))
         code=('import json;from pathlib import Path;from tools.native_settings_readability import validate;'
               'p=Path.cwd();c=json.loads((p/"locales/catalog.json").read_text());'

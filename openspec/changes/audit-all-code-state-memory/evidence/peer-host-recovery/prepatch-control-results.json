@@ -1,0 +1,22 @@
+[
+  {
+    "label": "cohort-prepatch-control",
+    "source_path": "tools/run_native_localization.py",
+    "source_sha256": "76a3a6e62585c2fcea33c814c24f7f7bd1ee14abcd3d78a04b0c4c17d13a8c74",
+    "tests": 2,
+    "failures": 4,
+    "errors": 0,
+    "old_implementation_rejected": true,
+    "raw_log": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-host-recovery-20261202/cohort-prepatch-control.log"
+  },
+  {
+    "label": "catalog-concurrency-prepatch-control",
+    "source_path": "tools/catalog.py",
+    "source_sha256": "2b51ddb81b71f39dfa76501cd522cb401ea643c8d96cffeab1960b9b382c7eba",
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "old_implementation_rejected": true,
+    "raw_log": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-host-recovery-20261202/catalog-concurrency-prepatch-control.log"
+  }
+]

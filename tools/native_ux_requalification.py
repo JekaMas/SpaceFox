@@ -8,6 +8,7 @@ import json
 import shutil
 import tempfile
 from pathlib import Path
+from tools.historical_replay import replay_destination
 
 BASE = 'openspec/changes/spacefox-watchface/evidence/ux01-016/'
 
@@ -77,10 +78,10 @@ def validate(root, catalog):
         for folder in ('openspec','corpus','tests','assets','catalog','schemas'):
             (target/folder).symlink_to(root/folder,target_is_directory=True)
         for name,item in record['priorSnapshots'].items():
-            destination=target/name;destination.parent.mkdir(parents=True,exist_ok=True)
+            destination=replay_destination(target, name);destination.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(checked(**item),destination)
         for name in record['priorAbsent']:
-            path=target/name
+            path=replay_destination(target, name)
             if path.exists(): path.unlink()
         (target/'locales/catalog.json').write_text(json.dumps(old,indent=2)+'\n')
         if prior_validate(target,old) != old['supportPolicy']['softwareQualifiedLocales']:

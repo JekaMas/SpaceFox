@@ -3,6 +3,7 @@
 import argparse
 from copy import deepcopy
 from datetime import datetime, timezone
+import fcntl
 import hashlib
 import json
 import os
@@ -29,11 +30,24 @@ def validate_artwork_sources(root, catalog):
 
 
 def amend_recipe(root, source, supplement, version, *, output_paths=(), contexts=None, reference=None, eligibility_review=None):
+    """Serialize amendments sharing catalog objects through source activation."""
+    root = Path(root).resolve()
+    lock_directory = Path(tempfile.gettempdir()) / 'spacefox-catalog-amend-locks'
+    lock_directory.mkdir(mode=0o700, exist_ok=True)
+    identity = hashlib.sha256(os.fsencode(root)).hexdigest()
+    with (lock_directory / identity).open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return _amend_recipe(root, source, supplement, version, output_paths=output_paths,
+                             contexts=contexts, reference=reference, eligibility_review=eligibility_review)
+
+
+def _amend_recipe(root, source, supplement, version, *, output_paths=(), contexts=None, reference=None, eligibility_review=None):
     """Append a new pinned data revision; validate all inputs before activation."""
     root, source, supplement = Path(root).resolve(), Path(source).resolve(), Path(supplement).resolve()
     if not supplement.is_relative_to(root) or not supplement.is_file():
         raise CatalogError('curation must be a file inside the repository')
-    recipe = loads_json(source.read_bytes())
+    original_source = source.read_bytes()
+    recipe = loads_json(original_source)
     if not isinstance(version, str) or not version.strip() or version == recipe['catalogVersion']:
         raise CatalogError('a distinct nonempty catalog version is required')
     from tools.spacefox.current_catalog import load_registry, validate_registry
@@ -122,8 +136,8 @@ def amend_recipe(root, source, supplement, version, *, output_paths=(), contexts
                     raise CatalogError('eligibility object collision')
             else:
                 with registry_path.open('xb') as stream:
+                    registry_created = registry_path
                     stream.write(registry_bytes); stream.flush(); os.fsync(stream.fileno())
-                registry_created = registry_path
             recipe['eligibility'] = {'path': registry_path.relative_to(root).as_posix(), 'sha256': digest}
             candidate.write_bytes(canonical_bytes(recipe))
             catalog = build_catalog(root, candidate, _strict_creation_path=relative)
@@ -134,6 +148,8 @@ def amend_recipe(root, source, supplement, version, *, output_paths=(), contexts
             protected.add(Path(eligibility_review).resolve())
         if any(p is not None and Path(p).resolve() in protected for p in output_paths):
             raise CatalogError('output would overwrite a catalog source or frozen import')
+        if source.read_bytes() != original_source:
+            raise CatalogError('catalog source changed during amendment')
         os.replace(candidate, source); candidate = None
         registry_created = None
         return catalog

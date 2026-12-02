@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from tools.historical_replay import replay_destination
 import shutil
 import subprocess
 import sys
@@ -280,20 +281,20 @@ def validate(root, catalog):
             for name in ROOTS:
                 source = root / name
                 if source.is_dir():
-                    shutil.copytree(source, target / name, copy_function=os.link,
+                    shutil.copytree(source, replay_destination(target, name), copy_function=os.link,
                                     ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
             for name in recipe['remove']:
                 rel = Path(name)
                 if rel.is_absolute() or '..' in rel.parts or not rel.parts:
                     raise ValueError('unsafe historical removal')
-                path = target / rel
+                path = replay_destination(target, rel)
                 if path.is_file() or path.is_symlink():
                     path.unlink()
             for name, item in recipe['restore'].items():
                 rel = Path(name)
                 if rel.is_absolute() or '..' in rel.parts or not rel.parts:
                     raise ValueError('unsafe historical restoration')
-                dst = target / rel
+                dst = replay_destination(target, rel)
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 dst.unlink(missing_ok=True)
                 shutil.copyfile(root / item['path'], dst)

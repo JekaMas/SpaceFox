@@ -147,3 +147,21 @@ At `tools/catalog.py:119-126`, registry_created is assigned only after the new c
 The two peer shards retain 2197 paths. The current assigned live denominator is 759 with {"PARTIAL": 1, "PENDING": 391, "REVIEWED": 3, "REVIEWED_GAPS": 364}. Archive ownership remains 1438 explicit transferred paths. The exact remaining live set is preserved in `peer-audit-hold-receipt.json`. These are first-pass reading dispositions. State/error/fault/fuzz completeness and final independent verification remain OPEN.
 
 The effective personal instructions were fully read through this worker. Both per-call output settings were raised explicitly to 1000000. Root then added top-level `tool_output_token_limit=1000000` to its owned configuration. The subsequent same-worker required 60351-byte source read returned 15176 nested-tool tokens, while the model-visible result omitted 3849 tokens. Raw stdout and command receipt were preserved before display. The source remains PARTIAL. The full-output read route is stopped. No additional source reads, tests, recipes, retries or configuration changes follow this checkpoint. The preflight and hold receipts retain exact observed boundaries and unknown billing.
+
+## Explicit user continuation after output-limit check
+
+Root relayed the user’s explicit authorization to continue the entire audit with complete numbered fragments and full raw source/log files on disk. Every delivered range will be recorded. The output limit remains effective. The resumed same-worker read at `3ae6c5150cbb7033d7c0eea056bee2d95888ad4f` omitted 3875 tokens despite both numeric budgets and the disk configuration set to 1000000. Configuration investigation and retries stopped at the user’s direction. No restriction-removal claim is made. Full source and omitted audit obligations remain preserved.
+
+## Retained peer host repair ownership
+
+Root authorized this peer to repair the already-confirmed nonoverlapping host boundaries H09/H10/H12/H13/H15 and historical proof/export routes through self-GREEN using local temporary fixtures and mocked failures. Owned files include tools/catalog.py, tools/refresh_catalog.py, tools/release.py, tools/display_corpus.py, tools/run_native_localization.py, replay helpers as necessary and tests/test_audit_host_recovery.py. Root retains native and spacefox provider/wire/schedule/catalog/geographic/visual_bridge owners. Full remaining live audit and final independent review of root-authored changes remain OPEN.
+
+## Peer host repair checkpoint
+
+These observations cover local host state, mocked failure ports and temporary filesystem effects. There were no real provider requests, Git publication, custody initialization, signing or native SDK launches in this peer group. Historical SDK evidence remains bound to its retained source and actual execution scope. H07 mixed reconstructed/current Python imports, N05 unsupported legacy routes, N07 stale clock read-count expectations, N09 retired locale-proof keys, N11 runner inventories, N12 dated catalog expectations and H17 stale site-flag extension bindings remain under this retained peer's complete audit and repair ownership.
+
+The full live denominator currently contains761paths after adding the two peer source files.390have a full first-pass body review,370remain PENDING and one source remains PARTIAL. The1438archive paths are explicit TRANSFERRED rows in the peer shards and remain owned by the archive auditor. A reviewed source row with coverage gaps does not establish exhaustive tests or final closure.
+
+The actual output restriction remains unchanged. The user expressly authorized continued complete numbered fragments with entire source and logs retained on disk. A later oversized inventory response, chunk bad0ee, contained a truncation marker. No semantic source review or denominator completion is inferred from that listing. Current counts were recomputed from complete files with compact output. Actual model spend is unknown.
+
+Detailed bounded host repairs and retained observations are in peer-host-recovery/HOST-REPAIR.md and self-green.json.

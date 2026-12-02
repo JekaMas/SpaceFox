@@ -9,6 +9,7 @@ import re
 import shutil
 import tempfile
 from pathlib import Path
+from tools.historical_replay import replay_destination
 
 
 def validate(root, catalog):
@@ -86,12 +87,12 @@ def validate(root, catalog):
         for folder in ('openspec','corpus','assets','catalog','schemas'):
             (target/folder).symlink_to(root/folder,target_is_directory=True)
         for name,item in record['priorSnapshots'].items():
-            destination=target/name;destination.parent.mkdir(parents=True,exist_ok=True)
+            destination=replay_destination(target, name);destination.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(checked(item),destination)
         for name in record['priorAbsent']:
             path=Path(name)
             if path.is_absolute() or '..' in path.parts:raise ValueError('invalid absent path')
-            (target/path).unlink()
+            (replay_destination(target, path)).unlink()
         if previous(target,old) != old['supportPolicy']['softwareQualifiedLocales']:
             raise ValueError('prior admitted build did not reconstruct')
     return catalog['supportPolicy']['softwareQualifiedLocales']

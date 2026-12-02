@@ -11,6 +11,7 @@ import json
 import os
 import re
 from pathlib import Path
+from tools.historical_replay import replay_destination
 import subprocess
 import sys
 import tarfile
@@ -183,7 +184,7 @@ def validate(root, catalog):
         with tempfile.TemporaryDirectory(prefix='spacefox-integrated016-') as tmp:
             target = Path(tmp)
             for name in inventory:
-                path = target / name
+                path = replay_destination(target, name)
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(source(name))
             for folder in ('openspec', 'corpus', 'assets', 'catalog', 'schemas', 'prototype'):

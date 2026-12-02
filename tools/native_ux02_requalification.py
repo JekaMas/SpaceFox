@@ -7,6 +7,7 @@ import json
 import shutil
 import tempfile
 from pathlib import Path
+from tools.historical_replay import replay_destination
 
 BASE='openspec/changes/spacefox-watchface/evidence/ux02/'
 
@@ -89,7 +90,7 @@ def validate(root,catalog):
         for folder in ('watchface','locales','tools'):shutil.copytree(root/folder,target/folder,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
         for folder in ('openspec','corpus','tests','assets','catalog','schemas'):(target/folder).symlink_to(root/folder,target_is_directory=True)
         for name,item in r['priorSnapshots'].items():
-            dest=target/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(checked(**item),dest)
+            dest=replay_destination(target, name);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(checked(**item),dest)
         (target/'locales/catalog.json').write_text(json.dumps(old,indent=2)+'\n')
         if prior_validate(target,old)!=old['supportPolicy']['softwareQualifiedLocales']:raise ValueError('retained UX01 proof failed')
     return catalog['supportPolicy']['softwareQualifiedLocales']

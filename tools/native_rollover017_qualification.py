@@ -5,6 +5,7 @@ import io
 import json
 import os
 from pathlib import Path
+from tools.historical_replay import replay_destination
 import subprocess
 import sys
 import tarfile
@@ -86,7 +87,7 @@ def validate(root, catalog):
                 raise ValueError('invalid parent source path')
             src = root / path
             data = parent_bytes(root, name, expected, delta)
-            dst = target / path
+            dst = replay_destination(target, path)
             dst.parent.mkdir(parents=True, exist_ok=True)
             if name not in delta and (name != 'tools/spacefox/cloud.py' or sha(src.read_bytes()) == expected):
                 try:

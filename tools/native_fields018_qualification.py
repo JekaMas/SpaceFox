@@ -5,6 +5,7 @@ import io
 import json
 import os
 from pathlib import Path
+from tools.historical_replay import replay_destination
 import subprocess
 import sys
 import tarfile
@@ -57,7 +58,7 @@ def validate(root, catalog):
                 data = src.read_bytes()
             if sha(data) != expected:
                 raise ValueError('published 0.1.17 source differs: ' + name)
-            dst = target / path
+            dst = replay_destination(target, path)
             dst.parent.mkdir(parents=True, exist_ok=True)
             if name not in delta:
                 try:

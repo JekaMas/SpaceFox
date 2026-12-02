@@ -5,6 +5,7 @@ import re
 import shutil
 import tempfile
 from pathlib import Path
+from tools.historical_replay import replay_destination
 
 BASE = 'openspec/changes/spacefox-watchface/evidence/delivery01/'
 CASES = ('deliveryRejectedResponseRetainsScene', 'deliveryPendingDeadlineDoesNotMove',
@@ -141,11 +142,11 @@ def validate(root, catalog):
         for folder in ('openspec','corpus','assets','catalog','schemas'):
             (target/folder).symlink_to(root/folder,target_is_directory=True)
         for name,item in record['priorSnapshots'].items():
-            dst=target/name;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(checked(item),dst)
+            dst=replay_destination(target, name);dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(checked(item),dst)
         for name in record.get('priorAbsent', []):
             relative=Path(name)
             if relative.is_absolute() or '..' in relative.parts: raise ValueError('invalid prior absent path')
-            path=target/relative
+            path=replay_destination(target, relative)
             if path.is_file(): path.unlink()
         (target/'locales/catalog.json').write_text(json.dumps(old,indent=2)+'\n')
         if prior_validate(target,old)!=old['supportPolicy']['softwareQualifiedLocales']:

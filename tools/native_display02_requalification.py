@@ -11,6 +11,7 @@ import json
 import shutil
 import tempfile
 from pathlib import Path
+from tools.historical_replay import replay_destination
 
 
 def validate(root, catalog):
@@ -88,7 +89,7 @@ def validate(root, catalog):
         for folder in ('openspec','corpus','assets','catalog','schemas'):
             (target/folder).symlink_to(root/folder, target_is_directory=True)
         for name, item in record['historicalSnapshots'].items():
-            shutil.copyfile(checked(item), target/name)
+            shutil.copyfile(checked(item), replay_destination(target, name))
         (target/'locales/catalog.json').write_text(json.dumps(old_catalog,ensure_ascii=False,indent=2)+'\n')
         module_path = target/'tools/native_display02_requalification.py'
         spec = importlib.util.spec_from_file_location('spacefox_historical_display02',module_path)

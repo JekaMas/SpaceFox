@@ -5,6 +5,7 @@ is validated against the changed source. This is software qualification only.
 """
 import ast,base64,hashlib,json,os,re,shutil,subprocess,sys,tempfile
 from pathlib import Path
+from tools.historical_replay import replay_destination
 
 def sha(data):return hashlib.sha256(data).hexdigest()
 HOST_MODULES=('tests.test_display04_aod_outline','tests.test_display04_native_mask_pixels',
@@ -197,11 +198,11 @@ def validate(root,catalog):
    for name,item in record['priorSnapshots'].items():
     path=Path(name)
     if path.is_absolute() or '..' in path.parts:raise ValueError('invalid prior snapshot path')
-    destination=target/path;destination.parent.mkdir(parents=True,exist_ok=True);destination.write_bytes(read(item))
+    destination=replay_destination(target, path);destination.parent.mkdir(parents=True,exist_ok=True);destination.write_bytes(read(item))
    for name in record['priorAbsent']:
     path=Path(name)
     if path.is_absolute() or '..' in path.parts:raise ValueError('invalid prior absent path')
-    (target/path).unlink(missing_ok=True)
+    (replay_destination(target, path)).unlink(missing_ok=True)
    (target/'locales/catalog.json').write_bytes(read(record['priorCatalog']))
    code=('import json;from pathlib import Path;from tools.native_integration13_requalification import validate;'
          'p=Path.cwd();c=json.loads((p/"locales/catalog.json").read_text());'

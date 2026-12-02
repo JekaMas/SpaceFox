@@ -104,12 +104,19 @@ def main(argv=None):
             if candidate is None or args.output is None:
                 raise StateError('export requires accepted complete candidate and --output')
             raw = _canonical(reference_inventory(candidate) if args.reference_inventory else candidate)
-            if args.output.exists() and args.output.read_bytes() != raw:
-                raise StateError('export destination already holds different immutable bytes')
             args.output.parent.mkdir(parents=True, exist_ok=True)
-            with args.output.open('xb') if not args.output.exists() else args.output.open('rb') as stream:
-                if stream.writable():
-                    stream.write(raw)
+            try:
+                stream = args.output.open('xb')
+            except FileExistsError:
+                if args.output.read_bytes() != raw:
+                    raise StateError('export destination already holds different immutable bytes')
+            else:
+                try:
+                    with stream:
+                        stream.write(raw)
+                except BaseException:
+                    args.output.unlink(missing_ok=True)
+                    raise
             answer = dict(status='exported', bytes=len(raw), output=str(args.output.resolve()))
         else:
             answer = dict(status='complete' if collector.journal['staging'] is None and collector.current() else 'partial',

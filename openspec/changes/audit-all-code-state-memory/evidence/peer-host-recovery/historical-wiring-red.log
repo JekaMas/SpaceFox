@@ -1,0 +1,309 @@
+FFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_all_reviewed_reconstruction_routes_guard_dynamic_destinations (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_all_reviewed_reconstruction_routes_guard_dynamic_destinations) (module='native_device_requalification')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 408, in test_all_reviewed_reconstruction_routes_guard_dynamic_destinations
+    self.assertEqual(unsafe, [], "unguarded dynamic reconstruction destination")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [59, 61] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+59
+
+- [59, 61]
++ [] : unguarded dynamic reconstruction destination
+
+======================================================================
+FAIL: test_all_reviewed_reconstruction_routes_guard_dynamic_destinations (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_all_reviewed_reconstruction_routes_guard_dynamic_destinations) (module='native_delivery_requalification')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 408, in test_all_reviewed_reconstruction_routes_guard_dynamic_destinations
+    self.assertEqual(unsafe, [], "unguarded dynamic reconstruction destination")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [149, 141, 143] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+149
+
+- [149, 141, 143]
++ [] : unguarded dynamic reconstruction destination
+
+======================================================================
+FAIL: test_all_reviewed_reconstruction_routes_guard_dynamic_destinations (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_all_reviewed_reconstruction_routes_guard_dynamic_destinations) (module='native_cache_port_requalification')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 408, in test_all_reviewed_reconstruction_routes_guard_dynamic_destinations
+    self.assertEqual(unsafe, [], "unguarded dynamic reconstruction destination")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [76, 78] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+76
+
+- [76, 78]
++ [] : unguarded dynamic reconstruction destination
+
+======================================================================
+FAIL: test_all_reviewed_reconstruction_routes_guard_dynamic_destinations (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_all_reviewed_reconstruction_routes_guard_dynamic_destinations) (module='native_decoder_stream_qualification')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 408, in test_all_reviewed_reconstruction_routes_guard_dynamic_destinations
+    self.assertEqual(unsafe, [], "unguarded dynamic reconstruction destination")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [82, 84] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+82
+
+- [82, 84]
++ [] : unguarded dynamic reconstruction destination
+
+======================================================================
+FAIL: test_all_reviewed_reconstruction_routes_guard_dynamic_destinations (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_all_reviewed_reconstruction_routes_guard_dynamic_destinations) (module='native_display02_requalification')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 408, in test_all_reviewed_reconstruction_routes_guard_dynamic_destinations
+    self.assertEqual(unsafe, [], "unguarded dynamic reconstruction destination")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [88, 90] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+88
+
+- [88, 90]
++ [] : unguarded dynamic reconstruction destination
+
+======================================================================
+FAIL: test_all_reviewed_reconstruction_routes_guard_dynamic_destinations (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_all_reviewed_reconstruction_routes_guard_dynamic_destinations) (module='native_integration13_requalification')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 408, in test_all_reviewed_reconstruction_routes_guard_dynamic_destinations
+    self.assertEqual(unsafe, [], "unguarded dynamic reconstruction destination")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [70, 72] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+70
+
+- [70, 72]
++ [] : unguarded dynamic reconstruction destination
+
+======================================================================
+FAIL: test_all_reviewed_reconstruction_routes_guard_dynamic_destinations (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_all_reviewed_reconstruction_routes_guard_dynamic_destinations) (module='native_display03_requalification')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 408, in test_all_reviewed_reconstruction_routes_guard_dynamic_destinations
+    self.assertEqual(unsafe, [], "unguarded dynamic reconstruction destination")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [86, 88] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+86
+
+- [86, 88]
++ [] : unguarded dynamic reconstruction destination
+
+======================================================================
+FAIL: test_all_reviewed_reconstruction_routes_guard_dynamic_destinations (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_all_reviewed_reconstruction_routes_guard_dynamic_destinations) (module='native_integrated016_qualification')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 408, in test_all_reviewed_reconstruction_routes_guard_dynamic_destinations
+    self.assertEqual(unsafe, [], "unguarded dynamic reconstruction destination")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [191] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+191
+
+- [191]
++ [] : unguarded dynamic reconstruction destination
+
+======================================================================
+FAIL: test_all_reviewed_reconstruction_routes_guard_dynamic_destinations (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_all_reviewed_reconstruction_routes_guard_dynamic_destinations) (module='native_exact_map_requalification')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 408, in test_all_reviewed_reconstruction_routes_guard_dynamic_destinations
+    self.assertEqual(unsafe, [], "unguarded dynamic reconstruction destination")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [95, 96, 102] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+95
+
+- [95, 96, 102]
++ [] : unguarded dynamic reconstruction destination
+
+======================================================================
+FAIL: test_all_reviewed_reconstruction_routes_guard_dynamic_destinations (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_all_reviewed_reconstruction_routes_guard_dynamic_destinations) (module='native_low_map_requalification')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 408, in test_all_reviewed_reconstruction_routes_guard_dynamic_destinations
+    self.assertEqual(unsafe, [], "unguarded dynamic reconstruction destination")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [70, 71] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+70
+
+- [70, 71]
++ [] : unguarded dynamic reconstruction destination
+
+======================================================================
+FAIL: test_all_reviewed_reconstruction_routes_guard_dynamic_destinations (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_all_reviewed_reconstruction_routes_guard_dynamic_destinations) (module='native_ux_requalification')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 408, in test_all_reviewed_reconstruction_routes_guard_dynamic_destinations
+    self.assertEqual(unsafe, [], "unguarded dynamic reconstruction destination")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [77, 79] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+77
+
+- [77, 79]
++ [] : unguarded dynamic reconstruction destination
+
+======================================================================
+FAIL: test_all_reviewed_reconstruction_routes_guard_dynamic_destinations (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_all_reviewed_reconstruction_routes_guard_dynamic_destinations) (module='native_ux03_requalification')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 408, in test_all_reviewed_reconstruction_routes_guard_dynamic_destinations
+    self.assertEqual(unsafe, [], "unguarded dynamic reconstruction destination")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [36, 37] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+36
+
+- [36, 37]
++ [] : unguarded dynamic reconstruction destination
+
+======================================================================
+FAIL: test_all_reviewed_reconstruction_routes_guard_dynamic_destinations (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_all_reviewed_reconstruction_routes_guard_dynamic_destinations) (module='native_reminder_qualification')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 408, in test_all_reviewed_reconstruction_routes_guard_dynamic_destinations
+    self.assertEqual(unsafe, [], "unguarded dynamic reconstruction destination")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [157, 160] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+157
+
+- [157, 160]
++ [] : unguarded dynamic reconstruction destination
+
+======================================================================
+FAIL: test_all_reviewed_reconstruction_routes_guard_dynamic_destinations (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_all_reviewed_reconstruction_routes_guard_dynamic_destinations) (module='native_version14_qualification')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 408, in test_all_reviewed_reconstruction_routes_guard_dynamic_destinations
+    self.assertEqual(unsafe, [], "unguarded dynamic reconstruction destination")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [65, 67] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+65
+
+- [65, 67]
++ [] : unguarded dynamic reconstruction destination
+
+======================================================================
+FAIL: test_all_reviewed_reconstruction_routes_guard_dynamic_destinations (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_all_reviewed_reconstruction_routes_guard_dynamic_destinations) (module='native_incident_requalification')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 408, in test_all_reviewed_reconstruction_routes_guard_dynamic_destinations
+    self.assertEqual(unsafe, [], "unguarded dynamic reconstruction destination")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [130, 218, 132, 219] != []
+
+First list contains 4 additional elements.
+First extra element 0:
+130
+
+- [130, 218, 132, 219]
++ [] : unguarded dynamic reconstruction destination
+
+======================================================================
+FAIL: test_all_reviewed_reconstruction_routes_guard_dynamic_destinations (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_all_reviewed_reconstruction_routes_guard_dynamic_destinations) (module='native_site_flag_requalification')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 408, in test_all_reviewed_reconstruction_routes_guard_dynamic_destinations
+    self.assertEqual(unsafe, [], "unguarded dynamic reconstruction destination")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [58, 60] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+58
+
+- [58, 60]
++ [] : unguarded dynamic reconstruction destination
+
+======================================================================
+FAIL: test_all_reviewed_reconstruction_routes_guard_dynamic_destinations (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_all_reviewed_reconstruction_routes_guard_dynamic_destinations) (module='native_ux02_requalification')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 408, in test_all_reviewed_reconstruction_routes_guard_dynamic_destinations
+    self.assertEqual(unsafe, [], "unguarded dynamic reconstruction destination")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [90, 91] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+90
+
+- [90, 91]
++ [] : unguarded dynamic reconstruction destination
+
+======================================================================
+FAIL: test_all_reviewed_reconstruction_routes_guard_dynamic_destinations (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_all_reviewed_reconstruction_routes_guard_dynamic_destinations) (module='native_release_version_requalification')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 408, in test_all_reviewed_reconstruction_routes_guard_dynamic_destinations
+    self.assertEqual(unsafe, [], "unguarded dynamic reconstruction destination")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [42, 44] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+42
+
+- [42, 44]
++ [] : unguarded dynamic reconstruction destination
+
+======================================================================
+FAIL: test_all_reviewed_reconstruction_routes_guard_dynamic_destinations (tests.test_audit_host_recovery.HistoricalDestinationRecovery.test_all_reviewed_reconstruction_routes_guard_dynamic_destinations) (module='native_display04_requalification')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 408, in test_all_reviewed_reconstruction_routes_guard_dynamic_destinations
+    self.assertEqual(unsafe, [], "unguarded dynamic reconstruction destination")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [196, 197] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+196
+
+- [196, 197]
++ [] : unguarded dynamic reconstruction destination
+
+----------------------------------------------------------------------
+Ran 1 test in 0.071s
+
+FAILED (failures=19)

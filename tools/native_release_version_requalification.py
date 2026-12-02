@@ -7,6 +7,7 @@ import hashlib
 import shutil
 import tempfile
 from pathlib import Path
+from tools.historical_replay import replay_destination
 
 PRIOR = 'openspec/changes/spacefox-watchface/evidence/current-signed-release/prior/'
 SNAPSHOTS = {
@@ -42,9 +43,9 @@ def validate(root, catalog):
         for folder in ('openspec', 'corpus', 'assets', 'catalog', 'schemas'):
             (target/folder).symlink_to(root/folder, target_is_directory=True)
         for name, data in snapshots.items():
-            (target/name).write_bytes(data)
+            (replay_destination(target, name)).write_bytes(data)
         for name in ("watchface/source/SettingsMenu.mc", "watchface/source/SettingsMenuText.mc"):
-            (target/name).write_bytes(historical_owner(root, name))
+            (replay_destination(target, name)).write_bytes(historical_owner(root, name))
         qualified = validate_reviewed(target, catalog)
     validate_version(root)
     return qualified

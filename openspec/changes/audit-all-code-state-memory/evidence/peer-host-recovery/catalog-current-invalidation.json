@@ -1,0 +1,8 @@
+{
+  "changed_semantic_input": "tools/catalog.py amendment serialization, source CAS recheck and registry write ownership",
+  "selected_tests": [
+    "tests.test_catalog_current_transactions.CurrentCatalogTransactions.test_replace_reopen_select_and_preserve",
+    "tests.test_catalog_current_transactions.CurrentCatalogTransactions.test_invalid_amendments_preserve_all_files"
+  ],
+  "boundary": "existing normal CLI real captured catalog/selected-pack temp fixture checks, no SDK/provider calls"
+}

@@ -9,6 +9,7 @@ import gzip
 import json
 import re
 from pathlib import Path
+from tools.historical_replay import replay_destination
 import shutil
 import tempfile
 
@@ -130,7 +131,7 @@ def validate(root, catalog):
         for folder in ('openspec', 'corpus', 'tests', 'assets', 'catalog', 'schemas'):
             (target / folder).symlink_to(root / folder, target_is_directory=True)
         for name, item in record['priorSnapshots'].items():
-            destination = target / name
+            destination = replay_destination(target, name)
             destination.parent.mkdir(parents=True, exist_ok=True)
             saved = checked(item['path'], item['sha256'])
             if str(saved).endswith('.gz'):
@@ -139,7 +140,7 @@ def validate(root, catalog):
                 shutil.copyfile(saved, destination)
         for name in ('watchface/resource-inputs/art-unknown.svg',
                      'watchface/resources/drawables/art_unknown.png'):
-            (target / name).unlink()
+            (replay_destination(target, name)).unlink()
         shutil.rmtree(target / 'watchface/incident-tests')
         if prior_validate(target, old) != old['supportPolicy']['softwareQualifiedLocales']:
             raise ValueError('retained device qualification failed')
@@ -217,6 +218,6 @@ def validate_phone_delta(root, catalog):
         for folder in ('watchface','locales','tools'):shutil.copytree(root/folder,target/folder,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
         for folder in ('openspec','corpus','tests','assets','catalog','schemas'):(target/folder).symlink_to(root/folder,target_is_directory=True)
         for name,item in record['priorSnapshots'].items():
-            destination=target/name;destination.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(checked(**item),destination)
+            destination=replay_destination(target, name);destination.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(checked(**item),destination)
         if validate(target,old)!=old['supportPolicy']['softwareQualifiedLocales']:raise ValueError('retained five-language proof failed')
     return catalog['supportPolicy']['softwareQualifiedLocales']

@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+from tools.historical_replay import replay_destination
 import shutil
 import subprocess
 import sys
@@ -34,10 +35,10 @@ def run_prior(root, catalog, snapshots):
                      'catalog', 'schemas', 'docs', 'release', 'prototype', '.github', 'licenses'):
             source = root / name
             if source.is_dir():
-                shutil.copytree(source, target / name, copy_function=os.link,
+                shutil.copytree(source, replay_destination(target, name), copy_function=os.link,
                                 ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
         for name, ref in snapshots.items():
-            destination = target / name
+            destination = replay_destination(target, name)
             destination.unlink(missing_ok=True)
             shutil.copyfile(root / ref['path'], destination)
         prior_catalog = json.loads(json.dumps(catalog))

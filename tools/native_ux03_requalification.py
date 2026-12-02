@@ -1,6 +1,7 @@
 """Reconcile bounded UX03 pixels and fallback with unchanged UX02 evidence."""
 import hashlib,json,shutil,tempfile
 from pathlib import Path
+from tools.historical_replay import replay_destination
 BASE='openspec/changes/spacefox-watchface/evidence/ux03/'
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def validate(root,catalog):
@@ -35,7 +36,7 @@ def validate(root,catalog):
   for folder in ('watchface','locales','tools','tests'):shutil.copytree(root/folder,target/folder,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
   for folder in ('openspec','corpus','assets','catalog','schemas'):(target/folder).symlink_to(root/folder,target_is_directory=True)
   for name,item in record['priorSnapshots'].items():
-   dst=target/name;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(checked(**item),dst)
+   dst=replay_destination(target, name);dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(checked(**item),dst)
   (target/'locales/catalog.json').write_text(json.dumps(old,indent=2)+'\n')
   if prior_validate(target,old)!=old['supportPolicy']['softwareQualifiedLocales']:raise ValueError('retained UX02 proof failed')
  return catalog['supportPolicy']['softwareQualifiedLocales']

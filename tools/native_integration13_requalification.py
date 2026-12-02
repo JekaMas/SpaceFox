@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from tools.historical_replay import replay_destination
 
 
 def validate(root, catalog):
@@ -70,14 +71,14 @@ def validate(root, catalog):
         for folder in ('openspec', 'corpus', 'assets', 'catalog', 'schemas'):
             (target / folder).symlink_to(root / folder, target_is_directory=True)
         for name, item in record['priorSnapshots'].items():
-            path = target / name
+            path = replay_destination(target, name)
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(read(item))
         for name in record['priorAbsent']:
             path = Path(name)
             if path.is_absolute() or '..' in path.parts:
                 raise ValueError('invalid absent path')
-            (target / path).unlink(missing_ok=True)
+            (replay_destination(target, path)).unlink(missing_ok=True)
         # Isolate module imports: the incoming release validator differs from the
         # one that established the prior DISPLAY03 chain.
         code = ('import json; from pathlib import Path; '

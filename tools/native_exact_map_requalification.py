@@ -1,6 +1,7 @@
 """Source-bound DISPLAY03 full-map delta; reconstruct the previous proof."""
 import hashlib,json,shutil,struct,tempfile,zlib
 from pathlib import Path
+from tools.historical_replay import replay_destination
 
 def png(raw):
  if raw[:8]!=b'\x89PNG\r\n\x1a\n':raise ValueError('PNG signature')
@@ -94,10 +95,10 @@ def validate(root,catalog):
   for folder in ('watchface','locales','tools','tests'):shutil.copytree(root/folder,target/folder,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
   for folder in ('openspec','corpus','assets','catalog','schemas'):(target/folder).symlink_to(root/folder,target_is_directory=True)
   for name,item in record['priorSnapshots'].items():
-   p=target/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(read(item))
+   p=replay_destination(target, name);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(read(item))
   for name in record['priorAbsent']:
    p=Path(name)
    if p.is_absolute() or '..' in p.parts:raise ValueError('invalid previous absent path')
-   (target/p).unlink()
+   (replay_destination(target, p)).unlink()
   if previous(target,old)!=old['supportPolicy']['softwareQualifiedLocales']:raise ValueError('prior LOW proof did not reconstruct')
  return catalog['supportPolicy']['softwareQualifiedLocales']

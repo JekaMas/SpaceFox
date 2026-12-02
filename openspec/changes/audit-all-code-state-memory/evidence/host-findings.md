@@ -40,3 +40,11 @@ Source-derived. `tools/focus_audit.py:32-33` constructs a role dictionary before
 ### H16 location precision pending
 
 The earlier H16 paragraph gives numeric line references from reading notes. Treat these numbers as unverified locations until root binds the changed stable source. The confirmed mechanisms are in `tools/focus_audit.py` function `layout` at the raw text-role dictionary/census, `tools/analyze_features.js` per-candidate `records.length` census, and `tools/reconcile_composition.js` corrected-control count. No discriminator was executed. This correction preserves the original notes and the outstanding exact-line obligation.
+
+## H17 retained pixel reuse lacks current source dependencies
+
+Source-derived in `tools/extend_site_flag_audit.py` lines17–20. Reuse compares catalog version, model inventory fields and old site rows. Current asset content hashes and map recipe/renderer/source dependencies are absent from this gate. A valid same-ID/version source update can preserve these compared fields while invalidating reused model, flag or map pixels. The old model/flag result rows carry source hashes, which are available for comparison. A focused temporary/mock test should change one such dependency with unchanged compared inventory and require refusal, or retire the unsupported executable with retained historical proof and current guarantee mapping. This peer has performed no rendering, source mutation or failure witness for H17.
+
+## Host repair disposition
+
+H09 localization cohort bindings, H10 current corpus decode/binding, H12/H13 catalog amendment recovery, H15 reconstruction destinations and export/custody findings are repaired with scoped self-GREEN evidence in peer-host-recovery/. Historical compatibility and unsupported-route findings remain OPEN.

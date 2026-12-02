@@ -1,0 +1,79 @@
+test_build_rejects_source_changed_during_compilation (tests.test_audit_host_recovery.NativeCohortBinding.test_build_rejects_source_changed_during_compilation) ... FAIL
+test_changed_package_generated_input_or_source_inventory_refuses_launch (tests.test_audit_host_recovery.NativeCohortBinding.test_changed_package_generated_input_or_source_inventory_refuses_launch) ... 
+  test_changed_package_generated_input_or_source_inventory_refuses_launch (tests.test_audit_host_recovery.NativeCohortBinding.test_changed_package_generated_input_or_source_inventory_refuses_launch) (defect='package') ... FAIL
+  test_changed_package_generated_input_or_source_inventory_refuses_launch (tests.test_audit_host_recovery.NativeCohortBinding.test_changed_package_generated_input_or_source_inventory_refuses_launch) (defect='generated') ... FAIL
+  test_changed_package_generated_input_or_source_inventory_refuses_launch (tests.test_audit_host_recovery.NativeCohortBinding.test_changed_package_generated_input_or_source_inventory_refuses_launch) (defect='added-source') ... FAIL
+
+======================================================================
+FAIL: test_build_rejects_source_changed_during_compilation (tests.test_audit_host_recovery.NativeCohortBinding.test_build_rejects_source_changed_during_compilation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 262, in test_build_rejects_source_changed_during_compilation
+    with ports, self.assertRaisesRegex(RuntimeError, "changed during compilation"):
+                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_changed_package_generated_input_or_source_inventory_refuses_launch (tests.test_audit_host_recovery.NativeCohortBinding.test_changed_package_generated_input_or_source_inventory_refuses_launch) (defect='package')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 280, in test_changed_package_generated_input_or_source_inventory_refuses_launch
+    localization.execute(out, "localeSelectionPositive")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/run_native_localization.py", line 26, in execute
+    if record['generatedHashes']!=generated_hashes(out):
+      ^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1241, in _execute_mock_call
+    raise effect
+AssertionError: launcher reached
+
+======================================================================
+FAIL: test_changed_package_generated_input_or_source_inventory_refuses_launch (tests.test_audit_host_recovery.NativeCohortBinding.test_changed_package_generated_input_or_source_inventory_refuses_launch) (defect='generated')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 280, in test_changed_package_generated_input_or_source_inventory_refuses_launch
+    localization.execute(out, "localeSelectionPositive")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/run_native_localization.py", line 26, in execute
+    if record['generatedHashes']!=generated_hashes(out):
+      ^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1241, in _execute_mock_call
+    raise effect
+AssertionError: launcher reached
+
+======================================================================
+FAIL: test_changed_package_generated_input_or_source_inventory_refuses_launch (tests.test_audit_host_recovery.NativeCohortBinding.test_changed_package_generated_input_or_source_inventory_refuses_launch) (defect='added-source')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 280, in test_changed_package_generated_input_or_source_inventory_refuses_launch
+    localization.execute(out, "localeSelectionPositive")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/run_native_localization.py", line 26, in execute
+    if record['generatedHashes']!=generated_hashes(out):
+      ^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1241, in _execute_mock_call
+    raise effect
+AssertionError: launcher reached
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.017s
+
+FAILED (failures=4)

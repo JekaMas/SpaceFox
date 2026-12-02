@@ -8,6 +8,7 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+from tools.historical_replay import replay_destination
 import shutil
 import struct
 import tempfile
@@ -58,7 +59,7 @@ def validate(root, catalog):
         for folder in ('openspec','corpus','tests','assets','catalog','schemas'):
             (oldroot/folder).symlink_to(root/folder,target_is_directory=True)
         for name,item in snapshots.items():
-            target=oldroot/name;target.parent.mkdir(parents=True,exist_ok=True)
+            target=replay_destination(oldroot, name);target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(checked(item['path'],item['sha256']),target)
         if prior_validate(oldroot,prior)!=prior['supportPolicy']['softwareQualifiedLocales']:
             raise ValueError('retained timing/finite admission failed')

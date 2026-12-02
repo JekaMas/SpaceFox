@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from tools.historical_replay import replay_destination
 import shutil
 import subprocess
 import sys
@@ -123,9 +124,9 @@ def validate(root, catalog):
         for name in ('tools','watchface','locales','openspec','tests','assets','corpus','catalog','schemas','docs','release','prototype','.github','licenses'):
             source=root/name
             if source.is_dir():
-                shutil.copytree(source,target/name,copy_function=os.link,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
+                shutil.copytree(source,replay_destination(target, name),copy_function=os.link,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
         for name in record['prior']:
-            dst=target/name
+            dst=replay_destination(target, name)
             dst.parent.mkdir(parents=True,exist_ok=True)
             dst.unlink(missing_ok=True)
             shutil.copyfile(root/prior_dir/name,dst)

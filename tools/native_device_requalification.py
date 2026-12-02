@@ -9,6 +9,7 @@ import difflib
 import hashlib
 import json
 from pathlib import Path
+from tools.historical_replay import replay_destination
 import shutil
 import tempfile
 
@@ -59,7 +60,7 @@ def validate(root, catalog):
         for folder in ('openspec', 'corpus', 'tests', 'assets', 'catalog', 'schemas'):
             (oldroot / folder).symlink_to(root / folder, target_is_directory=True)
         for name in changed:
-            shutil.copyfile(root / record['historical'][name]['name'], oldroot / name)
+            shutil.copyfile(root / record['historical'][name]['name'], replay_destination(oldroot, name))
         qualified = prior_validate(oldroot, prior)
         if qualified != prior['supportPolicy']['softwareQualifiedLocales']:
             raise ValueError('retained FR165 qualification failed')
