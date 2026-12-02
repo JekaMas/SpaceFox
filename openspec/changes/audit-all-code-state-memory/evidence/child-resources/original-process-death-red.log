@@ -1,0 +1,20 @@
+COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "-B", "-m", "unittest", "-v", "tests.test_hosted_durable_controls.DurableAuthorityWholeTest.test_actual_http_then_process_death_retains_consumed_permission"]
+test_actual_http_then_process_death_retains_consumed_permission (tests.test_hosted_durable_controls.DurableAuthorityWholeTest.test_actual_http_then_process_death_retains_consumed_permission) ... FAIL
+
+======================================================================
+FAIL: test_actual_http_then_process_death_retains_consumed_permission (tests.test_hosted_durable_controls.DurableAuthorityWholeTest.test_actual_http_then_process_death_retains_consumed_permission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_hosted_durable_controls.py", line 102, in test_actual_http_then_process_death_retains_consumed_permission
+    self.assertEqual(1,len(calls))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 1 test in 1.526s
+
+FAILED (failures=1)
+
+ORIGINAL_TEST_EXIT 1
+PARENT_NAMESPACE_RESIDUE [{"name": "spacefox-state-yn6jm2dz", "files": 33}]
+RESOURCE_OWNERSHIP RED orphan child database retained outside parent test namespace

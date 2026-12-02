@@ -1,0 +1,119 @@
+{
+  "status": "AUTHOR_SELF_GREEN_PENDING_INDEPENDENT_PEER",
+  "at": "2026-12-02T22:27:08.438790+00:00",
+  "ownedSources": [
+    {
+      "path": "tests/test_hosted_durable_controls.py",
+      "sha256": "932d70f1e000bdf69fb4f87b2a64bb5e1b10af86a9949b1c1cb76067dce49059",
+      "bytes": 9587,
+      "lines": 174
+    },
+    {
+      "path": "tests/test_durable_publisher_whole.py",
+      "sha256": "2368789f6e811596ad10e67d2841d2b5e3bd39b77c380e36456a3fcf86174204",
+      "bytes": 27069,
+      "lines": 460
+    },
+    {
+      "path": "tests/test_hosted_delivery_controls.py",
+      "sha256": "0617dccecda6c29809168cd97b933e5347cf7cd2203d787ebfc11655578a660b",
+      "bytes": 27255,
+      "lines": 464
+    },
+    {
+      "path": "tests/test_performance021_b.py",
+      "sha256": "651d0c057d735990fa0aacd9de81249103ebf902f68bab0e2de732b8ef4ca481",
+      "bytes": 51032,
+      "lines": 774
+    },
+    {
+      "path": "tests/child_process_support.py",
+      "sha256": "a1728c6f899ea911c547c236ab7c01b60e25720eec00dd31e6ff699d1569adcf",
+      "bytes": 4476,
+      "lines": 111
+    }
+  ],
+  "beforeCapture": "preflight-and-before.json",
+  "rawLogs": [
+    {
+      "path": "openspec/changes/audit-all-code-state-memory/evidence/child-resources/original-process-death-red.log",
+      "sha256": "44f35273fa3931e8a0d80669a13dd5ff335398d4a17b61be84c9100b8cf94fd5",
+      "bytes": 1386
+    },
+    {
+      "path": "openspec/changes/audit-all-code-state-memory/evidence/child-resources/focused-first.log",
+      "sha256": "1a393e011d1c6e4e50bf493d125fd4d7706b57f8ce1cfdfa706fe086a20877bd",
+      "bytes": 941
+    },
+    {
+      "path": "openspec/changes/audit-all-code-state-memory/evidence/child-resources/targeted-current-controls.log",
+      "sha256": "9f438ea69ec19d4d2bcda8aea793d1e5e9e0643aafa02b320551e3f11f9dc40c",
+      "bytes": 3236
+    },
+    {
+      "path": "openspec/changes/audit-all-code-state-memory/evidence/child-resources/stronger-failure-oracles.log",
+      "sha256": "92ab702ec7a70bf869a05b388d693482aa39bfabc365e2be5c671a6ce94cf4a3",
+      "bytes": 446
+    },
+    {
+      "path": "openspec/changes/audit-all-code-state-memory/evidence/child-resources/remaining-acquisition-faults.log",
+      "sha256": "f8cd96d92fec396a903b8cde202eb9212cc3cff82f12b55fbc3b6e2db311e840",
+      "bytes": 464
+    },
+    {
+      "path": "openspec/changes/audit-all-code-state-memory/evidence/child-resources/normal-retry-and-extra-controls.log",
+      "sha256": "e8f0b09d984b9ae4837aee4d60954eaaff4cad2004d0d6df4c1626fdf29bee96",
+      "bytes": 5001
+    },
+    {
+      "path": "openspec/changes/audit-all-code-state-memory/evidence/child-resources/normal-retry-and-extra-controls-green.log",
+      "sha256": "870de6fb00d8f2a62acee57b697a170f7e5b41c222d81cd7d30b777b93d1c0fd",
+      "bytes": 872
+    }
+  ],
+  "originalFailure": {
+    "testExit": 1,
+    "unexpectedHTTPCalls": 0,
+    "unownedChildDatabaseFiles": 33,
+    "explanation": "Original retry invocation preceded supported cadence, so reserve returnedNone. The abrupt child still created an ambient GitState DB and exited without cleanup. Both failures are retained."
+  },
+  "authorizedFixtureDecision": "Controlled abrupt-death and reschedule invocations use supported explicit extra at unchangedepochs. Existing reservation/quota/source-age/uncertain-outcome/recovery assertions remain. Regular due/retry cadence is proved by separate current controls.",
+  "uniquePassedMethods": 14,
+  "retainedNormalControls": 7,
+  "focusedNewMethods": 7,
+  "finiteFailureMatrix": {
+    "events": [
+      "readiness_timeout",
+      "owner_failure",
+      "communicate_timeout",
+      "main_exited"
+    ],
+    "groupModes": [
+      "shared",
+      "detached"
+    ],
+    "assertedAppliedCells": 8,
+    "registryAcquisitionFaultGroupModes": 2,
+    "oracle": "Every cell acquires a real worker, applies the named causal failure, independently checks workerPID is reaped and parent-directory contents exact, and asserts exact required applied-cell set. Error class/message or exact communicate timeout distinguishes intended failure."
+  },
+  "resourceContract": [
+    "Child temp files and GitState databases are under parent-owned TMPDIR/TMP/TEMP namespace.",
+    "Main child has an isolated process group. Real subprocess groups are recorded by test-only bootstrap without replacing response/result behavior.",
+    "Cleanup first allows interrupt handling, then kills recorded groups including workers surviving main exit and reaps main pipes/process.",
+    "Failed readiness/communication/owning assertions preserve original exceptions and childstdout/stderr.",
+    "Readiness uses a monotonic deadline, process-exit check and nonempty expected readiness bytes.",
+    "Unittest addCleanup/addClassCleanup releases source/store directories when setup fails."
+  ],
+  "ambientTempResidueAfterTwelveMethodRun": [],
+  "validation": {
+    "targetedRun": "12methodsGREEN47.743s",
+    "strongerOracles": "2invalidatedmethodsGREEN2.511s",
+    "additionalAcquisitionFaults": "2newmethodsGREEN0.116s",
+    "syntax": "All5sourcefiles compile and parse with Python3.10 syntax. Actual runtime Python3.14.",
+    "whitespace": "Ownedgitdiff--check passed",
+    "reuse": "No prior unrelated behavior/SDK/render campaign rerun. Targeted stale-worker control used its normal current local source/render fixture.",
+    "normalRetryAndExtra": "4changedcasesGREEN8.763s. Bothretry/extra uncertain-outcome refusal independently asserted."
+  },
+  "boundary": "Finite real local child/Git/loopback evidence. No SDK, paid API, external provider/Pages/OIDC/deployment operation. Global provider output cap remains unchanged under user-authorized accounted fragments, actual modelspend unknown. Independent peer review and root judgment remain.",
+  "retainedCorrection": "An added pre-cadence retryNone expectation was falsified in all4 controlled death cases. Current last_poll_utc remains initialNOW because the death reservation is extra, so retry isdue and must refuse uncertain outcome. ActualRED retained, assertions corrected to StateError exact uncertain message."
+}

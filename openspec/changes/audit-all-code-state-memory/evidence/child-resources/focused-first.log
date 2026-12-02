@@ -1,0 +1,10 @@
+test_abrupt_exit_database_stays_in_parent_namespace (tests.test_performance021_b.ChildProcessOwnershipTest.test_abrupt_exit_database_stays_in_parent_namespace) ... ok
+test_durable_setup_failure_releases_store_and_directory (tests.test_performance021_b.ChildProcessOwnershipTest.test_durable_setup_failure_releases_store_and_directory) ... ok
+test_early_child_failure_preserves_diagnostics (tests.test_performance021_b.ChildProcessOwnershipTest.test_early_child_failure_preserves_diagnostics) ... ok
+test_failure_lifecycle_matrix_reaps_recorded_worker_groups (tests.test_performance021_b.ChildProcessOwnershipTest.test_failure_lifecycle_matrix_reaps_recorded_worker_groups) ... ok
+test_spawn_failure_removes_parent_owned_namespace (tests.test_performance021_b.ChildProcessOwnershipTest.test_spawn_failure_removes_parent_owned_namespace) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.829s
+
+OK

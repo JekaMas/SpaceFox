@@ -42,13 +42,21 @@
   }
   async function measureCandidates(candidates,scenes,label){
     const results=[],trials=[];
-    for(let i=0;i<candidates.length;i++){
-      const c=candidates[i],evaluations=[];
-      for(const scene of scenes){const frame=R.render(c,scene,data);bed.replaceChildren(frame);const raw=R.measure(frame.querySelector('.face'),c,scene),evaluation=M.evaluate(raw);evaluations.push(evaluation);trials.push({candidate:c.id,scene:scene.id,...evaluation,raw});}
-      results.push(M.summarize(c.id,evaluations));
-      if(i%4===0){status.textContent=`${label}: ${i+1}/${candidates.length} · ${trials.length} отрисовок`;await waitFrame();}
-    }
-    bed.replaceChildren();return {results,trials};
+    try{
+      for(let i=0;i<candidates.length;i++){
+        const c=candidates[i],evaluations=[];
+        for(const scene of scenes){const frame=R.render(c,scene,data);bed.replaceChildren(frame);const raw=R.measure(frame.querySelector('.face'),c,scene),evaluation=M.evaluate(raw);evaluations.push(evaluation);trials.push({candidate:c.id,scene:scene.id,...evaluation,raw});}
+        results.push(M.summarize(c.id,evaluations));
+        if(i%4===0){status.textContent=`${label}: ${i+1}/${candidates.length} · ${trials.length} отрисовок`;await waitFrame();}
+      }
+      return {results,trials};
+    }catch(error){
+      campaign.interrupted ||= [];
+      campaign.interrupted.push({error:String(error.stack),label,candidates,scenes,completedResults:results,records:trials});
+      status.textContent='Измерение остановлено: '+error.message;
+      emit();
+      throw error;
+    }finally{bed.replaceChildren();}
   }
   async function runGeneration(number){
     if(busy)return;busy=true;
@@ -75,36 +83,49 @@
     }finally{busy=false;}
   }
   async function detector(){
+    if(busy)return;
+    busy=true;
     const tests=[];
-    const make=()=>{const frame=document.createElement('div');frame.className='watch-frame';const face=document.createElement('div');face.className='face';frame.appendChild(face);const roles=[['time','23:58',80,60,42,270],['metric0','6842',22,55,155,75],['metric1','68',22,143,155,50],['metric2','72',22,210,155,50],['metric3','82%',22,275,155,65],['rocket','Falcon 9',19,80,205,190],['operator','SpaceX',16,80,232,190],['purpose','Science',16,80,256,190],['countdown','T−2h 34m',32,110,286,190],['site','USA · Kourou',19,110,333,190]];
-      for(const [role,value,font,x,y,w] of roles){const holder=document.createElement('div');holder.className='label label-'+role;Object.assign(holder.style,{position:'absolute',left:x+'px',top:y+'px',width:w+'px',textAlign:role==='time'?'center':'left'});const el=document.createElement('span');el.className='measured';el.dataset.role=role;el.dataset.value=value;el.textContent=value;el.style.fontSize=font+'px';holder.appendChild(el);face.appendChild(holder);}const geo=document.createElement('div');geo.className='geography';geo.dataset.pointExpected='false';face.appendChild(geo);const rocket=document.createElement('div');rocket.className='rocket-box';Object.assign(rocket.style,{left:'290px',top:'205px',width:'20px',height:'65px'});face.appendChild(rocket);return frame;};
-    for(const name of ['healthy','collision','circle','clipping','subpixel-clipping','missing','marker']){const frame=make(),face=frame.querySelector('.face');bed.replaceChildren(frame);
-      if(name==='collision')face.querySelector('.label-metric1').style.left='55px';
-      if(name==='circle')face.querySelector('.label-site').style.left='0px';
-      if(name==='clipping')face.querySelector('.label-rocket').style.width='10px';
-      if(name==='subpixel-clipping'){const span=face.querySelector('.label-rocket .measured');span.parentElement.style.width=(span.getBoundingClientRect().width-.25)+'px';}
-      if(name==='missing')face.querySelector('.label-purpose').remove();
-      if(name==='marker')Object.assign(face.querySelector('.geography').dataset,{pointExpected:'true',pinX:'195',pinY:'70',pinVisible:'true'});
-      const raw=R.measure(face,{kind:'map'},{status:'both'}),evaluation=M.evaluate(raw);tests.push({name,raw,...evaluation});
-    }
-    bed.replaceChildren();const expected={healthy:null,collision:'overlap:',circle:'circle:',clipping:'clipped:','subpixel-clipping':'clipped:',missing:'missing:',marker:'marker:'};const passed=tests.every(t=>expected[t.name]===null?t.failures.length===0:t.failures.some(f=>f.startsWith(expected[t.name])));campaign.detectorQualification={passed,tests};emit();document.getElementById('detector-export').value=JSON.stringify({passed,tests});status.textContent=passed?'Детектор подтвердил здоровый пример и шесть намеренных нарушений.':'Детектор требует исправления: см. JSON.';
+    try{
+      const make=()=>{const frame=document.createElement('div');frame.className='watch-frame';const face=document.createElement('div');face.className='face';frame.appendChild(face);const roles=[['time','23:58',80,60,42,270],['metric0','6842',22,55,155,75],['metric1','68',22,143,155,50],['metric2','72',22,210,155,50],['metric3','82%',22,275,155,65],['rocket','Falcon 9',19,80,205,190],['operator','SpaceX',16,80,232,190],['purpose','Science',16,80,256,190],['countdown','T−2h 34m',32,110,286,190],['site','USA · Kourou',19,110,333,190]];
+        for(const [role,value,font,x,y,w] of roles){const holder=document.createElement('div');holder.className='label label-'+role;Object.assign(holder.style,{position:'absolute',left:x+'px',top:y+'px',width:w+'px',textAlign:role==='time'?'center':'left'});const el=document.createElement('span');el.className='measured';el.dataset.role=role;el.dataset.value=value;el.textContent=value;el.style.fontSize=font+'px';holder.appendChild(el);face.appendChild(holder);}const geo=document.createElement('div');geo.className='geography';geo.dataset.pointExpected='false';face.appendChild(geo);const rocket=document.createElement('div');rocket.className='rocket-box';Object.assign(rocket.style,{left:'290px',top:'205px',width:'20px',height:'65px'});face.appendChild(rocket);return frame;};
+      for(const name of ['healthy','collision','circle','clipping','subpixel-clipping','missing','marker']){const frame=make(),face=frame.querySelector('.face');bed.replaceChildren(frame);
+        if(name==='collision')face.querySelector('.label-metric1').style.left='55px';
+        if(name==='circle')face.querySelector('.label-site').style.left='0px';
+        if(name==='clipping')face.querySelector('.label-rocket').style.width='10px';
+        if(name==='subpixel-clipping'){const span=face.querySelector('.label-rocket .measured');span.parentElement.style.width=(span.getBoundingClientRect().width-.25)+'px';}
+        if(name==='missing')face.querySelector('.label-purpose').remove();
+        if(name==='marker')Object.assign(face.querySelector('.geography').dataset,{pointExpected:'true',pinX:'195',pinY:'70',pinVisible:'true'});
+        const raw=R.measure(face,{kind:'map'},{status:'both'}),evaluation=M.evaluate(raw);tests.push({name,raw,...evaluation});
+      }
+      bed.replaceChildren();const expected={healthy:null,collision:'overlap:',circle:'circle:',clipping:'clipped:','subpixel-clipping':'clipped:',missing:'missing:',marker:'marker:'};const passed=tests.every(t=>expected[t.name]===null?t.failures.length===0:t.failures.some(f=>f.startsWith(expected[t.name])));campaign.detectorQualification={passed,tests};emit();document.getElementById('detector-export').value=JSON.stringify({passed,tests});status.textContent=passed?'Детектор подтвердил здоровый пример и шесть намеренных нарушений.':'Детектор требует исправления: см. JSON.';
+    }catch(error){
+      campaign.interrupted ||= [];
+      campaign.interrupted.push({kind:'detector',error:String(error.stack),records:tests});
+      status.textContent='Проверка детектора остановлена: '+error.message;
+      emit();
+      throw error;
+    }finally{busy=false;bed.replaceChildren();}
   }
   for(let n=1;n<=3;n++)document.getElementById('run-g'+n).onclick=()=>runGeneration(n);
   async function restore(){
     if(busy)return;
-    const response=await fetch('../../openspec/changes/evolve-spacefox-layouts/evidence/campaign-checkpoint.json');if(!response.ok)throw Error('Saved run unavailable');const snapshot=await response.json(),restored=snapshot.campaign||snapshot;
-    let previous=[];for(const g of restored.generations){G.validateCatalog(g.candidates,previous);if(g.results.length!==g.candidates.length)throw Error('Incomplete saved measurements');previous.push(...g.candidates);}
-    campaign=restored;campaign.validationHistory ||= snapshot.validationHistory||[];chosen.clear();
-    for(const f of campaign.finalists||[])chosen.set(f.kind,f.id);
-    if(chosen.size!==3)for(const kind of ['globe','map','horizon']){const best=ranked(previous.filter(c=>c.kind===kind))[0];if(best)chosen.set(kind,best.id);}
-    for(let n=1;n<=3;n++)document.getElementById('run-g'+n).disabled=n<=campaign.generations.length||n>campaign.generations.length+1;
-    document.getElementById('run-g4').disabled=campaign.generations.length!==3||!campaign.validationHistory.at(-1)?.results.some(r=>r.failures);
-    document.getElementById('validate-final').disabled=campaign.generations.length<3;
-    document.getElementById('run-g5').disabled=campaign.generations.length!==4;
-    document.getElementById('run-g6').disabled=campaign.generations.length!==5;
-    document.getElementById('run-g7').disabled=campaign.generations.length!==6;
-    document.getElementById('audit-current').disabled=campaign.generations.length<6;
-    document.getElementById('view-generation').value='finalists';emit();show();status.textContent=`Загружен сохранённый прогон: ${allCandidates().length} вариантов, ${campaign.generations.length} поколения. Это сохранённые измерения, не новый запуск.`;
+    busy=true;
+    try{
+      const response=await fetch('../../openspec/changes/evolve-spacefox-layouts/evidence/campaign-checkpoint.json');if(!response.ok)throw Error('Saved run unavailable');const snapshot=await response.json(),restored=snapshot.campaign||snapshot;
+      let previous=[];for(const g of restored.generations){G.validateCatalog(g.candidates,previous);if(g.results.length!==g.candidates.length)throw Error('Incomplete saved measurements');previous.push(...g.candidates);}
+      campaign=restored;campaign.validationHistory ||= snapshot.validationHistory||[];chosen.clear();
+      for(const f of campaign.finalists||[])chosen.set(f.kind,f.id);
+      if(chosen.size!==3)for(const kind of ['globe','map','horizon']){const best=ranked(previous.filter(c=>c.kind===kind))[0];if(best)chosen.set(kind,best.id);}
+      for(let n=1;n<=3;n++)document.getElementById('run-g'+n).disabled=n<=campaign.generations.length||n>campaign.generations.length+1;
+      document.getElementById('run-g4').disabled=campaign.generations.length!==3||!campaign.validationHistory.at(-1)?.results.some(r=>r.failures);
+      document.getElementById('validate-final').disabled=campaign.generations.length<3;
+      document.getElementById('run-g5').disabled=campaign.generations.length!==4;
+      document.getElementById('run-g6').disabled=campaign.generations.length!==5;
+      document.getElementById('run-g7').disabled=campaign.generations.length!==6;
+      document.getElementById('audit-current').disabled=campaign.generations.length<6;
+      document.getElementById('view-generation').value='finalists';emit();show();status.textContent=`Загружен сохранённый прогон: ${allCandidates().length} вариантов, ${campaign.generations.length} поколения. Это сохранённые измерения, не новый запуск.`;
+    }finally{busy=false;}
   }
   async function repair(){if(busy)return;busy=true;try{const previous=campaign.generations.at(-1),candidates=G.repairGeneration(previous.candidates,previous.results,campaign.validationHistory.at(-1));const measured=await measureCandidates(candidates,training,'Поколение ремонта 4');campaign.generations.push({generation:4,candidates,duplicateProposals:candidates.duplicateProposals,...measured,pareto:pareto(measured.results)});for(const kind of ['globe','map','horizon'])chosen.set(kind,ranked(candidates.filter(c=>c.kind===kind))[0].id);document.getElementById('run-g4').disabled=true;document.getElementById('view-generation').value='latest';emit();show();status.textContent=`Поколение 4: ${candidates.length} потомков, ${measured.results.filter(r=>r.failures===0).length} без нарушений. Повтор прежнего контроля будет регрессией.`;}finally{busy=false;}}
   document.getElementById('restore-run').onclick=()=>restore().catch(e=>{status.textContent=e.message;});document.getElementById('run-g4').onclick=repair;

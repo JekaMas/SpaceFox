@@ -1,0 +1,105 @@
+{
+  "status": "AUTHOR_SELF_GREEN_PENDING_INDEPENDENT_PEER",
+  "at": "2026-12-02T22:33:55.050900+00:00",
+  "ownedSources": [
+    {
+      "path": "prototype/qualification/lab.js",
+      "sha256": "f3b8bb57bb4f6f9b1f1655c28bdf79912c8ec05c178af878a874efe324e8433d",
+      "bytes": 12319,
+      "lines": 79
+    },
+    {
+      "path": "prototype/marker/lab.js",
+      "sha256": "f4ff87f0764b5a0e9a02eb307125ebb88051519bb74045a30b1e04dc9a27386a",
+      "bytes": 7082,
+      "lines": 72
+    },
+    {
+      "path": "prototype/research/lab.js",
+      "sha256": "c3ae65d7beda541bddda7fdb56b7a3f292d7962fec2533c17fead1c15cb0855a",
+      "bytes": 21391,
+      "lines": 141
+    },
+    {
+      "path": "prototype/features/lab.js",
+      "sha256": "c1675157dc3186b92bbd373c3f9eda76d61b783593d496665995b81752d314c2",
+      "bytes": 15768,
+      "lines": 76
+    },
+    {
+      "path": "tests/test_browser_resources.py",
+      "sha256": "2ef9ec4779f32e2dd7238eb533275e1b91e705121516af464e36673cf6b39bf5",
+      "bytes": 36322,
+      "lines": 627
+    }
+  ],
+  "before": "browser-resources/campaign-recovery/before.json",
+  "logs": [
+    {
+      "path": "browser-resources/campaign-recovery/detector-green.log",
+      "bytes": 283,
+      "sha256": "94c736002a67afc603f5dba66f8e9e173e46d21afc864a0d1815654acea2aed8"
+    },
+    {
+      "path": "browser-resources/campaign-recovery/detector-red.log",
+      "bytes": 993,
+      "sha256": "30bfbe4edb80fde60b5e7f3adcd80c1acd846cb9cf9fcfd78def9cc3995777b6"
+    },
+    {
+      "path": "browser-resources/campaign-recovery/expanded-entry-final-green.log",
+      "bytes": 289,
+      "sha256": "66490dfdf3dd86d9516440a662a4cc560d5e556411e48fe1674f2124bac3a32c"
+    },
+    {
+      "path": "browser-resources/campaign-recovery/expanded-entry-green-corrected.log",
+      "bytes": 1310,
+      "sha256": "0c2741dcf398f472c832d6edf228e38da9075955705bc5ea5ee76c4e4d977520"
+    },
+    {
+      "path": "browser-resources/campaign-recovery/expanded-entry-green.log",
+      "bytes": 1414,
+      "sha256": "fa0a1787226cb171cd7973875772ee9f16029a5cce23ef2d293ed83092c2d4ae"
+    },
+    {
+      "path": "browser-resources/campaign-recovery/green-first.log",
+      "bytes": 5779,
+      "sha256": "a68b0dac36aa581b66e3d538265be9211c82806f71f11748eee85caf19e2a6cd"
+    },
+    {
+      "path": "browser-resources/campaign-recovery/green.log",
+      "bytes": 289,
+      "sha256": "b4bcc639a46a7aef96242fdfca46b8e43b30a7a785fe8d349575f31a25bd88a8"
+    },
+    {
+      "path": "browser-resources/campaign-recovery/red.log",
+      "bytes": 21882,
+      "sha256": "db065b22c9221b4977135da5423866224a3bbdf70f8de9c64e78529e35e73e11"
+    },
+    {
+      "path": "browser-resources/campaign-recovery/stronger-record-green.log",
+      "bytes": 289,
+      "sha256": "309538d452a741ce8e3095a0f2b0f201188ae6a3c48977e3270e1e539397e830"
+    }
+  ],
+  "beforeBehavior": "Corrected21beforeprobes retained in corrected-before-probes.json. Throwon2ndcandidate measure preserves0records qualification/marker/research, leavesbed child qualification/research/features. Features retains originalrecords but omits scenes and fails cleanup. Qualification generation keepsstart/next disabled after interruption. Originalred.log also contains test-port mistakes (researchmissingdata and featuresmissing scenes KeyError), preserved. Corrected probe establishes actual original causal boundary.",
+  "repair": [
+    "Qualification,marker,research catch measurement failures and retain completed observations/results, exact candidates/scenes and originalerror under campaign.interrupted. Features retains existing interruption records and adds scene identity.",
+    "Everymeasurement owner clearsbed in finally, and owningbusy isreleased. Qualification generation buttons recompute from committedgenerations in finally, so retry resumes same generation.",
+    "Failed runs neverpromote incomplete records into successfulgeneration or qualification. Original partialruns remain after recovered newrecords. Marker partialasset keys retain exact existing shared campaign.assets values.",
+    "Separate researchdetector now releases itsbed/busy and preserves firstcompleteddiagnostic trial ifsecondtrial throws. Successful retry still visits all7 originalcases."
+  ],
+  "verification": {
+    "campaigns": "stronger-record-green.log 1method24cases.4controllers\u00d75faultports(render,measure,evaluate,summarize,scheduling) plus4actualgeneration/stage entrypoints. Requiredsecondcandidate measurement failure retainsfirstcandidate2records; successretry returns4records. Researchframeyield occurs afterfirstcandidate asoriginal.",
+    "detector": "detector-red.log actualoriginal0partialrecord assertion. detector-green.log same actualfunction afterrepair, secondtrialthrows, firsthealthy rawretained/serialized, bedempty/busyreleased, retryall7passes.",
+    "validControl": "Successrecovery invokes sameactualmeasurement loops with2candidates\u00d72scenes, exact firstoriginalobservation sentinel andassetbindingsasserted.",
+    "unchangedProofs": "Prior H29 font/export/resource/measurementbuttons receipts notrerun. Historicalfeaturequalification stillauthenticates originalfrozenhashes against existing exactbefore/fonts-before witnesses, preserving recorded-sourceepoch.",
+    "syntax": "Final4JSnode--check andPython3.10syntax/compile plusowneddiffcheck recorded separately."
+  },
+  "boundary": "NodeVM compiles complete actualfunctions/actualstagegenerationentrypoints. Renderer/evaluator/DOM/scheduling ports controlled, so no new realbrowser geometry/fullresearchcampaign/nativeSDK/physical qualification. NoSDK/externalprovider/paidAPI/otherchat/newagent. Effectiveoutputcap remains under explicitly authorizedfragment route; actualmodelspend unknown. Independentpeerreview pending.",
+  "failedDeliveries": [
+    {
+      "delivery": "4172a8",
+      "scope": "Combined outputincluded truncated rg snippets. No fullbodyreceipt inferred from output. Relevant sourcequalification explicitly deliveredda43d6 andcomplete currentlab bodies09e2eb/77576b/347a63."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "status": "GREEN",
+  "kind": "independent-child-resource-review",
+  "reviewer": "retained-independent-peer",
+  "sources": [
+    {
+      "path": "tests/test_hosted_durable_controls.py",
+      "sha256": "932d70f1e000bdf69fb4f87b2a64bb5e1b10af86a9949b1c1cb76067dce49059",
+      "bytes": 9587,
+      "lines": 174
+    },
+    {
+      "path": "tests/test_durable_publisher_whole.py",
+      "sha256": "2368789f6e811596ad10e67d2841d2b5e3bd39b77c380e36456a3fcf86174204",
+      "bytes": 27069,
+      "lines": 460
+    },
+    {
+      "path": "tests/test_hosted_delivery_controls.py",
+      "sha256": "0617dccecda6c29809168cd97b933e5347cf7cd2203d787ebfc11655578a660b",
+      "bytes": 27255,
+      "lines": 464
+    },
+    {
+      "path": "tests/test_performance021_b.py",
+      "sha256": "651d0c057d735990fa0aacd9de81249103ebf902f68bab0e2de732b8ef4ca481",
+      "bytes": 51032,
+      "lines": 774
+    },
+    {
+      "path": "tests/child_process_support.py",
+      "sha256": "a1728c6f899ea911c547c236ab7c01b60e25720eec00dd31e6ff699d1569adcf",
+      "bytes": 4476,
+      "lines": 111
+    }
+  ],
+  "source_review": [
+    "795374 full helper111lines and failed draft",
+    "845484 all four exact before/current deltas including full performance delta13667characters",
+    "8f96c1 all seven raw logs and explicit failed-oracle corrections"
+  ],
+  "valid_greens_reused": "14 unique methods, 8 causal lifecycle cells,2 registration-failure group modes,4 final retry/extra controls. Source hashes verified unchanged. No rerun.",
+  "oracle": "Real local child/Git/loopback HTTP. Actual abrupt exit9 retained, HTTP1 and uncertain outcome asserted, cleanup descendants in shared/detached groups and parent namespace. Acquisition/readiness/owner/communicate/main-exit failures contain resources.",
+  "draft_disposition": {
+    "source": "tests/test_child_temp_ownership.py",
+    "preserved": "openspec/changes/audit-all-code-state-memory/evidence/child-resources/retired-draft/test_child_temp_ownership.py.txt",
+    "sha256": "1294444320b44064fd85916c88c5c44e739174fb72127382d485f737a33466dd",
+    "reason": "Failed initial discriminator draft used global monotonic mutation and obsolete barrier assertion. Replaced by the independently reviewed actual 4death and explicit helper lifecycle matrix. Original draft/failure logs retained."
+  },
+  "boundary": "Finite test-fixture resource ownership, no SDK/physical/external publication claim. Whole repository audit remains OPEN."
+}

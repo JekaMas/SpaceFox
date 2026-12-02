@@ -1,0 +1,33 @@
+test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement (tests.test_browser_resources.BrowserResourceTest.test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement) ... ERROR
+
+======================================================================
+ERROR: test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement (tests.test_browser_resources.BrowserResourceTest.test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 630, in test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement
+            rows = run_node(r"""
+                   ~~~~~~~~^^^^^
+    const fs=require('fs'),vm=require('vm');
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<36 lines>...
+    (async()=>{const rows=[];for(const owner of ['qualification','marker','research','features'])rows.push(await probe(owner));process.stdout.write(JSON.stringify(rows));})();
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """)
+    ^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 14, in run_node
+    return json.loads(result.stdout)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.218s
+
+FAILED (errors=1)

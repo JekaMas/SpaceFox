@@ -1,0 +1,236 @@
+--- before/test_performance021_b.py
++++ test_performance021_b.py
+@@ -6,6 +6,7 @@
+ from unittest.mock import patch
+ 
+ from tools.spacefox.cloud import CloudError, Site
++from tests.child_process_support import owned_python
+ 
+ 
+ class GroupBTest(unittest.TestCase):
+@@ -443,7 +444,7 @@
+         self.assertEqual(validate_artifact(files)['schemaVersion'],3)
+ 
+     def test_cancelled_readback_reaps_http_workers(self):
+-        import os,signal,subprocess,sys,tempfile
++        import os,signal,tempfile
+         from pathlib import Path
+         from urllib.parse import unquote
+         root=Path(__file__).resolve().parents[1]/'openspec/changes/spacefox-watchface/evidence/current-native-scene-whole/profile-a'
+@@ -466,8 +467,9 @@
+         self.addCleanup(thread.join);self.addCleanup(server.server_close);self.addCleanup(server.shutdown)
+         script='''import os,sys\nfrom pathlib import Path\nfrom types import SimpleNamespace\nfrom tools.spacefox import cloud\nroot=Path(sys.argv[1]);files={p.relative_to(root).as_posix():p.read_bytes() for p in root.rglob('*') if p.is_file()}\ncloud.snapshot_files=lambda *args:(None,files)\noriginal=cloud.subprocess.Popen\ndef spawn(*args,**kwargs):\n p=original(*args,**kwargs)\n fd=os.open(sys.argv[3],os.O_WRONLY|os.O_CREAT|os.O_APPEND,0o600);os.write(fd,(str(p.pid)+"\\n").encode());os.close(fd)\n return p\ncloud.subprocess.Popen=spawn\npub=SimpleNamespace(ledger={'active':{'generation':1,'artifact_revision':'a'*64},'pending':None},store=None,head=None)\ntry:cloud.Site(sys.argv[2],local_http=True).observe(pub)\nexcept KeyboardInterrupt:print('cancelled',flush=True);sys.exit(130)\n'''
+         with tempfile.TemporaryDirectory() as tmp:
+-            pidfile=Path(tmp)/'children';proc=subprocess.Popen([sys.executable,'-B','-c',script,str(root),f'http://127.0.0.1:{server.server_port}',str(pidfile)],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+-            try:
++            pidfile = Path(tmp)/'children'
++            with owned_python(script, (root, f'http://127.0.0.1:{server.server_port}', pidfile),
++                              directory=tmp) as proc:
+                 deadline=time.monotonic()+8
+                 while time.monotonic()<deadline:
+                     with lock:active=state['content']
+@@ -485,8 +487,6 @@
+                     except ProcessLookupError:continue
+                     self.fail(f'HTTP worker {pid} remains alive after cancellation')
+                 self.assertEqual(state['posts'],0)
+-            finally:
+-                if proc.poll() is None:proc.kill();proc.communicate()
+ 
+     def test_git_large_duplex_batch_uses_file_input(self):
+         import hashlib,tempfile
+@@ -580,3 +580,195 @@
+             with self.assertRaises(publisher.GitDeadline):publisher.bounded_git('/tmp','status')
+         kill.assert_called_once_with(child.pid,publisher.signal.SIGKILL)
+         self.assertEqual(child.wait.call_count,2)
++
++
++class ChildProcessOwnershipTest(unittest.TestCase):
++    """Real local children establish cleanup even when the owning test fails."""
++
++    def assert_reaped(self, pid):
++        import os
++        deadline = time.monotonic() + 5
++        while time.monotonic() < deadline:
++            try:
++                os.kill(pid, 0)
++            except ProcessLookupError:
++                return
++            time.sleep(.01)
++        self.fail(f'owned worker {pid} was not reaped')
++
++    def test_abrupt_exit_database_stays_in_parent_namespace(self):
++        import tempfile
++        from pathlib import Path
++        script = '''import os,sys
++from pathlib import Path
++from tools.spacefox.publisher import GitState
++store=GitState(sys.argv[1])
++Path(sys.argv[2]).write_text(store.path)
++os._exit(9)
++'''
++        with tempfile.TemporaryDirectory() as directory:
++            root = Path(directory)
++            marker = root / 'database-path'
++            with owned_python(script, (root / 'unused', marker), directory=root) as child:
++                _, stderr = child.communicate(timeout=10)
++                self.assertEqual(child.returncode, 9, stderr)
++                database = Path(marker.read_text())
++                self.assertTrue(database.is_relative_to(root))
++                self.assertTrue(database.is_relative_to(child.owned_directory))
++                self.assertTrue(database.is_dir())
++            self.assertFalse(database.exists())
++            self.assertFalse(child.owned_directory.exists())
++            self.assertEqual({p.name for p in root.iterdir()}, {'database-path'})
++
++    def test_failure_lifecycle_matrix_reaps_recorded_worker_groups(self):
++        import subprocess
++        import tempfile
++        from pathlib import Path
++        from tests.child_process_support import wait_for_file
++        required = {'readiness_timeout', 'owner_failure', 'communicate_timeout', 'main_exited'}
++        observed = set()
++        for event in sorted(required):
++            for detached in (False, True):
++                with self.subTest(event=event, detached=detached), tempfile.TemporaryDirectory() as directory:
++                    root = Path(directory)
++                    pidfile, ready = root / 'worker-pid', root / 'ready'
++                    script = '''import os,signal,subprocess,sys,time,tempfile
++from pathlib import Path
++signal.signal(signal.SIGINT,signal.SIG_IGN)
++worker=subprocess.Popen([sys.executable,'-B','-c','import time; time.sleep(30)'],start_new_session=sys.argv[4]=='1')
++Path(sys.argv[1]).write_text(str(worker.pid))
++tempfile.mkdtemp(prefix='abrupt-child-state-')
++print('preserved child diagnostic',file=sys.stderr,flush=True)
++if sys.argv[3]!='readiness_timeout':Path(sys.argv[2]).write_text('ready')
++if sys.argv[3]=='main_exited':os._exit(9)
++time.sleep(30)
++'''
++                    error_type = {'readiness_timeout': TimeoutError, 'owner_failure': RuntimeError,
++                                  'communicate_timeout': subprocess.TimeoutExpired}.get(event)
++                    children = []
++                    def exercise():
++                        with owned_python(script, (pidfile, ready, event, int(detached)),
++                                          directory=root, cleanup_timeout=.3) as child:
++                            children.append(child)
++                            # Establish the actual worker acquisition before causing failure.
++                            if event == 'main_exited':
++                                child.wait(timeout=5)
++                                self.assertEqual(child.returncode, 9)
++                            else:
++                                wait_for_file(child, pidfile, timeout=5)
++                                if event == 'readiness_timeout':
++                                    wait_for_file(child, ready, timeout=.05, expected='ready')
++                                else:
++                                    self.assertEqual(wait_for_file(child, ready, timeout=5,
++                                                                   expected='ready'), 'ready')
++                                    if event == 'owner_failure':
++                                        raise RuntimeError('injected owning-test failure')
++                                    child.communicate(timeout=.05)
++                    if error_type is None:
++                        exercise()
++                    else:
++                        with self.assertRaises(error_type) as failure:
++                            exercise()
++                        self.assertIn('preserved child diagnostic', children[0].owned_stderr)
++                        if event == 'communicate_timeout':
++                            self.assertEqual(failure.exception.timeout, .05)
++                        else:
++                            expected_message = ('child readiness deadline exceeded' if event == 'readiness_timeout'
++                                                else 'injected owning-test failure')
++                            self.assertEqual(str(failure.exception), expected_message)
++                    self.assert_reaped(int(pidfile.read_text()))
++                    expected = {'worker-pid'} if event == 'readiness_timeout' else {'worker-pid', 'ready'}
++                    self.assertEqual({p.name for p in root.iterdir()}, expected)
++                    observed.add((event, detached, 'applied'))
++        self.assertEqual(observed, {(event, detached, 'applied')
++                                    for event in required for detached in (False, True)})
++
++    def test_early_child_failure_preserves_diagnostics(self):
++        import tempfile
++        from pathlib import Path
++        from tests.child_process_support import wait_for_file
++        script = 'import sys; print("original child failure",file=sys.stderr); sys.exit(7)'
++        with tempfile.TemporaryDirectory() as directory:
++            root = Path(directory)
++            with self.assertRaisesRegex(RuntimeError, 'status 7'):
++                with owned_python(script, directory=root) as child:
++                    wait_for_file(child, root / 'never-ready', timeout=5)
++            self.assertIn('original child failure', child.owned_stderr)
++            self.assertEqual(list(root.iterdir()), [])
++
++    def test_spawn_failure_removes_parent_owned_namespace(self):
++        import tempfile
++        from pathlib import Path
++        from tests import child_process_support as support
++        with tempfile.TemporaryDirectory() as directory:
++            root = Path(directory)
++            with patch.object(support.subprocess, 'Popen', side_effect=OSError('injected spawn failure')):
++                with self.assertRaisesRegex(OSError, 'injected spawn failure'):
++                    with owned_python('pass', directory=root):
++                        self.fail('failed spawn entered child scope')
++            self.assertEqual(list(root.iterdir()), [])
++
++    def test_durable_setup_failure_releases_store_and_directory(self):
++        import tempfile
++        from pathlib import Path
++        from tests import test_hosted_durable_controls, test_durable_publisher_whole
++        original_directory = tempfile.TemporaryDirectory
++        for module in (test_hosted_durable_controls, test_durable_publisher_whole):
++            with self.subTest(module=module.__name__), original_directory() as directory:
++                root = Path(directory)
++                def owned_directory(*args, **kwargs):
++                    return original_directory(*args, **dict(kwargs, dir=root))
++                with patch.object(tempfile, 'TemporaryDirectory', side_effect=owned_directory), \
++                     patch.object(module.GitState, 'bootstrap', side_effect=RuntimeError('injected bootstrap failure')):
++                    result = unittest.TestResult()
++                    module.DurableAuthorityWholeTest('test_anchor_missing_state_refuses_reset').run(result)
++                self.assertEqual(len(result.errors), 1)
++                self.assertIn('injected bootstrap failure', result.errors[0][1])
++                self.assertEqual(list(root.iterdir()), [])
++
++    def test_worker_registration_failure_kills_and_reaps_acquired_process(self):
++        import tempfile
++        from pathlib import Path
++        script = '''import os,subprocess,sys
++from pathlib import Path
++from tests import child_process_support as support
++registry=Path(os.environ['SPACEFOX_TEST_CHILD_REGISTRY'])
++marker=Path(sys.argv[1])
++original_touch=Path.touch
++def fail_registration(path,*args,**kwargs):
++ if path.parent==registry:
++  marker.write_text(path.name.split('-')[0])
++  raise OSError('injected worker registration failure')
++ return original_touch(path,*args,**kwargs)
++support.Path.touch=fail_registration
++subprocess.Popen([sys.executable,'-B','-c','import time; time.sleep(30)'],start_new_session=sys.argv[2]=='1')
++'''
++        for detached in (False, True):
++            with self.subTest(detached=detached), tempfile.TemporaryDirectory() as directory:
++                root = Path(directory)
++                marker = root / 'acquired-pid'
++                with owned_python(script, (marker, int(detached)), directory=root) as child:
++                    _, stderr = child.communicate(timeout=10)
++                    self.assertEqual(child.returncode, 1, stderr)
++                    self.assertIn('injected worker registration failure', stderr)
++                self.assert_reaped(int(marker.read_text()))
++                self.assertEqual({p.name for p in root.iterdir()}, {'acquired-pid'})
++
++    def test_publisher_class_setup_failure_releases_directory(self):
++        import tempfile
++        from pathlib import Path
++        from tests import test_hosted_delivery_controls as module
++        original_directory = tempfile.TemporaryDirectory
++        with original_directory() as directory:
++            root = Path(directory)
++            def owned_directory(*args, **kwargs):
++                return original_directory(*args, **dict(kwargs, dir=root))
++            with patch.object(tempfile, 'TemporaryDirectory', side_effect=owned_directory), \
++                 patch.object(module, 'current_source_closure', side_effect=RuntimeError('injected source setup failure')):
++                suite = unittest.defaultTestLoader.loadTestsFromName(
++                    'test_stale_worker_cannot_request_after_new_pending', module.AutonomousPublisherWholeTest)
++                result = unittest.TestResult()
++                suite.run(result)
++            self.assertEqual(len(result.errors), 1)
++            self.assertIn('injected source setup failure', result.errors[0][1])
++            self.assertEqual(list(root.iterdir()), [])

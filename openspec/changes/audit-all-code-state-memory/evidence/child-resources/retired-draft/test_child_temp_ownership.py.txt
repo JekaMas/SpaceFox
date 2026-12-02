@@ -1,0 +1,103 @@
+"""Run actual temporary Git authority children through death and forced-parent cancellation."""
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+from unittest.mock import patch
+
+from tests import test_durable_publisher_whole as durable
+from tests import test_hosted_durable_controls as hosted
+
+
+class ChildTempOwnership(unittest.TestCase):
+    def run_fixture(self, owner, method, ambient, *, cancel_barrier=False):
+        case = owner(method)
+        processes = []
+        original_popen = subprocess.Popen
+        monotonic = time.monotonic
+        samples = 0
+
+        def spawn(command, *args, **kwargs):
+            if list(command[:3]) != [sys.executable, '-B', '-c']:
+                return original_popen(command, *args, **kwargs)
+            environment = kwargs.get('env')
+            explicit = environment is not None
+            if environment is None:
+                environment = dict(os.environ, TMPDIR=str(ambient))
+                kwargs['env'] = environment
+            process = original_popen(command, *args, **kwargs)
+            processes.append((process, explicit, Path(environment['TMPDIR']), case.root))
+            return process
+
+        def cancellation_clock():
+            nonlocal samples
+            samples += 1
+            if samples == 1:
+                return 0
+            # Both real children must own a Git database and wait at stdin before
+            # the parent takes its existing readiness-timeout cleanup branch.
+            deadline = monotonic() + 10
+            while not all((case.root / ('ready' + str(index))).exists() for index in range(2)):
+                if monotonic() >= deadline:
+                    raise AssertionError('controlled children did not reach the actual barrier')
+                time.sleep(.01)
+            return 21
+
+        result = unittest.TestResult()
+        try:
+            with patch.object(subprocess, 'Popen', spawn):
+                if cancel_barrier:
+                    with patch.object(durable.time, 'monotonic', cancellation_clock):
+                        case.run(result)
+                else:
+                    case.run(result)
+        finally:
+            for process, _, _, _ in processes:
+                if process.poll() is None:
+                    process.kill()
+                    process.communicate()
+        if cancel_barrier:
+            self.assertEqual(len(result.failures), 1, str(result.errors + result.failures))
+            self.assertIn('worker barrier timed out', result.failures[0][1])
+            self.assertEqual(result.errors, [])
+        else:
+            self.assertEqual(result.errors + result.failures, [])
+        self.assertTrue(processes)
+        return [(explicit, str(child_root), str(parent), process.returncode)
+                for process, explicit, child_root, parent in processes]
+
+    def assert_owned(self, observations, ambient):
+        self.assertTrue(all(explicit and Path(child).is_relative_to(parent)
+                            for explicit, child, parent, _ in observations), observations)
+        self.assertTrue(all(not Path(parent).exists() for _, _, parent, _ in observations))
+        self.assertEqual(list(ambient.glob('spacefox-state-*')), [])
+
+    def test_normal_death_entries_keep_child_databases_under_parent_cleanup(self):
+        with tempfile.TemporaryDirectory(prefix='spacefox-child-temp-control-') as name:
+            ambient = Path(name)
+            observations = []
+            for owner, method in (
+                (hosted.DurableAuthorityWholeTest, 'test_actual_http_then_process_death_retains_consumed_permission'),
+                (hosted.DurableAuthorityWholeTest, 'test_rescheduled_flag_and_age_survive_http_then_process_death'),
+                (durable.DurableAuthorityWholeTest, 'test_process_death_keeps_reservation_and_real_source_age'),
+                (durable.DurableAuthorityWholeTest, 'test_actual_http_then_process_death_retains_consumed_permission'),
+            ):
+                observations.extend(self.run_fixture(owner, method, ambient))
+            self.assertTrue(all(code == 9 for _, _, _, code in observations), observations)
+            self.assert_owned(observations, ambient)
+
+    def test_cas_parent_timeout_cleans_killed_child_databases(self):
+        with tempfile.TemporaryDirectory(prefix='spacefox-child-temp-control-') as name:
+            ambient = Path(name)
+            observations = self.run_fixture(durable.DurableAuthorityWholeTest,
+                'test_two_process_reservation_cas', ambient, cancel_barrier=True)
+            self.assertEqual(len(observations), 2)
+            self.assertTrue(all(code != 0 for _, _, _, code in observations))
+            self.assert_owned(observations, ambient)
+
+
+if __name__ == '__main__':
+    unittest.main()

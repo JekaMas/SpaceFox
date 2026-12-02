@@ -1,0 +1,22 @@
+COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "-B", "-m", "unittest", "-v", "tests.test_performance021_b.ChildProcessOwnershipTest", "tests.test_hosted_durable_controls.DurableAuthorityWholeTest.test_actual_http_then_process_death_retains_consumed_permission", "tests.test_hosted_durable_controls.DurableAuthorityWholeTest.test_rescheduled_flag_and_age_survive_http_then_process_death", "tests.test_durable_publisher_whole.DurableAuthorityWholeTest.test_process_death_keeps_reservation_and_real_source_age", "tests.test_durable_publisher_whole.DurableAuthorityWholeTest.test_actual_http_then_process_death_retains_consumed_permission", "tests.test_durable_publisher_whole.DurableAuthorityWholeTest.test_two_process_reservation_cas", "tests.test_hosted_delivery_controls.AutonomousPublisherWholeTest.test_stale_worker_cannot_request_after_new_pending", "tests.test_performance021_b.GroupBTest.test_cancelled_readback_reaps_http_workers"]
+SEMANTIC_INPUTS child resource/context/readiness code and directly affected test invocations
+test_abrupt_exit_database_stays_in_parent_namespace (tests.test_performance021_b.ChildProcessOwnershipTest.test_abrupt_exit_database_stays_in_parent_namespace) ... ok
+test_durable_setup_failure_releases_store_and_directory (tests.test_performance021_b.ChildProcessOwnershipTest.test_durable_setup_failure_releases_store_and_directory) ... ok
+test_early_child_failure_preserves_diagnostics (tests.test_performance021_b.ChildProcessOwnershipTest.test_early_child_failure_preserves_diagnostics) ... ok
+test_failure_lifecycle_matrix_reaps_recorded_worker_groups (tests.test_performance021_b.ChildProcessOwnershipTest.test_failure_lifecycle_matrix_reaps_recorded_worker_groups) ... ok
+test_spawn_failure_removes_parent_owned_namespace (tests.test_performance021_b.ChildProcessOwnershipTest.test_spawn_failure_removes_parent_owned_namespace) ... ok
+test_actual_http_then_process_death_retains_consumed_permission (tests.test_hosted_durable_controls.DurableAuthorityWholeTest.test_actual_http_then_process_death_retains_consumed_permission) ... ok
+test_rescheduled_flag_and_age_survive_http_then_process_death (tests.test_hosted_durable_controls.DurableAuthorityWholeTest.test_rescheduled_flag_and_age_survive_http_then_process_death) ... ok
+test_process_death_keeps_reservation_and_real_source_age (tests.test_durable_publisher_whole.DurableAuthorityWholeTest.test_process_death_keeps_reservation_and_real_source_age) ... ok
+test_actual_http_then_process_death_retains_consumed_permission (tests.test_durable_publisher_whole.DurableAuthorityWholeTest.test_actual_http_then_process_death_retains_consumed_permission) ... ok
+test_two_process_reservation_cas (tests.test_durable_publisher_whole.DurableAuthorityWholeTest.test_two_process_reservation_cas) ... ok
+test_stale_worker_cannot_request_after_new_pending (tests.test_hosted_delivery_controls.AutonomousPublisherWholeTest.test_stale_worker_cannot_request_after_new_pending) ... ok
+test_cancelled_readback_reaps_http_workers (tests.test_performance021_b.GroupBTest.test_cancelled_readback_reaps_http_workers) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 47.743s
+
+OK
+
+EXIT 0
+AMBIENT_TEMP_RESIDUE []

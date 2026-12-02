@@ -1,6 +1,9 @@
 /* SPDX-License-Identifier: MIT. User-triggered real browser campaign and lossless export. */
 (async function(){
   'use strict';
+  await window.SpaceFoxFonts.require([...[...new Set(Object.values(window.SpaceFoxF.fonts))].map(font => [`600 80px '${font}'`]), ["500 21px 'Noto Sans'", 'Россия USA']]);
+
+
   const F=window.SpaceFoxF,R=window.SpaceFoxFR,D=window.SpaceFoxFeatureData,$=x=>document.querySelector(x),training=(await(await fetch('fixtures.json')).json()).scenes,bed=$('#bed');
   let campaign={schemaVersion:1,protocol:'feature-research-v1',synthetic:true,training,generations:[],controls:[],topFive:[]},visible=[],sceneIndex=0,busy=false;
   const all=()=>campaign.generations.flatMap(g=>g.candidates),results=()=>{const m=new Map(campaign.generations.flatMap(g=>g.results).map(r=>[r.id,r]));for(const r of campaign.currentAudit?.results||[])m.set(r.id,r);return [...m.values()];};
@@ -8,7 +11,31 @@
   const currentScenes=()=>campaign.displayScenes||campaign.training;
   function matrix(){const table=$('#matrix');table.replaceChildren();const head=document.createElement('tr');head.innerHTML='<th>Признак</th><th>Уровней</th><th>Потомков</th><th>Прошли</th><th>Гипотезы</th>';table.append(head);for(const a of F.axes){const cs=all().filter(c=>c.axis===a.id&&['feature1','feature2'].includes(c.stage)),row=document.createElement('tr'),rs=results().filter(r=>cs.some(c=>c.id===r.id));row.innerHTML=`<td>${a.id}</td><td>${cs.filter(c=>c.stage==='feature1').length}/8</td><td>${cs.filter(c=>c.stage==='feature2').length}/4</td><td>${rs.filter(r=>r.failures===0).length}/${rs.length}</td><td>${a.hypotheses.join(' ')}</td>`;table.append(row);}}
   function paint(cs){visible=cs;const g=$('#gallery');g.replaceChildren();const s=currentScenes()[sceneIndex]||training[0];for(const c of cs){const card=document.createElement('article');card.className='card';const h=document.createElement('h2');h.textContent=c.legacy?`${c.id} · прежний ${D.legacy.controls.find(x=>x.id===c.legacy).priorId}`:`${c.id} · ${c.settings.architecture} / ${c.settings.palette}`;const p=document.createElement('div');p.className='preview';p.append(R.render(c,s));const info=document.createElement('p'),r=results().find(r=>r.id===c.id);info.textContent=r?`${r.failedScenes}/${r.trials} сцен с ошибками · суша≥${r.landArea}px² · ${r.reasons.slice(0,3).join(', ')}`:c.axis||'Общий anchor';const button=document.createElement('button');button.textContent='390×390';button.onclick=()=>{$('#detailFace').replaceChildren(R.render(c,s));$('#detailNote').textContent=h.textContent;$('#detail').showModal();};card.append(h,p,info,button);g.append(card);}}
-  async function run(cs,scenes){if(busy)throw Error('measurement already running');busy=true;const rs=[],records=[];try{for(const c of cs){const trials=[];for(const s of scenes){const face=R.render(c,s);bed.replaceChildren(face);const observation=R.measure(face,c,s),trial=F.evaluate(observation,s,c);trials.push(trial);records.push({candidate:c.id,...trial,observation});}rs.push(F.summarize(c.id,trials));$('#status').textContent=`Измерено ${rs.length}/${cs.length} · ${scenes.length} сцен · ${c.id}`;$('#meter').style.width=100*rs.length/cs.length+'%';await new Promise(resolve=>setTimeout(resolve,0));}bed.replaceChildren();return {results:rs,records};}catch(e){campaign.interrupted ||= [];campaign.interrupted.push({error:String(e.stack),candidates:cs,completedResults:rs,records});output();throw e;}finally{busy=false;}}
+  async function run(cs,scenes){
+    if(busy)throw Error('measurement already running');
+    busy=true;
+    const rs=[],records=[];
+    try{
+      for(const c of cs){
+        const trials=[];
+        for(const s of scenes){
+          const face=R.render(c,s);bed.replaceChildren(face);
+          const observation=R.measure(face,c,s),trial=F.evaluate(observation,s,c);
+          trials.push(trial);records.push({candidate:c.id,...trial,observation});
+        }
+        rs.push(F.summarize(c.id,trials));
+        $('#status').textContent=`Измерено ${rs.length}/${cs.length} · ${scenes.length} сцен · ${c.id}`;
+        $('#meter').style.width=100*rs.length/cs.length+'%';
+        await new Promise(resolve=>setTimeout(resolve,0));
+      }
+      return {results:rs,records};
+    }catch(error){
+      campaign.interrupted ||= [];
+      campaign.interrupted.push({error:String(error.stack),candidates:cs,scenes,completedResults:rs,records});
+      output();
+      throw error;
+    }finally{busy=false;bed.replaceChildren();}
+  }
   function refresh(){const n=campaign.generations.length;$('#feature1').disabled=n>0;$('#feature2').disabled=n!==1;$('#joint').disabled=n<2||n>=5;}
   async function stage(cs,name){F.validateCatalog(cs,all());const measured=await run(cs,training);campaign.generations.push({stage:name,candidates:cs,...measured});output();refresh();paint(cs);$('#status').textContent=`${name}: ${cs.length} вариантов, ${measured.results.filter(r=>!r.failures).length} прошли все32сцены.`;}
   $('#feature1').onclick=async()=>{try{await stage([F.anchor(),...D.legacy.controls.map(x=>({id:x.id,legacy:x.id,stage:'legacy',parents:[]})),...F.featureOne()],'features1+controls');}catch(e){$('#status').textContent=e.stack;}};
@@ -26,9 +53,24 @@
   $('#axis').onchange=()=>paint(all().filter(c=>c.axis===$('#axis').value&&['feature1','feature2'].includes(c.stage)));$('#scene').onchange=()=>{sceneIndex=Number($('#scene').value);paint(visible);};$('#close').onclick=()=>$('#detail').close();$('#native').onclick=()=>document.body.classList.toggle('native');
   function setScenes(scenes){$('#scene').replaceChildren(...scenes.map((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${i+1} · ${s.language} · ${s.fixture.rocket.displayLabel} · ${s.status}`;return o;}));sceneIndex=0;}
   $('#control').onclick=async()=>{try{const input=JSON.parse($('#inputs').value),ids=$('#candidateIds').value.split(',').map(s=>s.trim()).filter(Boolean),cs=ids.map(id=>all().find(c=>c.id===id));if(cs.some(c=>!c)||new Set(ids).size!==ids.length)throw Error('unknown/duplicate candidates');const kind=$('#kind').value;if(!Array.isArray(input.scenes)||input.scenes.length!==24)throw Error('24 scenes required');const measured=await run(cs,input.scenes);campaign.controls.push({kind,scenes:input.scenes,candidateIds:ids,...measured,qualification:cs.map(c=>({id:c.id,...F.qualify(c.id,input.scenes,measured.records.filter(r=>r.candidate===c.id),c)}))});campaign.displayScenes=input.scenes;if(['confirm','reconfirm','confirm3'].includes(kind))campaign.topFive=ids;setScenes(input.scenes);output();paint(cs);$('#status').textContent=`${kind}: ${measured.results.map(r=>r.id+' '+r.failedScenes+'/24').join(' · ')}`;}catch(e){$('#status').textContent=e.stack;}};
-  $('#exportButton').onclick=async()=>{const blob=new Blob([JSON.stringify(campaign)],{type:'application/json'}),stream=blob.stream().pipeThrough(new CompressionStream('gzip')),gz=await new Response(stream).blob(),a=document.createElement('a');a.href=URL.createObjectURL(gz);a.download='spacefox-feature-campaign.json.gz';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);};
-  $('#load').onclick=async()=>{try{const response=await fetch('../../openspec/changes/expand-feature-research/evidence/campaign.json.gz');if(!response.ok)throw Error('Нет сохранённого прогона');campaign=JSON.parse(await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).text());output();refresh();setScenes(currentScenes());$('#status').textContent='Открыт сохранённый прогон';$('#final').click();}catch(e){$('#status').textContent=e.message;}};
+  $('#exportButton').onclick=async()=>{
+    const blob=new Blob([JSON.stringify(campaign)],{type:'application/json'});
+    const gz=await new Response(blob.stream().pipeThrough(new CompressionStream('gzip'))).blob();
+    const url=URL.createObjectURL(gz);
+    try{
+      const link=document.createElement('a');
+      link.href=url;
+      link.download='spacefox-feature-campaign.json.gz';
+      link.click();
+      // Keep the download URL alive until the browser has consumed the click.
+      setTimeout(()=>URL.revokeObjectURL(url),10000);
+    }catch(error){
+      URL.revokeObjectURL(url);
+      throw error;
+    }
+  };
+  $('#load').onclick=async()=>{if(busy)return;busy=true;try{const response=await fetch('../../openspec/changes/expand-feature-research/evidence/campaign.json.gz');if(!response.ok)throw Error('Нет сохранённого прогона');campaign=JSON.parse(await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).text());output();refresh();setScenes(currentScenes());$('#status').textContent='Открыт сохранённый прогон';$('#final').click();}catch(e){$('#status').textContent=e.message;}finally{busy=false;}};
   for(const a of F.axes){const o=document.createElement('option');o.value=a.id;o.textContent=a.id;$('#axis').append(o);}
-  const families=[...new Set(Object.values(F.fonts))];await Promise.all(families.map(f=>document.fonts.load(`600 80px '${f}'`)));await document.fonts.load("500 21px 'Noto Sans'",'Россия USA');await document.fonts.ready;
+
   F.validateAxes();const outside=training.flatMap(s=>F.outside(s).map(f=>s.id+':'+f));if(outside.length)throw Error('author scene outside benchmark '+outside.join(','));setScenes(training);refresh();paint([F.anchor(),...D.legacy.controls.map(x=>({id:x.id,legacy:x.id,stage:'legacy',parents:[]}))]);output();$('#status').textContent='Готово:12осей,32авторские сцены,260исходных вариантов. Независимые screen/confirm ещё закрыты.';
 })();

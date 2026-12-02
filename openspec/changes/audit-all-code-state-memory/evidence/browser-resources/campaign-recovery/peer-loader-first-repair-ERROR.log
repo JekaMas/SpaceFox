@@ -1,0 +1,29 @@
+test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement (tests.test_browser_resources.BrowserResourceTest.test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement) ... ERROR
+
+======================================================================
+ERROR: test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement (tests.test_browser_resources.BrowserResourceTest.test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 630, in test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement
+            rows = run_node(r"""
+                   ~~~~~~~~^^^^^
+    const fs=require('fs'),vm=require('vm');
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<39 lines>...
+    (async()=>{const rows=[];for(const owner of ['qualification','marker','research','features'])rows.push(await probe(owner));process.stdout.write(JSON.stringify(rows));})();
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """)
+    ^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 11, in run_node
+    result = subprocess.run(
+        ['node', '-e', script], cwd=ROOT, text=True, capture_output=True, check=True,
+    )
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['node', '-e', '\nconst fs=require(\'fs\'),vm=require(\'vm\');\nasync function probe(owner) {\n const source=fs.readFileSync(\'prototype/\'+owner+\'/lab.js\',\'utf8\');\n let callback;\n if(owner===\'research\') {\n  const start=source.indexOf(\'async function restore()\'),end=source.indexOf(\'\\n  async function repair\',start);\n  if(start<0||end<0)throw Error(\'Missing complete restore\');\n  callback=source.slice(start,end)+\';restore\';\n } else {\n  const line=source.split(\'\\n\').find(line=>line.includes("$(\'#load\').onclick="));\n  if(!line)throw Error(\'Missing actual load callback\');\n  callback=line+"\\n$(\'#load\').onclick";\n }\n const original={generations:[],activeOwner:\'measurement\'},elements=new Map();\n const element=key=>{if(!elements.has(key))elements.set(key,{disabled:false,click(){}});return elements.get(key);};\n let calls=0;const deferred=[];\n const response={ok:true,json:async()=>({generations:[],loaded:true}),body:{pipeThrough(){return {};}}};\n const context={campaign:original,busy:true,chosen:new Map(),status:{},\n  $:element,document:{getElementById:element},\n  fetch(){calls++;return new Promise((resolve,reject)=>{deferred.push({resolve,reject});});},\n  Response:class {constructor(){this.text=async()=>JSON.stringify({generations:[],loaded:true});}},\n  DecompressionStream:class {},G:{validateCatalog(){}},ranked:()=>[],all:()=>[],allCandidates:()=>[],\n  output(){},refresh(){},setScenes(){},currentScenes:()=>[],summary(){},show(){},finals(){},emit(){},\n  guard:fn=>async()=>{try{return await fn();}catch(e){element(\'#status\').textContent=String(e);}},\n };\n vm.createContext(context);const load=vm.runInContext(callback,context);\n const activePromise=load();await Promise.resolve();\n const active={calls,same:context.campaign===original,busy:context.busy};\n for(const task of deferred.splice(0))task.resolve(response);await activePromise;\n context.campaign=original;calls=0;context.busy=false;const pending=load();await Promise.resolve();\n const acquired=context.busy;\n const competing=load();await Promise.resolve();const callsAfterCompeting=calls;\n for(const task of deferred.splice(0))task.reject(Error(\'controlled restore failure\'));\n await Promise.allSettled([pending,competing]);\n const failed={busy:context.busy,same:context.campaign===original};\n const retry=load();await Promise.resolve();\n for(const task of deferred.splice(0))task.resolve(response);\n await retry;\n return {owner,active,acquired,callsAfterCompeting,failed,recovered:context.campaign.loaded===true,busy:context.busy};\n}\n(async()=>{const rows=[];for(const owner of [\'qualification\',\'marker\',\'research\',\'features\'])rows.push(await probe(owner));process.stdout.write(JSON.stringify(rows));})();\n']' returned non-zero exit status 1.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.057s
+
+FAILED (errors=1)

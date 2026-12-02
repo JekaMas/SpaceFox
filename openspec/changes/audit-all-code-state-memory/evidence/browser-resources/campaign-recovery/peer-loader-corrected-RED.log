@@ -1,0 +1,64 @@
+test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement (tests.test_browser_resources.BrowserResourceTest.test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement) ... 
+  test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement (tests.test_browser_resources.BrowserResourceTest.test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement) (owner='qualification') ... FAIL
+  test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement (tests.test_browser_resources.BrowserResourceTest.test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement) (owner='marker') ... FAIL
+  test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement (tests.test_browser_resources.BrowserResourceTest.test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement) (owner='research') ... FAIL
+  test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement (tests.test_browser_resources.BrowserResourceTest.test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement) (owner='features') ... FAIL
+
+======================================================================
+FAIL: test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement (tests.test_browser_resources.BrowserResourceTest.test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement) (owner='qualification')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 676, in test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement
+    self.assertEqual(row['active'], {'calls': 0, 'same': True, 'busy': True})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'calls': 1, 'same': True, 'busy': True} != {'calls': 0, 'same': True, 'busy': True}
+- {'busy': True, 'calls': 1, 'same': True}
+?                         ^
+
++ {'busy': True, 'calls': 0, 'same': True}
+?                         ^
+
+
+======================================================================
+FAIL: test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement (tests.test_browser_resources.BrowserResourceTest.test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement) (owner='marker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 676, in test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement
+    self.assertEqual(row['active'], {'calls': 0, 'same': True, 'busy': True})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'calls': 1, 'same': True, 'busy': True} != {'calls': 0, 'same': True, 'busy': True}
+- {'busy': True, 'calls': 1, 'same': True}
+?                         ^
+
++ {'busy': True, 'calls': 0, 'same': True}
+?                         ^
+
+
+======================================================================
+FAIL: test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement (tests.test_browser_resources.BrowserResourceTest.test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement) (owner='research')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 677, in test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement
+    self.assertTrue(row['acquired'])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement (tests.test_browser_resources.BrowserResourceTest.test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement) (owner='features')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 676, in test_campaign_loaders_own_the_pending_restore_and_preserve_an_active_measurement
+    self.assertEqual(row['active'], {'calls': 0, 'same': True, 'busy': True})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'calls': 1, 'same': True, 'busy': True} != {'calls': 0, 'same': True, 'busy': True}
+- {'busy': True, 'calls': 1, 'same': True}
+?                         ^
+
++ {'busy': True, 'calls': 0, 'same': True}
+?                         ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.059s
+
+FAILED (failures=4)

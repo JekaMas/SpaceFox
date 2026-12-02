@@ -1,0 +1,16 @@
+test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) ... 
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='research', fault='measure', entry='generation') ... ERROR
+
+======================================================================
+ERROR: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='research', fault='measure', entry='generation')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 558, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertEqual(case['recoveredRecords'], 4)
+                     ~~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'recoveredRecords'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.074s
+
+FAILED (errors=1)

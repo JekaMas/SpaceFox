@@ -1,0 +1,56 @@
+test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) ... 
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='research', fault='render', entry='measure') ... FAIL
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='research', fault='measure', entry='measure') ... FAIL
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='research', fault='evaluate', entry='measure') ... FAIL
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='research', fault='summarize', entry='measure') ... FAIL
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='research', fault='yield', entry='measure') ... FAIL
+
+======================================================================
+FAIL: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='research', fault='render', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 533, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertIn('controlled ' + case['fault'], failed['error'])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'controlled render' not found in 'ReferenceError: data is not defined'
+
+======================================================================
+FAIL: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='research', fault='measure', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 533, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertIn('controlled ' + case['fault'], failed['error'])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'controlled measure' not found in 'ReferenceError: data is not defined'
+
+======================================================================
+FAIL: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='research', fault='evaluate', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 533, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertIn('controlled ' + case['fault'], failed['error'])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'controlled evaluate' not found in 'ReferenceError: data is not defined'
+
+======================================================================
+FAIL: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='research', fault='summarize', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 533, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertIn('controlled ' + case['fault'], failed['error'])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'controlled summarize' not found in 'ReferenceError: data is not defined'
+
+======================================================================
+FAIL: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='research', fault='yield', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 533, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertIn('controlled ' + case['fault'], failed['error'])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'controlled yield' not found in 'ReferenceError: data is not defined'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.073s
+
+FAILED (failures=5)

@@ -20,6 +20,7 @@ import threading
 import unittest
 
 from tests.test_basic_publisher_clock import current_source_closure
+from tests.child_process_support import owned_python, wait_for_file
 from tests.test_current_motion_publisher import captured_starship, NOW
 from tests.test_current_metadata_publisher import captured
 from tools.spacefox.catalog import build_catalog, canonical_bytes
@@ -153,6 +154,7 @@ class AutonomousPublisherWholeTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.temporary = tempfile.TemporaryDirectory(prefix='spacefox-autonomous-whole-')
+        cls.addClassCleanup(cls.temporary.cleanup)
         cls.base = Path(cls.temporary.name); cls.fixture = cls.base / 'source'; cls.fixture.mkdir()
         cls.closure = current_source_closure()
         cls.seed = (ROOT / '.github/spacefox-inputs.txt').read_bytes()
@@ -333,20 +335,20 @@ sys.exit(m.main())'''
         with self.authority() as (source, remote, store, pub), Service().serving() as service:
             first, revision = self.active(pub, service)
             script = '''import json,sys
+from pathlib import Path
 from tools.spacefox.publisher import GitState,Publisher,LiveRevision,StateError
 from tools.spacefox.provider import LL2Client
 s=GitState(sys.argv[1]); p=Publisher(s,sys.argv[2]); p.reconcile(LiveRevision(**json.loads(sys.argv[3])))
+Path(sys.argv[6]).write_text('ready')
 print('ready',flush=True); sys.stdin.readline()
 try: LL2Client(origin=sys.argv[4],local_http=True).request(p,int(sys.argv[5]),trigger='extra')
 except StateError: sys.exit(0)
 sys.exit(3)
 '''
-            child = subprocess.Popen([sys.executable, '-B', '-c', script, str(remote), self.code,
-                                      json.dumps(vars(revision)), service.url, str(NOW + 2)],
-                                     cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                     stderr=subprocess.PIPE, text=True)
-            try:
-                self.assertEqual(child.stdout.readline().strip(), 'ready')
+            ready = source / 'stale-worker-ready'
+            with owned_python(script, (remote, self.code, json.dumps(vars(revision)),
+                              service.url, NOW+2, ready), directory=source.parent, cwd=ROOT) as child:
+                self.assertEqual(wait_for_file(child, ready, timeout=30, expected='ready'), 'ready')
                 second, _ = self.prepare(pub, NOW + 1)
                 service.files = delivery_files(pub, delivery(pub))
                 saved = pub.head
@@ -357,10 +359,6 @@ sys.exit(3)
                 self.assertFalse(any('/2.3.0/' in c[1] for c in service.calls[calls:]))
                 self.assertEqual(service.files['feed.json'], second['feed.json'])
                 self.assertNotEqual(first['feed.json'], second['feed.json'])
-            finally:
-                if child.poll() is None:
-                    child.kill()
-                    child.communicate()
 
 
     def test_runtime_only_two_generations_finality_and_exact_readback(self):

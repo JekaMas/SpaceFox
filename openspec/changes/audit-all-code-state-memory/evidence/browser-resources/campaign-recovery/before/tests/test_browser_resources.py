@@ -1,0 +1,475 @@
+"""SPDX-License-Identifier: MIT. Exercise current export callbacks and raster ownership."""
+import json
+import hashlib
+import subprocess
+import unittest
+
+from tools.composition_audit import ROOT
+
+
+def run_node(script):
+    result = subprocess.run(
+        ['node', '-e', script], cwd=ROOT, text=True, capture_output=True, check=True,
+    )
+    return json.loads(result.stdout)
+
+
+class BrowserResourceTest(unittest.TestCase):
+    def test_raster_resource_changes_preserve_the_measurement_arithmetic(self):
+        retained = ROOT / 'openspec/changes/audit-all-code-state-memory/evidence/browser-resources/before/prototype/composition/metrics.js'
+        original = retained.read_text()
+        expected = original.replace(
+            'const memo=new Map();',
+            '// Each live face owns only its latest raster. Detached faces can be collected.\n  const memo=new WeakMap();',
+        ).replace(
+            'if(memo.has(text))return memo.get(text);',
+            'const cached=memo.get(face);if(cached?.text===text)return cached.bytes;',
+        ).replace('memo.set(text,bytes);', 'memo.set(face,{text,bytes});').replace(
+            "const url=URL.createObjectURL(new Blob([text],{type:'image/svg+xml'})),im=new Image();try{await",
+            "const url=URL.createObjectURL(new Blob([text],{type:'image/svg+xml'}));try{const im=new Image();await",
+        )
+        self.assertEqual((ROOT / 'prototype/composition/metrics.js').read_text(), expected)
+
+    def test_export_callbacks_release_every_owned_url(self):
+        result = run_node(r"""
+const fs = require('fs'), vm = require('vm');
+const handlers = [
+  ['prototype/relay/header-review.js', '#download'],
+  ['prototype/relay/review.js', '#download'],
+  ['prototype/countdown-status/status-review.js', '#download'],
+  ['prototype/focus/review.js', '#download'],
+  ['prototype/rocket-models/review.js', '#download'],
+  ['prototype/wide-map/review.js', '#download'],
+  ['prototype/marker/compare.js', '#exportCompare'],
+  ['prototype/marker/lab.js', '#export'],
+  ['prototype/composition/recheck.js', '#exportControlAudit'],
+  ['prototype/composition/lab.js', '#exportMetrics'],
+  ['prototype/features/lab.js', '#exportButton'],
+];
+function callback(path, selector, context) {
+  const source = fs.readFileSync(path, 'utf8');
+  const start = source.indexOf(`$('${selector}').onclick=`);
+  if (start < 0) throw Error('Missing callback ' + path);
+  const tail = source.slice(start + `$('${selector}').onclick=`.length);
+  // Compile successive statement boundaries to retain the complete real callback.
+  for (let end = tail.indexOf(';'); end >= 0; end = tail.indexOf(';', end + 1)) {
+    let script;
+    try { script = new vm.Script('(' + tail.slice(0, end) + ')'); }
+    catch { continue; }
+    return script.runInNewContext(context);
+  }
+  throw Error('Unclosed callback ' + path);
+}
+(async () => {
+  const results = [];
+  for (const [path, selector] of handlers) {
+    for (const failure of [null, 'createElement', 'href', 'download', 'click', 'timer']) {
+      const live = new Set(), revoked = [], timers = [], clicked = [];
+      let next = 0;
+      const fail = where => { if (failure === where) throw Error(where); };
+      const context = {
+        result: {kind: 'result'}, stats: {kind: 'stats'},
+        campaign: {kind: 'campaign'}, output: {kind: 'output'},
+        $: () => ({value: 'G3'}), guard: fn => fn,
+        Blob: class { stream() { return {pipeThrough() { return {}; }}; } },
+        CompressionStream: class {}, Response: class { async blob() { return {}; } },
+        URL: {
+          createObjectURL() { const url = 'blob:' + (++next); live.add(url); return url; },
+          revokeObjectURL(url) {
+            if (!live.delete(url)) throw Error('Invalid/double release ' + url);
+            revoked.push(url);
+          },
+        },
+        setTimeout(fn, delay) {
+          fail('timer');
+          if (!(delay > 0)) throw Error('Download revoked before delivery');
+          timers.push(fn);
+        },
+        document: {createElement() {
+          fail('createElement');
+          let href;
+          return {
+            set href(value) { fail('href'); href = value; }, get href() { return href; },
+            set download(value) { fail('download'); },
+            click() { fail('click'); if (!live.has(href)) throw Error('Early release'); clicked.push(href); },
+          };
+        }},
+      };
+      const handler = callback(path, selector, context);
+      let errors = 0;
+      for (let i = 0; i < 25; i++) {
+        try { await handler(); } catch { errors++; }
+      }
+      const pending = live.size;
+      for (const timer of timers) timer();
+      results.push({path, failure, live: live.size, pending, created: next,
+        revoked: revoked.length, clicked: clicked.length, errors});
+    }
+  }
+  process.stdout.write(JSON.stringify(results));
+})();
+""")
+        self.assertEqual(len(result), 66)
+        for case in result:
+            with self.subTest(path=case['path'], failure=case['failure']):
+                self.assertEqual(case['live'], 0)
+                self.assertEqual(case['created'], case['revoked'])
+                self.assertEqual(case['errors'], 25 if case['failure'] else 0)
+                if case['failure'] is None:
+                    self.assertEqual(case['pending'], 25)
+                    self.assertEqual(case['clicked'], 25)
+
+    def test_raster_cache_follows_face_lifetime_and_replaces_its_last_image(self):
+        result = run_node(r"""
+const fs = require('fs'), vm = require('vm');
+const stores = [], urls = new Set();
+let reads = 0, currentVersion = '', imageFailure = false, drawFailure = false, imageConstructionFailure = false;
+class TrackedWeakMap extends WeakMap {
+  constructor() { super(); stores.push(this); }
+  set(key, value) { this.lastKey = key; this.lastValue = value; return super.set(key, value); }
+}
+function element() {
+  return {style: {}, setAttribute() {}, append() {}, remove() {},
+    querySelectorAll() { return []; }, cloneNode() { return element(); }};
+}
+function face() {
+  const source = element(), geo = element();
+  source.querySelector = () => ({});
+  geo.querySelector = selector => selector === 'svg' ? source : null;
+  geo.getBoundingClientRect = () => ({x: 0, y: 0, width: 390, height: 390});
+  return {dataset: {}, querySelectorAll() { return []; },
+    querySelector: () => geo,
+    getBoundingClientRect: () => ({x: 0, y: 0, width: 390, height: 390})};
+}
+const context = {window: {}, WeakMap: TrackedWeakMap, Blob,
+  getComputedStyle: () => new Proxy({}, {get: () => ''}),
+  XMLSerializer: class { serializeToString() { return currentVersion; } },
+  URL: {createObjectURL() { const url = 'blob:' + (reads + urls.size); urls.add(url); return url; },
+    revokeObjectURL(url) { if (!urls.delete(url)) throw Error('Double release'); }},
+  Image: class {
+    constructor() { if (imageConstructionFailure) throw Error('Image construction'); }
+    set src(value) { queueMicrotask(() => imageFailure ? this.onerror() : this.onload()); }
+  },
+  document: {createElementNS: element, createElement() { return {getContext() { return {
+    drawImage() { if (drawFailure) throw Error('draw'); },
+    getImageData() { reads++; return {data: new Uint8ClampedArray(390 * 390 * 4)}; },
+    measureText() { return {actualBoundingBoxAscent: 60, actualBoundingBoxDescent: 0}; },
+  }; }}; }},
+};
+vm.runInNewContext(fs.readFileSync('prototype/composition/metrics.js', 'utf8'), context);
+const measure = context.window.SpaceFoxCM.measure;
+const scene = {clock: '', fixture: {rocket: {}, operator: {}, purpose: {}, site: {}},
+  countdown: {}, fields: [], flags: {}};
+const candidate = {id: 'test', control: true}, policy = {fontMin: {timeInk: 0}};
+// Invoke the public measurement owner with controlled DOM, image and canvas ports.
+async function rasterViaMeasure(target, version) {
+  currentVersion = version;
+  try { await measure(target, candidate, scene, policy); }
+  catch (error) { if (imageFailure || drawFailure || imageConstructionFailure) return; throw error; }
+}
+(async () => {
+  const first = face(), second = face();
+  await rasterViaMeasure(first, 'A');
+  await rasterViaMeasure(first, 'A');
+  const afterReuse = reads;
+  await rasterViaMeasure(first, 'B');
+  await rasterViaMeasure(first, 'A');
+  const afterReplacement = reads;
+  await rasterViaMeasure(second, 'A');
+  const afterOtherFace = reads;
+  imageFailure = true; await rasterViaMeasure(first, 'C'); imageFailure = false;
+  drawFailure = true; await rasterViaMeasure(first, 'C'); drawFailure = false;
+  imageConstructionFailure = true; await rasterViaMeasure(first, 'C'); imageConstructionFailure = false;
+  await rasterViaMeasure(first, 'C');
+  process.stdout.write(JSON.stringify({stores: stores.length, afterReuse, afterReplacement,
+    afterOtherFace, finalReads: reads, liveURLs: urls.size,
+    firstVersion: stores[0]?.get(first)?.text, secondVersion: stores[0]?.get(second)?.text}));
+})();
+""")
+        self.assertEqual(result, {
+            'stores': 1, 'afterReuse': 1, 'afterReplacement': 3,
+            'afterOtherFace': 4, 'finalReads': 5, 'liveURLs': 0,
+            'firstVersion': 'C', 'secondVersion': 'A',
+        })
+
+    def test_wide_map_exposure_releases_urls_on_each_raster_exit(self):
+        result = run_node(r"""
+const fs = require('fs'), vm = require('vm');
+async function probe(failure, fullClock = false) {
+  const urls = new Set(); let created = 0, revoked = 0;
+  function element() { return {style: {}, setAttribute() {}, append() {}, remove() {},
+    querySelectorAll() { return []; }, cloneNode() { return element(); },
+    getBoundingClientRect() { return {x: 0, y: 0, width: 390, height: 390}; }}; }
+  const source = element(), geo = element(), clock = element();
+  if (!fullClock) clock.getBoundingClientRect = () => ({x: 150, y: 150, width: 90, height: 50});
+  geo.querySelector = () => source;
+  const face = element(); face.querySelector = selector => selector === '.geography' ? geo : clock;
+  const context = {window: {}, Blob, getComputedStyle: () => new Proxy({}, {get: () => ''}),
+    XMLSerializer: class { serializeToString() { return '<svg/>'; } },
+    URL: {createObjectURL() { const u = 'blob:' + (++created); urls.add(u); return u; },
+      revokeObjectURL(u) { if (!urls.delete(u)) throw Error('Double release'); revoked++; }},
+    Image: class {
+      constructor() { if (failure === 'construct') throw Error('construct'); }
+      set src(value) { if (failure === 'src') throw Error('src');
+        queueMicrotask(() => failure === 'decode' ? this.onerror() : this.onload()); }
+    },
+    document: {createElementNS: element, createElement() {
+      if (failure === 'canvas') throw Error('canvas');
+      return {getContext() { return {
+        drawImage() { if (failure === 'draw') throw Error('draw'); },
+        getImageData() { if (failure === 'pixels') throw Error('pixels');
+          const bytes = new Uint8ClampedArray(390 * 390 * 4); bytes.fill(255); return {data: bytes}; },
+      }; }};
+    }},
+  };
+  vm.runInNewContext(fs.readFileSync('prototype/wide-map/exposure.js', 'utf8'), context);
+  let value, error;
+  try { value = await context.window.SpaceFoxWideExposure.measure(face, {text: []}); }
+  catch (e) { error = e.message; }
+  return {failure, live: urls.size, created, revoked, error, value};
+}
+(async () => process.stdout.write(JSON.stringify(await Promise.all(
+  [null, 'construct', 'src', 'decode', 'canvas', 'draw', 'pixels'].map(failure => probe(failure)).concat(probe(null, true))))))();
+""")
+        for case in result:
+            with self.subTest(failure=case['failure']):
+                self.assertEqual((case['live'], case['created'], case['revoked']), (0, 1, 1))
+                self.assertEqual('error' in case, case['failure'] is not None)
+        normal = result[0]['value']
+        self.assertAlmostEqual(normal['meanMapY'], normal['visibleAreaFraction'])
+        self.assertEqual(normal['clock']['potentialFraction'], 1)
+        self.assertEqual(normal['clock']['meanY'], 1)
+        self.assertEqual(normal['rawTextMapContrast'], [])
+
+    def test_wide_map_exposure_preserves_the_measurement_arithmetic(self):
+        retained = ROOT / 'openspec/changes/audit-all-code-state-memory/evidence/browser-resources/before/prototype/wide-map/exposure.js'
+        expected = retained.read_text().replace(
+            ",im=new Image();let bytes;\n try{await",
+            ";let bytes;\n try{const im=new Image();await",
+        ).replace(
+            'const clockLuminance=[],luminance=new Float64Array(N*N);',
+            'let clockMaxY=0;const luminance=new Float64Array(N*N);',
+        ).replace('clockLuminance.push(l);', 'clockMaxY=Math.max(clockMaxY,l);').replace(
+            'maxY:clockLuminance.length?Math.max(...clockLuminance):0', 'maxY:clockMaxY',
+        )
+        self.assertEqual((ROOT / 'prototype/wide-map/exposure.js').read_text(), expected)
+
+    def test_historical_browser_rows_report_their_original_source_epoch(self):
+        from tools import focus_audit, rocket_pack_audit, wide_map_audit
+
+        for owner in (focus_audit, rocket_pack_audit, wide_map_audit):
+            with self.subTest(owner=owner.__name__):
+                data = owner.load_bound()
+                applicability = data['sourceApplicability']
+                self.assertEqual(applicability['kind'], 'recorded-browser-source-epoch')
+                self.assertFalse(applicability['currentRuntimeEvidence'])
+                self.assertIn('prototype/layout-data.js', applicability['currentSourceDrift'])
+                for name, binding in applicability['sources'].items():
+                    self.assertEqual(hashlib.sha256((ROOT / binding['container']).read_bytes()).hexdigest(),
+                                     data['sourceSHA256'][name])
+
+    def test_historical_source_qualification_refuses_changed_witnesses(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        from tools import focus_audit
+
+        witness = ROOT / 'openspec/changes/audit-all-code-state-memory/evidence/browser-resources/historical-layout-data.js.txt'
+        original = Path.read_bytes
+        def changed(path):
+            value = original(path)
+            return value + b'changed' if path == witness else value
+
+        with patch.object(Path, 'read_bytes', changed), self.assertRaisesRegex(ValueError, 'historical browser source changed'):
+            focus_audit.load_bound()
+
+    def test_historical_audit_cli_reports_source_applicability(self):
+        for module in ('tools.focus_audit', 'tools.wide_map_audit'):
+            with self.subTest(module=module):
+                result = subprocess.run(['python3', '-m', module], cwd=ROOT, text=True,
+                                        capture_output=True, check=True)
+                report = json.loads(result.stdout)
+                self.assertEqual(report['sourceApplicability']['kind'], 'recorded-browser-source-epoch')
+                self.assertFalse(report['sourceApplicability']['currentRuntimeEvidence'])
+                self.assertIn('prototype/layout-data.js', report['sourceApplicability']['currentSourceDrift'])
+
+    def test_new_measurement_buttons_keep_historical_controls_and_current_rows_separate(self):
+        result = run_node(r"""
+const fs=require('fs'),vm=require('vm'),crypto=require('crypto');
+const scenes=JSON.parse(fs.readFileSync('prototype/composition/scenes.json')).concat(JSON.parse(fs.readFileSync('prototype/composition/additional-scenes.json')));
+function callback(path,context) {
+ const source=fs.readFileSync(path,'utf8'),marker="$('#measure').onclick=",tail=source.slice(source.indexOf(marker)+marker.length);
+ for(let end=tail.indexOf(';');end>=0;end=tail.indexOf(';',end+1)) {
+  let script;try{script=new vm.Script('('+tail.slice(0,end)+')');}catch{continue;}
+  return script.runInNewContext(context);
+ }
+ throw Error('Missing complete actual measurement callback');
+}
+async function probe(kind,failure) {
+ const directory='prototype/'+kind+'/',wide=kind==='wide-map';
+ const controlPath=wide?'openspec/changes/prepare-model-rocket-assets/evidence/browser.json':'openspec/changes/enlarge-relay-fields/evidence/countdown-status/browser.json';
+ const control=JSON.parse(fs.readFileSync(controlPath)),config=JSON.parse(fs.readFileSync(directory+(wide?'variants.json':'config.json')));
+ const status={textContent:''},download={disabled:true},bed={replaceChildren(){}};
+ const controls=[{disabled:false}],context={window:{},control,config,scenes,rows:[],result:null,
+  location:{href:'http://localhost/'+directory+'index.html'},URL,Uint8Array,crypto:crypto.webcrypto,
+  document:{querySelectorAll(){return controls;},scripts:[{getAttribute(){return 'review.js';}},{getAttribute(){return '../recorded-sources.js';}}]},
+  $:selector=>selector==='#status'?status:selector==='#download'?download:bed,
+  hash:async b=>crypto.createHash('sha256').update(Buffer.from(b)).digest('hex'),
+  input:s=>s,pack:{},size:{},parent:{},paint:{},
+  SpaceFoxRocketModels:{render(){return {};},finish(){}},
+  SpaceFoxWideExposure:{async measure(){return {currentControlExposure:true};}},
+  async fetch(value){const name=new URL(value,context.location.href).pathname.slice(1);
+   let bytes=fs.readFileSync(name);if(failure==='witness'&&name.endsWith('historical-layout-data.js.txt'))bytes=Buffer.concat([bytes,Buffer.from('changed')]);
+   return {ok:true,async json(){return JSON.parse(bytes);},async arrayBuffer(){return Uint8Array.from(bytes).buffer;}};
+  },
+ };
+ let measured=0;
+ context.observe=async()=>{measured++;if(failure==='measurement')throw Error('controlled current measurement failure');return {currentMeasurement:true};};
+ if(fs.existsSync('prototype/recorded-sources.js')){
+  vm.runInNewContext(fs.readFileSync('prototype/recorded-sources.js','utf8'),context);
+  context.SpaceFoxRecordedSources=context.window.SpaceFoxRecordedSources;
+ }
+ let error;try{await callback(directory+'review.js',context)();}catch(e){error=String(e);}
+ return {kind,failure,measured,error,status:status.textContent,downloadDisabled:download.disabled,
+  controlsDisabled:controls.some(c=>c.disabled),result:context.result};
+}
+(async()=>{const out=[];for(const kind of ['rocket-models','wide-map'])for(const failure of [null,'witness','measurement'])out.push(await probe(kind,failure));process.stdout.write(JSON.stringify(out));})();
+""")
+        for case in result:
+            with self.subTest(kind=case['kind'], failure=case['failure']):
+                self.assertFalse(case['controlsDisabled'])
+                if case['failure']:
+                    self.assertIn('error', case)
+                    self.assertEqual(case['measured'], 0 if case['failure'] == 'witness' else 1)
+                    self.assertIsNone(case['result'])
+                    self.assertTrue(case['downloadDisabled'])
+                else:
+                    self.assertNotIn('error', case)
+                    self.assertEqual(case['measured'], 84 if case['kind'] == 'wide-map' else 56)
+                    self.assertTrue(all(row['currentMeasurement'] for row in case['result']['rows']))
+                    self.assertFalse(case['downloadDisabled'])
+                    applicability = case['result']['retainedControl']['sourceApplicability']
+                    self.assertFalse(applicability['currentRuntimeEvidence'])
+                    self.assertEqual(applicability['kind'], 'recorded-browser-source-epoch')
+                    self.assertIn('prototype/layout-data.js', applicability['currentSourceDrift'])
+
+    def test_required_fonts_refuse_empty_failed_and_missing_faces(self):
+        result = run_node(r"""
+const fs = require('fs'), vm = require('vm');
+async function probe(mode) {
+  const controls = [{disabled: false}, {disabled: true}], status = {textContent: ''};
+  const root = {dataset: {}};
+  const context = {window: {}, document: {
+    documentElement: root, querySelectorAll() { return controls; },
+    querySelector() { return status; },
+    fonts: {ready: Promise.resolve(), async load(font, sample) {
+      if (mode === 'reject') throw Error('network');
+      if (mode === 'empty' && font === 'second') return [];
+      if (mode === 'unloaded') return [{status: 'error'}];
+      return [{status: 'loaded'}];
+    }},
+  }};
+  vm.runInNewContext(fs.readFileSync('prototype/fonts/required.js', 'utf8'), context);
+  let rejected = false;
+  try { await context.window.SpaceFoxFonts.require(mode === 'empty-list' ? [] : [['first', 'RU'], ['second']]); }
+  catch { rejected = true; }
+  return {mode, rejected, state: root.dataset.fonts, disabled: controls.map(c => c.disabled), status: status.textContent};
+}
+(async () => process.stdout.write(JSON.stringify(await Promise.all(['ok','empty','empty-list','unloaded','reject'].map(probe)))))();
+""")
+        for case in result:
+            with self.subTest(mode=case['mode']):
+                self.assertEqual(case['rejected'], case['mode'] != 'ok')
+                self.assertEqual(case['state'], 'loaded' if case['mode'] == 'ok' else 'error')
+                self.assertEqual(case['disabled'], [False, True] if case['mode'] == 'ok' else [True, True])
+                if case['mode'] != 'ok':
+                    self.assertIn('шрифт', case['status'])
+
+    def test_every_font_controller_refuses_before_binding_actions(self):
+        result = run_node(r"""
+const fs = require('fs'), vm = require('vm');
+const receipt = JSON.parse(fs.readFileSync('openspec/changes/audit-all-code-state-memory/evidence/peer-font-acquisition-callers.json'));
+(async () => {
+  const rows = [];
+  for (const {path} of receipt.locations.filter(x => x.path !== 'prototype/layouts.js')) {
+    let refused = 0, touched = 0;
+    const forbidden = new Proxy(function(){}, {get() { touched++; throw Error('controller ran before fonts'); },
+      apply() { touched++; throw Error('controller ran before fonts'); }});
+    const context = {window: {SpaceFoxFonts: {async require() { refused++; throw Error('expected missing fonts'); }},
+      SpaceFoxF: {fonts: {one: 'Face'}}, SpaceFoxRenderer: {fontNames: {one: 'Face'}}},
+      SpaceFoxF: {fonts: {one: 'Face'}}, SpaceFoxRenderer: {fontNames: {one: 'Face'}},
+      document: forbidden, fetch: forbidden, URLSearchParams: forbidden, location: forbidden};
+    let failure;
+    try { await vm.runInNewContext(fs.readFileSync(path, 'utf8'), context); }
+    catch (error) { failure = error.message; }
+    rows.push({path, refused, touched, failure});
+  }
+  process.stdout.write(JSON.stringify(rows));
+})();
+""")
+        self.assertEqual(len(result), 18)
+        for case in result:
+            with self.subTest(path=case['path']):
+                self.assertEqual(case['refused'], 1)
+                self.assertEqual(case['touched'], 0)
+                self.assertEqual(case['failure'], 'expected missing fonts')
+
+    def test_font_helper_is_wired_before_every_controller(self):
+        from html.parser import HTMLParser
+        from urllib.parse import urlsplit
+
+        class Scripts(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.items = []
+
+            def handle_starttag(self, tag, attrs):
+                if tag == 'script':
+                    values = dict(attrs)
+                    if values.get('src'):
+                        self.items.append(values)
+
+        wiring = json.loads((ROOT / 'openspec/changes/audit-all-code-state-memory/evidence/browser-resources/fonts-wiring.json').read_text())
+        found = set()
+        for name in wiring['html']:
+            parser = Scripts()
+            page = ROOT / name
+            parser.feed(page.read_text())
+            paths = [(page.parent / urlsplit(item['src']).path).resolve() for item in parser.items]
+            helper = paths.index(ROOT / 'prototype/fonts/required.js')
+            controller = [i for i, path in enumerate(paths) if str(path.relative_to(ROOT)) in wiring['controllers']]
+            self.assertEqual(len(controller), 1)
+            self.assertLess(helper, controller[0])
+            self.assertEqual('defer' in parser.items[helper], 'defer' in parser.items[controller[0]])
+            found.add(str(paths[controller[0]].relative_to(ROOT)))
+        self.assertEqual(found, set(wiring['controllers']))
+
+    def test_measurement_receipts_bind_the_required_font_owner(self):
+        import hashlib
+
+        result = run_node(r"""
+const fs = require('fs'), vm = require('vm'), crypto = require('crypto').webcrypto;
+(async () => {
+  const rows = [];
+  for (const path of ['prototype/relay/header-review.js','prototype/relay/review.js',
+    'prototype/composition/lab.js','prototype/composition/recheck.js']) {
+    const source = fs.readFileSync(path, 'utf8');
+    const start = source.indexOf('const fontBytes=');
+    const end = source.indexOf(".join('');", start) + ".join('');".length;
+    if (start < 0 || end <= start) throw Error('Missing font owner binding ' + path);
+    const bindings = {};
+    await vm.runInNewContext('(async()=>{' + source.slice(start, end) + '})()', {
+      sourceSHA256: bindings, crypto, Uint8Array,
+      async fetch(url) {
+        if (url !== '../fonts/required.js') throw Error('Wrong font owner path');
+        return {async arrayBuffer() { return fs.readFileSync('prototype/fonts/required.js'); }};
+      },
+    });
+    rows.push({path, bindings});
+  }
+  process.stdout.write(JSON.stringify(rows));
+})();
+""")
+        expected = hashlib.sha256((ROOT / 'prototype/fonts/required.js').read_bytes()).hexdigest()
+        for case in result:
+            with self.subTest(path=case['path']):
+                self.assertEqual(case['bindings'], {'prototype/fonts/required.js': expected})

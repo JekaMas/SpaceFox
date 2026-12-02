@@ -1,18 +1,20 @@
 """Current-format Git authority witnesses; external hosting is not exercised."""
 from pathlib import Path
+from contextlib import ExitStack
 import subprocess
-import sys
 import tempfile
 import time
 import unittest
 
 from tools.spacefox.publisher import GitState, Publisher, StateError, STATE_REF, ANCHOR_REF
 from tests.test_current_motion_publisher import git
+from tests.child_process_support import owned_python, wait_for_file
 
 
 class DurableAuthorityWholeTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(prefix='durable-authority-')
+        self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
         self.remote = self.root / 'remote.git'
         source = self.root / 'source'
@@ -25,13 +27,11 @@ class DurableAuthorityWholeTest(unittest.TestCase):
         self.code = git(source, 'rev-parse', 'HEAD')
         git(source, 'push', '-q', str(self.remote), 'HEAD:refs/heads/main')
         self.store = GitState(str(self.remote))
+        self.addCleanup(self.store.close)
         self.anchor = self.store.bootstrap(self.code)
         self.pub = Publisher(self.store, self.code)
         self.pub.reconcile(None)
 
-    def tearDown(self):
-        self.store.close()
-        self.tmp.cleanup()
 
     def test_anchor_missing_state_refuses_reset(self):
         self.assertEqual(self.anchor, git(self.remote, 'rev-parse', ANCHOR_REF))
@@ -51,19 +51,16 @@ class DurableAuthorityWholeTest(unittest.TestCase):
     def test_two_process_reservation_cas(self):
         script = '''import sys\nfrom pathlib import Path\nfrom tools.spacefox.publisher import GitState,Publisher,Conflict\ns=GitState(sys.argv[1]);p=Publisher(s,sys.argv[2]);p.reconcile(None)\nPath(sys.argv[3]).write_text(p.head)\nsys.stdin.readline()\ntry:\n p.reserve(sys.argv[4],1000,trigger="manual");print("winner",flush=True)\nexcept Conflict:print("conflict",flush=True)\nfinally:s.close()\n'''
         workers = []
-        try:
+        with ExitStack() as children:
             for i in range(2):
                 ready = self.root / f'ready{i}'
-                proc = subprocess.Popen([sys.executable, '-B', '-c', script, str(self.remote),
-                                         self.code, str(ready), self.anchor], stdin=subprocess.PIPE,
-                                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+                proc = children.enter_context(owned_python(
+                    script, (self.remote, self.code, ready, self.anchor), directory=self.root))
                 workers.append((proc, ready))
             deadline = time.monotonic() + 20
-            while not all(ready.exists() for _, ready in workers):
-                if time.monotonic() >= deadline:
-                    self.fail('worker barrier timed out')
-                time.sleep(.01)
-            self.assertEqual([self.anchor, self.anchor], [r.read_text() for _, r in workers])
+            observed = [wait_for_file(proc, ready, timeout=max(0, deadline-time.monotonic()),
+                                      expected=self.anchor) for proc, ready in workers]
+            self.assertEqual([self.anchor, self.anchor], observed)
             for proc, _ in workers:
                 proc.stdin.write('go\n')
                 proc.stdin.flush()
@@ -78,11 +75,6 @@ class DurableAuthorityWholeTest(unittest.TestCase):
             self.assertEqual('reserved', reopened.ledger['requests'][0]['outcome'])
             self.assertEqual(1000, reopened.ledger['requests'][0]['at_utc'])
             self.assertEqual(self.anchor, git(self.remote, 'rev-parse', ANCHOR_REF))
-        finally:
-            for proc, _ in workers:
-                if proc.poll() is None:
-                    proc.kill()
-                    proc.communicate()
 
     def test_process_death_keeps_reservation_and_real_source_age(self):
         from tools.spacefox.provider import normalize_launch
@@ -90,21 +82,26 @@ class DurableAuthorityWholeTest(unittest.TestCase):
         token = self.pub.reserve(self.pub.head, NOW, trigger='manual')
         self.pub.accept_source(self.pub.head, token, (normalize_launch(captured_starship(), NOW),), NOW,
                                selection_validated_utc=NOW)
-        script = '''import os,sys\nfrom tools.spacefox.publisher import GitState,Publisher\ns=GitState(sys.argv[1]);p=Publisher(s,sys.argv[2]);p.reconcile(None)\np.reserve(p.head,int(sys.argv[3]),trigger="retry")\nos._exit(9)\n'''
-        result = subprocess.run([sys.executable, '-B', '-c', script, str(self.remote), self.code,
-                                 str(NOW + 1000)], capture_output=True, text=True)
-        self.assertEqual(9, result.returncode, result.stderr)
+        script = '''import os,sys\nfrom tools.spacefox.publisher import GitState,Publisher\ns=GitState(sys.argv[1]);p=Publisher(s,sys.argv[2]);p.reconcile(None)\np.reserve(p.head,int(sys.argv[3]),trigger="extra")\nos._exit(9)\n'''
+        with owned_python(script, (self.remote, self.code, NOW+1000),
+                          directory=self.root) as result:
+            _, stderr = result.communicate(timeout=30)
+            self.assertEqual(9, result.returncode, stderr)
         pub = Publisher(self.store, self.code)
         pub.reconcile(None)
         before = pub.head
+        # Ordinary retry and explicit extra both preserve the uncertain
+        # invocation barrier without starting another HTTP request.
+        with self.assertRaisesRegex(StateError, 'uncertain request outcome'):
+            pub.reserve(before, NOW+1001, trigger='retry')
         with self.assertRaises(StateError):
-            pub.reserve(before, NOW + 1001, trigger='retry')
+            pub.reserve(before, NOW + 1001, trigger='extra')
         self.assertEqual(before, pub.head)
         self.assertEqual(2, len(pub.ledger['requests']))
         self.assertEqual('reserved', pub.ledger['requests'][-1]['outcome'])
         self.assertEqual(NOW, pub.ledger['selection_validated_utc'])
         self.assertEqual(NOW, pub.schedule.entries[0].record.source_validated_utc)
-        pub.reserve(pub.head, NOW + 1061, trigger='retry')
+        pub.reserve(pub.head, NOW + 1061, trigger='extra')
         self.assertEqual(3, len(pub.ledger['requests']))
         self.assertEqual(NOW, pub.ledger['selection_validated_utc'])
 
@@ -439,12 +436,13 @@ class DurableAuthorityWholeTest(unittest.TestCase):
             def log_message(self,*args): pass
         server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
         thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
-        script='''import os,sys\nfrom tools.spacefox.publisher import GitState,Publisher\nfrom tools.spacefox.provider import LL2Client\ns=GitState(sys.argv[1]);p=Publisher(s,sys.argv[2]);p.reconcile(None)\nc=LL2Client(origin=sys.argv[3],local_http=True);c.request(p,int(sys.argv[4]),trigger="retry")\nos._exit(9)\n'''
+        script='''import os,sys\nfrom tools.spacefox.publisher import GitState,Publisher\nfrom tools.spacefox.provider import LL2Client\ns=GitState(sys.argv[1]);p=Publisher(s,sys.argv[2]);p.reconcile(None)\nc=LL2Client(origin=sys.argv[3],local_http=True);c.request(p,int(sys.argv[4]),trigger="extra")\nos._exit(9)\n'''
         try:
-            child=subprocess.run([sys.executable,'-B','-c',script,str(self.remote),self.code,
-                                  f'http://127.0.0.1:{server.server_port}',str(NOW+1000)],
-                                 capture_output=True,text=True,timeout=30)
-            self.assertEqual(9,child.returncode,child.stderr)
+            with owned_python(script, (self.remote, self.code,
+                              f'http://127.0.0.1:{server.server_port}', NOW+1000),
+                              directory=self.root) as child:
+                _, stderr = child.communicate(timeout=30)
+                self.assertEqual(9, child.returncode, stderr)
             self.assertEqual(1,len(calls))
             reopened=Publisher(self.store,self.code);reopened.reconcile(None)
             before=reopened.head
@@ -452,8 +450,10 @@ class DurableAuthorityWholeTest(unittest.TestCase):
             self.assertEqual('reserved',reopened.ledger['requests'][-1]['outcome'])
             self.assertEqual(NOW,reopened.ledger['selection_validated_utc'])
             self.assertEqual(NOW,reopened.schedule.entries[0].record.source_validated_utc)
+            with self.assertRaisesRegex(StateError, 'uncertain request outcome'):
+                reopened.reserve(before, NOW+1001, trigger='retry')
             with self.assertRaises(StateError):
-                reopened.reserve(before,NOW+1001,trigger='retry')
+                reopened.reserve(before,NOW+1001,trigger='extra')
             self.assertEqual(before,reopened.head)
             self.assertEqual(1,len(calls))
         finally:

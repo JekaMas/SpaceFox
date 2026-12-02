@@ -1,0 +1,216 @@
+test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) ... 
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='qualification', fault='render', entry='measure') ... FAIL
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='qualification', fault='measure', entry='measure') ... FAIL
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='qualification', fault='evaluate', entry='measure') ... FAIL
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='qualification', fault='summarize', entry='measure') ... FAIL
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='qualification', fault='yield', entry='measure') ... FAIL
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='marker', fault='render', entry='measure') ... FAIL
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='marker', fault='measure', entry='measure') ... FAIL
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='marker', fault='evaluate', entry='measure') ... FAIL
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='marker', fault='summarize', entry='measure') ... FAIL
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='marker', fault='yield', entry='measure') ... FAIL
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='research', fault='render', entry='measure') ... FAIL
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='research', fault='measure', entry='measure') ... FAIL
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='research', fault='evaluate', entry='measure') ... FAIL
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='research', fault='summarize', entry='measure') ... FAIL
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='research', fault='yield', entry='measure') ... FAIL
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='features', fault='render', entry='measure') ... ERROR
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='features', fault='measure', entry='measure') ... ERROR
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='features', fault='evaluate', entry='measure') ... ERROR
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='features', fault='summarize', entry='measure') ... ERROR
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='features', fault='yield', entry='measure') ... ERROR
+  test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='qualification', fault='measure', entry='generation') ... FAIL
+
+======================================================================
+ERROR: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='features', fault='render', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 536, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertEqual([s['id'] for s in failed['scenes']], ['s1', 's2'])
+                                       ~~~~~~^^^^^^^^^^
+KeyError: 'scenes'
+
+======================================================================
+ERROR: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='features', fault='measure', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 536, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertEqual([s['id'] for s in failed['scenes']], ['s1', 's2'])
+                                       ~~~~~~^^^^^^^^^^
+KeyError: 'scenes'
+
+======================================================================
+ERROR: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='features', fault='evaluate', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 536, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertEqual([s['id'] for s in failed['scenes']], ['s1', 's2'])
+                                       ~~~~~~^^^^^^^^^^
+KeyError: 'scenes'
+
+======================================================================
+ERROR: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='features', fault='summarize', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 536, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertEqual([s['id'] for s in failed['scenes']], ['s1', 's2'])
+                                       ~~~~~~^^^^^^^^^^
+KeyError: 'scenes'
+
+======================================================================
+ERROR: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='features', fault='yield', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 536, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertEqual([s['id'] for s in failed['scenes']], ['s1', 's2'])
+                                       ~~~~~~^^^^^^^^^^
+KeyError: 'scenes'
+
+======================================================================
+FAIL: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='qualification', fault='render', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 534, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertEqual(failed['retained'], 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='qualification', fault='measure', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 534, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertEqual(failed['retained'], 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='qualification', fault='evaluate', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 534, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertEqual(failed['retained'], 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='qualification', fault='summarize', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 534, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertEqual(failed['retained'], 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='qualification', fault='yield', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 534, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertEqual(failed['retained'], 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='marker', fault='render', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 534, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertEqual(failed['retained'], 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='marker', fault='measure', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 534, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertEqual(failed['retained'], 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='marker', fault='evaluate', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 534, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertEqual(failed['retained'], 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='marker', fault='summarize', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 534, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertEqual(failed['retained'], 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='marker', fault='yield', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 534, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertEqual(failed['retained'], 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='research', fault='render', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 533, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertIn('controlled ' + case['fault'] + ' B', failed['error'])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'controlled render B' not found in 'ReferenceError: data is not defined'
+
+======================================================================
+FAIL: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='research', fault='measure', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 533, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertIn('controlled ' + case['fault'] + ' B', failed['error'])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'controlled measure B' not found in 'ReferenceError: data is not defined'
+
+======================================================================
+FAIL: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='research', fault='evaluate', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 533, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertIn('controlled ' + case['fault'] + ' B', failed['error'])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'controlled evaluate B' not found in 'ReferenceError: data is not defined'
+
+======================================================================
+FAIL: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='research', fault='summarize', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 533, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertIn('controlled ' + case['fault'] + ' B', failed['error'])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'controlled summarize B' not found in 'ReferenceError: data is not defined'
+
+======================================================================
+FAIL: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='research', fault='yield', entry='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 533, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertIn('controlled ' + case['fault'] + ' B', failed['error'])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'controlled yield B' not found in 'ReferenceError: data is not defined'
+
+======================================================================
+FAIL: test_interrupted_campaigns_retain_records_release_beds_and_recover (tests.test_browser_resources.BrowserResourceTest.test_interrupted_campaigns_retain_records_release_beds_and_recover) (owner='qualification', fault='measure', entry='generation')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 534, in test_interrupted_campaigns_retain_records_release_beds_and_recover
+    self.assertEqual(failed['retained'], 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 1 test in 0.086s
+
+FAILED (failures=16, errors=5)

@@ -1,0 +1,15 @@
+test_interrupted_detector_preserves_trials_and_releases_the_bed (tests.test_browser_resources.BrowserResourceTest.test_interrupted_detector_preserves_trials_and_releases_the_bed) ... FAIL
+
+======================================================================
+FAIL: test_interrupted_detector_preserves_trials_and_releases_the_bed (tests.test_browser_resources.BrowserResourceTest.test_interrupted_detector_preserves_trials_and_releases_the_bed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 614, in test_interrupted_detector_preserves_trials_and_releases_the_bed
+    self.assertEqual(len(failed['interrupted']), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 1 test in 0.058s
+
+FAILED (failures=1)

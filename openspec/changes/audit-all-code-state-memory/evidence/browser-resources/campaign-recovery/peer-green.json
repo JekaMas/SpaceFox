@@ -1,0 +1,26 @@
+{
+  "kind": "independent-campaign-resource-review",
+  "status": "GREEN",
+  "authorSelfGreen": "self-green.json",
+  "reviewer": "retained-independent-peer",
+  "scope": "Complete actual4lab repair deltas bd22a8 and all2new test bodies1f9bca reviewed. NodeVM controlled DOM/renderer/evaluator/scheduling ports, actual complete functions and4generation entrypoints. Author24campaigncases+detector recovery reused with source hash revalidation before peer loader-only repair.",
+  "finding": "Load/restore could replace campaign while measurement awaits, or permit measurement to acquire during pending restore. Research initially guarded only current busy entry. Actual callback deferred-fetch counterexamples fail all4 owners.",
+  "repair": "All4 load/restore callbacks atomically check and acquire shared busy before fetch, release in finally. Existing measurement lease guards exclude start while load pending.",
+  "validation": [
+    "peer-loader-corrected-RED.log 1method4FAIL subcases",
+    "peer-loader-GREEN.log 1method4owners passes0.061s (actual time in raw log authoritative)",
+    "node --check all4currentlabs GREEN"
+  ],
+  "sourceHashes": {
+    "prototype/qualification/lab.js": "3162ef1823425df554ff15999813be05168e2779dc57766168c774c33e68be16",
+    "prototype/marker/lab.js": "b82bd053ec926c381ecd313207576b6b8d8ad54bc5f5ee98a28a55ee1698cc86",
+    "prototype/research/lab.js": "83ebf825e7980346a160a61480cc9bcd18be74940c6f0b29dfda1d0f85825d83",
+    "prototype/features/lab.js": "ddeab0f6429f0525e7dca4e418afd9f61e9ae959f66002ca34991af864c1015a",
+    "tests/test_browser_resources.py": "4465c4c21e3f9ff4e104adbc677646a6d485f57dae37a4715118161ce3b10c38"
+  },
+  "retainedFailures": [
+    "peer-loader-RED.log initial unresolved-deferred discriminator setup failed before assertions",
+    "peer-loader-first-repair-ERROR.log missing catch closing brace syntax failure, corrected before finalGREEN"
+  ],
+  "boundary": "No new real browser full generation/geometry/export/native/physical qualification. Whole audit remains OPEN. Original recorded-source epoch bindings unchanged."
+}

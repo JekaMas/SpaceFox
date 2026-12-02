@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-02T22:07:35.347268+00:00",
+  "ownedSources": [
+    {
+      "path": "tests/test_hosted_durable_controls.py",
+      "bytes": 9162,
+      "sha256": "0addeb13d36fec78ef83ae76a635d0e708de9a3ed44bf149ef353a16547d004a",
+      "capture": "openspec/changes/audit-all-code-state-memory/evidence/child-resources/before/tests/test_hosted_durable_controls.py"
+    },
+    {
+      "path": "tests/test_durable_publisher_whole.py",
+      "bytes": 26871,
+      "sha256": "a667449a1701dd17066f8c8b9d2e70739c252183f4cee028b02f02b39d6b5486",
+      "capture": "openspec/changes/audit-all-code-state-memory/evidence/child-resources/before/tests/test_durable_publisher_whole.py"
+    },
+    {
+      "path": "tests/test_hosted_delivery_controls.py",
+      "bytes": 27318,
+      "sha256": "c64e31ac5d8490dc30243e06f057c41bb6332b4972ec80d87826d51b01c6ed0b",
+      "capture": "openspec/changes/audit-all-code-state-memory/evidence/child-resources/before/tests/test_hosted_delivery_controls.py"
+    },
+    {
+      "path": "tests/test_performance021_b.py",
+      "bytes": 40571,
+      "sha256": "c43c956f68fc9ca30ca5f2ac6882af626e46ad2ea36653eea66482df5637364f",
+      "capture": "openspec/changes/audit-all-code-state-memory/evidence/child-resources/before/tests/test_performance021_b.py"
+    }
+  ],
+  "preflight": [
+    {
+      "path": "/Users/jekamas/.codex/AGENTS.md",
+      "resolved": "/Users/jekamas/.local/share/agent-workflow/releases/ec086c0f09a1143c03c6b7a5ddf464c07739aa75/defaults/personal.md",
+      "bytes": 6389,
+      "sha256": "9d356b840566490827038fbde51765a5e9171bfc93ecf501b6662ff19abc7443",
+      "completeOwnModelVisibleRead": "ca95b9"
+    },
+    {
+      "path": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/AGENTS.md",
+      "resolved": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/AGENTS.md",
+      "bytes": 794,
+      "sha256": "0683e117f44624af3ef9a532acd1d4049a9fa5983e2b2a3c2d37a1cbbb7d3eee",
+      "completeOwnModelVisibleRead": "ca95b9"
+    }
+  ],
+  "outputBoundary": "Unchanged model-visible output cap, explicit user-authorized accounted fragments, actual/unknown model spend unknown; no paid API calls.",
+  "resumedPreflight": {
+    "time": "2026-12-02T22:26:11.180048+00:00",
+    "delivery": "3de053",
+    "fullRead": true,
+    "sources": [
+      {
+        "path": "/Users/jekamas/.codex/AGENTS.md",
+        "resolved": "/Users/jekamas/.local/share/agent-workflow/releases/ec086c0f09a1143c03c6b7a5ddf464c07739aa75/defaults/personal.md",
+        "bytes": 6389,
+        "sha256": "9d356b840566490827038fbde51765a5e9171bfc93ecf501b6662ff19abc7443"
+      },
+      {
+        "path": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/AGENTS.md",
+        "resolved": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/AGENTS.md",
+        "bytes": 794,
+        "sha256": "0683e117f44624af3ef9a532acd1d4049a9fa5983e2b2a3c2d37a1cbbb7d3eee"
+      }
+    ]
+  }
+}

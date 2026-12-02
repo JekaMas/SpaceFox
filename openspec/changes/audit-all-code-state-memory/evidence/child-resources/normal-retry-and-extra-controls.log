@@ -1,0 +1,53 @@
+test_actual_http_then_process_death_retains_consumed_permission (tests.test_hosted_durable_controls.DurableAuthorityWholeTest.test_actual_http_then_process_death_retains_consumed_permission) ... ERROR
+test_rescheduled_flag_and_age_survive_http_then_process_death (tests.test_hosted_durable_controls.DurableAuthorityWholeTest.test_rescheduled_flag_and_age_survive_http_then_process_death) ... ERROR
+test_process_death_keeps_reservation_and_real_source_age (tests.test_durable_publisher_whole.DurableAuthorityWholeTest.test_process_death_keeps_reservation_and_real_source_age) ... ERROR
+test_actual_http_then_process_death_retains_consumed_permission (tests.test_durable_publisher_whole.DurableAuthorityWholeTest.test_actual_http_then_process_death_retains_consumed_permission) ... ERROR
+
+======================================================================
+ERROR: test_actual_http_then_process_death_retains_consumed_permission (tests.test_hosted_durable_controls.DurableAuthorityWholeTest.test_actual_http_then_process_death_retains_consumed_permission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_hosted_durable_controls.py", line 110, in test_actual_http_then_process_death_retains_consumed_permission
+    self.assertIsNone(reopened.reserve(before, NOW+1001, trigger='retry'))
+                      ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/publisher.py", line 1095, in reserve
+    raise StateError('uncertain request outcome requires recovery delay')
+tools.spacefox.publisher.StateError: uncertain request outcome requires recovery delay
+
+======================================================================
+ERROR: test_rescheduled_flag_and_age_survive_http_then_process_death (tests.test_hosted_durable_controls.DurableAuthorityWholeTest.test_rescheduled_flag_and_age_survive_http_then_process_death)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_hosted_durable_controls.py", line 164, in test_rescheduled_flag_and_age_survive_http_then_process_death
+    self.assertIsNone(reopened.reserve(before, NOW+2001, trigger='retry'))
+                      ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/publisher.py", line 1095, in reserve
+    raise StateError('uncertain request outcome requires recovery delay')
+tools.spacefox.publisher.StateError: uncertain request outcome requires recovery delay
+
+======================================================================
+ERROR: test_process_death_keeps_reservation_and_real_source_age (tests.test_durable_publisher_whole.DurableAuthorityWholeTest.test_process_death_keeps_reservation_and_real_source_age)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_durable_publisher_whole.py", line 95, in test_process_death_keeps_reservation_and_real_source_age
+    self.assertIsNone(pub.reserve(before, NOW+1001, trigger='retry'))
+                      ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/publisher.py", line 1095, in reserve
+    raise StateError('uncertain request outcome requires recovery delay')
+tools.spacefox.publisher.StateError: uncertain request outcome requires recovery delay
+
+======================================================================
+ERROR: test_actual_http_then_process_death_retains_consumed_permission (tests.test_durable_publisher_whole.DurableAuthorityWholeTest.test_actual_http_then_process_death_retains_consumed_permission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_durable_publisher_whole.py", line 452, in test_actual_http_then_process_death_retains_consumed_permission
+    self.assertIsNone(reopened.reserve(before, NOW+1001, trigger='retry'))
+                      ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/publisher.py", line 1095, in reserve
+    raise StateError('uncertain request outcome requires recovery delay')
+tools.spacefox.publisher.StateError: uncertain request outcome requires recovery delay
+
+----------------------------------------------------------------------
+Ran 4 tests in 8.721s
+
+FAILED (errors=4)
