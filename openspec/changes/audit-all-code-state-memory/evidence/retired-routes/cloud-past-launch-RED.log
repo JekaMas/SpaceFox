@@ -1,0 +1,18 @@
+test_active_full_admission_then_sparse_cli_no_work (tests.test_performance021_b_cloud.RealCloudSchedulingTest.test_active_full_admission_then_sparse_cli_no_work) ... FAIL
+
+======================================================================
+FAIL: test_active_full_admission_then_sparse_cli_no_work (tests.test_performance021_b_cloud.RealCloudSchedulingTest.test_active_full_admission_then_sparse_cli_no_work)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_performance021_b_cloud.py", line 38, in test_active_full_admission_then_sparse_cli_no_work
+    self.assertEqual(result.status,'complete')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'yielded' != 'complete'
+- yielded
++ complete
+
+
+----------------------------------------------------------------------
+Ran 1 test in 16.560s
+
+FAILED (failures=1)

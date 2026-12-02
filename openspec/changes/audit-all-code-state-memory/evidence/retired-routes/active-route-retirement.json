@@ -1,5 +1,5 @@
 {
-  "status": "AUTHOR_GREEN_SEVEN_ROUTES",
+  "status": "AUTHOR_GREEN_EIGHT_ROUTES_AND_FIVE_METHOD_RETIREMENTS",
   "scope": "N05firstfive fullyread standalone obsolete active test entrypoints",
   "routes": [
     {
@@ -154,6 +154,20 @@
           "status": "RETAINED_CURRENT_600S_ROOT_FINAL_RECONCILIATION_PENDING"
         }
       ]
+    },
+    {
+      "live_path": "tests/test_watchdog_release_qualification.py",
+      "historical_source": "openspec/changes/audit-all-code-state-memory/evidence/retired-routes/original/tests/test_watchdog_release_qualification.py.txt",
+      "sha256": "364c856787ccb60bd61c9b6bec09d5efb0ee01b907eff7d5b50018381dce82f4",
+      "bytes": 5780,
+      "historical_boundary": "Old watchdogReleaseProof/softwareQualificationProof source-delta reconstruction. Current policy has only currentProof, so original drift negatives cannot reach intended seam. Exact source retained, no oldSDK recipe executed.",
+      "current_guarantees": [
+        {
+          "entrypoint": "tests/test_current_language_admission.py; tests/test_native_runtime_cohort.py",
+          "proof": "Current reviewed source/delta/resource/program/profile/input mutation refusal. Final current source-bound native/runtime acceptance remains root-owned pending stable metadata.",
+          "status": "RETAINED_CURRENT_HOST_CONTROLS_FINAL_ROOT_SOURCE_BINDING_PENDING"
+        }
+      ]
     }
   ],
   "proof_boundary": "Retirement/source-preservation plus current-version-derived hosthistory guards. Current normal signed release, stable language applicability, native production verification and whole audit closure remain separately required.",
@@ -173,5 +187,58 @@
     "red": "reminder-route-RED.log one actual absence/preservation method seventh path presence failure",
     "green": "reminder-route-GREEN.log same invalidated structural method after removal",
     "obsolete_sdk_executed": false
+  },
+  "retired_methods": [
+    {
+      "live_path": "tests/test_remaining_art.py",
+      "class": "RemainingArtTest",
+      "methods": [
+        "test_finite_reviews_and_unchanged_facts_positive",
+        "test_known_unknown_unmapped_and_retained_selectors_positive"
+      ],
+      "retained_methods": [
+        "test_all_new_geometry_and_exact_selector_positive",
+        "test_mismatched_identity_unknown_roots_and_fallback_negative",
+        "test_rights_and_malformed_shape_atomic_negative",
+        "test_data_only_replacement_reopen_new_generation_positive"
+      ],
+      "historical_source": "openspec/changes/audit-all-code-state-memory/evidence/retired-routes/original/tests/test_remaining_art.py.txt",
+      "sha256": "1572263f7b1cce0dbda2b7309d6d76bacea197f0e6c35a9f8feb2f16d5d52b5d",
+      "bytes": 13564,
+      "historical_boundary": "Fixed old catalog cohort count/origin/source comparisons cannot characterize intentionally extended current catalog. Immutable exact original source and cohort records retained. Current useful geometry, identity/rights/malformed input and atomic update controls remain active.",
+      "current_guarantees": [
+        "tests/test_catalog_maintenance_current.py",
+        "tests/test_catalog_current_transactions.py",
+        "tests/test_reviewed_model_bindings.py",
+        "ROOT current data/resource validation receipts, final native asset closure remains separate"
+      ]
+    },
+    {
+      "live_path": "tests/test_current_catalog_closure.py",
+      "class": "CurrentCatalogClosureTest",
+      "methods": [
+        "test_literal_current_decisions_art_and_unknowns_positive",
+        "test_old_inputs_assets_sites_decisions_and_selected_closure_positive",
+        "test_origin_only_batch_literal_countries_preserves_lifecycle_and_art_positive"
+      ],
+      "retained_methods": [
+        "test_wrong_model_rights_digest_coordinates_atomic_cli_negative"
+      ],
+      "historical_source": "openspec/changes/audit-all-code-state-memory/evidence/retired-routes/original/tests/test_current_catalog_closure.py.txt",
+      "sha256": "540cadf2cc1b9a508a85db29f21216e23351e933768c5e9ddf0c26aa95f3a56d",
+      "bytes": 12969,
+      "historical_boundary": "Fixed old catalog cohort count/origin/source comparisons cannot characterize intentionally extended current catalog. Immutable exact original source and cohort records retained. Current useful geometry, identity/rights/malformed input and atomic update controls remain active.",
+      "current_guarantees": [
+        "tests/test_catalog_maintenance_current.py",
+        "tests/test_catalog_current_transactions.py",
+        "tests/test_reviewed_model_bindings.py",
+        "ROOT current data/resource validation receipts, final native asset closure remains separate"
+      ]
+    }
+  ],
+  "eighth_and_catalog_methods": {
+    "red": "catalog-watchdog-RED.log 2methods3failures before removal",
+    "green": "catalog-watchdog-GREEN.log same2 structural methods after retirement",
+    "retained_controls": "4RemainingArt and1CurrentCatalog atomicCLInegative methods remain active. Historical source sourcebody copied exactly before removal. No oldSDK execution."
   }
 }

@@ -1,0 +1,20 @@
+{
+  "status": "OWNED_SOURCE_BODIES_COMPLETE_COVERAGE_REPAIR_OPEN",
+  "hostStatuses": {
+    "REVIEWED_GAPS": 297,
+    "TRANSFERRED": 1402,
+    "REVIEWED": 1
+  },
+  "testStatuses": {
+    "REVIEWED": 3,
+    "REVIEWED_GAPS": 398,
+    "TRANSFERRED": 36,
+    "REVIEWED_RETIRED": 8,
+    "TRANSFERRED_READONLY": 76
+  },
+  "remaining": "N05 active historical/current acceptance bridge and ROOT stable native independent review remain OPEN. Transfer rows retain archive reviewer authority, no blanket test/source behavior GREEN. New additive files union needs final reconciliation.",
+  "newLiteralQA": "peer-prototype-literal-qa.json",
+  "d3FullBody": "peer-d3-body-review.json",
+  "cloudActualNormalEntry": "retired-routes/cloud-current-day-future-GREEN.log,1test185.375sGREEN",
+  "noNativeRuns": true
+}

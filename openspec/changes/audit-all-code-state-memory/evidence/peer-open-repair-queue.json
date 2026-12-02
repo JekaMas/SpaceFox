@@ -15,48 +15,54 @@
       "path": "tests/test_watchdog_release_qualification.py",
       "reported_lines": "45",
       "required_disposition": "Old softwareQualificationProof path unavailable before driftassertion. Read completebody thenpreserve/qualify/retireactive unsupported route, mapcurrentruntime/cohort.",
-      "status": "OPEN",
-      "write_owner": "fr165m_crash_peer"
+      "status": "STRUCTURAL_RETIREMENT_GREEN_CURRENT_RETAINED_CONTROLS",
+      "write_owner": "fr165m_crash_peer",
+      "receipt": "retired-routes/catalog-watchdog-GREEN.log"
     },
     {
       "id": "N05-cloud-clock",
       "path": "tests/test_performance021_b_cloud.py",
       "reported_lines": "23,85-86",
       "required_disposition": "now=int(time.time), now+7200 sameUTCday fails daily22Z+. If currentroute fixsame-dayfixtureepoch preservingassertions. If unsupportedoldroute preserve/retire, no oldSDK/HTTPrecipeexecution.",
-      "status": "OPEN",
-      "write_owner": "fr165m_crash_peer"
+      "status": "FIXED_NOW_EPOCH_ACTUAL_INTEGRATION_RUNNING",
+      "write_owner": "fr165m_crash_peer",
+      "receipt": "retired-routes/cloud-fixed-epoch-GREEN.log"
     },
     {
       "id": "N05-old-catalog",
       "path": "tests/test_remaining_art.py",
       "reported_lines": "35-47,54-65",
       "required_disposition": "Currentbuild assertedhistorical598assets144mapped. Currentcatalog215configs683assets175current. Preserveoldsource/cohort, mapusefulperrecordguarantees.",
-      "status": "OPEN",
-      "write_owner": "fr165m_crash_peer"
+      "status": "STRUCTURAL_RETIREMENT_GREEN_CURRENT_RETAINED_CONTROLS",
+      "write_owner": "fr165m_crash_peer",
+      "receipt": "retired-routes/catalog-watchdog-GREEN.log"
     },
     {
       "id": "N05-current-catalog",
       "path": "tests/test_current_catalog_closure.py",
       "reported_lines": "41-52",
       "required_disposition": "Stale211/656/152/146counts+56oldorigin-nullcontrols. Qualifyexactoldrecipeifsourceactuallysupported; otherwisepreserve/retireactiveoldcohortwithcurrent175closure mappings.",
-      "status": "OPEN",
-      "write_owner": "fr165m_crash_peer"
+      "status": "STRUCTURAL_RETIREMENT_GREEN_CURRENT_RETAINED_CONTROLS",
+      "write_owner": "fr165m_crash_peer",
+      "receipt": "retired-routes/catalog-watchdog-GREEN.log"
     },
     {
       "id": "RESOURCE-child-temp",
       "path": "tests/test_hosted_durable_controls.py",
       "reported_lines": "96,146",
       "required_disposition": "GitStatechildthenos._exit9 bypassesambientTemporaryDirectoryspacefox-state cleanup. Parentownschildtemp root. Rootdirectednormalchilddeathentrycheck.",
-      "status": "TRANSFERRED_TO_RETAINED_ARCHIVE_AUTHOR",
-      "write_owner": "retained archive author perrootextension, ownindependentreviewafterstable"
+      "status": "INDEPENDENT_PEER_GREEN",
+      "write_owner": "retained archive author perrootextension, ownindependentreviewafterstable",
+      "receipt": "child-resources/peer-green.json"
     },
     {
       "id": "RESOURCE-child-temp-and-kill",
       "path": "tests/test_durable_publisher_whole.py",
       "reported_lines": "52,82-85,93,442",
       "required_disposition": "SamechildDBdeathleaksandCASchildkill skipsnormalfinallyclose. Consolidateparent-ownedchildtemp helper acrossbothfixturemodules, preserveintentionaldeath/CASstate semantics.",
-      "status": "TRANSFERRED_TO_RETAINED_ARCHIVE_AUTHOR",
-      "write_owner": "retained archive author perrootextension, ownindependentreviewafterstable"
+      "status": "INDEPENDENT_PEER_GREEN",
+      "write_owner": "retained archive author perrootextension, ownindependentreviewafterstable",
+      "receipt": "child-resources/peer-green.json"
     },
     {
       "id": "AUTH-historical-cache",
@@ -81,8 +87,9 @@
       "path": "tests/test_performance021_b.py",
       "reported_lines": "445-489",
       "required_disposition": "Cancellationfinallykillsonlyproc, recordedchildHTTPworkerPIDscanorphanonreadiness/communicatetimeout. Ownallrecordedworkers/processgroup withpositiveSIGINT/workerabsenceorretireunsupportedoldroute.",
-      "status": "TRANSFERRED_TO_RETAINED_ARCHIVE_AUTHOR",
-      "write_owner": "retained archive author perrootextension, ownindependentreviewafterstable"
+      "status": "INDEPENDENT_PEER_GREEN",
+      "write_owner": "retained archive author perrootextension, ownindependentreviewafterstable",
+      "receipt": "child-resources/peer-green.json"
     },
     {
       "id": "N05-basic-scene-default",

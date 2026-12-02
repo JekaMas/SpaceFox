@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+from datetime import datetime, timezone
 from tests.test_autonomous_publisher_whole import git
 
 from tests.test_autonomous_publisher_whole import AutonomousPublisherWholeTest, Service, shell_step
@@ -20,11 +21,18 @@ from tools.spacefox.schedule import RefreshPolicy
 
 class RealCloudSchedulingTest(AutonomousPublisherWholeTest):
     def test_active_full_admission_then_sparse_cli_no_work(self):
-        now=int(time.time())
+        # The sparse current-day gate uses the real UTC date. Noon keeps the
+        # independently due two-hour probe within that same calendar day.
+        now=int(time.time())//86400*86400+12*3600
         with self.authority() as (source, remote, store, pub), Service().serving() as service:
             service.epoch=now
             token=pub.reserve(pub.head,now,trigger='manual')
-            pub.accept_source(pub.head,token,(normalize_launch(captured_starship(),now),),now,selection_validated_utc=now)
+            # Preserve the captured record and use explicit controlled future timing
+            # so this current-day scheduling fixture always has upcoming work.
+            stamp=lambda epoch: datetime.fromtimestamp(epoch,timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+            row=dict(captured_starship(),net=stamp(now+86400),
+                     window_start=stamp(now+86400),window_end=stamp(now+86400+4500))
+            pub.accept_source(pub.head,token,(normalize_launch(row,now),),now,selection_validated_utc=now)
             owner=_RepositoryCatalogOperation(Path(__file__).resolve().parents[1])
             envelope=pub.publisher_envelope(now)
             files,digest=owner.build(pub.schedule,None,now,publisher=envelope,policy=pub.policy,traversal=None)

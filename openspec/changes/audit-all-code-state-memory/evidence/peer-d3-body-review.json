@@ -1,0 +1,619 @@
+{
+  "status": "BODY_COMPLETE_CURRENT_GEO_CALLERS_REVIEWED_COVERAGE_QUALIFIED",
+  "source": "prototype/vendor/d3-7.9.0.min.js",
+  "bytes": 279706,
+  "sha256": "f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539",
+  "identicalCopy": "tools/vendor/d3-7.9.0.min.js",
+  "completeReadRanges": [
+    {
+      "bytes": [
+        0,
+        14000
+      ],
+      "tool": "657eae",
+      "semantics": "UMD,arraybisectors/blur/radiusvalidation/statistics/compensatedadder,InternMap/Set valueOf intern semantics,group/rollup/duplicatekey/sort,finite tick/nice,bin/quickselect/quantiles,iterables/generators/setoperations/shuffle,axisbegin."
+    },
+    {
+      "bytes": [
+        14000,
+        28000
+      ],
+      "tool": "9d5bc3",
+      "semantics": "Axisconfigurationtail. Dispatch namespaceadd/remove/copy/call/apply callbacks, type/callbackrefusal. NamespaceDOMfactories/selection/datajoin/index/key collision enter/update/exit,merge/order/sort/attr/style/property/class/text/html/nodeappend/remove/clone. Node-ownedlistenerregistry removesold listener before new sameeventname, detach API,CustomEvent fallback. Getteremptyselection throws whereexpectsnode. Callbackerrors propagate partial DOM updates, atomicrollbacknot promised."
+    },
+    {
+      "bytes": [
+        28000,
+        42000
+      ],
+      "tool": "3a37cf",
+      "semantics": "LocalDOMancestorstorage andpointer coordinate adapters SVGscreenmatrix/boundingbox/pagefallback. Dragprevent/select suppression,mouseuprestore +temporaryclick timeout. Color parser hex/rgb/hsl/nulltransparent,allnamedcolors,clamp/format/copy,Lab/HCL/Cubehelix transforms. Numericcoercion invalid becomesNaN intentionalgenericcolor API. Spline/RGBinterpolation closure result reused. DOMerrors propagate, callbackcleanupneeds currentcaller applicability."
+    },
+    {
+      "bytes": [
+        42000,
+        70000
+      ],
+      "tool": "f8c982",
+      "semantics": "Interpolation numeric/typedarray/date/object/string/transform/zoom/color. Timer global linked-list, restart/stop and finally cleanup/rescheduling. Transition scheduled/starting/running/ending/ended states, named interrupt/cancel, tween registration constraints, end promise cancellation. Brush keyboard/mouse/touch acquisition and listener/timer release. Callback exceptions propagate, partial effects generic API."
+    },
+    {
+      "bytes": [
+        70000,
+        98000
+      ],
+      "tool": "815e2f",
+      "semantics": "Chord layout matrix/sorts. Path radius/digits guards, arc/line context. Contours marching squares, ring/hole joins and smoothing. Robust orientation expansions and Delaunator typed buffers/hull/edge legalization. Voronoi finite/infinite clipping, neighbors, empty/collinear Delaunay cases, iterators and rendering."
+    },
+    {
+      "bytes": [
+        98000,
+        126000
+      ],
+      "tool": "3d0283",
+      "semantics": "DSV quoted rows/new Function JSON-escaped headers, parse/format/date. Fetch text/blob/buffer/JSON/XML promise refusal. Quadtree iterative copy/visit/add/remove/find, NaN ignored, Infinity cover expansion unsupported finite-input precondition. Number locales/precision/grouping. GeoJSON dispatch, compensated spherical area/bounds/centroid/distance, rotations, clipping antimeridian/circle/rectangle, polygon rejoin."
+    },
+    {
+      "bytes": [
+        126000,
+        154000
+      ],
+      "tool": "0c821a",
+      "semantics": "Geo contains/graticule/planar stream results/path contexts and fit, adaptive resampling recursion bounded16, projection cache invalidation setters, inverse transforms and projection formulas. Hierarchy traversal/path/copy, circle packing/enclosing, treemap squarify and trees, random distributions and scale ordinal/band. Generic cyclic hierarchy/invalid distribution generators remain uninvoked by current callers."
+    },
+    {
+      "bytes": [
+        154000,
+        182000
+      ],
+      "tool": "336dcb",
+      "semantics": "Continuous/piecewise/log/pow/symlog scales unknown/clamp/invert/copy, ticks. Time interval local/UTC floor/ceil/offset/range/filter/count/every with progress guard, week/month/year, parsing/formatting locales/timezone/ISO and date scale. Diverging/sequential scales, palettes begin."
+    },
+    {
+      "bytes": [
+        182000,
+        210000
+      ],
+      "tool": "7d07dc",
+      "semantics": "Complete categorical/sequential/diverging hex palette tables and viridis/magma/inferno/plasma. Shape paths line/area/radial/link/symbol contexts, defined gaps, context ownership and curve basis/cardinal/CatmullRom point/line/area state machines. Temporary coordinate buffers nulled at line end, no persistent external ownership."
+    },
+    {
+      "bytes": [
+        210000,
+        238000
+      ],
+      "tool": "df2004",
+      "semantics": "Remaining curves monotone/natural/step, stack helper states. ZoomTransform arithmetic. Export bindings arc/contours/drag/distributions/array utilities/DOM/force families. Drag active gestures/listener cleanup. Force simulation starts timer, alpha completion stops, explicit stop/restart, force initialization and node mutations. Current callers only geo, no force/drag invocation."
+    },
+    {
+      "bytes": [
+        238000,
+        266000
+      ],
+      "tool": "71d8bb",
+      "semantics": "Geo exports area/centroid/bounds/circle/projection/path context/digits/results, current equirectangular/orthographic/mercator/azimuthal/conic/gnomonic/stereographic path contracts. Remaining interpolation, generators, ordinal/continuous/quantile/threshold/time scales, array/set/stack utilities, stratify missing/ambiguous/multiroot refusal."
+    },
+    {
+      "bytes": [
+        266000,
+        279706
+      ],
+      "tool": "32cc21",
+      "semantics": "Stratify cycle refusal tail, symbol/time/timer/tree/treemap exports and recursive binary tiling, zoom complete wheel/mouse/touch/transition states with debounce timers/listener cleanup, dispatch, setters and transform methods. Version7.9.0 UMD completion."
+    }
+  ],
+  "pendingRanges": [],
+  "boundary": "All279706 bytes read in complete accounted model-visible fragments. Tools copy exact byte equality. Current maintained callers consume geo projections/path/graticule only. No current external timer/drag/brush/zoom/force/DSV-fetch invocation located. Existing browser/geographic receipts cover concrete finite source corpora and selected mutations, not exhaustive properties of every upstream export. No platform cap-removal claim. No new native or full browser run.",
+  "callerDiscovery": {
+    "retainedTruncatedOutput": "f73672",
+    "raw": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/d3-callers-full.txt",
+    "sha256": "49d1262122ecd295c5b15d953bc8ce9ea54091780d6bd232a5baed4a998d351c",
+    "completeCompactRecovery": [
+      {
+        "path": "prototype/mission.js",
+        "line": 52,
+        "calls": [
+          "d3.geoOrthographic"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/mission.js",
+        "line": 53,
+        "calls": [
+          "d3.geoEquirectangular"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/mission.js",
+        "line": 54,
+        "calls": [
+          "d3.geoPath"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/mission.js",
+        "line": 57,
+        "calls": [
+          "d3.geoGraticule10"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/qualification/review.html",
+        "line": 1,
+        "calls": [],
+        "loads": [
+          "../vendor/d3-7.9.0.min.js"
+        ]
+      },
+      {
+        "path": "prototype/qualification/index.html",
+        "line": 1,
+        "calls": [],
+        "loads": [
+          "../vendor/d3-7.9.0.min.js"
+        ]
+      },
+      {
+        "path": "prototype/qualification/renderer.js",
+        "line": 29,
+        "calls": [
+          "d3.geoEquirectangular",
+          "d3.geoOrthographic"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/qualification/renderer.js",
+        "line": 30,
+        "calls": [
+          "d3.geoPath"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/qualification/renderer.js",
+        "line": 31,
+        "calls": [
+          "d3.geoGraticule10"
+        ],
+        "loads": []
+      },
+      {
+        "path": "tests/test_performance021_a.py",
+        "line": 222,
+        "calls": [],
+        "loads": [
+          "'tools/vendor/d3-7.9.0.min.js'"
+        ]
+      },
+      {
+        "path": "prototype/marker/review.html",
+        "line": 2,
+        "calls": [],
+        "loads": [
+          "../vendor/d3-7.9.0.min.js?v=f2094bbf6141"
+        ]
+      },
+      {
+        "path": "prototype/marker/index.html",
+        "line": 2,
+        "calls": [],
+        "loads": [
+          "../vendor/d3-7.9.0.min.js"
+        ]
+      },
+      {
+        "path": "prototype/marker/compare.html",
+        "line": 1,
+        "calls": [],
+        "loads": [
+          "../vendor/d3-7.9.0.min.js?v=f2094bbf6141"
+        ]
+      },
+      {
+        "path": "prototype/relay/header.html",
+        "line": 1,
+        "calls": [],
+        "loads": [
+          "../vendor/d3-7.9.0.min.js"
+        ]
+      },
+      {
+        "path": "prototype/relay/index.html",
+        "line": 2,
+        "calls": [],
+        "loads": [
+          "../vendor/d3-7.9.0.min.js"
+        ]
+      },
+      {
+        "path": "tools/native_map_paths.js",
+        "line": 4,
+        "calls": [],
+        "loads": [
+          "['prototype/vendor/d3-7.9.0.min.js','prototype/vendor/topojson-client-3.1.0.min.js','prototype/layout-data.js'])vm.runInContext(fs.readFileSync(path.join(root,p),'utf8'),c);"
+        ]
+      },
+      {
+        "path": "tools/native_map_paths.js",
+        "line": 8,
+        "calls": [
+          "d3.geoEquirectangular"
+        ],
+        "loads": []
+      },
+      {
+        "path": "tools/native_map_paths.js",
+        "line": 9,
+        "calls": [
+          "d3.geoPath",
+          "d3.geoGraticule10"
+        ],
+        "loads": []
+      },
+      {
+        "path": "tools/spacefox/bridge_map.py",
+        "line": 54,
+        "calls": [
+          "d3.decode"
+        ],
+        "loads": []
+      },
+      {
+        "path": "tools/spacefox/bridge_map_render.js",
+        "line": 7,
+        "calls": [
+          "d3.geoEquirectangular"
+        ],
+        "loads": []
+      },
+      {
+        "path": "tools/spacefox/bridge_map_render.js",
+        "line": 12,
+        "calls": [
+          "d3.geoPath"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/mission.html",
+        "line": 130,
+        "calls": [
+          "d3.min"
+        ],
+        "loads": [
+          "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"
+        ]
+      },
+      {
+        "path": "prototype/mission.html",
+        "line": 222,
+        "calls": [
+          "d3.geoOrthographic"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/mission.html",
+        "line": 223,
+        "calls": [
+          "d3.geoEquirectangular"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/mission.html",
+        "line": 224,
+        "calls": [
+          "d3.geoPath"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/mission.html",
+        "line": 227,
+        "calls": [
+          "d3.geoGraticule10"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/layouts.js",
+        "line": 32,
+        "calls": [
+          "d3.geoEquirectangular"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/layouts.js",
+        "line": 33,
+        "calls": [
+          "d3.geoOrthographic"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/layouts.js",
+        "line": 34,
+        "calls": [
+          "d3.geoOrthographic"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/layouts.js",
+        "line": 39,
+        "calls": [
+          "d3.geoPath"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/layouts.js",
+        "line": 40,
+        "calls": [
+          "d3.geoGraticule10"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/layouts.html",
+        "line": 7,
+        "calls": [],
+        "loads": [
+          "vendor/d3-7.9.0.min.js"
+        ]
+      },
+      {
+        "path": "prototype/mission.template.html",
+        "line": 130,
+        "calls": [
+          "d3.min"
+        ],
+        "loads": [
+          "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"
+        ]
+      },
+      {
+        "path": "prototype/countdown-status/index.html",
+        "line": 1,
+        "calls": [],
+        "loads": [
+          "../vendor/d3-7.9.0.min.js"
+        ]
+      },
+      {
+        "path": "prototype/focus/index.html",
+        "line": 1,
+        "calls": [],
+        "loads": [
+          "../vendor/d3-7.9.0.min.js"
+        ]
+      },
+      {
+        "path": "prototype/focus/renderer.js",
+        "line": 16,
+        "calls": [
+          "d3.geoEquirectangular",
+          "d3.geoOrthographic"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/focus/renderer.js",
+        "line": 17,
+        "calls": [
+          "d3.geoPath"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/focus/renderer.js",
+        "line": 18,
+        "calls": [
+          "d3.geoGraticule10"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/wide-map/renderer.js",
+        "line": 25,
+        "calls": [
+          "d3.geoOrthographic",
+          "d3.geoEquirectangular"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/wide-map/renderer.js",
+        "line": 27,
+        "calls": [
+          "d3.geoPath"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/wide-map/renderer.js",
+        "line": 32,
+        "calls": [
+          "d3.geoGraticule10"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/features/bounds-probe.html",
+        "line": 1,
+        "calls": [],
+        "loads": [
+          "../vendor/d3-7.9.0.min.js"
+        ]
+      },
+      {
+        "path": "prototype/wide-map/index.html",
+        "line": 1,
+        "calls": [],
+        "loads": [
+          "../vendor/d3-7.9.0.min.js"
+        ]
+      },
+      {
+        "path": "prototype/features/sheet.html",
+        "line": 1,
+        "calls": [],
+        "loads": [
+          "../vendor/d3-7.9.0.min.js"
+        ]
+      },
+      {
+        "path": "prototype/composition/review.html",
+        "line": 2,
+        "calls": [],
+        "loads": [
+          "../vendor/d3-7.9.0.min.js"
+        ]
+      },
+      {
+        "path": "prototype/rocket-models/index.html",
+        "line": 1,
+        "calls": [],
+        "loads": [
+          "../vendor/d3-7.9.0.min.js"
+        ]
+      },
+      {
+        "path": "prototype/composition/index.html",
+        "line": 4,
+        "calls": [],
+        "loads": [
+          "../vendor/d3-7.9.0.min.js"
+        ]
+      },
+      {
+        "path": "prototype/composition/renderer.js",
+        "line": 41,
+        "calls": [
+          "d3.geoEquirectangular",
+          "d3.geoOrthographic"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/composition/renderer.js",
+        "line": 43,
+        "calls": [
+          "d3.geoPath"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/composition/renderer.js",
+        "line": 46,
+        "calls": [
+          "d3.geoGraticule10"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/composition/recheck.html",
+        "line": 2,
+        "calls": [],
+        "loads": [
+          "../vendor/d3-7.9.0.min.js"
+        ]
+      },
+      {
+        "path": "prototype/features/index.html",
+        "line": 1,
+        "calls": [],
+        "loads": [
+          "../vendor/d3-7.9.0.min.js"
+        ]
+      },
+      {
+        "path": "prototype/features/renderer.js",
+        "line": 40,
+        "calls": [
+          "d3.geoEquirectangular",
+          "d3.geoMercator",
+          "d3.geoAzimuthalEqualArea",
+          "d3.geoStereographic",
+          "d3.geoGnomonic",
+          "d3.geoConicEqualArea"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/features/renderer.js",
+        "line": 42,
+        "calls": [
+          "d3.geoEquirectangular",
+          "d3.geoOrthographic"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/features/renderer.js",
+        "line": 47,
+        "calls": [
+          "d3.geoPath",
+          "d3.geoGraticule10",
+          "d3.geoGraticule"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/features/review.html",
+        "line": 1,
+        "calls": [],
+        "loads": [
+          "../vendor/d3-7.9.0.min.js"
+        ]
+      },
+      {
+        "path": "prototype/research/index.html",
+        "line": 4,
+        "calls": [],
+        "loads": [
+          "../vendor/d3-7.9.0.min.js"
+        ]
+      },
+      {
+        "path": "prototype/research/renderer.js",
+        "line": 20,
+        "calls": [
+          "d3.geoEquirectangular"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/research/renderer.js",
+        "line": 21,
+        "calls": [
+          "d3.geoOrthographic"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/research/renderer.js",
+        "line": 25,
+        "calls": [
+          "d3.geoPath"
+        ],
+        "loads": []
+      },
+      {
+        "path": "prototype/research/renderer.js",
+        "line": 26,
+        "calls": [
+          "d3.geoGraticule10"
+        ],
+        "loads": []
+      }
+    ]
+  }
+}

@@ -1670,14 +1670,14 @@
     "evidence": "Complete 5303bytes SHAbc9c4c9ddaa77fb0d5f17287405c4eeaedc754cc1e3e68060ef10bbd37d86df2 raw /Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/bc9c4c9ddaa77fb0d5f17287405c4eeaedc754cc1e3e68060ef10bbd37d86df2.raw; earlier delivery receipt retained; current authored guard/test delta additionally bound in peer-wide-identity-review.json."
   },
   "watchface/stm-property-tests/AssetBatchPbt.mc": {
-    "execution_boundary": "Independent fake-store presence/fault model drives real NativeBatch/Immutable for sixty-four directed/generated traces and records event coverage.",
-    "states_transitions": "Independent fake-store presence/fault model drives real NativeBatch/Immutable for sixty-four directed/generated traces and records event coverage.",
-    "error_edges": "Static gaps sent root: missingReference oracle ignores expected ordering/path/decodedBytes, no per-seed positive counter assertions, write fault branch can accept no-op, terminal cleared-fields assertion is not live-resource count. Long asset campaign TooManyObjects remains RED.",
-    "recovery": "Complete body delivered in retained fragment receipt. Historical/current proof applicability and unobserved classes remain explicit OPEN.",
-    "memory_ownership": "No explicit owner back-cycle found. Trace owns batch/store; refs/head/index contain strings/plain transfer values, crypto/hash allocation and repeated exception churn require bounded causal controls.",
-    "pbt": "Finite directed/port controls retained only within their actual source binding; full coverage matrix remains OPEN.",
-    "fuzz": "No full-domain fuzz or fresh SDK/browser execution inferred from body reading.",
-    "evidence": "Complete 7455bytes SHA403d74930e1925251b9be4db849829860cab867601558ae9764ee86a9c33029e raw /Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/403d74930e1925251b9be4db849829860cab867601558ae9764ee86a9c33029e.raw; earlier delivery receipt retained; current authored guard/test delta additionally bound in peer-wide-identity-review.json."
+    "execution_boundary": "Fake storage9events selected/request/putvalid-invalid/restart/corrupt/read-writefault/recovery, aftereach freshscanner, all13coveragekeysperseed+terminal. Exact missingrefpath/bytes mutant, prematurecompletion mutant, malformedindexprefix/recovery, repeated2048read-write/index faults,84dual42closures/indexlegacyrow compaction. Real simulator Storage budget separatelyexplicit test UUID/clearfinally. Model still permits any missing ref aftercatalog even beforetransferindex, dependency-order oracle gap sentroot. Long19thowner TooManyObjects remains root diagnosis OPEN, shortPASS cannot close resource-lifetime requirement.",
+    "states_transitions": "Fake storage9events selected/request/putvalid-invalid/restart/corrupt/read-writefault/recovery, aftereach freshscanner, all13coveragekeysperseed+terminal. Exact missingrefpath/bytes mutant, prematurecompletion mutant, malformedindexprefix/recovery, repeated2048read-write/index faults,84dual42closures/indexlegacyrow compaction. Real simulator Storage budget separatelyexplicit test UUID/clearfinally. Model still permits any missing ref aftercatalog even beforetransferindex, dependency-order oracle gap sentroot. Long19thowner TooManyObjects remains root diagnosis OPEN, shortPASS cannot close resource-lifetime requirement.",
+    "error_edges": "Finite directed fault/refusal contracts described above. Production/fake boundaries remain explicit. Final actual SDK source/log applicability is root stable-batch input, independently pending.",
+    "recovery": "Reuses valid source-bound observations only. Current source finaldelta and original strictlogs remain required, no duplicate SDK run.",
+    "memory_ownership": "Explicit callback/timer/field/store/parser/bitmap ownership described in exact body. Model/reference cleanup is not physical device heap qualification.",
+    "pbt": "Actual generated independent oracles plus directed mutants as described. Exact event domains remain finite, omitted state/error classes qualified.",
+    "fuzz": "Directed mutation classes and boundedwork where present. No universal/exhaustive fuzz proof.",
+    "evidence": "Complete own delivery e1af17, sha256=5fe4924f20211f091d2d034292b9ba6785d5b1a50a51a8ff37da91a15ba2d663,bytes=13292"
   },
   "watchface/source/NativeImmutable.mc": {
     "execution_boundary": "Independent static peer reading of current immutable object store and batch select/next after dead begin/text/pinned/headerText removal.",
@@ -2288,5 +2288,505 @@
     "pbt": "Threefocusedmethods5subcasesGREEN0.009s. Realpublicbroker.recorded_input validatescontrolledmanifest/snapshot; actualroute/predicate functions use explicit owner/evidence ports.",
     "fuzz": "Knownmutablecontainer mutation/deletion/warmcacheclasses covered. NotwholeoldSDK/propertycohort orpixelproof.",
     "evidence": "CurrentSHA925cabe16e4241f9258af5d380b5d2a7b4b770d32a6fe7fa51c764ea62290563; fullbody14d5d1/eefdf3/adb6ba/b69c69 andauthoredtest/functiondeltas; browser-resources/peer-source-auth-review.json."
+  },
+  "prototype/marker/renderer.js": {
+    "execution_boundary": "Live DOM marker shapes, visibility/snapshot/non-marker equality extraction; reference SVG capturescomputedpaint/transforms/clips/foregroundalpha; actual data-URLraster masks at390/222/195 and independentlycounted alpha survival/clearance/diameter/extents.",
+    "states_transitions": "Live DOM marker shapes, visibility/snapshot/non-marker equality extraction; reference SVG capturescomputedpaint/transforms/clips/foregroundalpha; actual data-URLraster masks at390/222/195 and independentlycounted alpha survival/clearance/diameter/extents.",
+    "error_edges": "NoobjectURLlease. Image/canvas failures propagate, matrices/DOMassumedcurrentknownshape. Emptyrawglyph yieldsfailedarea/extent downstream. Cache memoresult includes18PNGdataURLs/referenceSVG keyed fullsnapshot+protectedboxes forpagelifetime, sharedcampaignassets preserve results; no actual cachelifetime stress proof.",
+    "recovery": "Complete body read. Existingvalidobservations keeporiginalsourceepoch. Unobservedbrowsererror/ownershipclasses explicitOPEN, nofullnative/humanqualification.",
+    "memory_ownership": "Finitepercallpixelarrays discarded aftermetrics/PNGserialization; globalgeometry-keyedMapretainscomputedmasks acrosscampaignload untilpageclose. Currentcallerdoesnotmutatereturnedcachedobjects.",
+    "pbt": "ExistingactualNodegenerator/evolution/geometrycontrols retained, no routine rerun. Currentrenderer masks actualoldpixelobservations preserve original boundary.",
+    "fuzz": "Directed classes andclosedcurrentfixture domain only, noallpublicJSvalue/DOMfault fuzzclaimed.",
+    "evidence": "Complete 11847bytesSHAc6d5137378364251c9a3d5bebeb0ebd4f16bad2e8447c06d1b463602a7947709 raw/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/c6d5137378364251c9a3d5bebeb0ebd4f16bad2e8447c06d1b463602a7947709.raw chunks614202/4c77b2/29cfab/f78b50 asapplicable."
+  },
+  "prototype/qualification/lab.js": {
+    "execution_boundary": "Fontgate,16synthetictraining scenes,48/24/12generations,holdouts and6+2retainedfailure repairs, blindview/AOD/demo/paging/load andfullrecords+observations export.",
+    "states_transitions": "Fontgate,16synthetictraining scenes,48/24/12generations,holdouts and6+2retainedfailure repairs, blindview/AOD/demo/paging/load andfullrecords+observations export.",
+    "error_edges": "Everycandidateobservationretained, qualifyTrials reevaluatescurrentraw. run lacksfinally/interruptedrecord, failure leavesbedface/start-nextdisabled anddropslocalcompletedrecords. Nogeneralbusyguard, possible overlapping usermeasurement batches. Sourceinputandgeneration constraints frozen, no currentruntime/nativeclaim.",
+    "recovery": "Complete body read. Existingvalidobservations keeporiginalsourceepoch. Unobservedbrowsererror/ownershipclasses explicitOPEN, nofullnative/humanqualification.",
+    "memory_ownership": "DOM/canvas retainedonlygallery/bed/campaign; noURLexplicitexports. Per-candidate yield letsothercontrollersrun; innermeasurepercandidate synchronous. Actualerror/recovery ports uncovered andreportedroot.",
+    "pbt": "ExistingactualNodegenerator/evolution/geometrycontrols retained, no routine rerun. Currentrenderer masks actualoldpixelobservations preserve original boundary.",
+    "fuzz": "Directed classes andclosedcurrentfixture domain only, noallpublicJSvalue/DOMfault fuzzclaimed.",
+    "evidence": "Complete 11557bytesSHA844f00fc56ba310c707dbe35944ab9f4d9772cd60beeeff59aeba4258476712a raw/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/844f00fc56ba310c707dbe35944ab9f4d9772cd60beeeff59aeba4258476712a.raw chunks614202/4c77b2/29cfab/f78b50 asapplicable."
+  },
+  "prototype/research/generator.js": {
+    "execution_boundary": "Pure deterministic192factorial candidates,48/24measuredparent evolution, retainedfailedvalidation24proposalrepair, curated/horizon/typefit generations; validatesuniqueIDs/visuals/parentreferences/finitepositiveboxes andpreservesduplicateproposalrecords.",
+    "states_transitions": "Pure deterministic192factorial candidates,48/24measuredparent evolution, retainedfailedvalidation24proposalrepair, curated/horizon/typefit generations; validatesuniqueIDs/visuals/parentreferences/finitepositiveboxes andpreservesduplicateproposalrecords.",
+    "error_edges": "Finitearrays fromknownfamilies. Missingmeasurements/NaNfailure orrank/generation/duplicate/invalidsqrtbox refused. Counts r.trials only<1 permits unsupportednonfinite/fractionaltypes; currentproducer suppliesactualarraycounts andnewstrongcampaignqualifier reevaluatesraw. Genericmalformedmetadata domain notfullyfuzzed.",
+    "recovery": "Complete body read. Existingvalidobservations keeporiginalsourceepoch. Unobservedbrowsererror/ownershipclasses explicitOPEN, nofullnative/humanqualification.",
+    "memory_ownership": "JSONdeepclones/localSets/Maps and finitefixedloops, no externalresources/network/timers. Negativecircle sqrt results failfinalcatalogvalidation, priorparent data retained unchanged.",
+    "pbt": "ExistingactualNodegenerator/evolution/geometrycontrols retained, no routine rerun. Currentrenderer masks actualoldpixelobservations preserve original boundary.",
+    "fuzz": "Directed classes andclosedcurrentfixture domain only, noallpublicJSvalue/DOMfault fuzzclaimed.",
+    "evidence": "Complete 15125bytesSHA04461ff44a782ca93d13050b6257bf7add7433a5c9f73f75a785ce57f3e9df73 raw/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/04461ff44a782ca93d13050b6257bf7add7433a5c9f73f75a785ce57f3e9df73.raw chunks614202/4c77b2/29cfab/f78b50 asapplicable."
+  },
+  "tests/fixtures/watch_refresh_cache/build_integrity.py": {
+    "execution_boundary": "Top-level manual generator writes integrity then oracle. Current host validators produce expected accept/refusal matrices for wide integer/schema/id/ISO/policy/bool/negative/null/quotedUTC/publisher/ascent/catalog shapes. Import executes writes, never imported or executed in audit. Nontransactional two-file generation may leave partial output on failure. Historical schema epoch not current native execution proof.",
+    "states_transitions": "Complete source body read. Directed fixture/diagnostic states described in execution boundary.",
+    "error_edges": "Source-generation I/O and assertion failures propagate. Historical executable applicability explicitly qualified.",
+    "recovery": "No automatic recipe execution or current native GREEN inference. Preserve immutable historical evidence.",
+    "memory_ownership": "Local fixture strings/dictionaries/files and temporary diagnostic build output. No live task-owned resource acquired by this review.",
+    "pbt": "Finite directed fixtures, no exhaustive state/event coverage claim.",
+    "fuzz": "No new SDK/host recipe run. Timing literal parser QA only where explicitly recorded.",
+    "evidence": "Complete own source delivery 72d99d, sha256=24c2e8c4ffee5dd03cdb682dc6d9f7190f271dbfeb9beb00e24a27bc395db56b,bytes=5108"
+  },
+  "tests/fixtures/watch_refresh_cache/build_omission.py": {
+    "execution_boundary": "Top-level manual generator normalizes captured Starship plus technical A/B omitted identities and timing, asserts selected A/source age retained. Current catalog/artifact dependency, no native/provider invocation. Writes after all assertions. Never executed in audit, original fixture source applicability qualified.",
+    "states_transitions": "Complete source body read. Directed fixture/diagnostic states described in execution boundary.",
+    "error_edges": "Source-generation I/O and assertion failures propagate. Historical executable applicability explicitly qualified.",
+    "recovery": "No automatic recipe execution or current native GREEN inference. Preserve immutable historical evidence.",
+    "memory_ownership": "Local fixture strings/dictionaries/files and temporary diagnostic build output. No live task-owned resource acquired by this review.",
+    "pbt": "Finite directed fixtures, no exhaustive state/event coverage claim.",
+    "fuzz": "No new SDK/host recipe run. Timing literal parser QA only where explicitly recorded.",
+    "evidence": "Complete own source delivery 72d99d, sha256=317ea87b6297b503592a5687f3b893b65b138e793d7643584a2da7958b70ebd4,bytes=2060"
+  },
+  "tests/fixtures/watch_refresh_cache/build_packets.py": {
+    "execution_boundary": "Guarded generator derives seven captured states via basic_reschedule and native_motion, validates feed/catalog identity. Writes bundle then independent literal oracle, partial file failure possible. No provider/SDK execution, current historical dependency support remains qualified.",
+    "states_transitions": "Complete source body read. Directed fixture/diagnostic states described in execution boundary.",
+    "error_edges": "Source-generation I/O and assertion failures propagate. Historical executable applicability explicitly qualified.",
+    "recovery": "No automatic recipe execution or current native GREEN inference. Preserve immutable historical evidence.",
+    "memory_ownership": "Local fixture strings/dictionaries/files and temporary diagnostic build output. No live task-owned resource acquired by this review.",
+    "pbt": "Finite directed fixtures, no exhaustive state/event coverage claim.",
+    "fuzz": "No new SDK/host recipe run. Timing literal parser QA only where explicitly recorded.",
+    "evidence": "Complete own source delivery 72d99d, sha256=72efa7a0a8c9b69d21c445eb4382a0815c3990aeb86cfabfc4a1a21d0293adab,bytes=3943"
+  },
+  "tests/fixtures/watch_refresh_cache/build_unresolved.py": {
+    "execution_boundary": "Guarded generator pins captured Chang e6 page hash/config515/site233 and technical999999 IDs. Builds empty/real/technical variants, assertions preserve unresolved data without fabricated display text/UTC. Current source data assumptions need admission before regeneration. Two writes can partially complete, never executed.",
+    "states_transitions": "Complete source body read. Directed fixture/diagnostic states described in execution boundary.",
+    "error_edges": "Source-generation I/O and assertion failures propagate. Historical executable applicability explicitly qualified.",
+    "recovery": "No automatic recipe execution or current native GREEN inference. Preserve immutable historical evidence.",
+    "memory_ownership": "Local fixture strings/dictionaries/files and temporary diagnostic build output. No live task-owned resource acquired by this review.",
+    "pbt": "Finite directed fixtures, no exhaustive state/event coverage claim.",
+    "fuzz": "No new SDK/host recipe run. Timing literal parser QA only where explicitly recorded.",
+    "evidence": "Complete own source delivery 72d99d, sha256=cce4b083234e672a6333c52a099a8630755d525257e9ded9ed61394f8ce958b1,bytes=5893"
+  },
+  "tests/fixtures/native_timing/TimingFixtures.mc": {
+    "execution_boundary": "Five JSON-returning functions encode exact/wake/date/window/unknown schema1 cases, same technical unresolved IDs/catalog digest. Complete literal QA independently parses outer MC JSON-string escaping and strict inner duplicate/nonfinite JSON, asserts precision mapping and exact wake delta3600. Historical schema1 fixture does not establish wire3/current SDK behavior.",
+    "states_transitions": "Complete source body read. Directed fixture/diagnostic states described in execution boundary.",
+    "error_edges": "Source-generation I/O and assertion failures propagate. Historical executable applicability explicitly qualified.",
+    "recovery": "No automatic recipe execution or current native GREEN inference. Preserve immutable historical evidence.",
+    "memory_ownership": "Local fixture strings/dictionaries/files and temporary diagnostic build output. No live task-owned resource acquired by this review.",
+    "pbt": "Finite directed fixtures, no exhaustive state/event coverage claim.",
+    "fuzz": "No new SDK/host recipe run. Timing literal parser QA only where explicitly recorded.",
+    "evidence": "Complete own source delivery b9f18f,2ffd9b,369446, sha256=7f665bda61b5a5e5f7d20f4be5c49bd0a21ac9d699dfd860b681055ea6de3d26,bytes=13106"
+  },
+  "tests/fixtures/watch_refresh_cache/ComposedBatteryAssertions.mc": {
+    "execution_boundary": "Two directed old View/renderer battery assertions distinguish battery82/energy68 and unavailable charge. Old snapshot/typed-view seam, unsupported current API fixture. No current SDK run. Current selected-field tests are separately admitted by runtime selectors.",
+    "states_transitions": "Complete source body read. Directed fixture/diagnostic states described in execution boundary.",
+    "error_edges": "Source-generation I/O and assertion failures propagate. Historical executable applicability explicitly qualified.",
+    "recovery": "No automatic recipe execution or current native GREEN inference. Preserve immutable historical evidence.",
+    "memory_ownership": "Local fixture strings/dictionaries/files and temporary diagnostic build output. No live task-owned resource acquired by this review.",
+    "pbt": "Finite directed fixtures, no exhaustive state/event coverage claim.",
+    "fuzz": "No new SDK/host recipe run. Timing literal parser QA only where explicitly recorded.",
+    "evidence": "Complete own source delivery b9f18f, sha256=33064433cf783f846acd601fc52a755997eaa9c939eae409526e7515337b6381,bytes=1686"
+  },
+  "tests/fixtures/watch_refresh_cache/ComposedFieldsAssertions.mc": {
+    "execution_boundary": "Directed four field selection/default/reopen/app callback/duplicate and telemetry unavailable/age300/301/future/zero. Real Properties restored on normal assertion path, no finally on throw. Old stopAnimation/view/fitness seam, historical recipe applicability only. Fake controlled Fitness data distinct from actual smoke.",
+    "states_transitions": "Complete source body read. Directed fixture/diagnostic states described in execution boundary.",
+    "error_edges": "Source-generation I/O and assertion failures propagate. Historical executable applicability explicitly qualified.",
+    "recovery": "No automatic recipe execution or current native GREEN inference. Preserve immutable historical evidence.",
+    "memory_ownership": "Local fixture strings/dictionaries/files and temporary diagnostic build output. No live task-owned resource acquired by this review.",
+    "pbt": "Finite directed fixtures, no exhaustive state/event coverage claim.",
+    "fuzz": "No new SDK/host recipe run. Timing literal parser QA only where explicitly recorded.",
+    "evidence": "Complete own source delivery b9f18f, sha256=a3de5f34bc615908d4012899357f9fdc2d45a7f752e3e6633213e5a3ea14d010,bytes=4215"
+  },
+  "tests/native_scene_diagnostics/build_304_callback.py": {
+    "execution_boundary": "Private /task linux_probe generator disables test annotations, patches discovery/Git/manifest gates for diagnostic package only. Injects old FeedService.receive304/NativeCache accept load commit seal, validates age10800/stale/no writes. Removed current APIs make current execution unsupported. Source inspection only, no SDK invocation.",
+    "states_transitions": "Complete source body read. Directed fixture/diagnostic states described in execution boundary.",
+    "error_edges": "Source-generation I/O and assertion failures propagate. Historical executable applicability explicitly qualified.",
+    "recovery": "No automatic recipe execution or current native GREEN inference. Preserve immutable historical evidence.",
+    "memory_ownership": "Local fixture strings/dictionaries/files and temporary diagnostic build output. No live task-owned resource acquired by this review.",
+    "pbt": "Finite directed fixtures, no exhaustive state/event coverage claim.",
+    "fuzz": "No new SDK/host recipe run. Timing literal parser QA only where explicitly recorded.",
+    "evidence": "Complete own source delivery 2ffd9b, sha256=09b71cbfa13ae266f8111b1e315ab868f0e07af6c809b2988a43609530f68e54,bytes=2656"
+  },
+  "tests/native_scene_diagnostics/build_context_header.py": {
+    "execution_boundary": "Private /task generator with diagnostic discovery/source-admission bypass, old SceneRenderer.text/header y70 recorder. Explicit post-parse null mapping seam, no packet-byte admission claim. Tests captured Starship header versus dash absence. Current old API recipe unsupported, not executed.",
+    "states_transitions": "Complete source body read. Directed fixture/diagnostic states described in execution boundary.",
+    "error_edges": "Source-generation I/O and assertion failures propagate. Historical executable applicability explicitly qualified.",
+    "recovery": "No automatic recipe execution or current native GREEN inference. Preserve immutable historical evidence.",
+    "memory_ownership": "Local fixture strings/dictionaries/files and temporary diagnostic build output. No live task-owned resource acquired by this review.",
+    "pbt": "Finite directed fixtures, no exhaustive state/event coverage claim.",
+    "fuzz": "No new SDK/host recipe run. Timing literal parser QA only where explicitly recorded.",
+    "evidence": "Complete own source delivery 2ffd9b, sha256=13f54b17b03cb7c5e83dd2a0aeaa1c8e3849dd370bf715811c447b9a502654c0,bytes=3277"
+  },
+  "tests/native_scene_diagnostics/build_late.py": {
+    "execution_boundary": "Private /task diagnostic generator injects traversal/fgn absolute endpoints/relative transfer path into four feed cases. Asserts old cache commit/pin generation/source-age/write floor retained/reopen. Literal annotations and fixed diagnostic epoch rewrite, no release proof. Removed constructor/API source recipe not executed.",
+    "states_transitions": "Complete source body read. Directed fixture/diagnostic states described in execution boundary.",
+    "error_edges": "Source-generation I/O and assertion failures propagate. Historical executable applicability explicitly qualified.",
+    "recovery": "No automatic recipe execution or current native GREEN inference. Preserve immutable historical evidence.",
+    "memory_ownership": "Local fixture strings/dictionaries/files and temporary diagnostic build output. No live task-owned resource acquired by this review.",
+    "pbt": "Finite directed fixtures, no exhaustive state/event coverage claim.",
+    "fuzz": "No new SDK/host recipe run. Timing literal parser QA only where explicitly recorded.",
+    "evidence": "Complete own source delivery 2ffd9b, sha256=eaddc072e4b6f6799e68bb5cb6a9782c54d3d85be739621d718a956ef027e5da,bytes=2749"
+  },
+  "tests/native_scene_diagnostics/build_batch_age.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. Exact selected object request sequence, duplicate/path/SHA refusal, 41-row index bound. Source-only B does not fetch optional assets, source validation remains original while publisher generation advances. Old NativeBatch.begin/FeedService Method request/receive/cache.commit removed current APIs.",
+    "states_transitions": "Exact selected object request sequence, duplicate/path/SHA refusal, 41-row index bound. Source-only B does not fetch optional assets, source validation remains original while publisher generation advances. Old NativeBatch.begin/FeedService Method request/receive/cache.commit removed current APIs.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete own source body tool 89ea7c, sha256=b4b347c55055a7a616ccc236824df73171ed8c3cc54a994fd1d90b08d71238bc,bytes=5143"
+  },
+  "tests/native_scene_diagnostics/build_batch_current.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. Same selected request sequence with B validation advanced3600, exact expected count and zero optional callback GET. Finite explicit index bound. Old begin/Method request and source-only receive contract.",
+    "states_transitions": "Same selected request sequence with B validation advanced3600, exact expected count and zero optional callback GET. Finite explicit index bound. Old begin/Method request and source-only receive contract.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete own source body tool 89ea7c, sha256=d965833d19d909c6c7908482bd13a79d124343c2c6aa71b6d87be2d07734c39f,bytes=4561"
+  },
+  "tests/native_scene_diagnostics/build_batch_marker_fault.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. Fault old begin head/pending paired writes and completion head/pending writes. Caught-and-fired assertions, accepted seal reopened, durable pending survives one-side write then retry clears both. Empty technical transfer explicit no complete visual selection proof. Old NativeBatch.begin/cache.commit APIs.",
+    "states_transitions": "Fault old begin head/pending paired writes and completion head/pending writes. Caught-and-fired assertions, accepted seal reopened, durable pending survives one-side write then retry clears both. Empty technical transfer explicit no complete visual selection proof. Old NativeBatch.begin/cache.commit APIs.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete own source body tool 89ea7c, sha256=a287ad184722358105fc245024cd6ab424007afd17ff3b67b1d62578b6029b10,bytes=5064"
+  },
+  "tests/native_scene_diagnostics/build_core_fault_roles.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. Enumerates reached store baseline read/write/remove roles, injects each operation, verifies fired+same role, reopens exact old-or-new hash/validation. Baseline-derived fault enumeration finite, no unenumerated path coverage. Old feed commit APIs.",
+    "states_transitions": "Enumerates reached store baseline read/write/remove roles, injects each operation, verifies fired+same role, reopens exact old-or-new hash/validation. Baseline-derived fault enumeration finite, no unenumerated path coverage. Old feed commit APIs.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete own source body tool c1994e, sha256=91901bb16270a327381010924dc212cb258b35568e54f49028249660f496f5bd,bytes=4773"
+  },
+  "tests/native_scene_diagnostics/build_fallback.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. Actual A bitmap retained until fresh B clears it, missing raster/corrupt bytes, fallback point mismatched projection means no marker. Last rewrite deliberately returns stage99 before original retry/recovery tail, so active fallback drawing only, no later recovery execution claim. Old cache/seal/recovery APIs.",
+    "states_transitions": "Actual A bitmap retained until fresh B clears it, missing raster/corrupt bytes, fallback point mismatched projection means no marker. Last rewrite deliberately returns stage99 before original retry/recovery tail, so active fallback drawing only, no later recovery execution claim. Old cache/seal/recovery APIs.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete own source body tool c1994e, sha256=16d170484a046f07ea7c57148a405462332aa48e671dd392a056eb8f27aa2d44,bytes=7149"
+  },
+  "tests/native_scene_diagnostics/build_feed_bounds.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. Provisional receive/staged feed foreground admission,8192/8193UTF8 bytes,depth8/9 parser refusal, late root malformed packet, stage-write failure reopen. Current old service receive/cache.commit APIs removed.",
+    "states_transitions": "Provisional receive/staged feed foreground admission,8192/8193UTF8 bytes,depth8/9 parser refusal, late root malformed packet, stage-write failure reopen. Current old service receive/cache.commit APIs removed.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete own source body tool c1994e, sha256=d5ad7c95c6fe17a392ffb23a9b71d5048cce5ae2f843395f9f8460e117f77523,bytes=4243"
+  },
+  "tests/native_scene_diagnostics/build_feed_bounds_ordinary.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. Ordinary watchface two-process stage marker preserves wide8192 feed raw hash/header/seal and zero-write reopen, heap logs. NativeCache commit/chunked feed old APIs, no current 128KiB qualification from this recipe.",
+    "states_transitions": "Ordinary watchface two-process stage marker preserves wide8192 feed raw hash/header/seal and zero-write reopen, heap logs. NativeCache commit/chunked feed old APIs, no current 128KiB qualification from this recipe.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete own source body tool cca0d0, sha256=a4af1377c579a8abf8b60a148f1f9ede5136770a7f145d5d60ffa119105cc97c,bytes=3984"
+  },
+  "tests/native_scene_diagnostics/build_fresh_crossvm.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. Two-process source-only generation2 age3600 update keeps raw bytes and nonempty chunk headers, exact seal and zero-write reopen. Same app UUID/storage assumed across runs, fixture stage state explicit. Old commit/chunk headers.",
+    "states_transitions": "Two-process source-only generation2 age3600 update keeps raw bytes and nonempty chunk headers, exact seal and zero-write reopen. Same app UUID/storage assumed across runs, fixture stage state explicit. Old commit/chunk headers.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete own source body tool cca0d0, sha256=31c6cce3456aed0bae35d5446964a5443c27ae1f1fe17600cf231e39ccf75f4f,bytes=4904"
+  },
+  "tests/native_scene_diagnostics/build_fresh_retained.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. Directed freshness newer validation clears stale while same selection fake renderer identity retained, no immutable writes, cache reopen. Renderer object has selection hash only, no real bitmap draw/ownership proof. Old native source APIs.",
+    "states_transitions": "Directed freshness newer validation clears stale while same selection fake renderer identity retained, no immutable writes, cache reopen. Renderer object has selection hash only, no real bitmap draw/ownership proof. Old native source APIs.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete own source body tool cca0d0, sha256=a29549b8f8c20ed180f4564fb1862fdf3de6c13ed5d62a864b016a6c635c26cb,bytes=3679"
+  },
+  "tests/native_scene_diagnostics/build_fullpositive.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. After external storage clean, generation2 accepted and floor advances. Objects-only prefill computed but not executed by this script. Fixed app identity shares prior storage. Diagnostic one-program compile only.",
+    "states_transitions": "After external storage clean, generation2 accepted and floor advances. Objects-only prefill computed but not executed by this script. Fixed app identity shares prior storage. Diagnostic one-program compile only.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete own source body tool cca0d0, sha256=5950d734e7edb59200b7c65b2c84726dd2028c320fd0fb684f42ef3884369783,bytes=2469"
+  },
+  "tests/native_scene_diagnostics/build_fullreject2.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. Storage-full directed refusal must be admission-retry/persist, exact old seal/floor/age restore, staged callbacks across frames. No fill execution inside script. Old restoreAccepted/commit APIs.",
+    "states_transitions": "Storage-full directed refusal must be admission-retry/persist, exact old seal/floor/age restore, staged callbacks across frames. No fill execution inside script. Old restoreAccepted/commit APIs.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete own source body tool 858f55, sha256=794d90a7abd7cd495d464ed35df6c671f43b1048b07f49d3874e1a75887d651f,bytes=2645"
+  },
+  "tests/native_scene_diagnostics/build_fullstore.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. Compiles prefill, quota fill, B refusal retaining seal/floor/age, quota clean sequential programs with fixed shared UUID. No launcher execution, build exit checked. Old source contracts only.",
+    "states_transitions": "Compiles prefill, quota fill, B refusal retaining seal/floor/age, quota clean sequential programs with fixed shared UUID. No launcher execution, build exit checked. Old source contracts only.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete own source body tool 858f55, sha256=4fde10420f189ffda6cb23feef64d31f650d5faf1308bf1961c7d2a5b60a922f,bytes=2442"
+  },
+  "tests/native_scene_diagnostics/build_map_only.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. Seeds selected CAS objects, admits feed, incremental SFR build exact selection/mapBitmap then draw role-only bitmap. Keeps final map while view alive, reports READY once. Old cache API and no independent screenshot assertion in builder.",
+    "states_transitions": "Seeds selected CAS objects, admits feed, incremental SFR build exact selection/mapBitmap then draw role-only bitmap. Keeps final map while view alive, reports READY once. Old cache API and no independent screenshot assertion in builder.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete own source body tool 858f55, sha256=1260b92d7d00397e81d6157ca17825eb90c2f79affb153ef595f043df918d540,bytes=3355"
+  },
+  "tests/native_scene_diagnostics/build_race.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. Store read seam changes incoming sequence during read, fired assertion forces actual mutation, refuses incoming B and retains durable old seal/floor on reopen. Directed fake interleaving, no real concurrent OS proof.",
+    "states_transitions": "Store read seam changes incoming sequence during read, fired assertion forces actual mutation, refuses incoming B and retains durable old seal/floor on reopen. Directed fake interleaving, no real concurrent OS proof.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete own source body tool 858f55, sha256=63635dff335546b840f3c5d12501643d8894605a1864b6aa8b2a4397e7915aae,bytes=3661"
+  },
+  "tests/native_scene_diagnostics/build_raster_fault.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. Seeds A/B missing object, corrupt raw refusal, active pointer retention. Fault recovery write then active write, ensure fired before retry, B activates and A recovery preserved. Throws are old expected semantics, current contained-failure contract differs. No claim current recovery writer retained.",
+    "states_transitions": "Seeds A/B missing object, corrupt raw refusal, active pointer retention. Fault recovery write then active write, ensure fired before retry, B activates and A recovery preserved. Throws are old expected semantics, current contained-failure contract differs. No claim current recovery writer retained.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete own source body tool 21f635, sha256=2749b3e8d962e893e2427b1b623430aa8ce4bea682c9b48124b269b97f03cd3f,bytes=7329"
+  },
+  "tests/native_scene_diagnostics/build_realview.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. Uses actual prior SFR bitmap/mapBitmap, fresh B schedule invalidates old downloaded image. Missing/corrupt object refuses partial active transition, retry B and A recovery. Old view.setPacket/cache/store API snapshot.",
+    "states_transitions": "Uses actual prior SFR bitmap/mapBitmap, fresh B schedule invalidates old downloaded image. Missing/corrupt object refuses partial active transition, retry B and A recovery. Old view.setPacket/cache/store API snapshot.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete own source body tool 21f635, sha256=22aec8ec704f44d7b8ceaa90209973a9db2da871123f740197a600f5b377d4c7,bytes=6417"
+  },
+  "tests/native_scene_diagnostics/build_release_cache.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. Directed per-base cache floor/reschedule/source age, schema4/unsupported renderer incoming refusal with restore, five menu locales and live item refresh, success clears rejection. try/catch menu popView broad catch qualified. Old cache/SettingsMenu ownership seam, no current locale/source admission.",
+    "states_transitions": "Directed per-base cache floor/reschedule/source age, schema4/unsupported renderer incoming refusal with restore, five menu locales and live item refresh, success clears rejection. try/catch menu popView broad catch qualified. Old cache/SettingsMenu ownership seam, no current locale/source admission.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete own source body tool 21f635, sha256=d2f7dd518c9b70f70e65257c45955c41f83088ca50b75f75975f9a7f3bbce2a4,bytes=5601"
+  },
+  "tests/native_scene_diagnostics/build_reschedule_view.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. Six captured initial/moved/unchanged/withdrawn/repeat/newID packets mapped through old real view.snapshotAt, exact countdown/reschedule latches. Replacement longer tokens first prevents alias corruption. Current view API stale.",
+    "states_transitions": "Six captured initial/moved/unchanged/withdrawn/repeat/newID packets mapped through old real view.snapshotAt, exact countdown/reschedule latches. Replacement longer tokens first prevents alias corruption. Current view API stale.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete own source body tool 01e601, sha256=51a1cd1b254f50bd3699be178aaacdcc8eab61f5f5d2bb9664c2591f1445de78,bytes=3459"
+  },
+  "tests/native_scene_diagnostics/build_site_independence.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. Post-parse mutations explicitly isolate mapping seam. Unknown model/operator retains qualified site coordinates/marker, missing position no point, mismatched coordinates no marker. No parser/wire admission evidence.",
+    "states_transitions": "Post-parse mutations explicitly isolate mapping seam. Unknown model/operator retains qualified site coordinates/marker, missing position no point, mismatched coordinates no marker. No parser/wire admission evidence.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete own source body tool 01e601, sha256=a7315bf388b81d417f820f3b3c36019f378e4939c776477c1848a2dc82d9c6a7,bytes=2643"
+  },
+  "tests/native_scene_diagnostics/current-508/build_reopen_diagnostic.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. Historical508 current_runtime import, old sf.commit/readCommit/checkedProjection/verifyRaw probes, catches and prints projection exceptions, never assertion GREEN from diagnostics. Fixed UUID/storage prior artifact assumptions.",
+    "states_transitions": "Historical508 current_runtime import, old sf.commit/readCommit/checkedProjection/verifyRaw probes, catches and prints projection exceptions, never assertion GREEN from diagnostics. Fixed UUID/storage prior artifact assumptions.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete own source body tool 01e601, sha256=894a80dcdae4f290de5e284439aef4c37a439d3f5839df78a1eb76f338255808,bytes=2215"
+  },
+  "tests/native_scene_diagnostics/verify_pixels.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. Pinned historical scene/map screenshots and frozen decoded references, opaque rocket/flag min100, composed marker, full circular map118213pixels and changed-center/blank controls. --new-captures skips historical screenshot hash only. Own PNG parser omits CRC/order/end/termination checks, current strict decoder exists separately. Historical scene geometry/source epoch only, unsupported as current native acceptance.",
+    "states_transitions": "Pinned historical scene/map screenshots and frozen decoded references, opaque rocket/flag min100, composed marker, full circular map118213pixels and changed-center/blank controls. --new-captures skips historical screenshot hash only. Own PNG parser omits CRC/order/end/termination checks, current strict decoder exists separately. Historical scene geometry/source epoch only, unsupported as current native acceptance.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete own source body tool 01e601, sha256=1eade1792a9749412d5e55aab227a555ef51937f58d994ae08588728e6d88968,bytes=5519"
+  },
+  "tests/native_scene_diagnostics/current-508/build_batch_age.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. Exact selected object request sequence, duplicate/path/SHA refusal, 41-row index bound. Source-only B does not fetch optional assets, source validation remains original while publisher generation advances. Old NativeBatch.begin/FeedService Method request/receive/cache.commit removed current APIs. Exact same fully read parent body except runtime import current_runtime and actualBase5086794 replaces854a5a3.",
+    "states_transitions": "Exact selected object request sequence, duplicate/path/SHA refusal, 41-row index bound. Source-only B does not fetch optional assets, source validation remains original while publisher generation advances. Old NativeBatch.begin/FeedService Method request/receive/cache.commit removed current APIs.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete parent body plus all current delta6ed83e, sha256=ad12909b0438afc6178ae5975d980886678fb9b6752ed2e67e8929d73655672d,bytes=5121"
+  },
+  "tests/native_scene_diagnostics/current-508/build_fallback.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. Actual A bitmap retained until fresh B clears it, missing raster/corrupt bytes, fallback point mismatched projection means no marker. Last rewrite deliberately returns stage99 before original retry/recovery tail, so active fallback drawing only, no later recovery execution claim. Old cache/seal/recovery APIs. Exact same fully read parent body except runtime import current_runtime and actualBase5086794 replaces854a5a3.",
+    "states_transitions": "Actual A bitmap retained until fresh B clears it, missing raster/corrupt bytes, fallback point mismatched projection means no marker. Last rewrite deliberately returns stage99 before original retry/recovery tail, so active fallback drawing only, no later recovery execution claim. Old cache/seal/recovery APIs.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete parent body plus all current delta6ed83e, sha256=0f97cb7d295c77d8ad10c6c758cbbaddd61b2965b095de9ff29aecd2dc3153ab,bytes=7127"
+  },
+  "tests/native_scene_diagnostics/current-508/build_realview.py": {
+    "execution_boundary": "Private diagnostic source builder or frozen screenshot reader. Uses actual prior SFR bitmap/mapBitmap, fresh B schedule invalidates old downloaded image. Missing/corrupt object refuses partial active transition, retry B and A recovery. Old view.setPacket/cache/store API snapshot. Exact same fully read parent body except runtime import current_runtime and actualBase5086794 replaces854a5a3.",
+    "states_transitions": "Uses actual prior SFR bitmap/mapBitmap, fresh B schedule invalidates old downloaded image. Missing/corrupt object refuses partial active transition, retry B and A recovery. Old view.setPacket/cache/store API snapshot.",
+    "error_edges": "Build patch bypasses discovery/Git/manifest source gates, explicitly diagnostic admission only. Build exceptions propagate and nonzero compile exits fail. Not a current release-qualified SDK recipe.",
+    "recovery": "Historical source/evidence preserved. No obsolete SDK execution. Current runtime/cohort guarantees require separate actual receipt mapping.",
+    "memory_ownership": "Builder local fixture/resource dictionaries and output files, no acquired SDK process from source review. Injected view/builder state has diagnostic app lifetime.",
+    "pbt": "Directed historical state/fault probes only. No current whole state-machine execution claim.",
+    "fuzz": "No recipe executed during audit. Error-class omissions and current parser/resource coverage qualified separately.",
+    "evidence": "Complete parent body plus all current delta6ed83e, sha256=3da03ae9e18ff8d265bfea37209fd47f047ce775d854e9076a54ae1db792ae27,bytes=6395"
+  },
+  "watchface/incident-tests/DeliveryContinuityTests.mc": {
+    "execution_boundary": "Historical incident directed display/scene/latecallback/deadline/visualidentity/batch/memory/layout/map/settings/upcoming/rawprojection/hash suite. Current root constructor adapters only partially migrated, many removed cache.commit/readCommit/old Method request APIs remain. Excluded current runtime compiler. Prefix/causal batch fixtures have independent literal exact order, corrupt/restart/readcounts, paired marker faults. No current SDK credit, current guarantee selector mapping pending root source-bound runtime bridge.",
+    "states_transitions": "Historical incident directed display/scene/latecallback/deadline/visualidentity/batch/memory/layout/map/settings/upcoming/rawprojection/hash suite. Current root constructor adapters only partially migrated, many removed cache.commit/readCommit/old Method request APIs remain. Excluded current runtime compiler. Prefix/causal batch fixtures have independent literal exact order, corrupt/restart/readcounts, paired marker faults. No current SDK credit, current guarantee selector mapping pending root source-bound runtime bridge.",
+    "error_edges": "Finite directed fault/refusal contracts described above. Production/fake boundaries remain explicit. Final actual SDK source/log applicability is root stable-batch input, independently pending.",
+    "recovery": "Reuses valid source-bound observations only. Current source finaldelta and original strictlogs remain required, no duplicate SDK run.",
+    "memory_ownership": "Explicit callback/timer/field/store/parser/bitmap ownership described in exact body. Model/reference cleanup is not physical device heap qualification.",
+    "pbt": "Actual generated independent oracles plus directed mutants as described. Exact event domains remain finite, omitted state/error classes qualified.",
+    "fuzz": "Directed mutation classes and boundedwork where present. No universal/exhaustive fuzz proof.",
+    "evidence": "Complete own delivery 3dab4b,bfcb99,7d05ac, sha256=678760302005f448ea4423f75371ac432aa9113aab8b7a9e7f93f645a9c0f1d2,bytes=38785"
+  },
+  "watchface/stm-property-tests/ResourceEffects.mc": {
+    "execution_boundary": "Actual owner-directed clipfinally, callback faults before/after consume, reentrant send-completion-successor isolation, failedcancel detachment, app-stop cycle, reminder failedpost retry, timer deferred failure/successor/visualFAILED newer-batch recovery, active/LOW loader retry, hiddenstartup mode-read deferral, parser/build disposal. PbtView/Graphics/MemoryStore ports isolate OS effects. Distinct fake versus actual lifecycle contracts, direct-throw fault witnesses retained, no physical crash attribution.",
+    "states_transitions": "Actual owner-directed clipfinally, callback faults before/after consume, reentrant send-completion-successor isolation, failedcancel detachment, app-stop cycle, reminder failedpost retry, timer deferred failure/successor/visualFAILED newer-batch recovery, active/LOW loader retry, hiddenstartup mode-read deferral, parser/build disposal. PbtView/Graphics/MemoryStore ports isolate OS effects. Distinct fake versus actual lifecycle contracts, direct-throw fault witnesses retained, no physical crash attribution.",
+    "error_edges": "Finite directed fault/refusal contracts described above. Production/fake boundaries remain explicit. Final actual SDK source/log applicability is root stable-batch input, independently pending.",
+    "recovery": "Reuses valid source-bound observations only. Current source finaldelta and original strictlogs remain required, no duplicate SDK run.",
+    "memory_ownership": "Explicit callback/timer/field/store/parser/bitmap ownership described in exact body. Model/reference cleanup is not physical device heap qualification.",
+    "pbt": "Actual generated independent oracles plus directed mutants as described. Exact event domains remain finite, omitted state/error classes qualified.",
+    "fuzz": "Directed mutation classes and boundedwork where present. No universal/exhaustive fuzz proof.",
+    "evidence": "Complete own delivery 38255c, sha256=8deeec48b024f0982f97e306d43683799ce504da16be5fcb8b9e99a53edb306d,bytes=11773"
+  },
+  "watchface/stm-property-tests/CacheLeaseRecovery.mc": {
+    "execution_boundary": "Four malformed publisher summaries recover slot floor and accept newer only, foreign-base pointer supplies no currentfloor. Subscribe-afteracquire throw compensation and failedunsubscribe retainedretryownership. Packetmemoryrelease retainsfloor, equal numeric marker token with newer stamp admits. Directed actual production owners on fake store/API, no physicalOS effect claim.",
+    "states_transitions": "Four malformed publisher summaries recover slot floor and accept newer only, foreign-base pointer supplies no currentfloor. Subscribe-afteracquire throw compensation and failedunsubscribe retainedretryownership. Packetmemoryrelease retainsfloor, equal numeric marker token with newer stamp admits. Directed actual production owners on fake store/API, no physicalOS effect claim.",
+    "error_edges": "Finite directed fault/refusal contracts described above. Production/fake boundaries remain explicit. Final actual SDK source/log applicability is root stable-batch input, independently pending.",
+    "recovery": "Reuses valid source-bound observations only. Current source finaldelta and original strictlogs remain required, no duplicate SDK run.",
+    "memory_ownership": "Explicit callback/timer/field/store/parser/bitmap ownership described in exact body. Model/reference cleanup is not physical device heap qualification.",
+    "pbt": "Actual generated independent oracles plus directed mutants as described. Exact event domains remain finite, omitted state/error classes qualified.",
+    "fuzz": "Directed mutation classes and boundedwork where present. No universal/exhaustive fuzz proof.",
+    "evidence": "Complete own delivery 38255c, sha256=b6cad8854f57e856bdb21ff5822e6a0ddf5e706f7dd77f84e46810bb8cac4f93,bytes=4307"
+  },
+  "watchface/stm-property-tests/DefaultLoaderRecovery.mc": {
+    "execution_boundary": "Default actual app reload port failure after LOW/HIGH transition retains foreground retry ownership, following frame succeeds. Temporary fake store/view/timer/OS mode ports, no SDK repetition by peer.",
+    "states_transitions": "Default actual app reload port failure after LOW/HIGH transition retains foreground retry ownership, following frame succeeds. Temporary fake store/view/timer/OS mode ports, no SDK repetition by peer.",
+    "error_edges": "Finite directed fault/refusal contracts described above. Production/fake boundaries remain explicit. Final actual SDK source/log applicability is root stable-batch input, independently pending.",
+    "recovery": "Reuses valid source-bound observations only. Current source finaldelta and original strictlogs remain required, no duplicate SDK run.",
+    "memory_ownership": "Explicit callback/timer/field/store/parser/bitmap ownership described in exact body. Model/reference cleanup is not physical device heap qualification.",
+    "pbt": "Actual generated independent oracles plus directed mutants as described. Exact event domains remain finite, omitted state/error classes qualified.",
+    "fuzz": "Directed mutation classes and boundedwork where present. No universal/exhaustive fuzz proof.",
+    "evidence": "Complete own delivery 38255c, sha256=f19b81184a32df4bff5de56e08acea1c0114cbda39c1c2d9fce8a2e3b8c1e237,bytes=1454"
+  },
+  "watchface/stm-property-tests/CacheRetentionPbt.mc": {
+    "execution_boundary": "Independent one publisher-instance/epoch model tracks acceptedfloor, packet, pending, RAMkind and source reset. Six event families durable/volatile/queue/flush/packetrelease/sourcechange, perstep+terminal model, all12coveragekeys perseed with directedprefix+randomsuffix. Zero storage I/O asserted. Forgottenfloor mutant afterpacketrelease killed. Otherinstance/epoch permutations not claimed by this focused family.",
+    "states_transitions": "Independent one publisher-instance/epoch model tracks acceptedfloor, packet, pending, RAMkind and source reset. Six event families durable/volatile/queue/flush/packetrelease/sourcechange, perstep+terminal model, all12coveragekeys perseed with directedprefix+randomsuffix. Zero storage I/O asserted. Forgottenfloor mutant afterpacketrelease killed. Otherinstance/epoch permutations not claimed by this focused family.",
+    "error_edges": "Finite directed fault/refusal contracts described above. Production/fake boundaries remain explicit. Final actual SDK source/log applicability is root stable-batch input, independently pending.",
+    "recovery": "Reuses valid source-bound observations only. Current source finaldelta and original strictlogs remain required, no duplicate SDK run.",
+    "memory_ownership": "Explicit callback/timer/field/store/parser/bitmap ownership described in exact body. Model/reference cleanup is not physical device heap qualification.",
+    "pbt": "Actual generated independent oracles plus directed mutants as described. Exact event domains remain finite, omitted state/error classes qualified.",
+    "fuzz": "Directed mutation classes and boundedwork where present. No universal/exhaustive fuzz proof.",
+    "evidence": "Complete own delivery 390b8f, sha256=87cda594b872ed127dbbbb5feb2244507360af6e017c334196b35482426e77d8,bytes=4641"
+  },
+  "watchface/stm-property-tests/EntryFaults.mc": {
+    "execution_boundary": "Six viewOSmode entryfaults and maskpaint, threeappmodefaults, terminalpersistentIPC error with future session, volatilequeued onmodefailure then admitted, menuitem/property/owner faults and settings teardown request-frame retry. Fake ports invoke actual SDKentry methods, finite event matrix eachdirectpath; original frameworkUnhandled exception requirements live in strictlogs, not source alone.",
+    "states_transitions": "Six viewOSmode entryfaults and maskpaint, threeappmodefaults, terminalpersistentIPC error with future session, volatilequeued onmodefailure then admitted, menuitem/property/owner faults and settings teardown request-frame retry. Fake ports invoke actual SDKentry methods, finite event matrix eachdirectpath; original frameworkUnhandled exception requirements live in strictlogs, not source alone.",
+    "error_edges": "Finite directed fault/refusal contracts described above. Production/fake boundaries remain explicit. Final actual SDK source/log applicability is root stable-batch input, independently pending.",
+    "recovery": "Reuses valid source-bound observations only. Current source finaldelta and original strictlogs remain required, no duplicate SDK run.",
+    "memory_ownership": "Explicit callback/timer/field/store/parser/bitmap ownership described in exact body. Model/reference cleanup is not physical device heap qualification.",
+    "pbt": "Actual generated independent oracles plus directed mutants as described. Exact event domains remain finite, omitted state/error classes qualified.",
+    "fuzz": "Directed mutation classes and boundedwork where present. No universal/exhaustive fuzz proof.",
+    "evidence": "Complete own delivery 390b8f, sha256=07a9209dab8de73dfa0fd3ad4d6c7dbf5724f83272dacf906edf3447c570ce04,bytes=6212"
+  },
+  "watchface/stm-property-tests/NativeInputFuzz.mc": {
+    "execution_boundary": "Complete current JSON grammar64seed validinteger mutations, all properprefix/rawcontrol insertion at everyoffset, verify-only2x2SFR allprefixes/all?singlechar mutations, freshvalid recovery. Workbounds and disposalownedbuffer release. Clock-injected decoder ticks asserted. NativeHex64positionsx15nonASCII/control/uppercase refusal, parser restart partialescapedtoken reached then source replacement. Finite explicit mutation corpus, no wholeexternal-input-domain exhaustive claim.",
+    "states_transitions": "Complete current JSON grammar64seed validinteger mutations, all properprefix/rawcontrol insertion at everyoffset, verify-only2x2SFR allprefixes/all?singlechar mutations, freshvalid recovery. Workbounds and disposalownedbuffer release. Clock-injected decoder ticks asserted. NativeHex64positionsx15nonASCII/control/uppercase refusal, parser restart partialescapedtoken reached then source replacement. Finite explicit mutation corpus, no wholeexternal-input-domain exhaustive claim.",
+    "error_edges": "Finite directed fault/refusal contracts described above. Production/fake boundaries remain explicit. Final actual SDK source/log applicability is root stable-batch input, independently pending.",
+    "recovery": "Reuses valid source-bound observations only. Current source finaldelta and original strictlogs remain required, no duplicate SDK run.",
+    "memory_ownership": "Explicit callback/timer/field/store/parser/bitmap ownership described in exact body. Model/reference cleanup is not physical device heap qualification.",
+    "pbt": "Actual generated independent oracles plus directed mutants as described. Exact event domains remain finite, omitted state/error classes qualified.",
+    "fuzz": "Directed mutation classes and boundedwork where present. No universal/exhaustive fuzz proof.",
+    "evidence": "Complete own delivery 390b8f, sha256=209580629730b0d81bc4e8d4617bbbf76674a6781c47a3515f19f8e47443ac07,bytes=5500"
+  },
+  "watchface/stm-property-tests/FieldLeasePbt.mc": {
+    "execution_boundary": "Independent physicalfakelease API tracks before/after register and subscription faults, cleanup throws before release, externalheldIDs/callback state. Seven eventfamilies with64seeds, prefixforces all10effect classes+3applied/rejected/cleanup dispositions perseed, perstep+terminal invariants, forbiddennotificationeffects0, pendingrelease cardinality4 and duplicate rejection. LostReleaseFields mutant killed. SDKcallback reentrant schedules covered by separatefamily.",
+    "states_transitions": "Independent physicalfakelease API tracks before/after register and subscription faults, cleanup throws before release, externalheldIDs/callback state. Seven eventfamilies with64seeds, prefixforces all10effect classes+3applied/rejected/cleanup dispositions perseed, perstep+terminal invariants, forbiddennotificationeffects0, pendingrelease cardinality4 and duplicate rejection. LostReleaseFields mutant killed. SDKcallback reentrant schedules covered by separatefamily.",
+    "error_edges": "Finite directed fault/refusal contracts described above. Production/fake boundaries remain explicit. Final actual SDK source/log applicability is root stable-batch input, independently pending.",
+    "recovery": "Reuses valid source-bound observations only. Current source finaldelta and original strictlogs remain required, no duplicate SDK run.",
+    "memory_ownership": "Explicit callback/timer/field/store/parser/bitmap ownership described in exact body. Model/reference cleanup is not physical device heap qualification.",
+    "pbt": "Actual generated independent oracles plus directed mutants as described. Exact event domains remain finite, omitted state/error classes qualified.",
+    "fuzz": "Directed mutation classes and boundedwork where present. No universal/exhaustive fuzz proof.",
+    "evidence": "Complete own delivery e1af17, sha256=03ead34b59f3cbf5f4efdc3094162f59bda7b6410a957908fdeb8c8876eb7efa,bytes=6812"
+  },
+  "prototype/vendor/lucide-0.468.0.min.js": {
+    "execution_boundary": "UMD export environment selection; recursive SVG createElement with DOM ownership; placeholder name normalization/class merge and optional parent replacement; unknown icon warn/skip; createIcons empty-icons/no-document refusal; standard and deprecated attribute traversals. Entire middle fixed SVG literal initializer table and complete exported alias map read. No timers/listeners/persistent per-call bitmap allocation. Frozen outer map retains singleton icon tuples for module/page lifetime. Exceptions from DOM propagate and prior replacements persist. Current callers mission and layouts own document and rebuild metric/card DOM.",
+    "states_transitions": "Complete literal SVG/alias table initialization, UMD loading, createElement, createIcons normal/empty/absentDOM/unknownname/standard+deprecated replacement branches read. Current mission/layouts callers confirmed.",
+    "error_edges": "Emptyicons/noDOM explicit refusal. Unknownicon warn/no-op. DOM creation/attributes/replacement throw propagates, earlier replaced placeholders persist. Supplied malformed/cyclic arbitrary icon tuples are outside current fixed table, no full generic third-party API fuzz claim.",
+    "recovery": "Caller may rerun after remaining placeholder DOM fixed. No module-level timer/subscription owner. Existing browser use retained, no new whole render campaign.",
+    "memory_ownership": "Global exported singleton icon tuple registry module/page lifetime. Per-call SVG nodes are owned by current document, discarded unattached trees become collectible. No bitmap/objectURL/cache introduced in library.",
+    "pbt": "No exhaustive generic third-party PBT claimed. Actual all1743exportnames1544uniquetuples8512DOMnodes constructed usingcontrolledDOM and inputstable assertions.",
+    "fuzz": "All10299scalarattributesfinite; entire d/points token stream parsed, fixed knownSVGtags/structure/aliasidentities. Whole visual geometry/domain comparison remains qualified.",
+    "evidence": "Full357796B own15accountedfragments listed peer-lucide-literal-qa.json, SHA3411692820cb8d47543f69496aa25fd603a358f4498046f41c508a5a3342210e. LiteralQA0f8d99 GREEN. Failednavsearch b3adc3 corrected5e6d86 without coverage loss."
+  },
+  "prototype/vendor/d3-7.9.0.min.js": {
+    "execution_boundary": "Complete upstream UMD module body read, exact tools/prototype copy equality. All maintained direct API callers recovered in peer-d3-body-review.json. Current executable calls only geo projections/path/graticule, including Node map builders and browser renderers. Mission HTML CDN reference remains external runtime bytes boundary, no live fetch or claimed equality from version alone.",
+    "states_transitions": "All source279706bytes complete12accountedfragments. Arrays/statistics/color/interpolation, timers/transitions/brush/drag/zoom/force ownership, quadtree/Delaunay/Voronoi/contours/geometry, projections/clip/resample, hierarchy/packing/treemap, time/locale/scales/CSV/fetch/export bindings reviewed. Concrete current geo projection caches invalidated by setters, geoPath result buffers reset, clip polygon buffers released, adaptive resample maxdepth16.",
+    "error_edges": "Generic callbacks/DOM/fetch propagate errors with partial caller effects, named transition timing constraints explicit. Some generic functions assume finite coordinates/noncyclic trees/validGeoJSON, e.g.quadtree Infinity expansion does not terminate. These exports are uninvoked by current maintained API callers. GeoJSON expects actual shape closure and valid coordinates, static source topology/fixture admission assessed separately.",
+    "recovery": "Current caller catches and browser campaign cleanup already independently reviewed. Pure geo calls allocate ordinary JS contexts/arrays, no current timer/listener/network acquisition from vendor path. Generic interactive owners have explicit stop/detach/end APIs but no exhaustive current runtime proof for unusedexports.",
+    "memory_ownership": "Module constants/global scratch arrays retained perpage/process, perprojection one cached stream, perpath resultstring reset. Geo resampling boundeddepth16. Genericforce owns timer untilstop/alphaend, interactive gestures own temporary listeners/debounce timers untilnormalend. No moduleinitializationtimer starts without correspondingAPIcall.",
+    "pbt": "Existing exact-source browser/geographic corpus checks retained within their scoped boundaries. No new whole browser/native run. No exhaustive generic upstream state/error/PBT claim.",
+    "fuzz": "Current finite map/resource/geometry mutation checks retained, explicit unusedexport/input-contract gaps above. All fixed palette scalar strings read, no independent perceptual quality claim.",
+    "evidence": "peer-d3-body-review.json all12completebyteranges through279706; compactcallers4a936b. Full rawsource retained. Failedtruncated navigationf73672 retained+completecompactrecovery, no lostbodycredit. SHA f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539"
+  },
+  "tools/vendor/d3-7.9.0.min.js": {
+    "execution_boundary": "Complete upstream UMD module body read, exact tools/prototype copy equality. All maintained direct API callers recovered in peer-d3-body-review.json. Current executable calls only geo projections/path/graticule, including Node map builders and browser renderers. Mission HTML CDN reference remains external runtime bytes boundary, no live fetch or claimed equality from version alone.",
+    "states_transitions": "All source279706bytes complete12accountedfragments. Arrays/statistics/color/interpolation, timers/transitions/brush/drag/zoom/force ownership, quadtree/Delaunay/Voronoi/contours/geometry, projections/clip/resample, hierarchy/packing/treemap, time/locale/scales/CSV/fetch/export bindings reviewed. Concrete current geo projection caches invalidated by setters, geoPath result buffers reset, clip polygon buffers released, adaptive resample maxdepth16.",
+    "error_edges": "Generic callbacks/DOM/fetch propagate errors with partial caller effects, named transition timing constraints explicit. Some generic functions assume finite coordinates/noncyclic trees/validGeoJSON, e.g.quadtree Infinity expansion does not terminate. These exports are uninvoked by current maintained API callers. GeoJSON expects actual shape closure and valid coordinates, static source topology/fixture admission assessed separately.",
+    "recovery": "Current caller catches and browser campaign cleanup already independently reviewed. Pure geo calls allocate ordinary JS contexts/arrays, no current timer/listener/network acquisition from vendor path. Generic interactive owners have explicit stop/detach/end APIs but no exhaustive current runtime proof for unusedexports.",
+    "memory_ownership": "Module constants/global scratch arrays retained perpage/process, perprojection one cached stream, perpath resultstring reset. Geo resampling boundeddepth16. Genericforce owns timer untilstop/alphaend, interactive gestures own temporary listeners/debounce timers untilnormalend. No moduleinitializationtimer starts without correspondingAPIcall.",
+    "pbt": "Existing exact-source browser/geographic corpus checks retained within their scoped boundaries. No new whole browser/native run. No exhaustive generic upstream state/error/PBT claim.",
+    "fuzz": "Current finite map/resource/geometry mutation checks retained, explicit unusedexport/input-contract gaps above. All fixed palette scalar strings read, no independent perceptual quality claim.",
+    "evidence": "peer-d3-body-review.json all12completebyteranges through279706; compactcallers4a936b. Full rawsource retained. Failedtruncated navigationf73672 retained+completecompactrecovery, no lostbodycredit. SHA f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539"
+  },
+  "prototype/layout-data.js": {
+    "execution_boundary": "Single window.SpaceFoxLayoutData assignment. tools/build_preview.py produces strict JSON from mission.template topology, launch-examples and ru/en strings. Current renderers and native_map_paths consume singletonworld; no hidden executable expressions.",
+    "states_transitions": "Fixed598arcs177geometries/3launches/2locale48key dictionaries. Complete114254B own5fragment reads c3e401,4c07c1,7cdfeb,7bd8c0,a7fd06. No runtimebranch/callback/cleanup code indatafile.",
+    "error_edges": "Actual whole strictJSON parse refusesduplicate/nonfinite/surrogate, everyarc/index/delta/transform/closed decodedring validated. Missing script leads caller startup refusal/retained browser recovery reviewed separately. ",
+    "recovery": "Re-load assigns complete singleton. Existing references remain ordinary oldobject untilpage reload, browser ownershipdata copied where needed. No async acquisition or file writes.",
+    "memory_ownership": "One complete literal object retained bywindow forpagelifetime.Geometrycount177 and8294arcpoints; sourceworld readbytopojson, marker/projector own resultingobjects. Currentcaller caches scoped separately.",
+    "pbt": "Fixed data corpus proof, no generatedtext/data PBT claim. Actual177features288rings10647decodedpoints and7projectionpaths finite in current topojson+D3normal entry.",
+    "fuzz": "Fullsyntax/scalar/arc-reference/coordinate/closure all literalQA. No humantranslation/geographicaccuracy/rasterclaim.",
+    "evidence": "peer-prototype-literal-qa.json actual543f70GREEN; sourceSHA6029a0754fedf7e8c9960df1e86e3649999137b659ef042524e4fd442d65f166."
+  },
+  "prototype/marker/data.js": {
+    "execution_boundary": "Single window.SpaceFoxMarkerData assignment identical semanticJSON counterpart prototype/marker/data.json. Node core usesJSON, browserusesJS. Fivepriorparents/32syntheticscenes+hero, noproviderobservations.",
+    "states_transitions": "Complete28916B2fragments c5a6d1,60021e. Fivearchitectures,ru/en pairedsyntheticfixtures,known/unknowntime,eachstale/reschedulecombination,4selectedfieldroles/extreme/nullvalues,pointnull2scenes,16unknownTime,hero. Allsource literal, no runtimeconditional effects.",
+    "error_edges": "StrictJSONfinite/duplicate-free andallkeylabelschemas checked,exactJSONcounterpart equality, candidatecontrolvalidate actualcurrentcore. Perfamilyrendering acceptance remains observation-bound.",
+    "recovery": "Startupscript syntax/load failure handled bybrowsercontroller boundary. Re-load wholeassignment, copy helpers avoid mutatingparents whenbuildingcandidate. No asyncleases/free code in literalfile.",
+    "memory_ownership": "Mutablewindow singleton retainedpagelifetime, parent/scene deepcopies bycontrolledcore. No process/file/URL/bitmap/timerowned bydatafile.",
+    "pbt": "Fixedsyntheticcoverage matrix, noindependenthumanblind/nativepixelassertion fromliteraldata. Existinggeneration/failure/recoveryPBT-likefinitecontrols retained separately.",
+    "fuzz": "All33sceneidsunique,4rolesuniqueeach,full=displaylabels,finitepoints/ranges,nullmarkers,flags/timeknown coherent.32currentfixtures+herovalid, actual5controls corevalidateGREEN.",
+    "evidence": "peer-prototype-literal-qa.json543f70GREEN;SHAf8378d2c69407c5e33debe5bb22bce3156b39480430d1077ab3dc02c19a8febb."
   }
 }

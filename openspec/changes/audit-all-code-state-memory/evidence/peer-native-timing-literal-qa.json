@@ -1,0 +1,53 @@
+{
+  "path": "tests/fixtures/native_timing/TimingFixtures.mc",
+  "sha256": "7f665bda61b5a5e5f7d20f4be5c49bd0a21ac9d699dfd860b681055ea6de3d26",
+  "literal_rows": [
+    {
+      "function": "exact",
+      "decoded_bytes": 2339,
+      "sha256": "0481dab70aca7191de62f0125defd8049196912d6bbf39e5851130f1b28f0920",
+      "precision": "exact",
+      "nominal_utc": 1800007200,
+      "source_net": "2027-01-15T10:00:00Z",
+      "catalog_digest": "a925f5b940ecd82fd105ac1183416fea439d8d49cbc5b53ede3b7c2cd3e0cca3"
+    },
+    {
+      "function": "wake",
+      "decoded_bytes": 2339,
+      "sha256": "545b2ccea78a94ffedb904a29507cf9856eb7034f5fdbb5a45a80e5a13445f49",
+      "precision": "exact",
+      "nominal_utc": 1800010800,
+      "source_net": "2027-01-15T11:00:00Z",
+      "catalog_digest": "a925f5b940ecd82fd105ac1183416fea439d8d49cbc5b53ede3b7c2cd3e0cca3"
+    },
+    {
+      "function": "date",
+      "decoded_bytes": 2328,
+      "sha256": "f8f95cca2c3b325219319f0f03772f761f85a3be28d72a0963dedd92fe54bb5f",
+      "precision": "date",
+      "nominal_utc": 1800007200,
+      "source_net": "2027-01-15T10:00:00Z",
+      "catalog_digest": "a925f5b940ecd82fd105ac1183416fea439d8d49cbc5b53ede3b7c2cd3e0cca3"
+    },
+    {
+      "function": "window",
+      "decoded_bytes": 2334,
+      "sha256": "58addb7d6abaef1b851bda3c0a0d513c026de2b4684c6230661e3f8ae9df9993",
+      "precision": "window",
+      "nominal_utc": 1800003600,
+      "source_net": "2027-01-15T09:00:00Z",
+      "catalog_digest": "a925f5b940ecd82fd105ac1183416fea439d8d49cbc5b53ede3b7c2cd3e0cca3"
+    },
+    {
+      "function": "unknown",
+      "decoded_bytes": 2299,
+      "sha256": "db276e47587c674bbd312d2bf29eb175313e76ee3871cdd4a672485b4f9e630d",
+      "precision": "unknown",
+      "nominal_utc": null,
+      "source_net": null,
+      "catalog_digest": "a925f5b940ecd82fd105ac1183416fea439d8d49cbc5b53ede3b7c2cd3e0cca3"
+    }
+  ],
+  "strict_json_duplicate_nonfinite_check": "PASS",
+  "proof_boundary": "Allfive historicalschema1timingliteral strings fullyreadanddecoded. No currentwire3/nativeadmission/SDKexecution equivalence claimed."
+}

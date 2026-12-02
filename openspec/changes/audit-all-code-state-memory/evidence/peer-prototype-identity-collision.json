@@ -1,0 +1,10 @@
+{
+  "scope": "Actual current catalog and exported validate, one cross-category ID collision mutation. No browser, resource fetch or rendering executed.",
+  "catalog_sha256": "ac84f4b5b2b165d0cae093e2521c36b5db46215a6de3b8c5242c6e9d9c359c26",
+  "baseline": true,
+  "accepted": true,
+  "model": "falcon-9",
+  "country": "falcon-9",
+  "mechanism": "Each category resets ids Set, renderer.load stores all categories in one assets[id] object. Accepted collision aliases model/country resources.",
+  "source": "prototype/rocket-models/core.js:6 and renderer.js:4-9"
+}

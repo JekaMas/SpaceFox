@@ -12,61 +12,27 @@ import unittest
 
 from tools.catalog import amend_recipe
 from tools.spacefox.catalog import (CatalogError, build_catalog, canonical_bytes,
-                                    coverage_report, loads_json, validate_catalog)
+                                    loads_json, validate_catalog)
 from tools.spacefox.graphics import (LIMITS, VisualError, assemble_visual,
                                      build_pack, canonical_visual, write_pack)
 from tests.test_global_catalog import temporary_catalog, supplement, save_revision
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT/'openspec/changes/spacefox-watchface/evidence/remaining-art/r1'
-HISTORICAL = ROOT/'tests/fixtures/catalog/global-before-remaining-art-source.json'
 CURATION = ROOT/'assets/global/curation-20261112-remaining-r1.json'
 NEW_IDS = {f'll2:configuration:{x}' for x in (
     46, 109, 115, 192, 193, 194, 216, 474, 478, 484, 492, 499, 504, 507, 508,
     509, 510, 517, 518, 521, 526, 531, 532, 533, 535, 538, 543, 544,
     546, 547, 548, 549, 551, 554, 556)} | {'spacefox:configuration:miura9'}
-GAP_IDS = {f'll2:configuration:{x}' for x in (
-    30, 39, 44, 74, 86, 94, 96, 123, 139, 142, 152, 196, 197, 200,
-    217, 383, 384, 385, 480, 495, 502, 505, 522, 534, 536, 537, 545)}
+
 
 
 class RemainingArtTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.current = build_catalog(ROOT)
-        cls.previous = build_catalog(ROOT, HISTORICAL)
         cls.curation = loads_json(CURATION.read_bytes())
 
-    def test_finite_reviews_and_unchanged_facts_positive(self):
-        before = coverage_report(self.previous)
-        after = coverage_report(self.current)
-        self.assertEqual((before['counts']['assets'], before['configurations']['mappedArt']), (562, 108))
-        self.assertEqual((after['counts']['assets'], after['configurations']['mappedArt']), (598, 144))
-        self.assertEqual(after['configurations']['requiredNonPlaceholder'], 171)
-        self.assertEqual(set(before['configurations']['missingArtIds']), NEW_IDS | GAP_IDS)
-        self.assertEqual(set(after['configurations']['missingArtIds']), GAP_IDS)
-        self.assertEqual({x['identity'] for x in self.curation['updates']}, NEW_IDS)
-        research = loads_json((EVIDENCE/'research-review.json').read_bytes())
-        self.assertEqual({x['identity'] for x in research['reviews']}, NEW_IDS | GAP_IDS)
-        self.assertEqual(len(research['reviews']), 63)
-        self.assertEqual({x['identity'] for x in research['reviews'] if x['status'] == 'mapped'}, NEW_IDS)
-        self.assertEqual({x['identity'] for x in research['reviews'] if x['status'] == 'open'}, GAP_IDS)
-        for table in ('countries', 'organizations', 'sites', 'assets'):
-            for identity, row in self.previous['dictionaries'][table].items():
-                self.assertEqual(self.current['dictionaries'][table][identity], row)
-        for identity, old in self.previous['dictionaries']['configurations'].items():
-            new = self.current['dictionaries']['configurations'][identity]
-            self.assertEqual(new.get('originalFacts', new['facts']), old.get('originalFacts', old['facts']))
-            for key, value in old['facts'].items():
-                if key not in ('currentPackAssetId', 'currentPackSpecific'):
-                    self.assertEqual(new['facts'][key], value, (identity, key))
-            for key, value in old['references'].items():
-                if key != 'visual':
-                    self.assertEqual(new['references'][key], value, (identity, key))
-        recipe = loads_json((ROOT/'catalog/source.json').read_bytes())
-        previous_recipe = loads_json(HISTORICAL.read_bytes())
-        for key in ('reference', 'assetSeed', 'geography', 'visualBridge'):
-            self.assertEqual(recipe[key], previous_recipe[key])
 
     def test_all_new_geometry_and_exact_selector_positive(self):
         digests = {}
@@ -93,29 +59,6 @@ class RemainingArtTest(unittest.TestCase):
         self.assertEqual(LIMITS['selectionRoots'], 16)
         self.assertEqual(LIMITS['canvasPixels'], 256)
 
-    def test_known_unknown_unmapped_and_retained_selectors_positive(self):
-        roots = ['ll2:configuration:194', 'll2:configuration:511', 'll2:configuration:30', 'll2:organization:183']
-        current = build_pack(ROOT, self.current, roots=roots)
-        old = build_pack(ROOT, self.previous, roots=roots)
-        rows = current['manifest']['selection']['dictionaries']
-        kz = rows['configurations']['ll2:configuration:194']
-        self.assertEqual(kz['references']['visual'], 'spacefox:asset:remaining-r1-kuaizhou11')
-        self.assertEqual(kz['references']['manufacturer'], 'll2:organization:194')
-        self.assertEqual(kz['references']['manufacturerCountries'], ['ll2:country:6'])
-        self.assertIsNone(kz['references']['origin'])
-        self.assertIsNone(rows['organizations']['ll2:organization:183']['references']['badge'])
-        for identity in ('ll2:configuration:511', 'll2:configuration:30'):
-            row = rows['configurations'][identity]
-            self.assertFalse(row['facts']['currentPackSpecific'])
-            self.assertEqual(row['references']['visual'], 'spacefox:asset:generic')
-            self.assertIsNone(row['references']['origin'])
-        self.assertEqual(old['manifest']['selection']['dictionaries']['configurations']['ll2:configuration:194']['references']['visual'], 'spacefox:asset:generic')
-        # A retained recipe and unrelated selected geometry remain byte-identical.
-        for identity in ('ll2:configuration:164', 'll2:configuration:100', 'll2:configuration:73'):
-            a = build_pack(ROOT, self.previous, roots=[identity])
-            b = build_pack(ROOT, self.current, roots=[identity])
-            self.assertEqual(a['objects'], b['objects'])
-            self.assertEqual(a['manifest']['selection']['dictionaries'], b['manifest']['selection']['dictionaries'])
 
     def test_mismatched_identity_unknown_roots_and_fallback_negative(self):
         for roots in ([], ['configuration:194'], ['ll2:configuration:999999'], [194]):
