@@ -1,0 +1,25 @@
+test_current_unique_bindings_retain_their_first_return_identity (tests.test_physical_model_resources.ModelBindingOracleTest.test_current_unique_bindings_retain_their_first_return_identity) ... FAIL
+test_duplicate_first_binding_is_refused_before_catalog_or_pixels (tests.test_physical_model_resources.ModelBindingOracleTest.test_duplicate_first_binding_is_refused_before_catalog_or_pixels) ... FAIL
+
+======================================================================
+FAIL: test_current_unique_bindings_retain_their_first_return_identity (tests.test_physical_model_resources.ModelBindingOracleTest.test_current_unique_bindings_retain_their_first_return_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_physical_model_resources.py", line 117, in test_current_unique_bindings_retain_their_first_return_identity
+    self.assertGreater(len(pairs), 0)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 0 not greater than 0
+
+======================================================================
+FAIL: test_duplicate_first_binding_is_refused_before_catalog_or_pixels (tests.test_physical_model_resources.ModelBindingOracleTest.test_duplicate_first_binding_is_refused_before_catalog_or_pixels)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_physical_model_resources.py", line 95, in test_duplicate_first_binding_is_refused_before_catalog_or_pixels
+    self.assertIsNotNone(first)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=2)

@@ -31,3 +31,35 @@ class MarkerTest(unittest.TestCase):
   self.assertEqual(node("console.log(JSON.stringify(M.sizes))"),[390,222,195])
  def test_boundaries_negative(self):
   self.assertFalse(node("console.log(M.assessMasks({size:400,parts:{}}).passed)"))
+
+
+class MarkerMetadataBoundaryTest(unittest.TestCase):
+ maxDiff = None
+ def test_native_evidence_metadata_refuses_invalid_claims(self):
+  results = node("""
+   const good={size:195,provenance:'native-jpeg',noise:0,onReplicas:2,hideReplicas:2,
+     nonMarkerEqual:true,cropExact:true,filesVerified:true,
+     core:{eligible:20,contrastFraction:.95,supportFraction:.95},
+     halo:{eligible:20,contrastFraction:.6,supportFraction:.95}};
+   const accepted=[];
+   for(const key of ['onReplicas','hideReplicas']) {
+    for(const [name,value] of [['missing',undefined],['nan',NaN],['infinity',Infinity],
+      ['fraction',2.5],['boolean',true],['string','2'],['null',null],['one',1]]) {
+     const row=structuredClone(good);row[key]=value;
+     if(M.assessNative(row).passed)accepted.push(key+':'+name);
+    }
+   }
+   for(const key of ['nonMarkerEqual','cropExact','filesVerified']) {
+    for(const value of ['true',1,{}]) {
+     const row=structuredClone(good);row[key]=value;
+     if(M.assessNative(row).passed)accepted.push(key+':'+String(value));
+    }
+   }
+   for(const part of ['core','halo'])for(const key of ['contrastFraction','supportFraction']) {
+    const row=structuredClone(good);row[part][key]=1.01;
+    if(M.assessNative(row).passed)accepted.push(part+':'+key+':above-one');
+   }
+   console.log(JSON.stringify({accepted,positive:M.assessNative(good).passed}));
+  """)
+  self.assertTrue(results['positive'])
+  self.assertEqual(results['accepted'], [])

@@ -1,5 +1,5 @@
 {
-  "status": "AUTHOR_GREEN_FIRST_FIVE_ROUTES",
+  "status": "AUTHOR_GREEN_SIX_ROUTES",
   "scope": "N05firstfive fullyread standalone obsolete active test entrypoints",
   "routes": [
     {
@@ -116,6 +116,25 @@
           "status": "RETAINED_CURRENT_NATIVE_OBSERVATIONS_ROOT_FINAL_RECONCILIATION_PENDING"
         }
       ]
+    },
+    {
+      "live_path": "tests/test_native_finite_evidence.py",
+      "historical_source": "openspec/changes/audit-all-code-state-memory/evidence/retired-routes/original/tests/test_native_finite_evidence.py.txt",
+      "sha256": "2882a06898886641c89bb893e4ad50bf29bd4bc3d908fd2c5ca672a40e2734ec",
+      "bytes": 7944,
+      "historical_boundary": "Old softwareQualificationProof receiptPath/sourceDeltaProof reconstruction is absent in currentProof. Static full-body review found hardlink-copy of all openspec followed by originalProof/nativeEvidence/ascentProof writes outside guaranteed detached directories. This obsolete test was never executed in this repair. No original evidence mutation observed. Exact source retained.",
+      "current_guarantees": [
+        {
+          "entrypoint": "tests/test_current_language_admission.py and tools/current_language_admission.py::validate",
+          "proof": "Current ten host admission controls bind exact historical/native observations plus current source applicability, refuse missing/changed source/resource/corpus/program/profile/glyph/log bindings and gate reduced locale coverage. Temporary controlled copies provide mutation boundaries.",
+          "status": "RETAINED_TEN_HOST_CONTROLS_PLUS_STABLE_METADATA_ROOT_PENDING"
+        },
+        {
+          "entrypoint": "tests/test_native_runtime_cohort.py and tools/native_test_cohort.py::validate_cohort",
+          "proof": "Current generated/program/source/toolchain cohort tamper and normal entry bindings, distinct current executable guarantees. Root retained18focused controls, final runtime source-bound logs separately required.",
+          "status": "RETAINED_CURRENT_COHORT_CONTROLS_ROOT_FINAL_RECONCILIATION_PENDING"
+        }
+      ]
     }
   ],
   "proof_boundary": "Retirement/source-preservation plus current-version-derived hosthistory guards. Current normal signed release, stable language applicability, native production verification and whole audit closure remain separately required.",
@@ -124,5 +143,11 @@
     "green": "current-history-retirement-GREEN.log, only invalidated structural preservation selector rerun GREEN",
     "unique_methods": 4,
     "no_sdk_custody_or_export": true
+  },
+  "sixth_route_observations": {
+    "red": "finite-route-RED.log one actual absence/preservation method with sixth path presence failure",
+    "green": "finite-route-GREEN.log same directly invalidated structural method after removal",
+    "obsolete_test_executed": false,
+    "original_evidence_mutation_observed": false
   }
 }

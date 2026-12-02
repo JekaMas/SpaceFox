@@ -3,8 +3,10 @@ import gzip
 from pathlib import Path
 import re
 import unittest
+from unittest.mock import patch
 
 from tests.model_pixel_support import restore
+from tools.monkeyc_source import mask_non_code
 from tools.spacefox.catalog import build_catalog
 from tools.spacefox.graphics import export_svg, fit_model_visual
 from tools.spacefox.native_profile import decode_raster, png_pixels, rasterize
@@ -15,9 +17,18 @@ ROOT = Path(__file__).resolve().parents[1]
 class OfflineModelBindings(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.catalog = build_catalog(ROOT)
         source = (ROOT / 'watchface/source/generated/NativeModels.mc').read_text()
-        cls.mapping = dict(re.findall(r'id\.equals\("([^"]+)"\)\)\{return Rez\.Drawables\.(BundledModel\d+);\}', source))
+        code = mask_non_code(source)
+        rows = [match.groups() for match in re.finditer(
+            r'id\.equals\("([^"]+)"\)\)\{return Rez\.Drawables\.(BundledModel\d+);\}', source)
+            if code.startswith('id.equals', match.start())]
+        mapping = {}
+        for identity, resource in rows:
+            if identity in mapping:
+                raise AssertionError('duplicate native model identity: ' + identity)
+            mapping[identity] = resource
+        cls.mapping = mapping
+        cls.catalog = build_catalog(ROOT)
 
     def test_current_carriers_have_a_real_bound_model(self):
         registry = json.loads((ROOT / self.catalog['source']['eligibility']['path']).read_text())['records']
@@ -85,3 +96,41 @@ class OfflineModelBindings(unittest.TestCase):
                 if net >= '2026-11-18' and identity != 'll2:configuration:511':
                     self.assertNotEqual(assets[asset]['facts']['kind'], 'generic', identity)
         self.assertEqual((count, len(ids)), (743, 110))
+
+
+class ModelBindingOracleTest(unittest.TestCase):
+    def test_duplicate_first_binding_is_refused_before_catalog_or_pixels(self):
+        source = (ROOT / 'watchface/source/generated/NativeModels.mc').read_text()
+        first = re.search(r'id\.equals\("([^"]+)"\)\)\{return Rez\.Drawables\.(BundledModel\d+);\}', source)
+        self.assertIsNotNone(first)
+        duplicate = first.group(0).replace(first.group(2), 'BundledModel999999')
+        changed = source[:first.start()] + duplicate + 'if(' + source[first.start():]
+
+        class BindingProbe(OfflineModelBindings):
+            pass
+
+        with patch.object(Path, 'read_text', return_value=changed), patch(
+                __name__ + '.build_catalog', return_value={}) as build:
+            with self.assertRaisesRegex(AssertionError, 'duplicate native model identity'):
+                BindingProbe.setUpClass()
+            build.assert_not_called()
+
+    def test_current_unique_bindings_retain_their_first_return_identity(self):
+        source = (ROOT / 'watchface/source/generated/NativeModels.mc').read_text()
+        pairs = re.findall(r'id\.equals\("([^"]+)"\)\)\{return Rez\.Drawables\.(BundledModel\d+);\}', source)
+
+        class BindingProbe(OfflineModelBindings):
+            pass
+
+        with patch(__name__ + '.build_catalog', return_value={}):
+            BindingProbe.setUpClass()
+        self.assertGreater(len(pairs), 0)
+        self.assertEqual(len(BindingProbe.mapping), len(pairs))
+        self.assertEqual(list(BindingProbe.mapping.items()), pairs)
+        first = 'if(id.equals("' + pairs[0][0] + '")){return Rez.Drawables.BundledModel999999;}'
+        for comment in ('// ' + first, '/* ' + first + ' */'):
+            with self.subTest(comment=comment), patch.object(Path, 'read_text',
+                    return_value=source + '\n' + comment), patch(
+                    __name__ + '.build_catalog', return_value={}):
+                BindingProbe.setUpClass()
+                self.assertEqual(list(BindingProbe.mapping.items()), pairs)

@@ -1,0 +1,44 @@
+test_native_evidence_metadata_refuses_invalid_claims (tests.test_marker_research.MarkerMetadataBoundaryTest.test_native_evidence_metadata_refuses_invalid_claims) ... FAIL
+
+======================================================================
+FAIL: test_native_evidence_metadata_refuses_invalid_claims (tests.test_marker_research.MarkerMetadataBoundaryTest.test_native_evidence_metadata_refuses_invalid_claims)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_marker_research.py", line 65, in test_native_evidence_metadata_refuses_invalid_claims
+    self.assertEqual(results['accepted'], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['onReplicas:missing', 'onReplicas:nan', '[528 chars]one'] != []
+
+First list contains 23 additional elements.
+First extra element 0:
+'onReplicas:missing'
+
++ []
+- ['onReplicas:missing',
+-  'onReplicas:nan',
+-  'onReplicas:infinity',
+-  'onReplicas:fraction',
+-  'onReplicas:string',
+-  'hideReplicas:missing',
+-  'hideReplicas:nan',
+-  'hideReplicas:infinity',
+-  'hideReplicas:fraction',
+-  'hideReplicas:string',
+-  'nonMarkerEqual:true',
+-  'nonMarkerEqual:1',
+-  'nonMarkerEqual:[object Object]',
+-  'cropExact:true',
+-  'cropExact:1',
+-  'cropExact:[object Object]',
+-  'filesVerified:true',
+-  'filesVerified:1',
+-  'filesVerified:[object Object]',
+-  'core:contrastFraction:above-one',
+-  'core:supportFraction:above-one',
+-  'halo:contrastFraction:above-one',
+-  'halo:supportFraction:above-one']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.075s
+
+FAILED (failures=1)
