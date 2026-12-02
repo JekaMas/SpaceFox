@@ -1,0 +1,5 @@
+{
+  "accepted": true,
+  "source": "import Toybox.Communications;\nfunction probe() { var url=\"https://example.invalid\"; var kind=Communications.HTTP_RESPONSE_CONTENT_TYPE_OCTET_STREAM; }\n",
+  "scope": "Actual validate_api_policy(temp-root) only, no compiler or SDK execution. Literal URL causes naive comment removal to hide an actual explicitly rejected symbol later on the same line."
+}

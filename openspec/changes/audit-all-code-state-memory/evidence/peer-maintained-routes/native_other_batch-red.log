@@ -1,0 +1,106 @@
+{
+  "families": [
+    {
+      "source": "watchface/scene-tests/NativeSceneTests.mc",
+      "tests": [
+        "sceneLayoutPositive",
+        "sceneLayoutNegative",
+        "sceneContextPositive",
+        "sceneContextNegative",
+        "sceneSettingsPositive",
+        "sceneSettingsNegative",
+        "sceneRocketPositive",
+        "sceneRocketNegative",
+        "sceneGeographyPositive",
+        "sceneGeographyNegative",
+        "sceneCompositionPositive",
+        "sceneCompositionNegative",
+        "sceneStatusPositive",
+        "sceneStatusNegative",
+        "sceneAnimationPositive",
+        "sceneAodPositive",
+        "sceneAodNegative",
+        "sceneMetricsPositive",
+        "sceneMetricsNegative",
+        "sceneFontsPositive",
+        "sceneFontsNegative"
+      ]
+    },
+    {
+      "source": "watchface/incident-tests/DeliveryContinuityTests.mc",
+      "tests": [
+        "deliveryModeCallbacksAreIdempotent",
+        "deliveryRejectedResponseRetainsScene",
+        "deliveryPendingDeadlineDoesNotMove",
+        "deliverySceneEventsAndLateCompletion",
+        "deliveryVisualIdentityCases",
+        "deliveryVisualWaitsForMatchingBatch",
+        "deliveryRealRegisteredDeadline",
+        "deliveryDuplicateCallbackDoesNotInvalidateBuild",
+        "deliveryBatchPrefixLifetime",
+        "deliveryOwnerStopReleasesCycle",
+        "deliveryPackedMapIdentity",
+        "deliverySettingsLocaleGroups",
+        "deliveryBundledFallbackTransitions",
+        "deliveryLateCallbackCannotStage",
+        "deliveryProvisionalFragmentCleanup",
+        "deliveryCurrentPlanFallback",
+        "deliveryUpcomingPinnedAndRecovery",
+        "deliveryWarmLayoutIdentity",
+        "deliveryRawProjectionIntegrity",
+        "deliveryDeadlineEventSequence",
+        "deliveryBatchCausalSequences",
+        "deliveryUtf8HashChunking"
+      ]
+    },
+    {
+      "source": "watchface/incident-tests/FirstInstallTests.mc",
+      "tests": [
+        "firstInstallDefaultsAndRetry",
+        "phoneTextTransportAndColors"
+      ]
+    },
+    {
+      "source": "watchface/ux-tests/Ux03Tests.mc",
+      "tests": [
+        "ux03MatchingFallback"
+      ]
+    },
+    {
+      "source": "watchface/ux-tests/UxLowGuardTests.mc",
+      "tests": [
+        "independentLowGuard"
+      ]
+    },
+    {
+      "source": "watchface/ux-tests/UxRestoreTests.mc",
+      "tests": [
+        "uxAcceptedSceneDuringRestore",
+        "uxNewIdentityAfterRestore"
+      ]
+    },
+    {
+      "source": "watchface/ux-tests/UxSettingsTests.mc",
+      "tests": [
+        "uxSettingsCallbackAndReopen",
+        "uxCalendarCountdown"
+      ]
+    },
+    {
+      "source": "watchface/ux-tests/UxUpgradeTests.mc",
+      "tests": [
+        "uxUpgradeAttemptVersion"
+      ]
+    },
+    {
+      "source": "watchface/localization-tests/LocaleTests.mc",
+      "tests": [
+        "localeSelectionPositive",
+        "localeSelectionNegative",
+        "localeFormatsPositive",
+        "localeFormatsNegative"
+      ]
+    }
+  ],
+  "declaredTests": 56
+}

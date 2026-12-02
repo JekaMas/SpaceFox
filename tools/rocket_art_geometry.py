@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,7 +20,8 @@ def render(facts):
     h = float(p['heightMetres']); core = float(p['coreDiameterMetres'])
     fair = float(p['fairingDiameterMetres']); fair_len = float(p['fairingLengthMetres'])
     count = int(p['boosters']); bd = float(p['boosterDiameterMetres']); bl = float(p['boosterLengthMetres'])
-    if not (h > 0 and core > 0 and fair > 0 and 0 < fair_len < h and count in (0, 2, 4, 6)
+    if not (all(math.isfinite(value) for value in (h, core, fair, fair_len, bd, bl))
+            and h > 0 and core > 0 and fair > 0 and 0 < fair_len < h and count in (0, 2, 4, 6)
             and bd >= 0 and bl >= 0 and (count == 0 or (bd > 0 and 0 < bl < h))):
         raise ValueError('invalid radial source dimensions')
     scale = 108.0 / h
@@ -27,8 +29,13 @@ def render(facts):
     if max(cw, fw, cw + 2*bw) > 54:
         raise ValueError('radial projected width exceeds source canvas')
     tower = float(p.get('escapeTowerLengthMetres', 0))
-    if tower < 0 or tower + fair_len >= h:
+    if not math.isfinite(tower) or tower < 0 or tower + fair_len >= h:
         raise ValueError('invalid escape tower dimensions')
+    projected_width = core + 2 * bd
+    if count and p.get('tapered', False):
+        projected_width = float(p.get('maximumProjectedWidthMetres', projected_width))
+        if not math.isfinite(projected_width):
+            raise ValueError('invalid maximum projected width')
     tip, base = 8.0 + tower * scale, 116.0
     shoulder = tip + fair_len * scale
     left, right = 32-cw/2, 32+cw/2
@@ -47,7 +54,7 @@ def render(facts):
         if p.get('tapered', False):
             # Soyuz boosters flare away from the core towards their bases.
             # A sourced overall base span may exceed core + two diameters.
-            spread=float(p.get('maximumProjectedWidthMetres', core+2*bd))*scale/2
+            spread=projected_width*scale/2
             if side<0:a=min(a,32-spread+position*bw*0.25)
             else:b=max(b,32+spread-position*bw*0.25)
             path=f'M{edge:.4f} {booster_tip:.4f}L{a:.4f} {base-5:.4f}V{base:.4f}H{b:.4f}L{b:.4f} {base-10:.4f}Z'

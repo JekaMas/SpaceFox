@@ -1,0 +1,9 @@
+{
+  "kind": "fragment-range-precision-repair",
+  "original_helper": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-limits-20261202/read_source_fragments-before-range-clamp.py",
+  "original_sha256": "fccb53c12f43ac837d64af3932241784c78101daa05e5f16054eabc5cd048a77",
+  "cause": "Requested end18000 exceeded source total17647 in test_global_catalog.py read, original raw and original range metadata retained. Actual Python slice delivered complete17647 bytes.",
+  "correction": "Future emitted end_exclusive clamps to actual source byte count; invalid negative/reversed/outside starts refuse.",
+  "cap_status": "unchanged, explicit user fragment continuation remains active",
+  "source_output_truncation": "Earlier chunk72152e lost part of oversized combined emission. Full art-closure ranges recovered via4a0670/94b0f9/9e4ff0, current_catalog via9e4ff0; global_catalog complete visible body in72152e. No full coverage inferred from truncated emission."
+}

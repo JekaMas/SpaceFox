@@ -1,67 +1,21 @@
 """MIT. File integrity, transparent PNG decoding and actual browser rocket-fit audit."""
-import binascii
 import hashlib
 import json
-import struct
-import zlib
 import xml.etree.ElementTree as ET
 
 from tools.build_rocket_pack import PACK, manifest, validate_registry
+from tools.spacefox.native_profile import png_pixels
 from tools.focus_audit import ROOT, geography, layout, require
 
 EVIDENCE = ROOT / 'openspec/changes/prepare-model-rocket-assets/evidence/browser.json'
 
 
 def png_alpha(raw, require_transparency=True):
-    require(raw[:8] == b'\x89PNG\r\n\x1a\n', 'PNG signature')
-    pos, compressed, dims = 8, b'', None
-    while pos < len(raw):
-        require(pos + 12 <= len(raw), 'truncated PNG chunk')
-        size = struct.unpack('>I', raw[pos:pos + 4])[0]
-        kind = raw[pos + 4:pos + 8]
-        data = raw[pos + 8:pos + 8 + size]
-        require(pos + size + 12 <= len(raw), 'truncated PNG content')
-        crc = struct.unpack('>I', raw[pos + 8 + size:pos + 12 + size])[0]
-        require(binascii.crc32(kind + data) & 0xffffffff == crc, 'PNG CRC')
-        if kind == b'IHDR':
-            w, h, depth, color, comp, filt, interlace = struct.unpack('>IIBBBBB', data)
-            require(depth == 8 and color == 6 and interlace == 0, 'expected noninterlaced RGBA8')
-            dims = w, h
-        elif kind == b'IDAT':
-            compressed += data
-        pos += size + 12
-        if kind == b'IEND':
-            break
-    require(dims and pos == len(raw), 'PNG termination')
-    w, h = dims
-    require(0 < w <= 160 and 0 < h <= 160, 'PNG bounds')
-    pixels = zlib.decompress(compressed)
-    require(len(pixels) == (w * 4 + 1) * h, 'PNG scanline length')
-    stride, previous, alpha = w * 4, bytearray(w * 4), []
-    for y in range(h):
-        offset = y * (stride + 1)
-        mode, row = pixels[offset], bytearray(pixels[offset + 1:offset + 1 + stride])
-        require(mode <= 4, 'PNG filter')
-        for i in range(stride):
-            a, b, c = row[i - 4] if i >= 4 else 0, previous[i], previous[i - 4] if i >= 4 else 0
-            if mode == 1:
-                prediction = a
-            elif mode == 2:
-                prediction = b
-            elif mode == 3:
-                prediction = (a + b) // 2
-            elif mode == 4:
-                p = a + b - c
-                candidates = (abs(p - a), abs(p - b), abs(p - c))
-                prediction = (a, b, c)[candidates.index(min(candidates))]
-            else:
-                prediction = 0
-            row[i] = (row[i] + prediction) & 255
-        alpha.extend(row[3::4])
-        previous = row
-    require(any(a > 0 for a in alpha), 'empty asset')
-    require(not require_transparency or any(a == 0 for a in alpha), 'nontransparent model/mark')
-    return w, h
+    width, height, pixels = png_pixels(raw, maximum_size=160, rgba_only=True)
+    alpha = pixels[3::4]
+    require(any(value > 0 for value in alpha), 'empty asset')
+    require(not require_transparency or any(value == 0 for value in alpha), 'nontransparent model/mark')
+    return width, height
 
 
 def audit_pack():

@@ -1,0 +1,23 @@
+FF
+======================================================================
+FAIL: test_native_decoder_refuses_incomplete_or_contradictory_chunks (tests.test_rocket_pack.PngResourceBoundary.test_native_decoder_refuses_incomplete_or_contradictory_chunks) (case=9)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_rocket_pack.py", line 66, in test_native_decoder_refuses_incomplete_or_contradictory_chunks
+    with self.subTest(case=index), self.assertRaises(ValueError):
+                                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_native_decoder_refuses_incomplete_or_contradictory_chunks (tests.test_rocket_pack.PngResourceBoundary.test_native_decoder_refuses_incomplete_or_contradictory_chunks) (case=10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_rocket_pack.py", line 66, in test_native_decoder_refuses_incomplete_or_contradictory_chunks
+    with self.subTest(case=index), self.assertRaises(ValueError):
+                                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=2)

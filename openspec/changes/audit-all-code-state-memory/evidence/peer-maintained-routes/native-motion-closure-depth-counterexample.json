@@ -1,0 +1,5011 @@
+{
+  "file_count": 100,
+  "total_bytes": 7568,
+  "worker_recursion_limit": 1000,
+  "within_public_artifact_size_count_bounds": true,
+  "scope": "Actual closure helper only. Full validate_artifact malformed-envelope acceptance or a physical crash not claimed.",
+  "status": "ESCAPED_RECURSION_ERROR",
+  "message": "maximum recursion depth exceeded",
+  "frames": [
+    {
+      "file": "<stdin>",
+      "line": 12,
+      "function": "<module>"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 55,
+      "function": "closure"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 48,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 38,
+      "function": "path"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 50,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    },
+    {
+      "file": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py",
+      "line": 53,
+      "function": "walk"
+    }
+  ]
+}

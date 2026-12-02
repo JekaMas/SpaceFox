@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
 from tools.build_watchface import discover
 from tools.run_native_tests import parse_output
-NAMES=('finalAnimationLifecycle','finalAnimationBounds','finalAodMinuteGuard','finalLocalCalendar')
+NAMES=('finalStaticLifecycle','finalAnimationBounds','finalAodMinuteGuard','finalLocalCalendar')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def inputs():
  paths=[p for p in (ROOT/'watchface/source').rglob('*.mc') if p.is_file()]

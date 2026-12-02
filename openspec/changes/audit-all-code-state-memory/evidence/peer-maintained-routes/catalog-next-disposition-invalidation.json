@@ -1,0 +1,6 @@
+{
+  "retired": "tests/test_current_catalog_next.py",
+  "reason": "missing global18/19 source recipes and152/147 historical batch oracle were applied to latest catalog",
+  "current_guarantee_selector": "tests.test_current_catalog_art_closure.CurrentCatalogArtClosureTest.test_current_source_identity_art_and_flags",
+  "check_reason": "Current175/175 source identity/art/flags route is the executable replacement for current coverage and SLS/model identity assertions. Historical perbatch deltas retain original code and no current execution claim."
+}

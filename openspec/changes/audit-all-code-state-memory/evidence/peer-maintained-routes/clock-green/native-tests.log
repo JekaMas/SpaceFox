@@ -1,0 +1,17 @@
+------------------------------------------------------------------------------
+Executing test clockExactPositive...
+DEBUG (22:27): literal7200 second=T- 02:00:00 reads=2 cross=T- 777777:46:40
+PASS
+------------------------------------------------------------------------------
+Executing test offlineWakePositive...
+DEBUG (22:27): offline before=T- 03:00:00 after=T- 01:00:00 reads=2
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+clockExactPositive                  PASS
+offlineWakePositive                 PASS
+Ran 2 tests
+
+PASSED (passed=2, failed=0, errors=0)

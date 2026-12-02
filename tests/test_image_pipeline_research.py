@@ -1,5 +1,6 @@
 """Source-bound image study and byte-preserving producer optimization checks."""
 import itertools
+import gzip
 import json
 from pathlib import Path
 import subprocess
@@ -8,6 +9,7 @@ import zlib
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from tools import image_pipeline_research as study
 from tools.spacefox import native_profile as native
@@ -39,6 +41,34 @@ def exhaustive_cost(a,b,c,x=0):
 
 
 class ImagePipelineTest(unittest.TestCase):
+    maxDiff = None
+
+    def test_inventory_includes_additional_low_maps_in_the_evaluation_set(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            resources = root / study.RES
+            resources.mkdir(parents=True)
+            for name in ('AodMap0.png', 'AodExtra0.png', 'MapExtra0.png'):
+                (resources / name).write_bytes(b'local inventory fixture')
+            with patch.object(study, 'ROOT', root), patch.object(study, 'CORPUS', []), \
+                 patch.object(study, 'read_png', return_value=(b'fixture', (1, 1, b'\x00\x00\x00\xff'))):
+                rows = study.inventory()
+        self.assertEqual({row[0] for row in rows}, {'AodMap0', 'AodExtra0', 'MapExtra0'})
+        self.assertEqual({row[1] for row in rows if row[0].startswith('Aod')}, {'low'})
+        self.assertTrue(all(row[2] == 'eval' for row in rows))
+
+    def test_gzip_corpus_decode_uses_the_declared_pixel_bound(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'pixels.rgba.gz'
+            expected = b'\x11\x22\x33\xff'
+            row = ('local-bound', 'rocket', 'eval', str(path), 1, 1, 4)
+            with patch.object(study.gzip, 'decompress', side_effect=AssertionError('unbounded corpus inflate')):
+                path.write_bytes(gzip.compress(expected))
+                self.assertEqual(study.load(row)['pixels'], expected)
+                path.write_bytes(gzip.compress(expected + b'\x00'))
+                with self.assertRaisesRegex(ValueError, 'pixel length'):
+                    study.load(row)
+
     def test_corpus_positive(self):
         assets=[study.load(x) for x in study.inventory()]
         self.assertTrue({'current-map','current-rocket','current-flag'} <= {a['name'] for a in assets})

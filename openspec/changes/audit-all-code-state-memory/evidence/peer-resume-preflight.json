@@ -51,24 +51,69 @@
     }
   ],
   "latest_full_read": {
-    "time": "2026-12-02T18:08:24.942906+00:00",
+    "utc": "2026-12-02T19:39:30.846657+00:00",
+    "worker": "/root/fr165m_crash_peer",
+    "delivery_chunk": "5ebe28",
     "files": [
       {
         "path": "/Users/jekamas/.codex/AGENTS.md",
-        "resolved": "/Users/jekamas/.local/share/agent-workflow/releases/3f80763346bd811b370ac0dc1df21ac17706310f/defaults/personal.md",
-        "bytes": 6390,
-        "sha256": "ef6191517f6d62a0d4993b4f916d5cba446fe1120d2b7b9aa8a6529db46ec41c",
-        "complete_model_visible": true
+        "resolved_path": "/Users/jekamas/.local/share/agent-workflow/releases/ec086c0f09a1143c03c6b7a5ddf464c07739aa75/defaults/personal.md",
+        "bytes": 6389,
+        "sha256": "9d356b840566490827038fbde51765a5e9171bfc93ecf501b6662ff19abc7443",
+        "full_read": true
       },
       {
         "path": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/AGENTS.md",
-        "resolved": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/AGENTS.md",
+        "resolved_path": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/AGENTS.md",
         "bytes": 794,
         "sha256": "0683e117f44624af3ef9a532acd1d4049a9fa5983e2b2a3c2d37a1cbbb7d3eee",
-        "complete_model_visible": true
+        "full_read": true
       }
     ],
-    "tool_chunk": "47af83",
-    "continuation": "Explicit user authorization for complete accounted fragments, raw originals preserved, effective output limit unchanged. No config investigation or cap-removal claim."
-  }
+    "continuation": "User explicitly permits full numbered fragments with full raw originals on disk. Output restriction remains unchanged. No config retry, model switch or removal claim. Spend unknown, no paid API tools."
+  },
+  "prior_full_reads": [
+    {
+      "time": "2026-12-02T18:08:24.942906+00:00",
+      "files": [
+        {
+          "path": "/Users/jekamas/.codex/AGENTS.md",
+          "resolved": "/Users/jekamas/.local/share/agent-workflow/releases/3f80763346bd811b370ac0dc1df21ac17706310f/defaults/personal.md",
+          "bytes": 6390,
+          "sha256": "ef6191517f6d62a0d4993b4f916d5cba446fe1120d2b7b9aa8a6529db46ec41c",
+          "complete_model_visible": true
+        },
+        {
+          "path": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/AGENTS.md",
+          "resolved": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/AGENTS.md",
+          "bytes": 794,
+          "sha256": "0683e117f44624af3ef9a532acd1d4049a9fa5983e2b2a3c2d37a1cbbb7d3eee",
+          "complete_model_visible": true
+        }
+      ],
+      "tool_chunk": "47af83",
+      "continuation": "Explicit user authorization for complete accounted fragments, raw originals preserved, effective output limit unchanged. No config investigation or cap-removal claim."
+    },
+    {
+      "time": "2026-12-02T18:52:56.587317+00:00",
+      "files": [
+        {
+          "path": "/Users/jekamas/.codex/AGENTS.md",
+          "resolved": "/Users/jekamas/.local/share/agent-workflow/releases/ec086c0f09a1143c03c6b7a5ddf464c07739aa75/defaults/personal.md",
+          "bytes": 6389,
+          "sha256": "9d356b840566490827038fbde51765a5e9171bfc93ecf501b6662ff19abc7443",
+          "complete_model_visible": true
+        },
+        {
+          "path": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/AGENTS.md",
+          "resolved": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/AGENTS.md",
+          "bytes": 794,
+          "sha256": "0683e117f44624af3ef9a532acd1d4049a9fa5983e2b2a3c2d37a1cbbb7d3eee",
+          "complete_model_visible": true
+        }
+      ],
+      "tool_chunk": "c574a6",
+      "continuation": "Explicit accounted-fragment continuation unchanged. No cap-removal claim."
+    }
+  ]
 }

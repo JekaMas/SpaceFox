@@ -3,11 +3,14 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
 import ast
 import gzip
+import importlib.util
 import json
 from pathlib import Path
 import tempfile
+import sys
 import threading
 from types import SimpleNamespace
+from types import ModuleType
 import unittest
 from unittest.mock import patch
 from xml.etree import ElementTree as ET
@@ -18,10 +21,13 @@ from tools import refresh_catalog, release
 from tools import run_native_localization as localization
 from tools.historical_replay import replay_destination
 from tools.spacefox.publisher import StateError
+from tools.spacefox import native_motion
 from tools.spacefox.catalog import CatalogError, canonical_bytes
 
 
 class CatalogAmendmentRecovery(unittest.TestCase):
+    maxDiff = None
+
     def fixture(self, directory):
         root = Path(directory)
         (root / "catalog").mkdir()
@@ -134,6 +140,8 @@ class CatalogAmendmentRecovery(unittest.TestCase):
 
 
 class CapturedCorpusRecovery(unittest.TestCase):
+    maxDiff = None
+
     def fixture(self, directory, body):
         root = Path(directory)
         (root / "page.gz").write_bytes(gzip.compress(body))
@@ -169,6 +177,8 @@ class CapturedCorpusRecovery(unittest.TestCase):
 
 
 class MetadataExportRecovery(unittest.TestCase):
+    maxDiff = None
+
     def ports(self, candidate):
         stack = ExitStack()
         stack.enter_context(patch.object(refresh_catalog, "tracked_executing_revision", return_value="source"))
@@ -257,6 +267,8 @@ class MetadataExportRecovery(unittest.TestCase):
 
 
 class SigningInitializationRecovery(unittest.TestCase):
+    maxDiff = None
+
     def fixture(self, directory):
         base = Path(directory).resolve()
         root = base / "repo"
@@ -324,6 +336,8 @@ class SigningInitializationRecovery(unittest.TestCase):
 
 
 class NativeCohortBinding(unittest.TestCase):
+    maxDiff = None
+
     def fixture(self, directory, during_compile=None):
         root = Path(directory) / "repo"
         for folder in ("source", "resources", "localization-tests"):
@@ -376,6 +390,8 @@ class NativeCohortBinding(unittest.TestCase):
 
 
 class HistoricalDestinationRecovery(unittest.TestCase):
+    maxDiff = None
+
     def test_all_reviewed_reconstruction_routes_guard_dynamic_destinations(self):
         modules = (
             "native_device_requalification", "native_devices020_qualification",
@@ -431,6 +447,123 @@ class HistoricalDestinationRecovery(unittest.TestCase):
             destination = replay_destination(root, "watchface/source/Owner.mc")
             self.assertEqual(destination, root / "watchface/source/Owner.mc")
             self.assertFalse(destination.parent.exists())
+
+
+class ResourceBuilderRecovery(unittest.TestCase):
+    maxDiff = None
+
+    def test_wrong_renderer_refuses_before_mutating_accepted_resources(self):
+        # Load the actual builder with dependency ports. This test neither
+        # installs image packages nor renders or writes real repository assets.
+        dependencies = {}
+        for name, version in (('PIL', '13.0.0'), ('fontTools', '4.68.0'), ('brotli', '1.2.1')):
+            dependency = ModuleType(name)
+            dependency.__version__ = version
+            dependencies[name] = dependency
+        for name in ('Image', 'ImageDraw', 'ImageFont', 'ImageFilter'):
+            setattr(dependencies['PIL'], name, SimpleNamespace())
+        ttlib = ModuleType('fontTools.ttLib')
+        ttlib.TTFont = None
+        dependencies['fontTools.ttLib'] = ttlib
+        maps = ModuleType('tools.native_aod_map')
+        maps.outline = None
+        maps.additional_maps = lambda root: []
+        dependencies['tools.native_aod_map'] = maps
+        path = Path(__file__).resolve().parents[1] / 'tools/build_native_resources.py'
+        spec = importlib.util.spec_from_file_location('audit_resource_builder_fixture', path)
+        builder = importlib.util.module_from_spec(spec)
+        with patch.dict(sys.modules, dependencies):
+            spec.loader.exec_module(builder)
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            resources = root / 'watchface/resources'
+            generated = root / 'watchface/source/generated'
+            for folder in (resources / 'drawables', resources / 'fonts', generated,
+                           root / 'prototype/fonts', root / 'watchface/resource-inputs'):
+                folder.mkdir(parents=True, exist_ok=True)
+            (root / 'prototype/fonts/manifest.json').write_text('{"fonts":[]}')
+            (root / 'watchface/resource-inputs/map-views.json').write_text('{"points":[]}')
+            (resources / 'drawables/art_unknown.png').write_bytes(b'accepted original art')
+            (resources / 'fonts/fonts.xml').write_bytes(b'accepted original font bindings')
+            before = {str(path.relative_to(root)): path.read_bytes() for path in root.rglob('*') if path.is_file()}
+
+            def child(command, **kwargs):
+                if '--version' in command:
+                    return 'rsvg-convert version 1.0.0'
+                if command[0] == 'node':
+                    return b'[]'
+                return b'injected unqualified renderer output'
+
+            with patch.object(builder, 'ROOT', root), patch.object(builder, 'RES', resources), \
+                 patch.object(builder, 'GEN', generated), patch.object(builder.shutil, 'which', return_value='/mock/rsvg'), \
+                 patch.object(builder, 'font', side_effect=lambda name, *args: {'name': name}), \
+                 patch.object(builder.subprocess, 'check_output', side_effect=child):
+                with self.assertRaisesRegex(RuntimeError, 'renderer dependency drift'):
+                    builder.main()
+            after = {str(path.relative_to(root)): path.read_bytes() for path in root.rglob('*') if path.is_file()}
+            self.assertEqual(after, before)
+
+
+class NativeClosureRecovery(unittest.TestCase):
+    maxDiff = None
+
+    def test_nested_cross_file_closure_preserves_all_bounded_files(self):
+        files = {}
+        for index in range(100):
+            value = {'catalogPath': str(index + 1) + '.json'} if index < 99 else {}
+            for _ in range(20):
+                value = [value]
+            files[str(index) + '.json'] = json.dumps({'nested': value}, separators=(',', ':')).encode()
+        before = dict(files)
+        self.assertLessEqual(len(files), 256)
+        self.assertLessEqual(sum(map(len, files.values())), 1048576)
+        self.assertEqual(native_motion.closure(files, ['0.json']), set(files))
+        self.assertEqual(files, before)
+
+    def fixture(self, *, bad_seen_pin=False):
+        files = {'a.json': b'{"name":"a"}', 'b.json': b'{"name":"b"}',
+                 'c.json': b'{"catalogPath":"root.json","name":"c"}'}
+
+        def pin(name):
+            return dict(path=name, sha256=native_motion.sha(files[name]), decodedBytes=len(files[name]))
+
+        files['catalog.json'] = json.dumps({'child': pin('c.json')}).encode()
+        repeated = pin('a.json')
+        if bad_seen_pin:
+            repeated['sha256'] = '0' * 64
+        files['root.json'] = json.dumps({'first': pin('a.json'), 'catalogPath': 'catalog.json',
+                                         'later': [repeated, pin('b.json')]}).encode()
+        return files
+
+    def test_catalog_first_depth_first_order_and_cycle_are_preserved(self):
+        files = self.fixture()
+        visited = []
+        names = {raw: name for name, raw in files.items()}
+        original = native_motion.loads_json
+
+        def read(raw):
+            visited.append(names[raw])
+            return original(raw)
+
+        with patch.object(native_motion, 'loads_json', side_effect=read):
+            self.assertEqual(native_motion.closure(files, iter(['root.json'])), set(files))
+        self.assertEqual(visited, ['root.json', 'catalog.json', 'c.json', 'a.json', 'b.json'])
+
+    def test_repeated_seen_reference_still_validates_its_pin(self):
+        files = self.fixture(bad_seen_pin=True)
+        visited = []
+        names = {raw: name for name, raw in files.items()}
+        original = native_motion.loads_json
+
+        def read(raw):
+            visited.append(names[raw])
+            return original(raw)
+
+        with patch.object(native_motion, 'loads_json', side_effect=read):
+            with self.assertRaisesRegex(ValueError, 'closure raw pin'):
+                native_motion.closure(files, ['root.json'])
+        self.assertEqual(visited, ['root.json', 'catalog.json', 'c.json', 'a.json'])
 
 
 if __name__ == "__main__":

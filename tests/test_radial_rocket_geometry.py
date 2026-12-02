@@ -9,6 +9,8 @@ from tools.spacefox.native_profile import rasterize, png_pixels
 
 
 class RadialGeometry(unittest.TestCase):
+    maxDiff = None
+
     @classmethod
     def setUpClass(cls):
         cls.facts = {f['id']: f for f in sources()}
@@ -53,6 +55,20 @@ class RadialGeometry(unittest.TestCase):
         facts=deepcopy(self.facts['vehicle-vulcan-2s'])
         facts['geometryReference']['radialProjection']['boosters']=3
         with self.assertRaises(ValueError):render(facts)
+
+    def test_nonfinite_radial_dimensions_are_refused(self):
+        fields = ('heightMetres', 'coreDiameterMetres', 'fairingDiameterMetres',
+                  'fairingLengthMetres', 'boosterDiameterMetres', 'boosterLengthMetres',
+                  'escapeTowerLengthMetres', 'maximumProjectedWidthMetres')
+        for field in fields:
+            for value in (float('nan'), float('inf'), -float('inf')):
+                with self.subTest(field=field, value=value):
+                    facts = deepcopy(self.facts['vehicle-vulcan-2s'])
+                    projection = facts['geometryReference']['radialProjection']
+                    projection['tapered'] = True
+                    projection[field] = value
+                    with self.assertRaisesRegex(ValueError, 'radial|tower|projected'):
+                        render(facts)
 
     def test_content_fit_preserves_aspect_and_ignores_viewport_padding(self):
         def decoded(svg):

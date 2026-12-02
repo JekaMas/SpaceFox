@@ -1,0 +1,11 @@
+{
+  "tool_chunk": "a51b57",
+  "command": [
+    "python3",
+    "tools/native_current_batch.py",
+    "--inventory"
+  ],
+  "exit": 1,
+  "error": "ModuleNotFoundError: No module named 'tools'",
+  "correction": "Direct script root path bootstrap before importing shared lexer; module invocation behavior preserved"
+}

@@ -1,15 +1,80 @@
 """MIT. Real pack/identity boundary and source-bound browser size acceptance."""
 import copy
+import binascii
 import json
 import subprocess
 import tempfile
 import shutil
+import struct
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 import xml.etree.ElementTree as ET
+import zlib
 
 from tools.build_rocket_pack import PACK, manifest, validate_registry
 from tools.rocket_pack_audit import accept, audit_pack, load_bound, png_alpha
+from tools.spacefox.native_profile import png_pixels
+
+
+class PngResourceBoundary(unittest.TestCase):
+    maxDiff = None
+
+    @staticmethod
+    def chunk(kind, data):
+        return (struct.pack('>I', len(data)) + kind + data
+                + struct.pack('>I', binascii.crc32(kind + data) & 0xffffffff))
+
+    def image(self, *, compression=0, duplicate_header=False, end=True, trailing_stream=False, extra_pixel=False):
+        header = self.chunk(b'IHDR', struct.pack('>IIBBBBB', 2, 1, 8, 6, compression, 0, 0))
+        scan = b'\x00\xff\xff\xff\xff\x00\x00\x00\x00' + (b'\x00' if extra_pixel else b'')
+        compressed = zlib.compress(scan)
+        if trailing_stream:
+            compressed += zlib.compress(b'unchecked stream')
+        return (b'\x89PNG\r\n\x1a\n' + header + (header if duplicate_header else b'')
+                + self.chunk(b'IDAT', compressed) + (self.chunk(b'IEND', b'') if end else b''))
+
+    def test_exact_png_grammar_refuses_missing_end_duplicate_header_and_trailing_stream(self):
+        self.assertEqual(png_alpha(self.image()), (2, 1))
+        defects = [dict(end=False), dict(duplicate_header=True), dict(compression=1), dict(trailing_stream=True)]
+        for defect in defects:
+            with self.subTest(defect=defect), self.assertRaises(ValueError):
+                png_alpha(self.image(**defect))
+
+    def test_inflate_uses_the_declared_canvas_bound(self):
+        with patch('zlib.decompress', side_effect=AssertionError('unbounded PNG inflate')):
+            self.assertEqual(png_alpha(self.image()), (2, 1))
+            with self.assertRaisesRegex(ValueError, 'inflate|scanline'):
+                png_alpha(self.image(extra_pixel=True))
+
+    def test_native_decoder_refuses_incomplete_or_contradictory_chunks(self):
+        self.assertEqual(png_pixels(self.image())[:2], (2, 1))
+        header_end = 8 + 12 + 13
+        original = self.image()
+        crc = bytearray(original)
+        crc[-1] ^= 1
+        data = zlib.compress(b'\x00\xff\xff\xff\xff\x00\x00\x00\x00')
+        interrupted = (original[:header_end] + self.chunk(b'IDAT', data[:2])
+                       + self.chunk(b'tEXt', b'key\x00value') + self.chunk(b'IDAT', data[2:])
+                       + self.chunk(b'IEND', b''))
+        defects = [self.image(end=False), self.image(duplicate_header=True), self.image(trailing_stream=True),
+                   self.image(extra_pixel=True), original[:-1], bytes(crc), original + b'trailing', interrupted,
+                   original[:header_end] + self.chunk(b'tRNS', b'\x00' * 6) + original[header_end:],
+                   original[:header_end] + self.chunk(b'text', b'') + original[header_end:],
+                   original[:header_end] + self.chunk(b'\xffEXt', b'') + original[header_end:]]
+        for index, invalid in enumerate(defects):
+            with self.subTest(case=index), self.assertRaises(ValueError):
+                png_pixels(invalid)
+
+    def test_single_byte_deletion_and_bit_flip_refuse_at_every_source_position(self):
+        original = self.image()
+        for index in range(len(original)):
+            flipped = bytearray(original)
+            flipped[index] ^= 0x80
+            mutations = (original[:index] + original[index + 1:], bytes(flipped))
+            for operation, invalid in zip(('delete', 'flip'), mutations):
+                with self.subTest(position=index, operation=operation), self.assertRaises(ValueError):
+                    png_pixels(invalid)
 
 
 def identity(inputs, catalog=None):
@@ -21,6 +86,8 @@ def identity(inputs, catalog=None):
 
 
 class RocketPackTest(unittest.TestCase):
+    maxDiff = None
+
     def test_pack_positive(self):
         c = audit_pack()
         self.assertEqual(len(c['models']), 6)

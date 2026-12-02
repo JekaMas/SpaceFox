@@ -65,13 +65,15 @@ def main():
  expected_fonts=json.loads((ROOT/'prototype/fonts/manifest.json').read_text())['fonts']
  for entry in expected_fonts:
   if sha(ROOT/'prototype/fonts'/entry['file'])!=entry['sha256']:raise ValueError('Licensed source font digest drift: '+entry['file'])
+ renderer=shutil.which('rsvg-convert')
+ if not renderer:raise RuntimeError('Public dependency rsvg-convert2.57.0 is required; no automatic installation')
+ version=subprocess.check_output([renderer,'--version'],text=True).strip()
+ if version!='rsvg-convert version 2.57.0':raise RuntimeError('SVG renderer dependency drift: '+version)
  RES.mkdir(exist_ok=True);GEN.mkdir(exist_ok=True);drawables=['<drawables>','<bitmap id="LauncherIcon" filename="launcher.png"/>']
  # Neutral fallback has no vehicle or country mark and asserts no launch identity.
  aod_coordinates=[];aod_cases=[];extra_maps=additional_maps(ROOT)
  for i,m in enumerate(extra_maps):
   name=f'AodExtra{i}';aod_coordinates.extend(b for coordinate in m["point"] for b in int(round(coordinate*1000000)).to_bytes(4,"big",signed=True));aod_cases.append(f'case {54+i}:return Rez.Drawables.{name};')
- renderer=shutil.which('rsvg-convert')
- if not renderer:raise RuntimeError('Public dependency rsvg-convert2.57.0 is required; no automatic installation')
  unknown=ROOT/'watchface/resource-inputs/art-unknown.svg'
  (RES/'drawables/art_unknown.png').write_bytes(subprocess.check_output([renderer,'-w','54','-h','124',str(unknown)]))
  drawables.append('<bitmap id="Art_unknown" filename="art_unknown.png"/>')
@@ -103,10 +105,6 @@ def main():
   if i<54:
    entries.append(m['point']);aod_cases.append(f'case {i}:return Rez.Drawables.AodMap{i};')
   low=f'AodMap{i}' if i<54 else f'AodExtra{i-54}';outline(m).save(RES/'drawables'/(low+'.png'));drawables.append(f'<bitmap id="{low}" filename="{low}.png"/>')
- renderer=shutil.which('rsvg-convert')
- if not renderer:raise RuntimeError('Public dependency rsvg-convert2.57.0 is required for accepted SVG icon paths; no automatic installation')
- version=subprocess.check_output([renderer,'--version'],text=True).strip()
- if version!='rsvg-convert version 2.57.0':raise RuntimeError('SVG renderer dependency drift: '+version)
  marker_svg=subprocess.check_output(['node',str(ROOT/'tools/native_marker_svg.js')])
  marker_png=subprocess.check_output([renderer],input=marker_svg)
  (RES/'drawables/LaunchMarker.png').write_bytes(marker_png)

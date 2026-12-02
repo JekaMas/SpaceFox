@@ -1,0 +1,15 @@
+F
+======================================================================
+FAIL: test_inventory_includes_additional_low_maps_in_the_evaluation_set (tests.test_image_pipeline_research.ImagePipelineTest.test_inventory_includes_additional_low_maps_in_the_evaluation_set)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_image_pipeline_research.py", line 56, in test_inventory_includes_additional_low_maps_in_the_evaluation_set
+    self.assertEqual({row[0] for row in rows}, {'AodMap0', 'AodExtra0', 'MapExtra0'})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'AodExtra0'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)

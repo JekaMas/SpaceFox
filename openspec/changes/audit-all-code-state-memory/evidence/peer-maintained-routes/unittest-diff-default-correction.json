@@ -1,0 +1,25 @@
+{
+  "original_failure_receipt": "resource-builder-refusal-red.log",
+  "source": "unittest.TestCase.maxDiff inherited640diagnostic-character default",
+  "affected_classes": [
+    "tests/test_audit_host_recovery.py:ResourceBuilderRecovery",
+    "tests/test_audit_host_recovery.py:HistoricalDestinationRecovery",
+    "tests/test_audit_host_recovery.py:NativeCohortBinding",
+    "tests/test_audit_host_recovery.py:SigningInitializationRecovery",
+    "tests/test_audit_host_recovery.py:MetadataExportRecovery",
+    "tests/test_audit_host_recovery.py:CapturedCorpusRecovery",
+    "tests/test_audit_host_recovery.py:CatalogAmendmentRecovery",
+    "tests/test_rocket_pack.py:RocketPackTest",
+    "tests/test_rocket_pack.py:PngResourceBoundary",
+    "tests/test_radial_rocket_geometry.py:RadialGeometry",
+    "tests/test_image_pipeline_research.py:ImagePipelineTest",
+    "tests/test_current_catalog_next.py:CurrentCatalogNextTest",
+    "tests/test_blk3_art_whole.py:Blk3ArtWholeTest",
+    "tests/test_origin_coverage_whole.py:OriginCoverageWholeTest",
+    "tests/test_display04_native_inventory.py:OtherNativeInventoryTest",
+    "tests/test_display04_native_inventory.py:CurrentNativeInventoryTest"
+  ],
+  "correction": "Explicit maxDiff=None on owned classes, preserves assertion semantics, raw original failure retained",
+  "verification": "Actual same normal unittest entry delivered complete changed dictionary diff in tool chunka5bc4a, resource-builder-refusal-full-red.log. No maxDiff truncation marker remained. App cap unchanged.",
+  "app_output_cap": "unchanged; user-authorized accounted fragments remain current"
+}

@@ -1,0 +1,7 @@
+{
+  "accepted": true,
+  "mapped_suites": 8,
+  "unlisted_method_in_inventory": false,
+  "addition": "\n(:test)\n// inventory must still see an annotated function across a comment\nfunction unlistedCommentWitness(logger as Test.Logger) as Boolean { return true; }\n",
+  "proof_boundary": "Portable actual inventory(temp-root) false acceptance. Comments are lexical whitespace in the Monkey C source form. No compiler/SDK execution of this added witness claimed."
+}

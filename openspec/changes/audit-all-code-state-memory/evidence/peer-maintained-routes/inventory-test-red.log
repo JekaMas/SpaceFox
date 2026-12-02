@@ -1,0 +1,24 @@
+E.F
+======================================================================
+ERROR: test_all_current_suites_and_methods_are_mapped (tests.test_display04_native_inventory.CurrentNativeInventoryTest.test_all_current_suites_and_methods_are_mapped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_display04_native_inventory.py", line 11, in test_all_current_suites_and_methods_are_mapped
+    rows=inventory()
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/native_current_batch.py", line 38, in inventory
+    raise ValueError(f'native inventory differs: {source}, declared={names}, actual={actual}')
+ValueError: native inventory differs: /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/current-lifecycle-tests/LifecycleTests.mc, declared=('finalAnimationLifecycle', 'finalAnimationBounds', 'finalAodMinuteGuard', 'finalLocalCalendar'), actual=['finalStaticLifecycle', 'finalAnimationBounds', 'finalAodMinuteGuard', 'finalLocalCalendar']
+
+======================================================================
+FAIL: test_family_cases_present_and_removal_detected (tests.test_display04_native_inventory.OtherNativeInventoryTest.test_family_cases_present_and_removal_detected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_display04_native_inventory.py", line 40, in test_family_cases_present_and_removal_detected
+    self.assertEqual(sum(len(row['tests']) for row in rows),42)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 56 != 42
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.057s
+
+FAILED (failures=1, errors=1)

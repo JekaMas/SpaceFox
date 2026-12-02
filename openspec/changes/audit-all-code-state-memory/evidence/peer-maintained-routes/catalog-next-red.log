@@ -1,0 +1,32 @@
+E
+======================================================================
+ERROR: setUpClass (tests.test_current_catalog_next.CurrentCatalogNextTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/catalog.py", line 1095, in _read
+    return _read_snapshot(path)
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/catalog.py", line 1046, in _read_snapshot
+    with path.open('rb') as stream:
+         ~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/spacefox-watchface/evidence/current-catalog-next/global18-source.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_current_catalog_next.py", line 48, in setUpClass
+    cls.previous = build_catalog(ROOT, EVIDENCE/'global18-source.json')
+                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/catalog.py", line 1138, in build_catalog
+    manifest = loads_json(_read(source_path))
+                          ~~~~~^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/catalog.py", line 1097, in _read
+    raise CatalogError(f'cannot read catalog input {path}: {exc}') from exc
+tools.spacefox.catalog.CatalogError: cannot read catalog input /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/spacefox-watchface/evidence/current-catalog-next/global18-source.json: [Errno 2] No such file or directory: '/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/spacefox-watchface/evidence/current-catalog-next/global18-source.json'
+
+----------------------------------------------------------------------
+Ran 0 tests in 1.899s
+
+FAILED (errors=1)

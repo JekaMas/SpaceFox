@@ -27,32 +27,38 @@ def require(ok, reason):
 
 
 def closure(files, roots):
-    """Follow published immutable references; never arbitrary source path fields."""
+    """Follow published immutable references with depth-first iterative ownership."""
     seen = set()
-    def path(name):
-        if name in seen:
-            return
-        require(name in files, 'missing closure file ' + name)
-        seen.add(name)
-        if name.endswith('.json'):
-            walk(loads_json(files[name]))
-    def walk(value):
+
+    def children(value):
         if isinstance(value, dict):
-            if set(value) == {'path', 'sha256', 'decodedBytes'}:
-                require(type(value['decodedBytes']) is int and value['decodedBytes'] > 0
-                        and value['path'] in files and len(files[value['path']]) == value['decodedBytes']
-                        and sha(files[value['path']]) == value['sha256'], 'closure raw pin')
-                path(value['path'])
-            else:
-                if 'catalogPath' in value:
-                    path(value['catalogPath'])
-                for child in value.values():
-                    walk(child)
-        elif isinstance(value, list):
-            for child in value:
-                walk(child)
-    for root in roots:
-        path(root)
+            if 'catalogPath' in value:
+                yield 'path', value['catalogPath']
+            value = value.values()
+        for child in value:
+            yield 'value', child
+
+    stack = [iter(('path', name) for name in roots)]
+    while stack:
+        try:
+            kind, value = next(stack[-1])
+        except StopIteration:
+            stack.pop()
+            continue
+        if kind == 'path':
+            if value in seen:
+                continue
+            require(value in files, 'missing closure file ' + value)
+            seen.add(value)
+            if value.endswith('.json'):
+                stack.append(iter((('value', loads_json(files[value])),)))
+        elif isinstance(value, dict) and set(value) == {'path', 'sha256', 'decodedBytes'}:
+            require(type(value['decodedBytes']) is int and value['decodedBytes'] > 0
+                    and value['path'] in files and len(files[value['path']]) == value['decodedBytes']
+                    and sha(files[value['path']]) == value['sha256'], 'closure raw pin')
+            stack.append(iter((('path', value['path']),)))
+        elif isinstance(value, (dict, list)):
+            stack.append(children(value))
     return seen
 
 

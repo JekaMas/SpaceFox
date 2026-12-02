@@ -25,6 +25,8 @@ function clockExactPositive(logger as Test.Logger) as Boolean {
     var schedule = new ScheduleState(1800007200, "exact");
     var view = new SpaceFoxView(input, schedule);
     view.onExitSleep();
+    // A hidden view ignores lifecycle notifications. Only snapshots read UTC.
+    Test.assert(input.reads == 0);
     var first = view.snapshot();
     input.local = "12:00"; // local UTC+4, same absolute moment
     var second = view.snapshot();
@@ -32,7 +34,7 @@ function clockExactPositive(logger as Test.Logger) as Boolean {
     logger.debug("literal7200 second=" + second.countdown + " reads=" + input.reads + " cross=" + crossWidth.display(-1000000000));
     return schedule.remainingSeconds(input.utc) == 7200 &&
         first.countdown.equals("T- 02:00:00") && second.countdown.equals("T- 02:00:00") &&
-        first.localTime.equals("08:00") && second.localTime.equals("12:00") && input.reads == 3 &&
+        first.localTime.equals("08:00") && second.localTime.equals("12:00") && input.reads == 2 &&
         new ScheduleState(-1, "exact").display(-61).equals("T- 00:01:00") &&
         crossWidth.remainingSeconds(-1000000000) == 2800000000l &&
         crossWidth.display(-1000000000).equals("T- 777777:46:40");
@@ -93,10 +95,11 @@ function offlineWakePositive(logger as Test.Logger) as Boolean {
     input.utc = 1800007200; // two hours with no redraw/tick/network call
     input.local = "10:00";
     view.onExitSleep();
+    Test.assert(input.reads == 1); // Hidden sleep/wake callbacks remain inert.
     var after = view.snapshot();
     logger.debug("offline before="+before.countdown+" after="+after.countdown+" reads="+input.reads);
     return remainingBefore == 10800 && before.countdown.equals("T- 03:00:00") &&
-        schedule.remainingSeconds(input.utc) == 3600 && after.countdown.equals("T- 01:00:00") && input.reads == 4;
+        schedule.remainingSeconds(input.utc) == 3600 && after.countdown.equals("T- 01:00:00") && input.reads == 2;
 }
 
 (:test)

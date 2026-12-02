@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/native_current_batch.py", line 91, in <module>
+    main()
+    ~~~~^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/native_current_batch.py", line 54, in main
+    rows = inventory()
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/native_current_batch.py", line 38, in inventory
+    raise ValueError(f'native inventory differs: {source}, declared={names}, actual={actual}')
+ValueError: native inventory differs: /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/current-lifecycle-tests/LifecycleTests.mc, declared=('finalAnimationLifecycle', 'finalAnimationBounds', 'finalAodMinuteGuard', 'finalLocalCalendar'), actual=['finalStaticLifecycle', 'finalAnimationBounds', 'finalAodMinuteGuard', 'finalLocalCalendar']

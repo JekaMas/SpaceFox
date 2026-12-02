@@ -9,6 +9,7 @@ import base64
 import csv
 import gzip
 import hashlib
+import io
 import json
 import os
 import struct
@@ -44,44 +45,7 @@ def read_png(path):
     raw = path.read_bytes()
     if len(raw) > 2 * 1024 * 1024 or not raw.startswith(b'\x89PNG\r\n\x1a\n'):
         raise ValueError('PNG signature or bound')
-    at = 8; seen_header = False; seen_idat = False; ended_idat = False; seen_palette = False
-    compressed = bytearray(); dimensions = None
-    while at < len(raw):
-        if len(raw)-at < 12: raise ValueError('truncated PNG chunk')
-        size = struct.unpack_from('>I', raw, at)[0]
-        end = at + 12 + size
-        if end > len(raw): raise ValueError('truncated PNG chunk')
-        kind = raw[at+4:at+8]; body = raw[at+8:at+8+size]
-        if zlib.crc32(kind+body) & 0xffffffff != struct.unpack_from('>I', raw, at+8+size)[0]:
-            raise ValueError('PNG CRC')
-        if not seen_header:
-            if kind != b'IHDR' or size != 13: raise ValueError('PNG header')
-            w,h,depth,color,comp,filt,interlace = struct.unpack('>IIBBBBB',body)
-            if not (1 <= w <= 390 and 1 <= h <= 390 and depth == 8 and color in (2,6) and (comp,filt,interlace)==(0,0,0)):
-                raise ValueError('RGB/RGBA8 PNG required')
-            dimensions=(w,h,3 if color==2 else 4);seen_header=True
-        elif kind == b'IHDR': raise ValueError('duplicate PNG header')
-        elif kind == b'PLTE':
-            if seen_palette or seen_idat or not 3 <= size <= 768 or size % 3:
-                raise ValueError('PNG palette')
-            seen_palette=True
-        elif kind == b'tRNS': raise ValueError('PNG transparency chunk unsupported')
-        elif kind == b'IDAT':
-            if ended_idat: raise ValueError('nonconsecutive PNG data')
-            seen_idat=True;compressed.extend(body)
-            if len(compressed)>1048576: raise ValueError('PNG data bound')
-        elif kind == b'IEND':
-            if size or not seen_idat or end != len(raw): raise ValueError('PNG end')
-            w,h,ch=dimensions; decoder=zlib.decompressobj()
-            scan=decoder.decompress(compressed,(w*ch+1)*h+1)
-            if not decoder.eof or decoder.unused_data or decoder.unconsumed_tail or len(scan)!=(w*ch+1)*h:
-                raise ValueError('PNG inflate bound')
-            return raw, native.png_pixels(raw)
-        else:
-            if seen_idat: ended_idat=True
-            if kind[0] & 32 == 0: raise ValueError('unsupported critical PNG chunk')
-        at=end
-    raise ValueError('missing PNG end')
+    return raw, native.png_pixels(raw)
 
 
 def atomic_write(path, data):
@@ -102,7 +66,7 @@ def inventory():
         name=path.name
         if name.startswith('MapView') or name.startswith('MapExtra'):
             kind='map'
-        elif name.startswith('AodMap'):
+        elif name.startswith(('AodMap', 'AodExtra')):
             kind='low'
         elif name.startswith('art_flag-'):
             kind='flag'
@@ -122,7 +86,8 @@ def load(row):
     name, kind, split, path, w, h, ch = row
     raw = (ROOT / path).read_bytes() if path.endswith('.gz') else None
     if path.endswith('.gz'):
-        pixels = gzip.decompress(raw)
+        with gzip.GzipFile(fileobj=io.BytesIO(raw)) as stream:
+            pixels = stream.read(w * h * ch + 1)
     else:
         raw, (pw, ph, rgba) = read_png(ROOT / path)
         if (pw, ph) != (w, h):

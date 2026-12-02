@@ -17,6 +17,10 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 PROBES = ROOT / 'tests/native_scene_diagnostics/current-508'
+if __package__ in (None, ''):
+    sys.path.insert(0, str(ROOT))
+
+from tools.monkeyc_source import test_function_names
 
 
 def inventory(root=ROOT):
@@ -33,7 +37,7 @@ def inventory(root=ROOT):
         if not match:
             raise ValueError('missing current source binding: ' + str(path))
         source = root / match.group(1)
-        actual = re.findall(r'\(:test[^\n]*\)\s*function\s+(\w+)', source.read_text())
+        actual = test_function_names(source.read_text())
         if not actual or len(actual) != len(set(actual)) or set(actual) != set(names):
             raise ValueError(f'native inventory differs: {source}, declared={names}, actual={actual}')
         mapped.add(source.parent)

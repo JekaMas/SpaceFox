@@ -1,0 +1,50 @@
+FFFFF
+======================================================================
+FAIL: test_nonfinite_radial_dimensions_are_refused (tests.test_radial_rocket_geometry.RadialGeometry.test_nonfinite_radial_dimensions_are_refused) (field='heightMetres', value=inf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_radial_rocket_geometry.py", line 68, in test_nonfinite_radial_dimensions_are_refused
+    with self.assertRaisesRegex(ValueError, 'radial|tower|projected'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_nonfinite_radial_dimensions_are_refused (tests.test_radial_rocket_geometry.RadialGeometry.test_nonfinite_radial_dimensions_are_refused) (field='escapeTowerLengthMetres', value=nan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_radial_rocket_geometry.py", line 68, in test_nonfinite_radial_dimensions_are_refused
+    with self.assertRaisesRegex(ValueError, 'radial|tower|projected'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_nonfinite_radial_dimensions_are_refused (tests.test_radial_rocket_geometry.RadialGeometry.test_nonfinite_radial_dimensions_are_refused) (field='maximumProjectedWidthMetres', value=nan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_radial_rocket_geometry.py", line 68, in test_nonfinite_radial_dimensions_are_refused
+    with self.assertRaisesRegex(ValueError, 'radial|tower|projected'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_nonfinite_radial_dimensions_are_refused (tests.test_radial_rocket_geometry.RadialGeometry.test_nonfinite_radial_dimensions_are_refused) (field='maximumProjectedWidthMetres', value=inf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_radial_rocket_geometry.py", line 68, in test_nonfinite_radial_dimensions_are_refused
+    with self.assertRaisesRegex(ValueError, 'radial|tower|projected'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_nonfinite_radial_dimensions_are_refused (tests.test_radial_rocket_geometry.RadialGeometry.test_nonfinite_radial_dimensions_are_refused) (field='maximumProjectedWidthMetres', value=-inf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_radial_rocket_geometry.py", line 68, in test_nonfinite_radial_dimensions_are_refused
+    with self.assertRaisesRegex(ValueError, 'radial|tower|projected'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+FAILED (failures=5)

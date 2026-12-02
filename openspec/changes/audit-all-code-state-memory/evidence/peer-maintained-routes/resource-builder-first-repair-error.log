@@ -1,0 +1,17 @@
+E
+======================================================================
+ERROR: test_wrong_renderer_refuses_before_mutating_accepted_resources (tests.test_audit_host_recovery.ResourceBuilderRecovery.test_wrong_renderer_refuses_before_mutating_accepted_resources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 502, in test_wrong_renderer_refuses_before_mutating_accepted_resources
+    builder.main()
+    ~~~~~~~~~~~~^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/build_native_resources.py", line 78, in main
+    (RES/'drawables/art_unknown.png').write_bytes(subprocess.check_output([renderer,'-w','54','-h','124',str(unknown)]))
+                                                                           ^^^^^^^^
+UnboundLocalError: cannot access local variable 'renderer' where it is not associated with a value
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (errors=1)

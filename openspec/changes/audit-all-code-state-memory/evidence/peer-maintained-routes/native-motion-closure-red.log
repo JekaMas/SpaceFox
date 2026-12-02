@@ -1,0 +1,831 @@
+.E.
+======================================================================
+ERROR: test_nested_cross_file_closure_preserves_all_bounded_files (tests.test_audit_host_recovery.NativeClosureRecovery.test_nested_cross_file_closure_preserves_all_bounded_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 521, in test_nested_cross_file_closure_preserves_all_bounded_files
+    self.assertEqual(native_motion.closure(files, ['0.json']), set(files))
+                     ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 55, in closure
+    path(root)
+    ~~~~^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 17 more times]
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 48, in walk
+    path(value['catalogPath'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 38, in path
+    walk(loads_json(files[name]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 50, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/native_motion.py", line 53, in walk
+    walk(child)
+    ~~~~^^^^^^^
+  [Previous line repeated 14 more times]
+RecursionError: maximum recursion depth exceeded
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.045s
+
+FAILED (errors=1)

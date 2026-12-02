@@ -27,25 +27,62 @@ def require(ok, message):
         raise ValueError('native profile: ' + message)
 
 
-def png_pixels(raw):
-    """Read the bounded RGBA8 PNG produced by the pinned local rsvg renderer."""
+def png_pixels(raw, *, maximum_size=390, rgba_only=False):
+    """Decode the complete bounded RGB/RGBA8 PNG produced by the local renderer."""
     require(raw.startswith(b'\x89PNG\r\n\x1a\n'), 'PNG signature')
-    at = 8; compressed = bytearray(); width = height = None
+    at = 8
+    seen_header = seen_idat = ended_idat = seen_palette = ended = False
+    compressed = bytearray()
+    width = height = channels = None
     while at < len(raw):
-        size = struct.unpack('>I', raw[at:at+4])[0]
-        kind = raw[at+4:at+8]; body = raw[at+8:at+8+size]
-        require(len(body) == size and zlib.crc32(kind+body) & 0xffffffff == struct.unpack('>I', raw[at+8+size:at+12+size])[0], 'PNG CRC')
-        if kind == b'IHDR':
+        require(len(raw) - at >= 12, 'truncated PNG chunk')
+        size = struct.unpack_from('>I', raw, at)[0]
+        end = at + 12 + size
+        require(end <= len(raw), 'truncated PNG chunk')
+        kind = raw[at + 4:at + 8]
+        require(all(65 <= value <= 90 or 97 <= value <= 122 for value in kind)
+                and kind[2] & 32 == 0, 'PNG chunk type')
+        body = raw[at + 8:at + 8 + size]
+        expected_crc = struct.unpack_from('>I', raw, at + 8 + size)[0]
+        require(zlib.crc32(kind + body) & 0xffffffff == expected_crc, 'PNG CRC')
+        if not seen_header:
+            require(kind == b'IHDR' and size == 13, 'PNG header')
             width, height, depth, color, compression, filtering, interlace = struct.unpack('>IIBBBBB', body)
-            require(1 <= width <= 390 and 1 <= height <= 390 and depth==8 and color in (2,6) and (compression,filtering,interlace)==(0,0,0), 'RGB/RGBA8 PNG required')
-            channels=3 if color==2 else 4
-        elif kind == b'IDAT': compressed.extend(body)
-        elif kind == b'IEND': break
-        at += size + 12
-    require(width is not None and len(compressed) <= 1048576, 'PNG bound')
-    stride = width*channels
-    dec = zlib.decompressobj(); scan = dec.decompress(compressed, (stride+1)*height+1)
-    require(dec.eof and not dec.unconsumed_tail and len(scan)==(stride+1)*height, 'PNG inflate bound')
+            require(1 <= width <= maximum_size and 1 <= height <= maximum_size
+                    and depth == 8 and color in ((6,) if rgba_only else (2, 6))
+                    and (compression, filtering, interlace) == (0, 0, 0), 'RGB/RGBA8 PNG required')
+            channels = 3 if color == 2 else 4
+            seen_header = True
+        elif kind == b'IHDR':
+            require(False, 'duplicate PNG header')
+        elif kind == b'PLTE':
+            require(not seen_palette and not seen_idat and 3 <= size <= 768 and size % 3 == 0, 'PNG palette')
+            seen_palette = True
+        elif kind == b'tRNS':
+            require(False, 'PNG transparency chunk unsupported')
+        elif kind == b'IDAT':
+            require(not ended_idat, 'nonconsecutive PNG data')
+            seen_idat = True
+            compressed.extend(body)
+            require(len(compressed) <= 1048576, 'PNG data bound')
+        elif kind == b'IEND':
+            require(size == 0 and seen_idat and end == len(raw), 'PNG end')
+            ended = True
+            break
+        else:
+            if seen_idat:
+                ended_idat = True
+            require(kind[0] & 32 != 0, 'unsupported critical PNG chunk')
+        at = end
+    require(ended, 'missing PNG end')
+    stride = width * channels
+    dec = zlib.decompressobj()
+    try:
+        scan = dec.decompress(compressed, (stride + 1) * height + 1)
+    except zlib.error as error:
+        raise ValueError('native profile: PNG inflate stream') from error
+    require(dec.eof and not dec.unused_data and not dec.unconsumed_tail
+            and len(scan) == (stride + 1) * height, 'PNG inflate bound')
     result = bytearray(); previous = bytearray(stride)
     for y in range(height):
         mode=scan[y*(stride+1)]; row=bytearray(scan[y*(stride+1)+1:(y+1)*(stride+1)])
