@@ -1,0 +1,36 @@
+{
+  "status": "TRACKED_AND_UNTRACKED_CURRENT_HOST_SOURCE_UNION_ACCOUNTED_FINAL_ROOT_DELTAS_OPEN",
+  "trackedCurrentScopeCandidates": 716,
+  "baselineLedgerUnique": 2221,
+  "newCurrentPathsMissingBaselineLedger": [],
+  "baselinePathsRemovedLive": [
+    "tests/test_b1_021_admission.py",
+    "tests/test_canonical_sdk_export.py",
+    "tests/test_launch_reminders.py",
+    "tests/test_native_finite_evidence.py",
+    "tests/test_postpublication_predecessor.py",
+    "tests/test_published_release_history.py",
+    "tests/test_release_update_native.py",
+    "tests/test_watchdog_release_qualification.py"
+  ],
+  "bodyPendingBaselineRows": [],
+  "boundary": "Exactcurrenttrackedcodeextensions in tools/tests/prototype/.github, capturedsource/finalROOTnative/data masterdenominator handledseparately. Thisinventoryisdiscovery, no newbodyreviewcredit.",
+  "addedReviewedHelper": {
+    "path": "tests/child_process_support.py",
+    "sha256": "a1728c6f899ea911c547c236ab7c01b60e25720eec00dd31e6ff699d1569adcf",
+    "bytes": 4476,
+    "lines": 111
+  },
+  "untrackedSourceAlreadyAccounted": [
+    "prototype/fonts/required.js",
+    "prototype/recorded-sources.js",
+    "tests/test_native_runtime_cohort.py"
+  ],
+  "rootAuthoredCurrentDeltaPending": {
+    "tests/test_native_runtime_cohort.py": {
+      "priorTransferredBytes": 8461,
+      "currentBytes": 10956,
+      "boundary": "Archivefullbodybaseline reused, ROOTauthorednewcohort testdelta remains finalindependentreview scope, nevercreditedasfreshbody."
+    }
+  }
+}

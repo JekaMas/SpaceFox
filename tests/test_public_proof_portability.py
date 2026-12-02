@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CHANGE = ROOT/'openspec/changes/spacefox-watchface'
 HOLDS = {'LS02.P1','LS06.P2','LS12.P1','LS15.P1','RL04.P1',
          'RL05.P1','VC10.P1','WF08.P1','WF09.P1','WF10.P1'}
+BASELINE_IDENTITIES = ROOT/'openspec/changes/audit-all-code-state-memory/evidence/retired-routes/canonical-baseline-identities.json'
+BASELINE_IDENTITIES_SHA256 = 'aaf4ca90df6326499ed56fb47ac91f7824c89f01e2697c5fdcf997205e66f141'
 
 
 def retired_bindings():
@@ -52,6 +54,12 @@ class PublicProofPortabilityTest(unittest.TestCase):
         mapping = json.loads((CHANGE/'evidence/public-verification-port/case-map.json').read_bytes())
         self.assertEqual(len(mapping['rows']), 315)
         self.assertEqual(len({r['public_case_id'] for r in mapping['rows']}), 315)
+        baseline_raw = BASELINE_IDENTITIES.read_bytes()
+        self.assertEqual(hashlib.sha256(baseline_raw).hexdigest(), BASELINE_IDENTITIES_SHA256)
+        baseline = json.loads(baseline_raw)['identities']
+        for kind, expected in baseline.items():
+            self.assertTrue(set(expected) <= {item['id'] for item in graph[kind]},
+                            'baseline graph identities removed: ' + kind)
         # The retained public migration covers315 original cases. The canonical
         # graph also contains later properties with their own current runners.
         requirements = {r['id'] for r in graph['requirements']}
@@ -82,6 +90,19 @@ class PublicProofPortabilityTest(unittest.TestCase):
             tests = list(suite)
             self.assertFalse(any(isinstance(t, unittest.loader._FailedTest) for t in tests),name)
         self.assertEqual({c['state'] for c in graph['cases']}, {'implemented', 'planned'})
+
+    def test_graph_baseline_identities_cannot_be_removed(self):
+        target = CHANGE/'verification.json'
+        record = json.loads(target.read_bytes())
+        original = Path.read_bytes
+        for kind in ('requirements', 'properties', 'cases'):
+            altered = json.loads(json.dumps(record))
+            altered[kind].pop()
+            def missing_identity(candidate):
+                return json.dumps(altered).encode() if candidate == target else original(candidate)
+            with self.subTest(kind=kind), patch.object(Path, 'read_bytes', missing_identity):
+                with self.assertRaisesRegex(AssertionError, 'baseline graph identities removed'):
+                    self.test_complete_inventory_and_runnable_implemented_bindings()
 
     def test_retired_source_disposition_refuses_tamper_and_path_escape(self):
         path = ROOT/'openspec/changes/audit-all-code-state-memory/evidence/retired-routes/active-route-retirement.json'
