@@ -1,0 +1,31 @@
+{
+  "syntax": "PASS",
+  "files": [
+    "tools/native_test_cohort.py",
+    "tools/native_other_batch.py",
+    "tests/test_audit_host_recovery.py",
+    "tests/native_scene_diagnostics/current-508/verify_current_inputs.py",
+    "tests/native_scene_diagnostics/current-508/current_settings_probe.py",
+    "tests/native_scene_diagnostics/current-508/current_redraw_probe.py",
+    "tests/native_scene_diagnostics/current-508/current_lifecycle_probe.py",
+    "tests/native_scene_diagnostics/current-508/current_fields_probe.py",
+    "tests/native_scene_diagnostics/current-508/current_menu_probe.py",
+    "tests/native_scene_diagnostics/current-508/current_recovery_probe.py",
+    "tests/native_scene_diagnostics/current-508/current_clock_probe.py"
+  ],
+  "source_sha256": {
+    "tools/native_test_cohort.py": "f4fd169c61681bcc1dd3200dbddd7cd08eb57d40fd82054c86e2f3203b60e08c",
+    "tools/native_other_batch.py": "a0d4fadbd6297514b4350aeb753307f927b22e323e1e92733bd36fef57bab779",
+    "tests/test_audit_host_recovery.py": "05064d766dabdeacf89c4315fa25862820937662a617928196df1e81e3c08754",
+    "tests/native_scene_diagnostics/current-508/verify_current_inputs.py": "7c2f8ba787c15b70e4b2aa3e77be38012d5bb1f0e47bef6be4d43f8d803ac9a0",
+    "tests/native_scene_diagnostics/current-508/current_settings_probe.py": "7e38a85be8b2975032a5de8cdc43504cfeb33b3ba941a347fd6143985af6bd51",
+    "tests/native_scene_diagnostics/current-508/current_redraw_probe.py": "5c37fb407d3aa8a5d76d24cde361ba7b314a3b138ae3055571c56bf1a8890f13",
+    "tests/native_scene_diagnostics/current-508/current_lifecycle_probe.py": "6f90cde437d90201f66dec56cf45d573756d91a6630108bb00a73c01bc1e56ab",
+    "tests/native_scene_diagnostics/current-508/current_fields_probe.py": "618ef201087266d64f4215540932d1963e103b3acab3e2faa6db949669942ba9",
+    "tests/native_scene_diagnostics/current-508/current_menu_probe.py": "dbab415a674d3ee4f39da461fb474dc7e1138eb672df3f862ecf29f0467baeb0",
+    "tests/native_scene_diagnostics/current-508/current_recovery_probe.py": "ac9dfcfbff04516ea56df152d2adff35160845002b0b7f332d22b7a2a0265ac7",
+    "tests/native_scene_diagnostics/current-508/current_clock_probe.py": "5250c2cb07f0e1cb6bec5380c6dc7440822cd3d09d9dfbc22e28a5f13a96cb81"
+  },
+  "diff_check_exit": 0,
+  "diff_check_output": ""
+}

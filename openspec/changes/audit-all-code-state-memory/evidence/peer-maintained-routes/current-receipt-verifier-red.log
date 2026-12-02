@@ -1,0 +1,95 @@
+test_receipt_verifier_refuses_incomplete_test_and_program_bindings (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_receipt_verifier_refuses_incomplete_test_and_program_bindings) ... 
+  test_receipt_verifier_refuses_incomplete_test_and_program_bindings (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_receipt_verifier_refuses_incomplete_test_and_program_bindings) (mutation='test-source') ... FAIL
+  test_receipt_verifier_refuses_incomplete_test_and_program_bindings (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_receipt_verifier_refuses_incomplete_test_and_program_bindings) (mutation='runner') ... FAIL
+  test_receipt_verifier_refuses_incomplete_test_and_program_bindings (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_receipt_verifier_refuses_incomplete_test_and_program_bindings) (mutation='locale-recipe') ... FAIL
+  test_receipt_verifier_refuses_incomplete_test_and_program_bindings (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_receipt_verifier_refuses_incomplete_test_and_program_bindings) (mutation='generated-bindings') ... FAIL
+  test_receipt_verifier_refuses_incomplete_test_and_program_bindings (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_receipt_verifier_refuses_incomplete_test_and_program_bindings) (mutation='package-binding') ... FAIL
+  test_receipt_verifier_refuses_incomplete_test_and_program_bindings (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_receipt_verifier_refuses_incomplete_test_and_program_bindings) (mutation='wrong-test-name') ... FAIL
+  test_receipt_verifier_refuses_incomplete_test_and_program_bindings (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_receipt_verifier_refuses_incomplete_test_and_program_bindings) (mutation='generated-resource') ... FAIL
+  test_receipt_verifier_refuses_incomplete_test_and_program_bindings (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_receipt_verifier_refuses_incomplete_test_and_program_bindings) (mutation='program') ... FAIL
+
+======================================================================
+FAIL: test_receipt_verifier_refuses_incomplete_test_and_program_bindings (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_receipt_verifier_refuses_incomplete_test_and_program_bindings) (mutation='test-source')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 829, in test_receipt_verifier_refuses_incomplete_test_and_program_bindings
+    self.assertNotEqual(result.returncode, 0, mutation + ': ' + result.stdout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0 : test-source: PASS current native source/resource and directed-test inputs match supplied receipt; no SDK execution or runtime comparison
+
+
+======================================================================
+FAIL: test_receipt_verifier_refuses_incomplete_test_and_program_bindings (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_receipt_verifier_refuses_incomplete_test_and_program_bindings) (mutation='runner')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 829, in test_receipt_verifier_refuses_incomplete_test_and_program_bindings
+    self.assertNotEqual(result.returncode, 0, mutation + ': ' + result.stdout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0 : runner: PASS current native source/resource and directed-test inputs match supplied receipt; no SDK execution or runtime comparison
+
+
+======================================================================
+FAIL: test_receipt_verifier_refuses_incomplete_test_and_program_bindings (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_receipt_verifier_refuses_incomplete_test_and_program_bindings) (mutation='locale-recipe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 829, in test_receipt_verifier_refuses_incomplete_test_and_program_bindings
+    self.assertNotEqual(result.returncode, 0, mutation + ': ' + result.stdout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0 : locale-recipe: PASS current native source/resource and directed-test inputs match supplied receipt; no SDK execution or runtime comparison
+
+
+======================================================================
+FAIL: test_receipt_verifier_refuses_incomplete_test_and_program_bindings (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_receipt_verifier_refuses_incomplete_test_and_program_bindings) (mutation='generated-bindings')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 829, in test_receipt_verifier_refuses_incomplete_test_and_program_bindings
+    self.assertNotEqual(result.returncode, 0, mutation + ': ' + result.stdout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0 : generated-bindings: PASS current native source/resource and directed-test inputs match supplied receipt; no SDK execution or runtime comparison
+
+
+======================================================================
+FAIL: test_receipt_verifier_refuses_incomplete_test_and_program_bindings (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_receipt_verifier_refuses_incomplete_test_and_program_bindings) (mutation='package-binding')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 829, in test_receipt_verifier_refuses_incomplete_test_and_program_bindings
+    self.assertNotEqual(result.returncode, 0, mutation + ': ' + result.stdout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0 : package-binding: PASS current native source/resource and directed-test inputs match supplied receipt; no SDK execution or runtime comparison
+
+
+======================================================================
+FAIL: test_receipt_verifier_refuses_incomplete_test_and_program_bindings (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_receipt_verifier_refuses_incomplete_test_and_program_bindings) (mutation='wrong-test-name')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 829, in test_receipt_verifier_refuses_incomplete_test_and_program_bindings
+    self.assertNotEqual(result.returncode, 0, mutation + ': ' + result.stdout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0 : wrong-test-name: PASS current native source/resource and directed-test inputs match supplied receipt; no SDK execution or runtime comparison
+
+
+======================================================================
+FAIL: test_receipt_verifier_refuses_incomplete_test_and_program_bindings (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_receipt_verifier_refuses_incomplete_test_and_program_bindings) (mutation='generated-resource')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 829, in test_receipt_verifier_refuses_incomplete_test_and_program_bindings
+    self.assertNotEqual(result.returncode, 0, mutation + ': ' + result.stdout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0 : generated-resource: PASS current native source/resource and directed-test inputs match supplied receipt; no SDK execution or runtime comparison
+
+
+======================================================================
+FAIL: test_receipt_verifier_refuses_incomplete_test_and_program_bindings (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_receipt_verifier_refuses_incomplete_test_and_program_bindings) (mutation='program')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 829, in test_receipt_verifier_refuses_incomplete_test_and_program_bindings
+    self.assertNotEqual(result.returncode, 0, mutation + ': ' + result.stdout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0 : program: PASS current native source/resource and directed-test inputs match supplied receipt; no SDK execution or runtime comparison
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.409s
+
+FAILED (failures=8)
+PASS 1 source-bound tests; raw launcher exit 1

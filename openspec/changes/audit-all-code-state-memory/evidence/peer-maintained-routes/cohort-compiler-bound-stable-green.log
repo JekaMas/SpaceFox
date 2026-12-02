@@ -1,0 +1,19 @@
+test_all_seven_current_routes_keep_their_receipt_contract (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_all_seven_current_routes_keep_their_receipt_contract) ... ok
+test_current_generated_mutation_refuses_before_launch (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_generated_mutation_refuses_before_launch) ... ok
+test_current_package_identity_survives_launch_and_valid_receipt_reopens (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_package_identity_survives_launch_and_valid_receipt_reopens) ... ok
+test_other_batch_refuses_changed_generated_cohort_before_launch (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_other_batch_refuses_changed_generated_cohort_before_launch) ... ok
+test_receipt_verifier_requires_the_current_directed_source_closure (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_receipt_verifier_requires_the_current_directed_source_closure) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.470s
+
+OK
+PASS 5 source-bound tests; raw launcher exit 1
+PASS 10 source-bound tests; raw launcher exit 1
+PASS 4 source-bound tests; raw launcher exit 1
+PASS 1 source-bound tests; raw launcher exit 1
+PASS 1 source-bound tests; raw launcher exit 1
+PASS 1 source-bound tests; raw launcher exit 1
+PASS 2 source-bound tests; raw launcher exit 1
+PASS 1 source-bound tests; raw launcher exit 1
+PASS 1 source-bound tests; raw launcher exit 1

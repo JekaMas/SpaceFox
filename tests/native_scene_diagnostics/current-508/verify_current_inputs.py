@@ -1,22 +1,39 @@
 #!/usr/bin/env python3
-"""Check an explicit current redraw receipt against source; does not run the SDK."""
+"""Check a current redraw receipt's source applicability without running the SDK."""
+
 import argparse
-import hashlib
 import json
 from pathlib import Path
+import sys
 
-p=argparse.ArgumentParser()
-p.add_argument('--public-root',type=Path,required=True)
-p.add_argument('--receipt',type=Path,required=True)
-a=p.parse_args()
-r=json.loads(a.receipt.read_text())
-assert r['status']=='passed' and r['tests']['status']=='passed'
-inputs=r['inputHashes']
-for path,digest in inputs.items():
-    f=a.public_root/path
-    assert f.is_file() and hashlib.sha256(f.read_bytes()).hexdigest()==digest,path
-native={str(f.relative_to(a.public_root)) for f in (a.public_root/'watchface/source').rglob('*.mc')}
-resources={str(f.relative_to(a.public_root)) for d in (a.public_root/'watchface').glob('resources*') if d.is_dir() for f in d.rglob('*') if f.is_file()}
-recorded={n for n in inputs if n.startswith('watchface/source/') or n.startswith('watchface/resources/') or n.startswith('watchface/resources-')}
-assert native|resources==recorded,'native source/resource inventory changed'
-print('PASS current native source/resource and directed-test inputs match supplied receipt; no SDK execution or runtime comparison')
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+
+from tools.native_test_cohort import current_probe_inputs
+
+
+def verify(public_root, receipt):
+    root = Path(public_root).resolve()
+    record = json.loads(Path(receipt).read_text())
+    if (record.get('status') != 'passed' or record.get('tests', {}).get('status') != 'passed'
+            or record['tests'].get('expected_tests') != ['displayDrawDefersResume']):
+        raise ValueError('Receipt does not identify the passed current redraw assertion')
+    inputs = current_probe_inputs(
+        root, root / 'watchface/current-scene-tests/RedrawTests.mc',
+        root / 'tests/native_scene_diagnostics/current-508/current_redraw_probe.py',
+    )
+    if record.get('inputHashes') != inputs:
+        raise ValueError('Current native source/resource and directed-test input closure differs')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--public-root', type=Path, required=True)
+    parser.add_argument('--receipt', type=Path, required=True)
+    args = parser.parse_args()
+    verify(args.public_root, args.receipt)
+    print('PASS current native source/resource and directed-test inputs match supplied receipt; no SDK execution or runtime comparison')
+
+
+if __name__ == '__main__':
+    main()

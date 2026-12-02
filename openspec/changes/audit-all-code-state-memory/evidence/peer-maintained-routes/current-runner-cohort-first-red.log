@@ -1,0 +1,63 @@
+test_current_generated_mutation_refuses_before_launch (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_generated_mutation_refuses_before_launch) ... 
+  test_current_generated_mutation_refuses_before_launch (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_generated_mutation_refuses_before_launch) (mutation='manifest') ... FAIL
+  test_current_generated_mutation_refuses_before_launch (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_generated_mutation_refuses_before_launch) (mutation='resource') ... FAIL
+  test_current_generated_mutation_refuses_before_launch (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_generated_mutation_refuses_before_launch) (mutation='added-test-source') ... FAIL
+  test_current_generated_mutation_refuses_before_launch (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_generated_mutation_refuses_before_launch) (mutation='source-drift') ... FAIL
+test_current_inputs_bind_every_compiled_test_and_locale_recipe (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_inputs_bind_every_compiled_test_and_locale_recipe) ... FAIL
+
+======================================================================
+FAIL: test_current_generated_mutation_refuses_before_launch (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_generated_mutation_refuses_before_launch) (mutation='manifest')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 690, in test_current_generated_mutation_refuses_before_launch
+    with self.assertRaisesRegex(RuntimeError, 'inputs|cohort'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_current_generated_mutation_refuses_before_launch (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_generated_mutation_refuses_before_launch) (mutation='resource')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 690, in test_current_generated_mutation_refuses_before_launch
+    with self.assertRaisesRegex(RuntimeError, 'inputs|cohort'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_current_generated_mutation_refuses_before_launch (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_generated_mutation_refuses_before_launch) (mutation='added-test-source')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 690, in test_current_generated_mutation_refuses_before_launch
+    with self.assertRaisesRegex(RuntimeError, 'inputs|cohort'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_current_generated_mutation_refuses_before_launch (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_generated_mutation_refuses_before_launch) (mutation='source-drift')
+----------------------------------------------------------------------
+RuntimeError: native source changed during test
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 690, in test_current_generated_mutation_refuses_before_launch
+    with self.assertRaisesRegex(RuntimeError, 'inputs|cohort'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "inputs|cohort" does not match "native source changed during test"
+
+======================================================================
+FAIL: test_current_inputs_bind_every_compiled_test_and_locale_recipe (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_inputs_bind_every_compiled_test_and_locale_recipe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 658, in test_current_inputs_bind_every_compiled_test_and_locale_recipe
+    self.assertIn(str(helper.relative_to(root)), bound)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'watchface/current-scene-tests/Helper.mc' not found in {'tests/fixtures/watch_refresh_cache/packets.json': 'fc1def47fa49334e8fe3584a4e94c955ebf7304d602436d0754cb40f192ea4da', 'watchface/current-scene-tests/RedrawTests.mc': 'f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d', 'watchface/manifest.xml': '851a3e26e625485df565aeaf19ceae90982b04d560a8b433968cffb6e030e7c7', 'watchface/resources/strings/strings.xml': 'f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d', 'watchface/source/Main.mc': 'f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d', 'watchface/toolchain-lock.json': 'f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d'}
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.054s
+
+FAILED (failures=5)
+PASS 1 source-bound tests; raw launcher exit 1
+PASS 1 source-bound tests; raw launcher exit 1
+PASS 1 source-bound tests; raw launcher exit 1

@@ -3,11 +3,14 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
 import ast
 import gzip
+import hashlib
 import importlib.util
+import re
 import json
 from pathlib import Path
 import tempfile
 import sys
+import subprocess
 import threading
 from types import SimpleNamespace
 from types import ModuleType
@@ -613,6 +616,288 @@ class ReleaseRaceWorkerRecovery(unittest.TestCase):
                         for writer in writers:
                             writer.join(timeout=2)
                         self.assertTrue(all(not writer.is_alive() for writer in writers))
+
+
+class CurrentRunnerCohortRecovery(unittest.TestCase):
+    maxDiff = None
+
+    def fixture(self, directory, probe_name='current_redraw_probe.py'):
+        root = Path(directory) / 'source'
+        original = Path(__file__).resolve().parents[1]
+        probe_relative = Path('tests/native_scene_diagnostics/current-508') / probe_name
+        probe_source = (original / probe_relative).read_text()
+        test_source = re.search(r"ROOT/'(watchface/current-[^']+\.mc)'", probe_source).group(1)
+        for name in ('watchface/source/Main.mc', 'watchface/resources/strings/strings.xml',
+                     test_source, 'watchface/toolchain-lock.json'):
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text('fixture')
+        manifest = root / 'watchface/manifest.xml'
+        manifest.write_text('<iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq"><iq:application id="fixture"/></iq:manifest>')
+        catalog = root / 'locales/catalog.json'
+        catalog.parent.mkdir(parents=True)
+        catalog.write_text('{"locales":[{"id":"en"}]}')
+        packets = root / 'tests/fixtures/watch_refresh_cache/packets.json'
+        packets.parent.mkdir(parents=True)
+        packets.write_text(json.dumps({'catalogs': {'initial': {}}, 'packets': {'initial': '{"publisher":{"generation":1}}', 'moved': '{}'}}))
+        probe = root / probe_relative
+        probe.parent.mkdir(parents=True)
+        probe.write_bytes((original / probe_relative).read_bytes())
+        for name in ('build_watchface.py', 'run_native_tests.py', 'native_test_cohort.py'):
+            source = original / 'tools' / name
+            if source.exists():
+                target = root / 'tools' / name
+                target.parent.mkdir(exist_ok=True)
+                target.write_bytes(source.read_bytes())
+        spec = importlib.util.spec_from_file_location('audit_current_redraw_fixture', probe)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return root, module
+
+    def test_current_inputs_bind_every_compiled_test_and_locale_recipe(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, module = self.fixture(directory)
+            helper = root / 'watchface/current-scene-tests/Helper.mc'
+            helper.write_text('module ExtraCompiledHelper {}')
+            bound = module.inputs()
+            self.assertIn(str(helper.relative_to(root)), bound)
+            self.assertIn('locales/catalog.json', bound)
+            self.assertIn('tests/native_scene_diagnostics/current-508/current_redraw_probe.py', bound)
+
+    def test_current_generated_mutation_refuses_before_launch(self):
+        for mutation in ('manifest', 'resource', 'added-test-source', 'source-drift'):
+            with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as directory:
+                root, module = self.fixture(directory)
+                output = Path(directory) / 'output'
+                launched = []
+                context = {'java': Path('/mock/java'), 'compiler': Path('/mock/compiler.jar'),
+                           'key': Path('/mock/key.der'), 'sdk': Path('/mock/sdk')}
+
+                def child(command, **kwargs):
+                    if '-jar' in command:
+                        Path(command[command.index('-o') + 1]).write_bytes(b'actual compiler fixture program')
+                        if mutation == 'manifest':
+                            (output / 'manifest.xml').write_text('changed generated manifest')
+                        elif mutation == 'resource':
+                            (output / 'resources/DisplayInitial.json').write_text('changed generated JSON')
+                        elif mutation == 'added-test-source':
+                            (root / 'watchface/current-scene-tests/Extra.mc').write_text('module Extra {}')
+                        else:
+                            (root / 'watchface/source/Main.mc').write_text('changed production source')
+                        return SimpleNamespace(returncode=0, stdout='mock compilation completed' if kwargs.get('text') else b'mock compilation completed')
+                    launched.append(command)
+                    kwargs['stdout'].write('controlled parser input')
+                    return SimpleNamespace(returncode=1)
+
+                with patch.object(module, 'discover', return_value=context), \
+                     patch.object(module.subprocess, 'run', side_effect=child), \
+                     patch.object(module, 'parse_output', return_value={'status': 'passed'}):
+                    with self.assertRaisesRegex(RuntimeError, 'inputs|cohort|source changed'):
+                        module.run(output)
+                self.assertEqual(launched, [], 'refused compilation cohort must never launch')
+
+
+    def test_current_package_identity_survives_launch_and_valid_receipt_reopens(self):
+        for replace_package in (False, True):
+            with self.subTest(replace_package=replace_package), tempfile.TemporaryDirectory() as directory:
+                root, module = self.fixture(directory)
+                output = Path(directory) / 'output'
+                context = {'java': Path('/mock/java'), 'compiler': Path('/mock/compiler.jar'),
+                           'key': Path('/mock/key.der'), 'sdk': Path('/mock/sdk')}
+                program = b'actual compiler fixture program'
+
+                def child(command, **kwargs):
+                    if '-jar' in command:
+                        Path(command[command.index('-o') + 1]).write_bytes(program)
+                        return SimpleNamespace(returncode=0, stdout='mock compilation completed' if kwargs.get('text') else b'mock compilation completed')
+                    kwargs['stdout'].write('controlled parser input')
+                    return SimpleNamespace(returncode=1)
+
+                def parsed(*args):
+                    if replace_package:
+                        (output / 'Display02Tests.prg').write_bytes(b'replaced after launch')
+                    return {'status': 'passed'}
+
+                with patch.object(module, 'discover', return_value=context), \
+                     patch.object(module.subprocess, 'run', side_effect=child), \
+                     patch.object(module, 'parse_output', side_effect=parsed):
+                    if replace_package:
+                        with self.assertRaisesRegex(RuntimeError, 'compiled program changed'):
+                            module.run(output)
+                    else:
+                        module.run(output)
+                        receipt = json.loads((output / 'receipt.json').read_text())
+                        self.assertEqual(receipt['status'], 'passed')
+                        self.assertEqual(receipt['packageSha256'], hashlib.sha256(program).hexdigest())
+                        self.assertIn('generatedInputs', receipt)
+                        self.assertEqual(receipt['tests'], {'status': 'passed'})
+                        precompile = json.loads((output / 'precompile.json').read_text())
+                        self.assertEqual(precompile['buildCommand'], receipt['buildCommand'])
+                        self.assertEqual(precompile['probeSha256'], hashlib.sha256(Path(module.__file__).read_bytes()).hexdigest())
+
+
+    def test_other_batch_refuses_changed_generated_cohort_before_launch(self):
+        for mutation in ('manifest', 'resource', 'added-generated-source'):
+            with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as directory:
+                root, current = self.fixture(directory)
+                original = Path(__file__).resolve().parents[1]
+                path = (root / 'tools/native_other_batch.py').resolve()
+                path.write_bytes((original / 'tools/native_other_batch.py').read_bytes())
+                jobs = root / 'tests/native-runtime/CurrentJobs.mc'
+                jobs.parent.mkdir(parents=True)
+                jobs.write_text('fixture')
+                spec = importlib.util.spec_from_file_location('audit_other_batch_fixture', path)
+                module = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(module)
+                output = Path(directory) / 'other-output'
+                row = {'source': 'watchface/current-scene-tests/RedrawTests.mc',
+                       'tests': ['displayDrawDefersResume']}
+                context = {'java': Path('/mock/java'), 'compiler': Path('/mock/compiler.jar'),
+                           'key': Path('/mock/key.der'), 'sdk': Path('/mock/sdk')}
+                launched = []
+
+                def child(command, **kwargs):
+                    if '-jar' in command:
+                        Path(command[command.index('-o') + 1]).write_bytes(b'actual compiler fixture program')
+                        if mutation == 'manifest':
+                            (output / 'manifest.xml').write_text('changed generated manifest')
+                        elif mutation == 'resource':
+                            (output / 'resources/DisplayInitial.json').write_text('changed generated JSON')
+                        else:
+                            (output / 'tests/Extra.mc').write_text('module Extra {}')
+                        return SimpleNamespace(returncode=0, stdout='mock compilation completed' if kwargs.get('text') else b'mock compilation completed')
+                    launched.append(command)
+                    kwargs['stdout'].write('controlled parser input')
+                    return SimpleNamespace(returncode=1)
+
+                with patch.object(module.subprocess, 'run', side_effect=child), \
+                     patch.object(module, 'parse_output', return_value={'status': 'passed'}):
+                    with self.assertRaisesRegex(RuntimeError, 'inputs|cohort'):
+                        module.run(row, output, context, False)
+                self.assertEqual(launched, [])
+
+
+    def test_receipt_verifier_requires_the_current_directed_source_closure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, module = self.fixture(directory)
+            output = Path(directory) / 'output'
+            context = {'java': Path('/mock/java'), 'compiler': Path('/mock/compiler.jar'),
+                       'key': Path('/mock/key.der'), 'sdk': Path('/mock/sdk')}
+            program = b'actual compiler fixture program'
+
+            def child(command, **kwargs):
+                if '-jar' in command:
+                    Path(command[command.index('-o') + 1]).write_bytes(program)
+                    return SimpleNamespace(returncode=0, stdout='mock compilation completed' if kwargs.get('text') else b'mock compilation completed')
+                kwargs['stdout'].write('controlled parser input')
+                return SimpleNamespace(returncode=1)
+
+            parsed = {'status': 'passed', 'expected_tests': ['displayDrawDefersResume']}
+            with patch.object(module, 'discover', return_value=context), \
+                 patch.object(module.subprocess, 'run', side_effect=child), \
+                 patch.object(module, 'parse_output', return_value=parsed):
+                module.run(output)
+            receipt_path = output / 'receipt.json'
+            original = json.loads(receipt_path.read_text())
+            verifier = Path(__file__).resolve().parents[1] / 'tests/native_scene_diagnostics/current-508/verify_current_inputs.py'
+            command = [sys.executable, str(verifier), '--public-root', str(root), '--receipt', str(receipt_path)]
+            positive = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(positive.returncode, 0, positive.stderr)
+            exported = Path(directory) / 'exported-receipt.json'
+            exported.write_text(json.dumps(original))
+            portable = subprocess.run(command[:-1] + [str(exported)], capture_output=True, text=True)
+            self.assertEqual(portable.returncode, 0, portable.stderr)
+            original_resource = (output / 'resources/DisplayInitial.json').read_bytes()
+            mutations = ('test-source', 'runner', 'locale-recipe', 'wrong-test-name')
+            for mutation in mutations:
+                with self.subTest(mutation=mutation):
+                    record = json.loads(json.dumps(original))
+                    (output / 'Display02Tests.prg').write_bytes(program)
+                    resource = output / 'resources/DisplayInitial.json'
+                    resource.write_bytes(original_resource)
+                    if mutation == 'test-source':
+                        del record['inputHashes']['watchface/current-scene-tests/RedrawTests.mc']
+                    elif mutation == 'runner':
+                        del record['inputHashes']['tests/native_scene_diagnostics/current-508/current_redraw_probe.py']
+                    elif mutation == 'locale-recipe':
+                        del record['inputHashes']['locales/catalog.json']
+                    elif mutation == 'wrong-test-name':
+                        record['tests']['expected_tests'] = ['unrelated']
+                    receipt_path.write_text(json.dumps(record))
+                    result = subprocess.run(command, capture_output=True, text=True)
+                    self.assertNotEqual(result.returncode, 0, mutation + ': ' + result.stdout)
+
+
+    def test_all_seven_current_routes_keep_their_receipt_contract(self):
+        probes = ('clock', 'fields', 'lifecycle', 'menu', 'recovery', 'redraw', 'settings')
+        for name in probes:
+            with self.subTest(probe=name), tempfile.TemporaryDirectory() as directory:
+                root, module = self.fixture(directory, 'current_' + name + '_probe.py')
+                output = Path(directory) / 'output'
+                context = {'java': Path('/mock/java'), 'compiler': Path('/mock/compiler.jar'),
+                           'key': Path('/mock/key.der'), 'sdk': Path('/mock/sdk')}
+
+                def child(command, **kwargs):
+                    if '-jar' in command:
+                        Path(command[command.index('-o') + 1]).write_bytes(b'actual compiler fixture program')
+                        return SimpleNamespace(returncode=0, stdout='mock compilation completed' if kwargs.get('text') else b'mock compilation completed')
+                    kwargs['stdout'].write('controlled parser input')
+                    return SimpleNamespace(returncode=1)
+
+                with patch.object(module, 'discover', return_value=context), \
+                     patch.object(module.subprocess, 'run', side_effect=child), \
+                     patch.object(module, 'parse_output', return_value={'status': 'passed'}):
+                    module.run(output)
+                receipt = json.loads((output / 'receipt.json').read_text())
+                self.assertEqual(receipt['status'], 'passed')
+                self.assertEqual(receipt['rawExit'], 1)
+                self.assertEqual(receipt['tests'], {'status': 'passed'})
+                self.assertEqual(receipt['inputHashes'], module.inputs())
+                self.assertIn('generatedInputs', receipt)
+                self.assertEqual(receipt['package'], 'Display02Tests.prg')
+                precompile = json.loads((output / 'precompile.json').read_text())
+                self.assertEqual(precompile['buildCommand'], receipt['buildCommand'])
+                self.assertEqual((output / 'compile.log').read_bytes(), b'mock compilation completed')
+                if name == 'recovery':
+                    stale = json.loads((output / 'resources/DisplayStale.json').read_text())
+                    self.assertEqual(json.loads(stale['raw'])['publisher']['generation'], 3)
+
+    def test_shared_guard_accepts_an_explicit_generated_map(self):
+        from tools.native_test_cohort import validate_cohort
+
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            package = output / 'runtime.prg'
+            package.write_bytes(b'controlled runtime fixture')
+            sources = {'watchface/source/Main.mc': 'source hash'}
+            generated = {'manifest.xml': 'manifest hash', 'monkey.jungle': 'jungle hash'}
+            record = {'inputHashes': sources, 'generatedInputs': generated,
+                      'package': package.name, 'packageSha256': hashlib.sha256(package.read_bytes()).hexdigest()}
+            validate_cohort(output, record, sources, current_generated=generated)
+            with self.assertRaisesRegex(RuntimeError, 'generated inputs'):
+                validate_cohort(output, record, sources, current_generated={**generated, 'extra.mc': 'new hash'})
+            empty = dict(record, generatedInputs={})
+            with self.assertRaisesRegex(RuntimeError, 'lacks source or generated'):
+                validate_cohort(output, empty, sources, current_generated={})
+
+
+    def test_compiler_timeout_preserves_its_complete_partial_bytes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, module = self.fixture(directory)
+            output = Path(directory) / 'output'
+            context = {'java': Path('/mock/java'), 'compiler': Path('/mock/compiler.jar'),
+                       'key': Path('/mock/key.der'), 'sdk': Path('/mock/sdk')}
+            raw = b'compiler started\n\xffexact partial diagnostic\n'
+
+            def timed_out(command, **kwargs):
+                raise subprocess.TimeoutExpired(command, 120, output=raw)
+
+            with patch.object(module, 'discover', return_value=context), \
+                 patch.object(module.subprocess, 'run', side_effect=timed_out):
+                with self.assertRaises(subprocess.TimeoutExpired):
+                    module.run(output)
+            self.assertEqual((output / 'compile.log').read_bytes(), raw)
+            self.assertFalse((output / 'receipt.json').exists())
 
 
 if __name__ == "__main__":

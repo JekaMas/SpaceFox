@@ -1,0 +1,26 @@
+test_current_package_identity_survives_launch_and_valid_receipt_reopens (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_package_identity_survives_launch_and_valid_receipt_reopens) ... 
+  test_current_package_identity_survives_launch_and_valid_receipt_reopens (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_package_identity_survives_launch_and_valid_receipt_reopens) (replace_package=False) ... FAIL
+  test_current_package_identity_survives_launch_and_valid_receipt_reopens (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_package_identity_survives_launch_and_valid_receipt_reopens) (replace_package=True) ... FAIL
+
+======================================================================
+FAIL: test_current_package_identity_survives_launch_and_valid_receipt_reopens (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_package_identity_survives_launch_and_valid_receipt_reopens) (replace_package=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 728, in test_current_package_identity_survives_launch_and_valid_receipt_reopens
+    self.assertIn('generatedInputs', receipt)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'generatedInputs' not found in {'status': 'passed', 'buildCommand': ['/mock/java', '-Dfile.encoding=UTF-8', '-jar', '/mock/compiler.jar', '-f', '/private/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmpkcu0v0py/output/probe.jungle', '-d', 'fr165', '-o', '/private/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmpkcu0v0py/output/Display02Tests.prg', '-y', '/mock/key.der', '-l', '3', '-O', '2', '-w', '--unit-test'], 'launchCommand': ['/mock/java', '-Dfile.encoding=UTF-8', '-classpath', '/mock/compiler.jar', 'com.garmin.monkeybrains.monkeydodeux.MonkeyDoDeux', '-f', '/private/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmpkcu0v0py/output/Display02Tests.prg', '-d', 'fr165', '-s', '/mock/sdk/bin/shell', '-t'], 'rawExit': 1, 'tests': {'status': 'passed'}, 'inputHashes': {'tests/fixtures/watch_refresh_cache/packets.json': 'fc1def47fa49334e8fe3584a4e94c955ebf7304d602436d0754cb40f192ea4da', 'watchface/current-scene-tests/RedrawTests.mc': 'f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d', 'watchface/manifest.xml': '851a3e26e625485df565aeaf19ceae90982b04d560a8b433968cffb6e030e7c7', 'watchface/resources/strings/strings.xml': 'f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d', 'watchface/source/Main.mc': 'f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d', 'watchface/toolchain-lock.json': 'f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d'}, 'packageSha256': 'd0c99fc26b8d426045a1c0fe4b9617a4468e2002208df05dc3d9db1208c16bee', 'testKeyBoundary': 'disposable SDK test key', 'admission': 'diagnostic bypass; current proof checked separately'}
+
+======================================================================
+FAIL: test_current_package_identity_survives_launch_and_valid_receipt_reopens (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_package_identity_survives_launch_and_valid_receipt_reopens) (replace_package=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 721, in test_current_package_identity_survives_launch_and_valid_receipt_reopens
+    with self.assertRaisesRegex(RuntimeError, 'compiled program changed'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.024s
+
+FAILED (failures=2)

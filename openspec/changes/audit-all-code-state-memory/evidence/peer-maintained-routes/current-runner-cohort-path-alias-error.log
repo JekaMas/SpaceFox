@@ -1,0 +1,74 @@
+test_current_generated_mutation_refuses_before_launch (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_generated_mutation_refuses_before_launch) ... 
+  test_current_generated_mutation_refuses_before_launch (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_generated_mutation_refuses_before_launch) (mutation='manifest') ... ERROR
+  test_current_generated_mutation_refuses_before_launch (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_generated_mutation_refuses_before_launch) (mutation='resource') ... ERROR
+  test_current_generated_mutation_refuses_before_launch (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_generated_mutation_refuses_before_launch) (mutation='added-test-source') ... ERROR
+  test_current_generated_mutation_refuses_before_launch (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_generated_mutation_refuses_before_launch) (mutation='source-drift') ... ERROR
+test_current_inputs_bind_every_compiled_test_and_locale_recipe (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_inputs_bind_every_compiled_test_and_locale_recipe) ... ERROR
+
+======================================================================
+ERROR: test_current_generated_mutation_refuses_before_launch (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_generated_mutation_refuses_before_launch) (mutation='manifest')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 691, in test_current_generated_mutation_refuses_before_launch
+    module.run(output)
+    ~~~~~~~~~~^^^^^^^^
+  File "/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmpxdcf59kq/source/tests/native_scene_diagnostics/current-508/current_redraw_probe.py", line 26, in run
+  File "/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmpxdcf59kq/source/tests/native_scene_diagnostics/current-508/current_redraw_probe.py", line 24, in inputs
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 490, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: '/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmpxdcf59kq/source/tests/native_scene_diagnostics/current-508/current_redraw_probe.py' is not in the subpath of '/private/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmpxdcf59kq/source'
+
+======================================================================
+ERROR: test_current_generated_mutation_refuses_before_launch (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_generated_mutation_refuses_before_launch) (mutation='resource')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 691, in test_current_generated_mutation_refuses_before_launch
+    module.run(output)
+    ~~~~~~~~~~^^^^^^^^
+  File "/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmpa13igeyd/source/tests/native_scene_diagnostics/current-508/current_redraw_probe.py", line 26, in run
+  File "/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmpa13igeyd/source/tests/native_scene_diagnostics/current-508/current_redraw_probe.py", line 24, in inputs
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 490, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: '/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmpa13igeyd/source/tests/native_scene_diagnostics/current-508/current_redraw_probe.py' is not in the subpath of '/private/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmpa13igeyd/source'
+
+======================================================================
+ERROR: test_current_generated_mutation_refuses_before_launch (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_generated_mutation_refuses_before_launch) (mutation='added-test-source')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 691, in test_current_generated_mutation_refuses_before_launch
+    module.run(output)
+    ~~~~~~~~~~^^^^^^^^
+  File "/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmpra982bt1/source/tests/native_scene_diagnostics/current-508/current_redraw_probe.py", line 26, in run
+  File "/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmpra982bt1/source/tests/native_scene_diagnostics/current-508/current_redraw_probe.py", line 24, in inputs
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 490, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: '/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmpra982bt1/source/tests/native_scene_diagnostics/current-508/current_redraw_probe.py' is not in the subpath of '/private/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmpra982bt1/source'
+
+======================================================================
+ERROR: test_current_generated_mutation_refuses_before_launch (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_generated_mutation_refuses_before_launch) (mutation='source-drift')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 691, in test_current_generated_mutation_refuses_before_launch
+    module.run(output)
+    ~~~~~~~~~~^^^^^^^^
+  File "/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmphhj6n2ws/source/tests/native_scene_diagnostics/current-508/current_redraw_probe.py", line 26, in run
+  File "/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmphhj6n2ws/source/tests/native_scene_diagnostics/current-508/current_redraw_probe.py", line 24, in inputs
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 490, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: '/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmphhj6n2ws/source/tests/native_scene_diagnostics/current-508/current_redraw_probe.py' is not in the subpath of '/private/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmphhj6n2ws/source'
+
+======================================================================
+ERROR: test_current_inputs_bind_every_compiled_test_and_locale_recipe (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_current_inputs_bind_every_compiled_test_and_locale_recipe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 657, in test_current_inputs_bind_every_compiled_test_and_locale_recipe
+    bound = module.inputs()
+  File "/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmpny4iwjx2/source/tests/native_scene_diagnostics/current-508/current_redraw_probe.py", line 24, in inputs
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 490, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: '/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmpny4iwjx2/source/tests/native_scene_diagnostics/current-508/current_redraw_probe.py' is not in the subpath of '/private/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmpny4iwjx2/source'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.042s
+
+FAILED (errors=5)

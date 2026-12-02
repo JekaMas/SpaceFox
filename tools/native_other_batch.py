@@ -18,6 +18,7 @@ sys.path.insert(0,str(ROOT))
 from tools.build_watchface import discover
 from tools.run_native_tests import parse_output
 from tools.monkeyc_source import test_function_names
+from tools.native_test_cohort import compile_program, generated_hashes, validate_cohort
 
 FAMILIES=('scene-tests','incident-tests','ux-tests','localization-tests')
 # Inventory is explicit so deleting a file or an assertion cannot look green.
@@ -96,7 +97,7 @@ def inputs(source):
     paths += [p for p in (ROOT/'watchface/resources').rglob('*') if p.is_file()]
     paths += [p for d in ROOT.glob('watchface/resources-*') for p in d.rglob('*') if p.is_file()]
     paths += [source,ROOT/'tests/native-runtime/CurrentJobs.mc',ROOT/'watchface/manifest.xml',ROOT/'watchface/toolchain-lock.json',
-              ROOT/'locales/catalog.json',ROOT/'tests/fixtures/watch_refresh_cache/packets.json',ROOT/'tools/build_watchface.py',ROOT/'tools/run_native_tests.py',Path(__file__)]
+              ROOT/'locales/catalog.json',ROOT/'tests/fixtures/watch_refresh_cache/packets.json',ROOT/'tools/build_watchface.py',ROOT/'tools/run_native_tests.py',ROOT/'tools/native_test_cohort.py',Path(__file__).resolve()]
     return {str(path.relative_to(ROOT)):sha(path) for path in sorted(paths)}
 
 def run(row,out,ctx,compile_only,*,device='fr165m'):
@@ -121,11 +122,15 @@ def run(row,out,ctx,compile_only,*,device='fr165m'):
         code={'chs':'zhs','cht':'zht'}.get(locale['garmin'],locale['garmin']);j+='base.lang.'+code+' = '+str(ROOT/'watchface'/('resources-'+code))+'\n'
     jungle=out/'probe.jungle';jungle.write_text(j);package=out/'test.prg'
     command=[str(ctx['java']),'-Dfile.encoding=UTF-8','-jar',str(ctx['compiler']),'-f',str(jungle),'-d',device,'-o',str(package),'-y',str(ctx['key']),'-l','3','-O','2','-w','--unit-test']
-    build=subprocess.run(command,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=120);(out/'compile.log').write_text(build.stdout)
-    result={'source':row['source'],'tests':row['tests'],'compileExit':build.returncode,'inputHashes':before,'compiledOnly':compile_only}
+    generated=generated_hashes(out)
+    (out/'precompile.json').write_text(json.dumps({'inputHashes':before,'generatedInputs':generated,'buildCommand':command},indent=2)+'\n')
+    build=compile_program(command,out)
+    result={'source':row['source'],'tests':row['tests'],'compileExit':build.returncode,'inputHashes':before,'generatedInputs':generated,'buildCommand':command,'compiledOnly':compile_only}
     if build.returncode:
         (out/'result.json').write_text(json.dumps(result,indent=2)+'\n');raise RuntimeError('compile failed: '+row['source'])
+    result['package']=package.name
     result['packageSha256']=sha(package)
+    validate_cohort(out,result,inputs(src))
     if not compile_only:
         launch=[str(ctx['java']),'-Dfile.encoding=UTF-8','-classpath',str(ctx['compiler']),'com.garmin.monkeybrains.monkeydodeux.MonkeyDoDeux','-f',str(package),'-d',device,'-s',str(ctx['sdk']/'bin/shell'),'-t']
         with (out/'native.log').open('w') as log:
@@ -133,10 +138,12 @@ def run(row,out,ctx,compile_only,*,device='fr165m'):
             except subprocess.TimeoutExpired:
                 (out/'timeout.json').write_text(json.dumps({'launchCommand':launch,'timeoutSeconds':120,'inputHashes':before,'packageSha256':sha(package)},indent=2)+'\n')
                 raise
+        result['launchCommand']=launch
+        result['rawExit']=test.returncode
         result['native']=parse_output((out/'native.log').read_text(),test.returncode,tuple(row['tests']))
         if result['native']['status']!='passed':
             (out/'result.json').write_text(json.dumps(result,indent=2)+'\n');raise RuntimeError('native tests failed: '+row['source'])
-    if inputs(src)!=before:raise RuntimeError('native inputs changed during run: '+row['source'])
+    validate_cohort(out,result,inputs(src))
     (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
 
 def main():

@@ -1,0 +1,21 @@
+test_compiler_timeout_preserves_its_complete_partial_bytes (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_compiler_timeout_preserves_its_complete_partial_bytes) ... ERROR
+
+======================================================================
+ERROR: test_compiler_timeout_preserves_its_complete_partial_bytes (tests.test_audit_host_recovery.CurrentRunnerCohortRecovery.test_compiler_timeout_preserves_its_complete_partial_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 898, in test_compiler_timeout_preserves_its_complete_partial_bytes
+    self.assertEqual((output / 'compile.log').read_bytes(), raw)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 777, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/tmpr3f390x2/output/compile.log'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+FAILED (errors=1)
