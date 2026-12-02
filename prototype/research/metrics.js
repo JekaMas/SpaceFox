@@ -43,6 +43,26 @@
       reasons:[...new Set(trials.flatMap(t=>t.failures))],truncations:Math.max(...trials.map(t=>t.truncations)),geoArea:Math.min(...trials.map(t=>t.geoArea)),
       siteFont:Math.min(...trials.map(t=>t.siteFont)),capClearance:Math.min(...trials.map(t=>t.capClearance??Infinity)),maxSiteWidth:Math.max(...trials.map(t=>t.siteWidth)),timeFont:Math.min(...trials.map(t=>t.timeFont)),rank:Math.min(...trials.map(t=>t.rank))};
   }
+  function reviewTrials(candidate,records,expectedScenes){
+    if(!Array.isArray(records)||records.length!==expectedScenes.length
+      ||records.some(record=>!record||typeof record!=='object')
+      ||new Set(records.map(record=>record.scene)).size!==expectedScenes.length)return null;
+    const observations=[];
+    for(const record of records){
+      if(record.candidate!==candidate.id||!expectedScenes.includes(record.scene)
+        ||!record.raw||record.raw.kind!==candidate.kind||!Array.isArray(record.failures))return null;
+      try{
+        const actual=evaluate(record.raw);
+        if(JSON.stringify(actual.failures)!==JSON.stringify(record.failures))return null;
+        observations.push(actual);
+      }catch(error){return null;}
+    }
+    return summarize(candidate.id,observations);
+  }
+  function sameMeasurements(actual,recorded){
+    return actual&&recorded&&['trials','failures','failedScenes','truncations','geoArea',
+      'siteFont','maxSiteWidth','timeFont','rank'].every(key=>actual[key]===recorded[key]);
+  }
   function qualifyCampaign(campaign){
     const failures=[];
     if(!Array.isArray(campaign.generations)||campaign.generations.length<3)failures.push('three-generations');
@@ -50,8 +70,28 @@
     if(candidates.length<200||new Set(candidates.map(c=>c.id)).size!==candidates.length)failures.push('candidate-count');
     const audit=campaign.currentAudit,ids=new Set(audit?.results?.map(r=>r.id));
     if(audit?.detector!=='intrinsic-text-v2'||audit.results?.length!==candidates.length||ids.size!==candidates.length||candidates.some(c=>!ids.has(c.id))||audit.results?.some(r=>r.trials!==6))failures.push('current-catalog-audit');
-    const requiredProbes=['healthy','collision','circle','clipping','subpixel-clipping','missing','marker'];
-    if(!campaign.detectorQualification?.passed||requiredProbes.some(n=>!campaign.detectorQualification.tests?.some(t=>t.name===n)))failures.push('detector-qualification');
+    const trainingScenes=Array.from({length:3},(_,i)=>['ru','en'].map(language=>`training-${i+1}-${language}-both`)).flat();
+    const auditTrials=Array.isArray(audit?.trials)?audit.trials:[];
+    if(auditTrials.length!==candidates.length*trainingScenes.length
+      ||auditTrials.some(record=>!record||!candidates.some(candidate=>candidate.id===record.candidate)))failures.push('current-catalog-observation-set');
+    for(const candidate of candidates){
+      const records=auditTrials.filter(record=>record?.candidate===candidate.id);
+      const actual=reviewTrials(candidate,records,trainingScenes);
+      if(!sameMeasurements(actual,audit?.results?.find(row=>row.id===candidate.id)))failures.push('current-catalog-observations:'+candidate.id);
+    }
+    const probes={healthy:null,collision:'overlap:',circle:'circle:',clipping:'clipped:',
+      'subpixel-clipping':'clipped:',missing:'missing:',marker:'marker:'};
+    const detector=campaign.detectorQualification;
+    const detectorTests=Array.isArray(detector?.tests)?detector.tests:[];
+    if(!detector?.passed||detectorTests.length!==Object.keys(probes).length
+      ||new Set(detectorTests.map(test=>test?.name)).size!==Object.keys(probes).length)failures.push('detector-qualification');
+    for(const [name,prefix]of Object.entries(probes)){
+      const test=detectorTests.find(test=>test?.name===name);
+      try{
+        const actual=evaluate(test.raw);
+        if(prefix===null?actual.failures.length!==0:!actual.failures.some(reason=>reason.startsWith(prefix)))failures.push('detector-observation:'+name);
+      }catch(error){failures.push('detector-observation:'+name);}
+    }
     const signatures=new Set();let previous=[];
     for(const g of campaign.generations||[]){
       try{catalog.validateCatalog(g.candidates,previous);for(const c of g.candidates){const key=catalog.signature(c);if(signatures.has(key))failures.push('duplicate-visual');signatures.add(key);}}catch{failures.push('invalid-catalog');}previous.push(...(g.candidates||[]));
@@ -62,6 +102,9 @@
     for(const f of campaign.finalists||[]){
       const expected=new Set(Array.from({length:6},(_,i)=>['ru','en'].flatMap(lang=>['both','tbd'].map(status=>`validation-${i+1}-${lang}-${status}`))).flat());
       if(f.scenes?.some(s=>!expected.has(s.scene)))failures.push('unexpected-scene:'+f.id);
+      const candidate=candidates.find(candidate=>candidate.id===f.id);
+      const observed=candidate?reviewTrials(candidate,f.scenes,[...expected]):null;
+      if(!sameMeasurements(observed,f.validation)||observed?.siteFont!==f.siteFont||observed?.timeFont!==f.timeFont)failures.push('finalist-observations:'+f.id);
       const latest=audit?.results?.find(r=>r.id===f.id);
       if(!latest||latest.failures!==0||latest.failedScenes!==0)failures.push('contradictory-audit:'+f.id);
       if(f.validation?.trials!==24||f.validation?.failures!==0)failures.push('validation:'+f.id);

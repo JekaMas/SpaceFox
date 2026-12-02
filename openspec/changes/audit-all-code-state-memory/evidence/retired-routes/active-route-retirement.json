@@ -1,5 +1,5 @@
 {
-  "status": "AUTHOR_GREEN_SIX_ROUTES",
+  "status": "AUTHOR_GREEN_SEVEN_ROUTES",
   "scope": "N05firstfive fullyread standalone obsolete active test entrypoints",
   "routes": [
     {
@@ -135,6 +135,25 @@
           "status": "RETAINED_CURRENT_COHORT_CONTROLS_ROOT_FINAL_RECONCILIATION_PENDING"
         }
       ]
+    },
+    {
+      "live_path": "tests/test_launch_reminders.py",
+      "historical_source": "openspec/changes/audit-all-code-state-memory/evidence/retired-routes/original/tests/test_launch_reminders.py.txt",
+      "sha256": "4f25ccc6db675c213e49e7ef039044cbc1b37329e26d94ccc36f8199fc0ee97f",
+      "bytes": 4494,
+      "historical_boundary": "Integrated016 immutable inputSHA and13SDK-name replay. Current direct reminder callback repair changes owner/source seam, so old input equality cannot qualify current code. Full original module and source/log/fixture observations retained. Current normal language admission has no call to old integrated016 helper. No obsolete SDK recipe executed.",
+      "current_guarantees": [
+        {
+          "entrypoint": "tools/run_runtime_regressions.py selectors reminderPostFailureIsContained and generatedReminderOwners",
+          "proof": "Current real reminder policy/owner and direct callback failure containment, generated independent expected attempts/state/quiet/identity contracts. Root retained directed SDK GREEN and source-bound final batch reconciliation pending.",
+          "status": "RETAINED_CURRENT_NATIVE_ROOT_FINAL_RECONCILIATION_PENDING"
+        },
+        {
+          "entrypoint": "tools/run_native_stm_campaign.py reminder family",
+          "proof": "Current required publish_applied/wake_post/wake_no/quiet_consumed/write_failure/disabled_no/reopen_applied/post_failure keys with600s owner campaign. Root retained source-bound observations, no unrelated repeated family run.",
+          "status": "RETAINED_CURRENT_600S_ROOT_FINAL_RECONCILIATION_PENDING"
+        }
+      ]
     }
   ],
   "proof_boundary": "Retirement/source-preservation plus current-version-derived hosthistory guards. Current normal signed release, stable language applicability, native production verification and whole audit closure remain separately required.",
@@ -149,5 +168,10 @@
     "green": "finite-route-GREEN.log same directly invalidated structural method after removal",
     "obsolete_test_executed": false,
     "original_evidence_mutation_observed": false
+  },
+  "seventh_route_observations": {
+    "red": "reminder-route-RED.log one actual absence/preservation method seventh path presence failure",
+    "green": "reminder-route-GREEN.log same invalidated structural method after removal",
+    "obsolete_sdk_executed": false
   }
 }

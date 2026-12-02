@@ -23,6 +23,28 @@ const healthy=()=>({kind:'map',pointExpected:false,pin:null,rocket:{x:290,y:205,
  {role:'countdown',value:'T-2h 34m',x:115,y:286,w:145,h:35,font:32},
  {role:'site',value:'USA / Kourou',x:120,y:333,w:150,h:22,font:19}
 ]});
+const completeCampaign=()=>{
+ const result=campaign();
+ const probes={healthy:()=>{},collision:raw=>raw.text[2].x=55,
+  circle:raw=>raw.text.at(-1).x=0,clipping:raw=>raw.text.find(t=>t.role==='rocket').clipped=true,
+  'subpixel-clipping':raw=>raw.text.find(t=>t.role==='rocket').clipped=true,
+  missing:raw=>raw.text=raw.text.filter(t=>t.role!=='purpose'),marker:raw=>raw.pin={x:195,y:70,visible:true}};
+ result.detectorQualification.tests=Object.entries(probes).map(([name,mutate])=>{const raw=healthy();mutate(raw);return {name,raw,...M.evaluate(raw)};});
+ const observe=(candidate,scene)=>{
+  const raw=healthy();raw.kind=candidate.kind;raw.text.find(t=>t.role==='site').font=21;
+  return {candidate:candidate.id,scene,raw,...M.evaluate(raw)};
+ };
+ const training=Array.from({length:3},(_,i)=>['ru','en'].map(lang=>`training-${i+1}-${lang}-both`)).flat();
+ const candidates=result.generations.flatMap(g=>g.candidates);
+ result.currentAudit.trials=candidates.flatMap(c=>training.map(id=>observe(c,id)));
+ result.currentAudit.results=candidates.map(c=>M.summarize(c.id,result.currentAudit.trials.filter(t=>t.candidate===c.id)));
+ for(const finalist of result.finalists){
+  const c=candidates.find(c=>c.id===finalist.id);
+  finalist.scenes=finalist.scenes.map(s=>observe(c,s.scene));
+  finalist.validation=M.summarize(c.id,finalist.scenes);
+ }
+ return result;
+};
 """
 
 
@@ -79,9 +101,9 @@ const bad=structuredClone(r);bad[0].failures=NaN;assert.throws(()=>G.evolve(a,ba
 assert.throws(()=>G.evolve(a,r,3),/generation/);assert.throws(()=>G.repairGeneration([],[],{results:[]}),/failed validation/);assert.throws(()=>G.curateGeneration([]),/requires/);assert.throws(()=>G.horizonGeneration([]),/requires/);assert.throws(()=>G.typeFitGeneration([]),/requires/);""")
 
     def test_qualification_positive(self):
-        self.run_js("""assert.deepEqual(M.qualifyCampaign(campaign()),{passed:true,failures:[]});
+        self.run_js("""assert.equal(M.qualifyCampaign(campaign()).passed,false);assert.deepEqual(M.qualifyCampaign(completeCampaign()),{passed:true,failures:[]});
 const saved=JSON.parse(require('node:fs').readFileSync('openspec/changes/evolve-spacefox-layouts/evidence/campaign-checkpoint.json','utf8')).campaign;
-assert.deepEqual(M.qualifyCampaign(saved),{passed:true,failures:[]});
+assert.equal(M.qualifyCampaign(saved).passed,false); // Original observations lack complete raw data and retain their historical source scope.
 assert.equal(saved.currentAudit.results.length,319);assert.equal(saved.finalists.length,3);
 assert.ok(saved.finalists.every(f=>f.scenes.length===24&&f.validation.failures===0&&f.siteFont===21));""")
 
@@ -94,7 +116,7 @@ assert.ok(saved.finalists.every(f=>f.scenes.length===24&&f.validation.failures==
  c=>c.finalists[0].scenes.forEach((s,i)=>s.scene='unrelated-'+i),c=>{const r=c.currentAudit.results.find(r=>r.id===c.finalists[0].id);r.failures=99;r.failedScenes=6;},c=>delete c.currentAudit,c=>c.currentAudit.results.pop(),c=>c.detectorQualification.passed=false,
  c=>c.detectorQualification.tests.pop(),
  c=>c.generations[0].candidates[1]={...c.generations[0].candidates[0],id:'duplicate-visual'}
-]){const c=campaign();change(c);assert.equal(M.qualifyCampaign(c).passed,false);}""")
+]){const c=completeCampaign();assert.equal(M.qualifyCampaign(c).passed,true);change(c);assert.equal(M.qualifyCampaign(c).passed,false);}""")
 
 
     def test_layout_status_badges_follow_only_the_corresponding_flag(self):
@@ -131,6 +153,39 @@ for(const [badge,expected] of [
   assert.equal(status.textContent===loaded,failedIndex===-1,'missing font index '+failedIndex);
   if(failedIndex===-1)assert.ok(calls[4].text.includes('Россия')&&calls[4].text.includes('USA'));
  }
+})().catch(error=>{console.error(error);process.exitCode=1;});
+""")
+
+
+    def test_qualification_rechecks_each_actual_observation(self):
+        self.run_js("""
+const good=completeCampaign();assert.equal(M.qualifyCampaign(good).passed,true);
+for(const change of [
+ c=>c.finalists[0].scenes[0].raw.text=[],
+ c=>delete c.finalists[1].scenes[0].raw,
+ c=>c.currentAudit.trials[0].raw.text=[],
+ c=>c.currentAudit.trials.pop(),
+ c=>c.currentAudit.trials.push({candidate:'unknown',scene:'extra',raw:healthy(),failures:[]}),
+ c=>c.currentAudit.trials[0]=null,
+ c=>c.currentAudit.results[0].geoArea+=1,
+ c=>c.finalists[0].scenes[0].failures=['fabricated-failure'],
+ c=>delete c.detectorQualification.tests[0].raw,
+ c=>c.detectorQualification.tests.find(t=>t.name==='collision').raw=healthy()
+]){const changed=structuredClone(good);change(changed);assert.equal(M.qualifyCampaign(changed).passed,false);}
+""")
+
+    def test_measurement_collects_raw_for_each_candidate(self):
+        self.run_js("""
+(async()=>{
+ const source=require('fs').readFileSync('prototype/research/lab.js','utf8');
+ const begin=source.indexOf('async function measureCandidates('),end=source.indexOf('async function runGeneration(',begin);
+ assert.ok(begin>=0&&end>begin);
+ const owner=source.slice(begin,end);
+ const R={render(){return {querySelector(){return {};}};},measure(_,candidate){const raw=healthy();raw.kind=candidate.kind;return raw;}};
+ const run=new Function('R','M','data','bed','status','waitFrame','return ('+owner+');')(
+   R,M,{}, {replaceChildren(){}},{textContent:''},async()=>{});
+ const result=await run([{id:'first',kind:'map'},{id:'second',kind:'map'}],[{id:'one'},{id:'two'}],'ports');
+ assert.equal(result.trials.length,4);assert.ok(result.trials.every(row=>row.raw&&row.raw.text.length===10));
 })().catch(error=>{console.error(error);process.exitCode=1;});
 """)
 

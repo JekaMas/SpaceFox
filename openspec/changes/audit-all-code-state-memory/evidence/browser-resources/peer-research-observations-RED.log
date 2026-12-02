@@ -1,0 +1,82 @@
+test_qualification_rechecks_each_actual_observation (tests.test_layout_research.ResearchTest.test_qualification_rechecks_each_actual_observation) ... FAIL
+test_measurement_collects_raw_for_each_candidate (tests.test_layout_research.ResearchTest.test_measurement_collects_raw_for_each_candidate) ... FAIL
+
+======================================================================
+FAIL: test_qualification_rechecks_each_actual_observation (tests.test_layout_research.ResearchTest.test_qualification_rechecks_each_actual_observation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_layout_research.py", line 156, in test_qualification_rechecks_each_actual_observation
+            self.run_js("""
+            ~~~~~~~~~~~^^^^
+    const good=completeCampaign();assert.equal(M.qualifyCampaign(good).passed,true);
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    ]){const changed=structuredClone(good);change(changed);assert.equal(M.qualifyCampaign(changed).passed,false);}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """)
+    ^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_layout_research.py", line 52, in run_js
+    self.assertEqual(0, result.returncode, result.stderr or result.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : node:assert:150
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+    at [eval]:46:63
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:279:30)
+    at evalTypeScript (node:internal/process/execution:291:3)
+    at node:internal/main/eval_string:74:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.0
+
+
+======================================================================
+FAIL: test_measurement_collects_raw_for_each_candidate (tests.test_layout_research.ResearchTest.test_measurement_collects_raw_for_each_candidate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_layout_research.py", line 169, in test_measurement_collects_raw_for_each_candidate
+            self.run_js("""
+            ~~~~~~~~~~~^^^^
+    (async()=>{
+    ^^^^^^^^^^^
+    ...<9 lines>...
+    })().catch(error=>{console.error(error);process.exitCode=1;});
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """)
+    ^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_layout_research.py", line 52, in run_js
+    self.assertEqual(0, result.returncode, result.stderr or result.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(result.trials.every(row=>row.raw&&row.raw.text.length===10))
+
+    at [eval]:47:46 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.578s
+
+FAILED (failures=2)

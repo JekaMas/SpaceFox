@@ -1,0 +1,25 @@
+{
+  "before": {
+    "passed": true,
+    "failures": []
+  },
+  "scene": "validation-1-ru-both",
+  "actualBefore": [],
+  "actualAfter": [
+    "missing:time",
+    "missing:rocket",
+    "missing:site",
+    "missing:countdown",
+    "missing:metric0",
+    "missing:metric1",
+    "missing:metric2",
+    "missing:metric3",
+    "missing:operator",
+    "missing:purpose"
+  ],
+  "after": {
+    "passed": true,
+    "failures": []
+  },
+  "mechanism": "Stored scalar/result assertions remain GREEN after every required text is removed from actual retained raw finalist observation. qualifyCampaign never re-evaluates raw. measureCandidates only stores raw for first candidate."
+}
