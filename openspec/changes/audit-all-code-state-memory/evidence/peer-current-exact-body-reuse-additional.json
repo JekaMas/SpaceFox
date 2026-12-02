@@ -1,0 +1,155 @@
+{
+  "scope": "5exactcomplete reviewed archivebodies,currentbyteequality+rawsnapshot reverified, perpathcurrentproofqualified",
+  "paths": [
+    {
+      "livePath": "tests/fixtures/final_design/LifecycleProbe.mc",
+      "bytes": 4904,
+      "sha256": "055213e474c56399138760dcde6660a3682b3cfc8bc7de618eee7e43a3190d64",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": {
+        "archiveGroup": 922,
+        "representative": "openspec/changes/spacefox-watchface/evidence/watch-refresh-cache-whole/linux-runtime/lifecycle/Probe.mc",
+        "paths": [
+          "openspec/changes/spacefox-watchface/evidence/watch-refresh-cache-whole/linux-runtime/lifecycle/Probe.mc"
+        ],
+        "notes": {
+          "body_status": "REVIEWED",
+          "execution_status": "HISTORICAL_APPLICABILITY_TRACE_OPEN",
+          "states": "Complete827 parent plus73line lifecycle selectors. Actual animation wake/settings/sleep/hide reset,2000/3000inclusive bounds, LOW minute guard uses substituted maintenance counter, five locale weekdays/midnight and actual Gregorian smoke.",
+          "errors_recovery": "Broad validator catches may count unrelated exception, cleanup onHide success only. onShow/wake real callbacks can fail in old SDK.",
+          "memory_ownership": "Real buffer+view/fonts/animations with fake clock; maintenance override deliberately bypasses graphics in minute guard, separate local calendar no packet/network.",
+          "pbt_fuzz": "Finite lifecycle properties, no actual LOW drawing/pixel/memory in substituted-maintenance test, actual OS Gregorian only smoke. Current root models/ports separate."
+        },
+        "receipt": "archive-source-index.json + archive-review-notes.json + archive-fragment-ledger.jsonl"
+      },
+      "authorCurrentFontBodyReview": null,
+      "disposition": "EXACT_COMPLETE_ARCHIVE_BODY_REUSE",
+      "status": "COMPLETE_EXACT_ARCHIVE_BODY_REUSE_WITH_QUALIFIED_CURRENT_CALLERS",
+      "receipt_delivery_chunk": "83c8da",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/055213e474c56399138760dcde6660a3682b3cfc8bc7de618eee7e43a3190d64.raw"
+    },
+    {
+      "livePath": "tests/fixtures/native/NativeMetrics.mc",
+      "bytes": 1086,
+      "sha256": "8e16ac99b9958a459d7b93d4403c8be2c24d99dd7b53fa18f0b76e6911e6b79c",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": {
+        "archiveGroup": 257,
+        "representative": "openspec/changes/spacefox-watchface/evidence/basic-selected-scene-whole/public/network/production-snapshot/watchface/source/NativeMetrics.mc.txt",
+        "paths": [
+          "openspec/changes/spacefox-watchface/evidence/basic-selected-scene-whole/public/network/production-snapshot/watchface/source/NativeMetrics.mc.txt",
+          "openspec/changes/spacefox-watchface/evidence/display02/prior/watchface/source/NativeMetrics.mc",
+          "openspec/changes/spacefox-watchface/evidence/final-local-review-20261115/historical-low-recovery/sources/watchface/source/NativeMetrics.mc.txt",
+          "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/cold/production-snapshot/watchface/source/NativeMetrics.mc.txt",
+          "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/english/production-snapshot/watchface/source/NativeMetrics.mc.txt",
+          "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/observer/production-snapshot/watchface/source/NativeMetrics.mc.txt",
+          "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/unit/production-snapshot/watchface/source/NativeMetrics.mc.txt",
+          "tests/fixtures/retained-pre-display03/tests/fixtures/native/NativeMetrics.mc"
+        ],
+        "notes": {
+          "body_status": "REVIEWED",
+          "execution_status": "HISTORICAL_APPLICABILITY_TRACE_OPEN",
+          "states": "Complete18line NativeMetrics module. Disabledbydefault, sampletrackshighestusedmemory andprintsused/free/total/time/owner, writes/failurelogs onlyenabled.",
+          "errors_recovery": "System.getSystemStats/Time.now/System.println errorspropagate, evenfromdiagnosticcatch calls, nofallibleloggingcontainment.",
+          "memory_ownership": "Onlyglobals enabled/traceStores/ownerTag/highest, finiteplainstrings andtransientlogconcat. sampledHigh isendpointmaximum notcontinuousheap/graphicspeak.",
+          "pbt_fuzz": "Instrumentationownerstatementoffinproductionmustbeverifiedatentrypoint, notcommentalone. Eightcopiesexactbody, externalSDKstatssemantics/sourceID boundariesOPEN."
+        },
+        "receipt": "archive-source-index.json + archive-review-notes.json + archive-fragment-ledger.jsonl"
+      },
+      "authorCurrentFontBodyReview": null,
+      "disposition": "EXACT_COMPLETE_ARCHIVE_BODY_REUSE",
+      "status": "COMPLETE_EXACT_ARCHIVE_BODY_REUSE_WITH_QUALIFIED_CURRENT_CALLERS",
+      "receipt_delivery_chunk": "83c8da",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/8e16ac99b9958a459d7b93d4403c8be2c24d99dd7b53fa18f0b76e6911e6b79c.raw"
+    },
+    {
+      "livePath": "tests/fixtures/watch_refresh_cache/NativeSourceTimes.mc",
+      "bytes": 6640,
+      "sha256": "86abcd251ed68f88055279e0d98ca3adc7f017a86d7fa2bd14f91c44cb6bb4dc",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": {
+        "archiveGroup": 37,
+        "representative": "openspec/changes/close-static-runtime-audit/evidence/prior/watchface/source/NativeSourceTimes.mc.txt",
+        "paths": [
+          "openspec/changes/close-static-runtime-audit/evidence/prior/watchface/source/NativeSourceTimes.mc.txt",
+          "openspec/changes/spacefox-watchface/evidence/basic-selected-scene-whole/public/network/production-snapshot/watchface/source/NativeSourceTimes.mc.txt",
+          "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/NativeSourceTimes.mc",
+          "openspec/changes/spacefox-watchface/evidence/final-local-review-20261115/historical-low-recovery/sources/watchface/source/NativeSourceTimes.mc.txt",
+          "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/cold/production-snapshot/watchface/source/NativeSourceTimes.mc.txt",
+          "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/english/production-snapshot/watchface/source/NativeSourceTimes.mc.txt",
+          "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/observer/production-snapshot/watchface/source/NativeSourceTimes.mc.txt",
+          "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/unit/production-snapshot/watchface/source/NativeSourceTimes.mc.txt",
+          "tests/fixtures/retained-pre-display03/watchface/source/NativeSourceTimes.mc"
+        ],
+        "notes": {
+          "body_status": "REVIEWED",
+          "execution_status": "REFERENCE_TRACE_PENDING",
+          "states": "Complete62line ISO source-time parser read, shared by9exact paths. Calendar/basic/week dates, bounded year range, lexical time/offset/fraction parsing, global Z expansion and UTC-second/subsecond comparison reviewed.",
+          "errors_recovery": "Malformed digits/date/week/time/offset throws internally, nativeSourceIso catches and returns false. Null lexical timestamp accepted as optional. Python3.12 lexical quirks are explicit historical contract.",
+          "memory_ownership": "String substrings/character arrays and small units/result arrays are local, scans bound by input string length. No retained resource or recursion.",
+          "pbt_fuzz": "Exact producer-version lexical parity corpus, malformed/overflow fuzz and current native receipt applicability need per-copy tracing."
+        },
+        "receipt": "archive-source-index.json + archive-review-notes.json + archive-fragment-ledger.jsonl"
+      },
+      "authorCurrentFontBodyReview": null,
+      "disposition": "EXACT_COMPLETE_ARCHIVE_BODY_REUSE",
+      "status": "COMPLETE_EXACT_ARCHIVE_BODY_REUSE_WITH_QUALIFIED_CURRENT_CALLERS",
+      "receipt_delivery_chunk": "83c8da",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/86abcd251ed68f88055279e0d98ca3adc7f017a86d7fa2bd14f91c44cb6bb4dc.raw"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/full-clean/Probe.mc",
+      "bytes": 3622,
+      "sha256": "afc530af7bd8e661393a952f4a110967fc0d9aeaf811113925af0b353b68f361",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": {
+        "archiveGroup": 308,
+        "representative": "openspec/changes/spacefox-watchface/evidence/current-native-scene-whole/full-clean/Probe.mc",
+        "paths": [
+          "openspec/changes/spacefox-watchface/evidence/current-native-scene-whole/full-clean/Probe.mc"
+        ],
+        "notes": {
+          "body_status": "REVIEWED",
+          "execution_status": "HISTORICAL_APPLICABILITY_TRACE_OPEN",
+          "states": "Complete22line quota parent/deltas. phase=clean first deletes up to4096owned sf.control.fill keys32per8ms slice, snapshots accepted seal/floor; fill tries32000/4096/512/64/1byte tiers4writesper8ms until StorageFull each tier.",
+          "errors_recovery": "Unexpected exception or4096bound only logs FAILED thenreturns, timer remains referenced and no terminalassert. snapshot assumes nonnullcommit/pins. Timer.start/stop and snapshot failures unhandled. Exact storagefull type required.",
+          "memory_ownership": "At mostonepaddingarray retained,32KBlargest, persistedfiller bounded4096keys. On complete timerstop/null, fillpaddingnull afterlasttier; no onHide/OnStop cleanup. Other accepted keys intendedread-only but externalnamespace uniqueness mustbind.",
+          "pbt_fuzz": "Finite actualSDKquota precondition/cleanup owner, source alone not actual capacity/full condition. Logs distinct failed/completed labels need driverassertions, all prior accepted hashes mustmatch; no hostfake quota substitute."
+        },
+        "receipt": "archive-source-index.json + archive-review-notes.json + archive-fragment-ledger.jsonl"
+      },
+      "authorCurrentFontBodyReview": null,
+      "disposition": "EXACT_COMPLETE_ARCHIVE_BODY_REUSE",
+      "status": "COMPLETE_EXACT_ARCHIVE_BODY_REUSE_WITH_QUALIFIED_CURRENT_CALLERS",
+      "receipt_delivery_chunk": "83c8da",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/afc530af7bd8e661393a952f4a110967fc0d9aeaf811113925af0b353b68f361.raw"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/full-fill/Probe.mc",
+      "bytes": 3620,
+      "sha256": "eaee46a5ebf640f714e15b3880857323040cc64119cffdcfb134999732dee03e",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": {
+        "archiveGroup": 309,
+        "representative": "openspec/changes/spacefox-watchface/evidence/current-native-scene-whole/full-fill/Probe.mc",
+        "paths": [
+          "openspec/changes/spacefox-watchface/evidence/current-native-scene-whole/full-fill/Probe.mc"
+        ],
+        "notes": {
+          "body_status": "REVIEWED",
+          "execution_status": "HISTORICAL_APPLICABILITY_TRACE_OPEN",
+          "states": "Complete22line quota parent/deltas. phase=fill first deletes up to4096owned sf.control.fill keys32per8ms slice, snapshots accepted seal/floor; fill tries32000/4096/512/64/1byte tiers4writesper8ms until StorageFull each tier.",
+          "errors_recovery": "Unexpected exception or4096bound only logs FAILED thenreturns, timer remains referenced and no terminalassert. snapshot assumes nonnullcommit/pins. Timer.start/stop and snapshot failures unhandled. Exact storagefull type required.",
+          "memory_ownership": "At mostonepaddingarray retained,32KBlargest, persistedfiller bounded4096keys. On complete timerstop/null, fillpaddingnull afterlasttier; no onHide/OnStop cleanup. Other accepted keys intendedread-only but externalnamespace uniqueness mustbind.",
+          "pbt_fuzz": "Finite actualSDKquota precondition/cleanup owner, source alone not actual capacity/full condition. Logs distinct failed/completed labels need driverassertions, all prior accepted hashes mustmatch; no hostfake quota substitute."
+        },
+        "receipt": "archive-source-index.json + archive-review-notes.json + archive-fragment-ledger.jsonl"
+      },
+      "authorCurrentFontBodyReview": null,
+      "disposition": "EXACT_COMPLETE_ARCHIVE_BODY_REUSE",
+      "status": "COMPLETE_EXACT_ARCHIVE_BODY_REUSE_WITH_QUALIFIED_CURRENT_CALLERS",
+      "receipt_delivery_chunk": "83c8da",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/eaee46a5ebf640f714e15b3880857323040cc64119cffdcfb134999732dee03e.raw"
+    }
+  ]
+}

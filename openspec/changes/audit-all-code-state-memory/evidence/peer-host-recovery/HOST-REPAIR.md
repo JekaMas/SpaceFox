@@ -26,3 +26,9 @@ These observations cover local host state, mocked failure ports and temporary fi
 The full live denominator currently contains761paths after adding the two peer source files.390have a full first-pass body review,370remain PENDING and one source remains PARTIAL. The1438archive paths are explicit TRANSFERRED rows in the peer shards and remain owned by the archive auditor. A reviewed source row with coverage gaps does not establish exhaustive tests or final closure.
 
 The actual output restriction remains unchanged. The user expressly authorized continued complete numbered fragments with entire source and logs retained on disk. A later oversized inventory response, chunk bad0ee, contained a truncation marker. No semantic source review or denominator completion is inferred from that listing. Current counts were recomputed from complete files with compact output. Actual model spend is unknown.
+
+## Additional settings predecessor replay boundary
+
+Complete source reading found `native_settings_readability.py` omitted from the earlier 28-route repair. Both `priorSnapshots` and `priorSupport` destination loops joined unchecked names onto the reconstruction root, which contains symlinks to original evidence/data. The existing shared destination guard now checks both loops. The original source and test bodies are retained beside `settings-replay-RED.log`.
+
+Two focused methods observed three original failures and then passed in 0.096 seconds. The new control executes the two actual AST loops against a temporary symlinked original file. Earlier proof admission and full historical replay remain outside this helper control. The prior 28-route wiring method now covers 29 maintained routes. Existing helper positive and escape checks retain their original valid GREEN observations.

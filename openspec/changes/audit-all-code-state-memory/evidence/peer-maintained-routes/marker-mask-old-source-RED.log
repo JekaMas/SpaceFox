@@ -1,0 +1,21 @@
+test_marker_mask_dimensions_and_channels_are_required (tests.test_audit_host_recovery.MarkerNativeAuditRecovery.test_marker_mask_dimensions_and_channels_are_required) ... FAIL
+
+======================================================================
+FAIL: test_marker_mask_dimensions_and_channels_are_required (tests.test_audit_host_recovery.MarkerNativeAuditRecovery.test_marker_mask_dimensions_and_channels_are_required)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 1111, in test_marker_mask_dimensions_and_channels_are_required
+    self.assertEqual(observed, {"refused": True, "passed": False})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'refused': False, 'passed': True} != {'refused': True, 'passed': False}
+- {'passed': True, 'refused': False}
+?            ^^^              ^^^^
+
++ {'passed': False, 'refused': True}
+?            ^^^^              ^^^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.146s
+
+FAILED (failures=1)

@@ -1,0 +1,119 @@
+{
+  "command": [
+    "rg",
+    "--json",
+    "-n",
+    "document\\.fonts\\.load",
+    "prototype",
+    "tools",
+    "tests",
+    "--glob",
+    "*.js",
+    "--glob",
+    "*.html",
+    "--glob",
+    "*.py",
+    "--glob",
+    "!**/vendor/**"
+  ],
+  "raw_path": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/font-acquisition-callers.jsonl",
+  "raw_sha256": "2cc13b7eedd4210d3e43843df5426132803cc41a8d9a12fc8cbe5baa38ba90f8",
+  "scope": "Exact source navigation only. Per-controller font failure/report/proof applicability still requires actual body review.",
+  "locations": [
+    {
+      "path": "prototype/qualification/lab.js",
+      "line": 35,
+      "calls": 2
+    },
+    {
+      "path": "prototype/qualification/review.js",
+      "line": 12,
+      "calls": 2
+    },
+    {
+      "path": "prototype/marker/compare.js",
+      "line": 23,
+      "calls": 2
+    },
+    {
+      "path": "prototype/marker/lab.js",
+      "line": 39,
+      "calls": 2
+    },
+    {
+      "path": "prototype/relay/header-review.js",
+      "line": 42,
+      "calls": 1
+    },
+    {
+      "path": "prototype/relay/review.js",
+      "line": 25,
+      "calls": 1
+    },
+    {
+      "path": "prototype/layouts.js",
+      "line": 78,
+      "calls": 2
+    },
+    {
+      "path": "prototype/countdown-status/status-review.js",
+      "line": 32,
+      "calls": 1
+    },
+    {
+      "path": "prototype/focus/review.js",
+      "line": 40,
+      "calls": 1
+    },
+    {
+      "path": "prototype/composition/lab.js",
+      "line": 25,
+      "calls": 1
+    },
+    {
+      "path": "prototype/composition/recheck.js",
+      "line": 17,
+      "calls": 1
+    },
+    {
+      "path": "prototype/composition/review.js",
+      "line": 8,
+      "calls": 1
+    },
+    {
+      "path": "prototype/rocket-models/review.js",
+      "line": 34,
+      "calls": 1
+    },
+    {
+      "path": "prototype/features/sheet.js",
+      "line": 6,
+      "calls": 2
+    },
+    {
+      "path": "prototype/features/lab.js",
+      "line": 47,
+      "calls": 2
+    },
+    {
+      "path": "prototype/features/bounds-probe.js",
+      "line": 4,
+      "calls": 2
+    },
+    {
+      "path": "prototype/features/review.js",
+      "line": 13,
+      "calls": 2
+    },
+    {
+      "path": "prototype/wide-map/review.js",
+      "line": 33,
+      "calls": 1
+    },
+    {
+      "path": "prototype/research/lab.js",
+      "line": 8,
+      "calls": 2
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "status": "GREEN",
+  "finding": "H30marker author checker corruption/crop/source freshness/maskfalseGREEN",
+  "unique_methods": 5,
+  "observations": [
+    "marker-audit-expanded-GREEN.log 4methods0.279s",
+    "marker-mask-positive-GREEN.log changedmaskmethod0.155s includescorrectRGBApositive"
+  ],
+  "original_failures": [
+    "marker-audit-RED.log includes initial invalid fixtureviewport ERROR preserved",
+    "marker-audit-crop-RED.log corrected actualexternalcropfalsePASS",
+    "marker-mask-old-source-RED.log actualundersizedRGBmaskfalsePASS against retained originalsource"
+  ],
+  "proof_boundary": "HostNodev22.22.0 helper checker only. In-memoryPNG andtemporarymocked sips I/O exercise actual exported png/audit. No actual JPEGconverter/native/browserrun. Eight representative currentproducerdrawables preserve decodedpixels, originalhistoricalcapturePNGpaths unavailable, nofullcorpus equivalenceclaim. Nativephysicalcrash attribution remainsOPEN.",
+  "source_sha256": {
+    "tools/audit_marker_native.js": "494e3bb4c56fcae8cf61c264c75ba33191e59fbb2a2729f0217bc1c083ae8cfb",
+    "tests/test_audit_host_recovery.py": "9e171e99a2d916666210eb40244855fb367424a29e6ef09252e8c3f322e368b5"
+  }
+}

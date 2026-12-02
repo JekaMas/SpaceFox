@@ -1,0 +1,15 @@
+test_marker_audit_rejects_external_crop_and_redecodes_current_capture (tests.test_audit_host_recovery.MarkerNativeAuditRecovery.test_marker_audit_rejects_external_crop_and_redecodes_current_capture) ... FAIL
+
+======================================================================
+FAIL: test_marker_audit_rejects_external_crop_and_redecodes_current_capture (tests.test_audit_host_recovery.MarkerNativeAuditRecovery.test_marker_audit_rejects_external_crop_and_redecodes_current_capture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 1021, in test_marker_audit_rejects_external_crop_and_redecodes_current_capture
+    self.assertFalse(observed["invalid"].get("passed", False))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.072s
+
+FAILED (failures=1)

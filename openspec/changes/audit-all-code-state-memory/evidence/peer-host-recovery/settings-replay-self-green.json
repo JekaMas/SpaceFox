@@ -1,0 +1,15 @@
+{
+  "status": "GREEN",
+  "scope": "H15additional settings predecessor replay destinations",
+  "production_native_changes": false,
+  "original_red": "settings-replay-RED.log",
+  "green": "settings-replay-GREEN.log",
+  "unique_methods": 2,
+  "red_failures": 3,
+  "green_seconds": 0.096,
+  "proof_boundary": "Actual two reconstruction loops extracted unchanged from maintained validate AST, executed against temporary tree with an external-original symlink. Both snapshots and support refuse before I/O after repair. Earlier proof admission and complete historical replay were not executed. Other28route wiring controls retained, now29. Existing direct helper escape/positive controls retained valid.",
+  "source_sha256": {
+    "tools/native_settings_readability.py": "ffd0162d96487429d34963142f4d089e54a1dc57399237b348d9fda957b627f4",
+    "tests/test_audit_host_recovery.py": "478243859c04b3960f69f857cdadd5920500b23c5fd87b50e5c41a94a308c649"
+  }
+}

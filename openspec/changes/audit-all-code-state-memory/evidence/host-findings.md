@@ -48,3 +48,11 @@ Source-derived in `tools/extend_site_flag_audit.py` lines17–20. Reuse compares
 ## Host repair disposition
 
 H09 localization cohort bindings, H10 current corpus decode/binding, H12/H13 catalog amendment recovery, H15 reconstruction destinations and export/custody findings are repaired with scoped self-GREEN evidence in peer-host-recovery/. Historical compatibility and unsupported-route findings remain OPEN.
+
+## Maintained route and image boundary checkpoint
+
+N07, N11 inventory, N12 retained negative routes, H18 radial dimensions, H19 shared PNG boundary and H20 gzip image references have the scoped observations and remaining obligations recorded in peer-maintained-routes/ROUTE-REPAIRS.md. Original REDs and retained unsupported bodies remain. Full audit and actual new language route remain OPEN.
+
+## H30 native marker checker false GREEN, repaired through focused self-GREEN
+
+`tools/audit_marker_native.js` accepted an outside-image crop because crop dimensions were checked without position bounds and empty pixel reads reduced to a zero maximum difference. A separate malformed one-pixel RGB mask passed a 2×2 RGBA support calculation through undefined alpha values. Original exported-checker controls observed both false PASS results. The same shared PNG reader accepted malformed framing, CRC and scanline data. Current source now checks these boundaries and reacquires JPEG pixels from the current original with owned temporary cleanup. Full details and qualified five-method GREEN are in `peer-maintained-routes/marker-audit-self-green.json`. Old native capture PNG paths are absent, so current representative drawable equivalence is explicitly narrower.

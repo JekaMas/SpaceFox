@@ -411,6 +411,7 @@ class HistoricalDestinationRecovery(unittest.TestCase):
             "native_rollover017_qualification", "native_ux02_requalification",
             "native_release_version_requalification", "native_display04_requalification",
             "native_performance021_qualification", "native_watchdog_release_qualification",
+            "native_settings_readability",
         )
         root = Path(__file__).resolve().parents[1]
         for module in modules:
@@ -425,6 +426,41 @@ class HistoricalDestinationRecovery(unittest.TestCase):
                           and isinstance(node.left, ast.Name) and node.left.id in ("target", "oldroot")
                           and isinstance(node.right, ast.Name) and node.right.id != "folder"]
                 self.assertEqual(unsafe, [], "unguarded dynamic reconstruction destination")
+
+    def test_settings_reconstruction_loops_preserve_external_originals(self):
+        # Execute the two actual reconstruction loops in isolation. Earlier
+        # proof admission is outside this helper-only filesystem control.
+        source = (Path(__file__).resolve().parents[1] /
+                  "tools/native_settings_readability.py").read_text()
+        tree = ast.parse(source)
+        reconstruction = next(node for node in ast.walk(tree)
+                              if isinstance(node, ast.With)
+                              and any(isinstance(item.context_expr, ast.Call)
+                                      and isinstance(item.context_expr.func, ast.Attribute)
+                                      and item.context_expr.func.attr == "TemporaryDirectory"
+                                      for item in node.items))
+        loops = [node for node in reconstruction.body if isinstance(node, ast.For)
+                 and isinstance(node.target, ast.Tuple)]
+        self.assertEqual(len(loops), 2)
+        code = compile(ast.Module(body=loops, type_ignores=[]),
+                       "actual-settings-reconstruction-loops", "exec")
+        for collection in ("priorSnapshots", "priorSupport"):
+            with self.subTest(collection=collection), tempfile.TemporaryDirectory() as directory:
+                base = Path(directory).resolve()
+                target = base / "reconstruction"
+                target.mkdir()
+                original = base / "original"
+                original.mkdir()
+                proof = original / "proof.txt"
+                proof.write_bytes(b"retained original")
+                (target / "assets").symlink_to(original, target_is_directory=True)
+                record = {"priorSnapshots": {}, "priorSupport": {}}
+                record[collection]["assets/proof.txt"] = {"payload": b"replacement"}
+                with self.assertRaisesRegex(ValueError, "historical reconstruction destination"):
+                    exec(code, {"target": target, "record": record,
+                                "read": lambda item: item["payload"],
+                                "replay_destination": replay_destination})
+                self.assertEqual(proof.read_bytes(), b"retained original")
 
     def test_external_mutation_destinations_are_rejected_before_io(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -902,3 +938,178 @@ class CurrentRunnerCohortRecovery(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MarkerNativeAuditRecovery(unittest.TestCase):
+    maxDiff = None
+
+    @staticmethod
+    def png_bytes(raw=b"\0\x11\x22\x33", *, width=1, height=1, chunks=None, color_type=2):
+        import struct
+        import zlib
+        def chunk(kind, data):
+            return (struct.pack(">I", len(data)) + kind + data +
+                    struct.pack(">I", zlib.crc32(kind + data)))
+        header = struct.pack(">IIBBBBB", width, height, 8, color_type, 0, 0, 0)
+        content = chunks if chunks is not None else [(b"IHDR", header), (b"IDAT", zlib.compress(raw)), (b"IEND", b"")]
+        return b"\x89PNG\r\n\x1a\n" + b"".join(chunk(kind, data) for kind, data in content)
+
+    def node(self, script, payload):
+        result = subprocess.run(["node", "-e", script], input=json.dumps(payload),
+                                capture_output=True, text=True, check=True,
+                                cwd=Path(__file__).resolve().parents[1])
+        return json.loads(result.stdout)
+
+    def test_png_refuses_malformed_framing_and_scanlines(self):
+        import base64
+        import struct
+        import zlib
+        header = struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 0)
+        packed = zlib.compress(b"\0\x11\x22\x33")
+        valid = self.png_bytes()
+        bad_crc = bytearray(valid)
+        bad_crc[-1] ^= 1
+        cases = {
+            "crc": bytes(bad_crc),
+            "missing-end": valid[:-12],
+            "trailing": valid + b"extra",
+            "short-row": self.png_bytes(b"\0\x11"),
+            "extra-row": self.png_bytes(b"\0\x11\x22\x33\0"),
+            "unknown-filter": self.png_bytes(b"\5\x11\x22\x33"),
+            "compressed-tail": self.png_bytes(chunks=[(b"IHDR", header), (b"IDAT", packed + b"junk"), (b"IEND", b"")]),
+            "duplicate-header": self.png_bytes(chunks=[(b"IHDR", header), (b"IHDR", header), (b"IDAT", packed), (b"IEND", b"")]),
+            "header-order": self.png_bytes(chunks=[(b"IDAT", packed), (b"IHDR", header), (b"IEND", b"")]),
+            "idat-order": self.png_bytes(chunks=[(b"IHDR", header), (b"IDAT", packed[:3]), (b"tEXt", b"x\0y"), (b"IDAT", packed[3:]), (b"IEND", b"")]),
+            "unknown-critical": self.png_bytes(chunks=[(b"IHDR", header), (b"ABCD", b""), (b"IDAT", packed), (b"IEND", b"")]),
+            "zero-size": self.png_bytes(width=0),
+            "truncated-chunk": valid[:-1],
+            "duplicate-end": valid + valid[-12:],
+            "end-data": self.png_bytes(chunks=[(b"IHDR", header), (b"IDAT", packed), (b"IEND", b"x")]),
+            "no-data": self.png_bytes(chunks=[(b"IHDR", header), (b"IEND", b"")]),
+            "truncated-deflate": self.png_bytes(chunks=[(b"IHDR", header), (b"IDAT", packed[:-1]), (b"IEND", b"")]),
+            "non-ascii-chunk": self.png_bytes(chunks=[(b"IHDR", header), (b"tEX\xf4", b""), (b"IDAT", packed), (b"IEND", b"")]),
+            "reserved-chunk-bit": self.png_bytes(chunks=[(b"IHDR", header), (b"text", b""), (b"IDAT", packed), (b"IEND", b"")]),
+            "duplicate-palette": self.png_bytes(chunks=[(b"IHDR", header), (b"PLTE", b"rgb"), (b"PLTE", b"rgb"), (b"IDAT", packed), (b"IEND", b"")]),
+            "late-palette": self.png_bytes(chunks=[(b"IHDR", header), (b"IDAT", packed), (b"PLTE", b"rgb"), (b"IEND", b"")]),
+        }
+        payload = {name: base64.b64encode(data).decode() for name, data in cases.items()}
+        payload["valid"] = base64.b64encode(valid).decode()
+        for mode in range(1, 5):
+            payload["valid-filter-" + str(mode)] = base64.b64encode(
+                self.png_bytes(bytes([mode, 0x11, 0x22, 0x33]))).decode()
+        observed = self.node("""
+const fs=require('fs'),{png}=require('./tools/audit_marker_native.js');
+const cases=JSON.parse(fs.readFileSync(0,'utf8')),out={};
+for(const [name,b64] of Object.entries(cases)){
+  try{const im=png(Buffer.from(b64,'base64'));out[name]={accepted:true,w:im.w,h:im.h,ch:im.ch,hex:im.data.toString('hex')};}
+  catch(error){out[name]={accepted:false};}
+}
+console.log(JSON.stringify(out));
+""", payload)
+        self.assertEqual(observed.pop("valid"), {"accepted": True, "w": 1, "h": 1, "ch": 3, "hex": "112233"})
+        for mode in range(1, 5):
+            self.assertEqual(observed.pop("valid-filter-" + str(mode)),
+                             {"accepted": True, "w": 1, "h": 1, "ch": 3, "hex": "112233"})
+        self.assertEqual({name: row["accepted"] for name, row in observed.items()}, {name: False for name in cases})
+
+    def test_marker_audit_rejects_external_crop_and_redecodes_current_capture(self):
+        import base64
+        png = base64.b64encode(self.png_bytes(raw=b"\0" + b"\x11\x22\x33" * 2 + b"\0" + b"\x11\x22\x33" * 2, width=2, height=2)).decode()
+        observed = self.node("""
+const fs=require('fs'),path=require('path'),os=require('os'),cp=require('child_process');
+const fixture=JSON.parse(fs.readFileSync(0,'utf8')),root=fs.mkdtempSync(path.join(os.tmpdir(),'sf-marker-audit-'));
+let decodes=0;
+cp.execFileSync=(command,args)=>{if(command!=='/usr/bin/sips')throw Error('unexpected command');decodes++;fs.copyFileSync(args[3],args[5]);};
+const {audit}=require('./tools/audit_marker_native.js');
+function execute(x){
+  for(let i=0;i<4;i++){
+    const stem=path.join(root,String(i));fs.writeFileSync(stem+'.jpg',Buffer.from(fixture.png,'base64'));
+    fs.writeFileSync(stem+'.jpg.decoded.png',Buffer.from(fixture.png,'base64'));
+    fs.writeFileSync(stem+'.json',JSON.stringify({viewport:[2,2],trials:[{candidate:'a',scene:'s',size:2,on:i<2,nonMarker:{fixed:true},faceRect:{x,y:0,w:2,h:2}}]}));
+  }
+  const campaign={controls:[{records:[{candidate:'a',scene:'s',observation:{marker:{anchor:null}}}]}],generations:[]};
+  try{return audit(campaign,root).rows[0];}catch(error){return {thrown:true,message:String(error)};}
+}
+try{const invalid=execute(5),valid=execute(0);console.log(JSON.stringify({invalid,valid,decodes}));}
+finally{fs.rmSync(root,{recursive:true,force:true});}
+""", {"png": png})
+        self.assertFalse(observed["invalid"].get("passed", False))
+        self.assertTrue(observed["valid"]["passed"])
+        self.assertGreaterEqual(observed["decodes"], 4)
+
+
+    def test_interleaved_replicas_and_repeated_audit_use_current_pixels(self):
+        import base64
+        def image(rgb):
+            raw = b"\0" + rgb * 2 + b"\0" + rgb * 2
+            return base64.b64encode(self.png_bytes(raw, width=2, height=2)).decode()
+        observed = self.node("""
+const fs=require('fs'),path=require('path'),os=require('os'),cp=require('child_process');
+const fixture=JSON.parse(fs.readFileSync(0,'utf8')),root=fs.mkdtempSync(path.join(os.tmpdir(),'sf-marker-order-'));
+let decodes=0;
+cp.execFileSync=(command,args)=>{decodes++;fs.copyFileSync(args[3],args[5]);};
+const {audit}=require('./tools/audit_marker_native.js');
+function execute(changed){
+  for(let i=0;i<4;i++){
+    const stem=path.join(root,String(i)),on=i%2===0;
+    fs.writeFileSync(stem+'.jpg',Buffer.from(changed&&on?fixture.red:fixture.black,'base64'));
+    fs.writeFileSync(stem+'.json',JSON.stringify({viewport:[2,2],trials:[{candidate:'a',scene:'s',size:2,on,nonMarker:{fixed:true},faceRect:{x:0,y:0,w:2,h:2}}]}));
+  }
+  return audit({controls:[{records:[{candidate:'a',scene:'s',observation:{marker:{anchor:null}}}]}],generations:[]},root).rows[0];
+}
+try{console.log(JSON.stringify({first:execute(false),second:execute(true),decodes}));}
+finally{fs.rmSync(root,{recursive:true,force:true});}
+""", {"red": image(b"\xff\0\0"), "black": image(b"\0\0\0")})
+        self.assertTrue(observed["first"]["passed"])
+        self.assertFalse(observed["second"]["passed"])
+        self.assertEqual(observed["second"]["maxDifference"], 255)
+        self.assertEqual(observed["decodes"], 8)
+
+    def test_partial_jpeg_conversion_releases_owned_temporary_output(self):
+        observed = self.node("""
+const fs=require('fs'),path=require('path'),os=require('os'),cp=require('child_process');
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'sf-marker-conversion-fault-')),outputs=[];
+cp.execFileSync=(command,args)=>{outputs.push(args[5]);fs.writeFileSync(args[5],'partial');throw Error('injected conversion failure');};
+const {audit}=require('./tools/audit_marker_native.js');
+for(let i=0;i<4;i++){
+  const stem=path.join(root,String(i));fs.writeFileSync(stem+'.jpg','original capture');
+  fs.writeFileSync(stem+'.json',JSON.stringify({viewport:[2,2],trials:[{candidate:'a',scene:'s',size:2,on:i<2,nonMarker:{fixed:true},faceRect:{x:0,y:0,w:2,h:2}}]}));
+}
+let refused=false;
+try{audit({controls:[{records:[{candidate:'a',scene:'s',observation:{marker:{anchor:null}}}]}],generations:[]},root);}
+catch(error){refused=String(error).includes('injected conversion failure');}
+try{console.log(JSON.stringify({refused,outputs:outputs.length,left:outputs.filter(file=>fs.existsSync(path.dirname(file))),original:fs.readFileSync(path.join(root,'0.jpg'),'utf8')}));}
+finally{fs.rmSync(root,{recursive:true,force:true});}
+""", {})
+        self.assertEqual(observed, {"refused": True, "outputs": 1, "left": [], "original": "original capture"})
+
+
+    def test_marker_mask_dimensions_and_channels_are_required(self):
+        import base64
+        def image(rgb):
+            raw = b"\0" + rgb * 2 + b"\0" + rgb * 2
+            return base64.b64encode(self.png_bytes(raw, width=2, height=2)).decode()
+        observed = self.node("""
+const fs=require('fs'),path=require('path'),os=require('os'),cp=require('child_process');
+const fixture=JSON.parse(fs.readFileSync(0,'utf8')),root=fs.mkdtempSync(path.join(os.tmpdir(),'sf-marker-mask-'));
+cp.execFileSync=(command,args)=>fs.copyFileSync(args[3],args[5]);
+const {audit}=require('./tools/audit_marker_native.js');
+for(let i=0;i<4;i++){
+  const stem=path.join(root,String(i));fs.writeFileSync(stem+'.jpg',Buffer.from(i<2?fixture.white:fixture.black,'base64'));
+  fs.writeFileSync(stem+'.json',JSON.stringify({viewport:[2,2],trials:[{candidate:'a',scene:'s',size:2,on:i<2,nonMarker:{fixed:true},faceRect:{x:0,y:0,w:2,h:2}}]}));
+}
+const badMask='data:image/png;base64,'+fixture.mask,assets={};
+for(const part of ['glyph','core','halo']) assets['2/'+part+'/visible']=badMask;
+const record={candidate:'a',scene:'s',assetKey:'asset',observation:{marker:{anchor:[1,1],masks:{2:{parts:{glyph:{bounds:{x:0,y:0,w:2,h:2}}}}}}}};
+let refused=false,passed=false;
+try{passed=audit({controls:[{records:[record]}],generations:[],assets:{asset:{assets}}},root).rows[0].passed;}
+catch(error){refused=String(error).includes('mask dimensions/channels');}
+for(const part of ['glyph','core','halo']) assets['2/'+part+'/visible']='data:image/png;base64,'+fixture.validMask;
+const positive=audit({controls:[{records:[record]}],generations:[],assets:{asset:{assets}}},root).rows[0].passed;
+try{console.log(JSON.stringify({refused,passed,positive}));}
+finally{fs.rmSync(root,{recursive:true,force:true});}
+""", {"white": image(b"\xff\xff\xff"), "black": image(b"\0\0\0"),
+        "mask": base64.b64encode(self.png_bytes()).decode(),
+        "validMask": base64.b64encode(self.png_bytes(b"\0" + b"\xff" * 8 + b"\0" + b"\xff" * 8,
+                                                     width=2, height=2, color_type=6)).decode()})
+        self.assertEqual(observed, {"refused": True, "passed": False, "positive": True})

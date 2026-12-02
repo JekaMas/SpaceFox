@@ -9,3 +9,17 @@ The previously truncated60351byte life-seed source has now been completely deliv
 The current vendor Lucide body is explicitly PARTIAL. Complete bytes0–39000 were delivered and reviewed, and39000–357796remain pending. TopoJSON7169bytes were fully read and its identical host copy reused with current caller/proof applicability qualified. No vendor blanket exemption or full-library runtime coverage is claimed.
 
 H09maintained diagnostic cohort repairs are focused host-GREEN in peer-maintained-routes/cohort-self-green.json. One new fully read shared source module increases the live denominator to768. Eight unique host methods establish the recorded source/generated/program and recovery boundaries through controlled ports. Affected actual SDK route execution and the final independent stable-batch review remain pending.
+
+### Post-compaction live review continuation
+
+Own current personal/project instructions were completely delivered again in chunk `2dafbf`, with a fresh receipt. Output cap remains unchanged. The previously unseen Lucide bytes 99000–129000 were recovered in complete chunks `689c91` and `b67db0`, with the failed combined emission preserved. Bytes 129000–357796 remain pending.
+
+The live denominator is 768 paths, comprising 503 complete first-pass bodies/dispositions, 264 PENDING and one PARTIAL. The 1438 archive-owned paths remain explicit TRANSFERRED rows. Complete body review retains qualified coverage gaps and gives no whole-audit GREEN claim.
+
+Nineteen more current tools/tests/fixtures were read completely. The additional H15 settings reconstruction omission is repaired with focused RED→GREEN records in `peer-host-recovery/settings-replay-self-green.json`. Old diagnostic template assignments to the former Method pending-loader port, removed NativeMetrics and NativeIncoming APIs are recorded for N05 retirement/current-guarantee mapping. No native recipe or SDK run occurred in this continuation. Archive browser author has handed off the additional font batch for later independent review.
+
+### Current source denominator reconciliation
+
+Exact current Git tracked/untracked source reconciliation added ten current batch files, including the shared font gate, browser/runtime cohort tests and seven native fault/PBT sources. All ten enter PENDING. The live denominator is now 778, comprising 541 complete first-pass bodies/dispositions, 236 PENDING and one PARTIAL. The 1438 original archive transfers remain explicit. Twelve fixtures/templates and six other fixture bodies reused complete reviewed archival parents after every current delta was delivered and read, with full equality partitions in `peer-current-delta-body-reuse.json`. Five exact complete archival body matches are separately bound in `peer-current-exact-body-reuse-additional.json`.
+
+H30 checker author repair is self-GREEN under its qualified host boundary. Five methods include a valid RGBA marker-mask positive and actual original malformed-mask false PASS. Eight representative current drawable decodes preserve exact pixels. Original historical capture files are absent and their failed equivalence attempt is preserved. No new native or browser execution occurred. The current-job navigation truncation and its complete raw-first location recovery are recorded in `peer-current-jobs-search-correction.json`. No full source review credit follows from the search.

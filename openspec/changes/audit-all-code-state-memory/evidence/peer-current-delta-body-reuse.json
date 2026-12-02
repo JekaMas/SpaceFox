@@ -1,0 +1,2455 @@
+{
+  "scope": "Reviewed complete archival parent plus all current deltas delivered and reviewed. Current execution/caller proof remains separately qualified.",
+  "paths": [
+    {
+      "livePath": "tests/test_canonical_sdk_export.py",
+      "currentSHA256": "ed005585f3b1097f409e3c9bb2eb18cf26611f15d57b343a17d3dd80f3ba4719",
+      "archiveGroup": 450,
+      "archiveSHA256": "74a8f2e2554c2c4cbd9e5e8e2307f5736c022b0942f782e364ea6e845145c17d",
+      "archiveRepresentative": "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/integration13/prior/tests/test_canonical_sdk_export.py",
+      "reviewedBodyNotes": "archive-review-notes.json#450",
+      "lineSequenceSimilarity": 0.9859154929577465,
+      "changes": [
+        {
+          "kind": "replace",
+          "oldRange": [
+            49,
+            49
+          ],
+          "newRange": [
+            49,
+            49
+          ],
+          "newLines": [
+            "            self.assertEqual(receipt[\"version\"], \"0.1.12\")"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "ef0916",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/ed005585f3b1097f409e3c9bb2eb18cf26611f15d57b343a17d3dd80f3ba4719.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 48,
+          "new_start": 1,
+          "new_end": 48
+        },
+        {
+          "kind": "replace",
+          "old_start": 49,
+          "old_end": 49,
+          "new_start": 49,
+          "new_end": 49
+        },
+        {
+          "kind": "equal",
+          "old_start": 50,
+          "old_end": 71,
+          "new_start": 50,
+          "new_end": 71
+        }
+      ]
+    },
+    {
+      "livePath": "tests/test_geographic_context.py",
+      "currentSHA256": "6fa4e733137878fb0bcc283d7e53f5bc3e1c4db0568ec7aef5ea047e8cbd76e1",
+      "archiveGroup": 721,
+      "archiveSHA256": "ec24d9106830fdf115c9b3b51fdad201fcccf0f01a51b5568418b8a2c925a944",
+      "archiveRepresentative": "openspec/changes/spacefox-watchface/evidence/performance021/c/prior/tests/test_geographic_context.py",
+      "reviewedBodyNotes": "archive-review-notes.json#721",
+      "lineSequenceSimilarity": 0.995575221238938,
+      "changes": [
+        {
+          "kind": "replace",
+          "oldRange": [
+            13,
+            13
+          ],
+          "newRange": [
+            13,
+            13
+          ],
+          "newLines": [
+            "from tests.geography_artifact_helpers import write_artifact, read_artifact"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "ef0916",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/6fa4e733137878fb0bcc283d7e53f5bc3e1c4db0568ec7aef5ea047e8cbd76e1.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 12,
+          "new_start": 1,
+          "new_end": 12
+        },
+        {
+          "kind": "replace",
+          "old_start": 13,
+          "old_end": 13,
+          "new_start": 13,
+          "new_end": 13
+        },
+        {
+          "kind": "equal",
+          "old_start": 14,
+          "old_end": 226,
+          "new_start": 14,
+          "new_end": 226
+        }
+      ]
+    },
+    {
+      "livePath": "tests/test_geographic_context_r2.py",
+      "currentSHA256": "2144578e7de6b27615012a10d70b0f3c15bea271317b3d6360c6a905a73faea7",
+      "archiveGroup": 722,
+      "archiveSHA256": "8285a1ef51ff1c2e3947a8d5965bc81ed78bed466827dee344e7d211ad931ea8",
+      "archiveRepresentative": "openspec/changes/spacefox-watchface/evidence/performance021/c/prior/tests/test_geographic_context_r2.py",
+      "reviewedBodyNotes": "archive-review-notes.json#722",
+      "lineSequenceSimilarity": 0.9957805907172996,
+      "changes": [
+        {
+          "kind": "replace",
+          "oldRange": [
+            14,
+            14
+          ],
+          "newRange": [
+            14,
+            14
+          ],
+          "newLines": [
+            "from tests.geography_artifact_helpers import read_artifact, write_artifact"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "ef0916",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/2144578e7de6b27615012a10d70b0f3c15bea271317b3d6360c6a905a73faea7.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 13,
+          "new_start": 1,
+          "new_end": 13
+        },
+        {
+          "kind": "replace",
+          "old_start": 14,
+          "old_end": 14,
+          "new_start": 14,
+          "new_end": 14
+        },
+        {
+          "kind": "equal",
+          "old_start": 15,
+          "old_end": 237,
+          "new_start": 15,
+          "new_end": 237
+        }
+      ]
+    },
+    {
+      "livePath": "tests/test_geographic_context_r3.py",
+      "currentSHA256": "390504554be823fb3bf825fc61d631d50ef3fe7c28e922c03f994b0bffd392eb",
+      "archiveGroup": 723,
+      "archiveSHA256": "30e45ca1ca3496ead02970ea1ecc86d167f860cf6dfbc2d50e77b1f78747a23c",
+      "archiveRepresentative": "openspec/changes/spacefox-watchface/evidence/performance021/c/prior/tests/test_geographic_context_r3.py",
+      "reviewedBodyNotes": "archive-review-notes.json#723",
+      "lineSequenceSimilarity": 0.9951219512195122,
+      "changes": [
+        {
+          "kind": "replace",
+          "oldRange": [
+            9,
+            9
+          ],
+          "newRange": [
+            9,
+            9
+          ],
+          "newLines": [
+            "from tests.geography_artifact_helpers import read_artifact, write_artifact"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "ef0916",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/390504554be823fb3bf825fc61d631d50ef3fe7c28e922c03f994b0bffd392eb.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 8,
+          "new_start": 1,
+          "new_end": 8
+        },
+        {
+          "kind": "replace",
+          "old_start": 9,
+          "old_end": 9,
+          "new_start": 9,
+          "new_end": 9
+        },
+        {
+          "kind": "equal",
+          "old_start": 10,
+          "old_end": 205,
+          "new_start": 10,
+          "new_end": 205
+        }
+      ]
+    },
+    {
+      "livePath": "tests/test_geographic_context_r4.py",
+      "currentSHA256": "3f244f6826af1b02d707453949d8ce73ad9d17b5802e436e4ef8f386a88ae2df",
+      "archiveGroup": 724,
+      "archiveSHA256": "eb64d8a3c24b8b6e5fd96fe4566ba719034967388a5c16429c0ef32f2d0f4dda",
+      "archiveRepresentative": "openspec/changes/spacefox-watchface/evidence/performance021/c/prior/tests/test_geographic_context_r4.py",
+      "reviewedBodyNotes": "archive-review-notes.json#724",
+      "lineSequenceSimilarity": 0.9962264150943396,
+      "changes": [
+        {
+          "kind": "replace",
+          "oldRange": [
+            14,
+            14
+          ],
+          "newRange": [
+            14,
+            14
+          ],
+          "newLines": [
+            "from tests.geography_artifact_helpers import read_artifact, write_artifact"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "ef0916",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/3f244f6826af1b02d707453949d8ce73ad9d17b5802e436e4ef8f386a88ae2df.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 13,
+          "new_start": 1,
+          "new_end": 13
+        },
+        {
+          "kind": "replace",
+          "old_start": 14,
+          "old_end": 14,
+          "new_start": 14,
+          "new_end": 14
+        },
+        {
+          "kind": "equal",
+          "old_start": 15,
+          "old_end": 265,
+          "new_start": 15,
+          "new_end": 265
+        }
+      ]
+    },
+    {
+      "livePath": "tests/test_performance021_c.py",
+      "currentSHA256": "0898c25ee87e6a3af8785d929697a9a1bd46ebb4600a0080a86bc3d74869a180",
+      "archiveGroup": 27,
+      "archiveSHA256": "653400912d6839c23f405a617df9b78663eec02a0d7b2bb3a7f723a90641749f",
+      "archiveRepresentative": "openspec/changes/close-static-runtime-audit/evidence/prior/tests/test_performance021_c.py.txt",
+      "reviewedBodyNotes": "archive-review-notes.json#27",
+      "lineSequenceSimilarity": 0.8695652173913043,
+      "changes": [
+        {
+          "kind": "delete",
+          "oldRange": [
+            33,
+            67
+          ],
+          "newRange": [
+            33,
+            32
+          ],
+          "newLines": []
+        },
+        {
+          "kind": "delete",
+          "oldRange": [
+            177,
+            187
+          ],
+          "newRange": [
+            142,
+            141
+          ],
+          "newLines": []
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            191,
+            191
+          ],
+          "newRange": [
+            145,
+            145
+          ],
+          "newLines": [
+            "        self.assertEqual(current['status'],'GREEN')  # historical receipt remains bound to its original source, not this edit"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "ef0916",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/0898c25ee87e6a3af8785d929697a9a1bd46ebb4600a0080a86bc3d74869a180.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 32,
+          "new_start": 1,
+          "new_end": 32
+        },
+        {
+          "kind": "delete",
+          "old_start": 33,
+          "old_end": 67,
+          "new_start": 33,
+          "new_end": 32
+        },
+        {
+          "kind": "equal",
+          "old_start": 68,
+          "old_end": 176,
+          "new_start": 33,
+          "new_end": 141
+        },
+        {
+          "kind": "delete",
+          "old_start": 177,
+          "old_end": 187,
+          "new_start": 142,
+          "new_end": 141
+        },
+        {
+          "kind": "equal",
+          "old_start": 188,
+          "old_end": 190,
+          "new_start": 142,
+          "new_end": 144
+        },
+        {
+          "kind": "replace",
+          "old_start": 191,
+          "old_end": 191,
+          "new_start": 145,
+          "new_end": 145
+        },
+        {
+          "kind": "equal",
+          "old_start": 192,
+          "old_end": 207,
+          "new_start": 146,
+          "new_end": 161
+        }
+      ]
+    },
+    {
+      "livePath": "tests/test_publisher_content_integration.py",
+      "currentSHA256": "d7590a8987e9f399596932118d4e6fd21d6d3432dcdf0518b1bca901429985b1",
+      "archiveGroup": 729,
+      "archiveSHA256": "993c32f4a5d994bc2aabb0afc76a3153a14b90788b4289f2a932d715af8175c7",
+      "archiveRepresentative": "openspec/changes/spacefox-watchface/evidence/performance021/c/prior/tests/test_publisher_content_integration.py",
+      "reviewedBodyNotes": "archive-review-notes.json#729",
+      "lineSequenceSimilarity": 0.8039702233250621,
+      "changes": [
+        {
+          "kind": "delete",
+          "oldRange": [
+            107,
+            185
+          ],
+          "newRange": [
+            107,
+            106
+          ],
+          "newLines": []
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "ef0916",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/d7590a8987e9f399596932118d4e6fd21d6d3432dcdf0518b1bca901429985b1.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 106,
+          "new_start": 1,
+          "new_end": 106
+        },
+        {
+          "kind": "delete",
+          "old_start": 107,
+          "old_end": 185,
+          "new_start": 107,
+          "new_end": 106
+        },
+        {
+          "kind": "equal",
+          "old_start": 186,
+          "old_end": 241,
+          "new_start": 107,
+          "new_end": 162
+        }
+      ]
+    },
+    {
+      "livePath": "tests/fixtures/basic_selected_scene/SelectedScene.mc",
+      "currentSHA256": "49524c52e4fa2607c69289c41f043f9ba555d70ca4756975b1d22b8115d8875f",
+      "archiveGroup": 78,
+      "archiveSHA256": "31ce5ae85bcb9146e8fbd15deff59108299b15a2b9f77999d8907a6003d5d534",
+      "archiveRepresentative": "openspec/changes/fix-device-watchdog/evidence/release-020/prior/tests/fixtures/basic_selected_scene/SelectedScene.mc",
+      "reviewedBodyNotes": "archive-review-notes.json#78",
+      "lineSequenceSimilarity": 0.8518518518518519,
+      "changes": [
+        {
+          "kind": "replace",
+          "oldRange": [
+            21,
+            24
+          ],
+          "newRange": [
+            21,
+            24
+          ],
+          "newLines": [
+            "(:test,:typecheck(false)) function selectedGeographyPositive(logger){var p=selectedPacket();var s=new NativeStore();var b=new TestNativeSfrBuild(s,\"https://selected-scene.invalid\",p);var d=b.prepareRole(\"map\");logger.debug(\"actual native root/catalog association source point accepted; decoded map canvas390x390\");return b.scene[\"position\"]==true&&nativeSame(d[\"canvas\"],[390,390]);}",
+            "(:test,:typecheck(false)) function selectedGeographyNegative(logger){var p=selectedPacket();p.bridge[\"site\"][\"position\"][\"longitude\"]=\"-80.58313644\";var refused=false;try{new TestNativeSfrBuild(new NativeStore(),\"https://selected-scene.invalid\",p);}catch(ex){refused=true;}var c=selectedContext(0);var d=new SceneRenderer(null);var invalid=[null,[181,0],[0,-91],[\"0\",0],[0]];for(var i=0;i<invalid.size();i+=1){c.point=invalid[i];var clean=new SceneContext({\"id\"=>c.launchId,\"rocket\"=>c.rocket,\"site\"=>c.site,\"point\"=>invalid[i]});d.prepare(clean,new SceneSettings(null));if(d.pin||!clean.site.equals(c.site)){return false;}}logger.debug(\"mismatched corrected source/root coordinate rejects; absent/invalid points retain real site text without old pin\");return refused;}",
+            "(:test,:typecheck(false)) function selectedIdentityPositive(logger){var p=selectedPacket();var b=new TestNativeSfrBuild(new NativeStore(),\"https://selected-scene.invalid\",p);var d=b.prepareRole(\"rocket\");logger.debug(\"actual accepted typed launch/model/operator/site/country root identity and rocket descriptor54x124\");return nativeSame(d[\"canvas\"],[54,124])&&b.result.selectionHash.equals(selectedSelectionHash());}",
+            "(:test,:typecheck(false)) function selectedIdentityNegative(logger){for(var i=0;i<5;i+=1){var p=selectedPacket();p.bridge[\"ids\"][i]=null;var failed=false;try{new TestNativeSfrBuild(new NativeStore(),\"https://selected-scene.invalid\",p);}catch(ex){failed=true;}if(!failed){return false;}}var p=selectedPacket();var b=new TestNativeSfrBuild(new NativeStore(),\"https://selected-scene.invalid\",p);b.scene[\"roles\"][\"rocket\"][\"entityId\"]=p.bridge[\"ids\"][2];try{b.prepareRole(\"rocket\");return false;}catch(ex){}logger.debug(\"all5 typed root identity mismatches and wrong role owner refuse; cannot relabel cached image\");return true;}"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "707700",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/49524c52e4fa2607c69289c41f043f9ba555d70ca4756975b1d22b8115d8875f.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 20,
+          "new_start": 1,
+          "new_end": 20
+        },
+        {
+          "kind": "replace",
+          "old_start": 21,
+          "old_end": 24,
+          "new_start": 21,
+          "new_end": 24
+        },
+        {
+          "kind": "equal",
+          "old_start": 25,
+          "old_end": 27,
+          "new_start": 25,
+          "new_end": 27
+        }
+      ]
+    },
+    {
+      "livePath": "tests/fixtures/current_clock_convergence/ExactPacketTests.mc",
+      "currentSHA256": "8a5822adc16d5c05f57b7b1a8df9be89d3ff81683de8d051deb7d630214c4ec2",
+      "archiveGroup": 79,
+      "archiveSHA256": "f259b9f1c84665bc3a381c7c0dedd3482fc4c5e4eb6d401a7b4949cb96a58aa3",
+      "archiveRepresentative": "openspec/changes/fix-device-watchdog/evidence/release-020/prior/tests/fixtures/current_clock_convergence/ExactPacketTests.mc",
+      "reviewedBodyNotes": "archive-review-notes.json#79",
+      "lineSequenceSimilarity": 0.8421052631578947,
+      "changes": [
+        {
+          "kind": "replace",
+          "oldRange": [
+            10,
+            10
+          ],
+          "newRange": [
+            10,
+            10
+          ],
+          "newLines": [
+            " var p=new TestNativeBridgeFeed(exact,1794576343,new ExactPacketStore(d));"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            17,
+            18
+          ],
+          "newRange": [
+            17,
+            18
+          ],
+          "newLines": [
+            " p=new TestNativeBridgeFeed(minute,1794576343,new ExactPacketStore(d));precision=p.document[\"launch\"][\"timing\"][\"precision\"];var absent=p.document[\"launch\"][\"timing\"][\"exact_utc\"]==null;view.setPacket(p);Test.assertEqual(view.snapshot().countdown,\"T- 04:28:17\");Test.assertEqual(precision,\"source-coarse\");Test.assert(absent);",
+            " p=new TestNativeBridgeFeed(unknown,1794576343,new ExactPacketStore(d));view.setPacket(p);Test.assertEqual(view.snapshot().countdown,\"--:--:--\");"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "707700",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/8a5822adc16d5c05f57b7b1a8df9be89d3ff81683de8d051deb7d630214c4ec2.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 9,
+          "new_start": 1,
+          "new_end": 9
+        },
+        {
+          "kind": "replace",
+          "old_start": 10,
+          "old_end": 10,
+          "new_start": 10,
+          "new_end": 10
+        },
+        {
+          "kind": "equal",
+          "old_start": 11,
+          "old_end": 16,
+          "new_start": 11,
+          "new_end": 16
+        },
+        {
+          "kind": "replace",
+          "old_start": 17,
+          "old_end": 18,
+          "new_start": 17,
+          "new_end": 18
+        },
+        {
+          "kind": "equal",
+          "old_start": 19,
+          "old_end": 19,
+          "new_start": 19,
+          "new_end": 19
+        }
+      ]
+    },
+    {
+      "livePath": "tests/fixtures/display04_bitmap_trace/TraceBitmap.mc",
+      "currentSHA256": "ceef289608b2e6ed5400f63364311effd052f6ae34907cc7a473bcce89980960",
+      "archiveGroup": 80,
+      "archiveSHA256": "0ea3d940357042cbf39d8748a59d7186c5d55a202fe9807cf087626d552fe005",
+      "archiveRepresentative": "openspec/changes/fix-device-watchdog/evidence/release-020/prior/tests/fixtures/display04_bitmap_trace/TraceBitmap.mc",
+      "reviewedBodyNotes": "archive-review-notes.json#80",
+      "lineSequenceSimilarity": 0.967741935483871,
+      "changes": [
+        {
+          "kind": "replace",
+          "oldRange": [
+            17,
+            17
+          ],
+          "newRange": [
+            17,
+            17
+          ],
+          "newLines": [
+            " var cache=new TestNativeCache(\"https://fixture.invalid/display04-point\",store);var raw=WatchUi.loadResource(Rez.JsonData.D04Feed)[\"raw\"];"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "43d0ef",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/ceef289608b2e6ed5400f63364311effd052f6ae34907cc7a473bcce89980960.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 16,
+          "new_start": 1,
+          "new_end": 16
+        },
+        {
+          "kind": "replace",
+          "old_start": 17,
+          "old_end": 17,
+          "new_start": 17,
+          "new_end": 17
+        },
+        {
+          "kind": "equal",
+          "old_start": 18,
+          "old_end": 31,
+          "new_start": 18,
+          "new_end": 31
+        }
+      ]
+    },
+    {
+      "livePath": "tests/fixtures/display04_operation_trace/Trace.mc",
+      "currentSHA256": "edd83bea60f90ec40264445f53471f6164c0ab98696e31d46e8ef7c5b9973539",
+      "archiveGroup": 81,
+      "archiveSHA256": "4af4d2203f73928b2f01d6b84bb10cc9f574c809a4316d690427c2ecdd67943c",
+      "archiveRepresentative": "openspec/changes/fix-device-watchdog/evidence/release-020/prior/tests/fixtures/display04_operation_trace/Trace.mc",
+      "reviewedBodyNotes": "archive-review-notes.json#81",
+      "lineSequenceSimilarity": 0.9772727272727273,
+      "changes": [
+        {
+          "kind": "replace",
+          "oldRange": [
+            34,
+            34
+          ],
+          "newRange": [
+            34,
+            34
+          ],
+          "newLines": [
+            " var cache=new TestNativeCache(\"https://fixture.invalid/display04-point\",store);var raw=WatchUi.loadResource(Rez.JsonData.D04Feed)[\"raw\"];"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "43d0ef",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/edd83bea60f90ec40264445f53471f6164c0ab98696e31d46e8ef7c5b9973539.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 33,
+          "new_start": 1,
+          "new_end": 33
+        },
+        {
+          "kind": "replace",
+          "old_start": 34,
+          "old_end": 34,
+          "new_start": 34,
+          "new_end": 34
+        },
+        {
+          "kind": "equal",
+          "old_start": 35,
+          "old_end": 44,
+          "new_start": 35,
+          "new_end": 44
+        }
+      ]
+    },
+    {
+      "livePath": "tests/fixtures/display04_ready_asset_trace/ReadyAssetTrace.mc",
+      "currentSHA256": "15c3774008966d7a43bd2d64e39479c503bda32736980497383837534eb6946f",
+      "archiveGroup": 82,
+      "archiveSHA256": "9a4afd7afe5d9232aed3338cbe6e211c3385490a2bcfde9469c55152dab69879",
+      "archiveRepresentative": "openspec/changes/fix-device-watchdog/evidence/release-020/prior/tests/fixtures/display04_ready_asset_trace/ReadyAssetTrace.mc",
+      "reviewedBodyNotes": "archive-review-notes.json#82",
+      "lineSequenceSimilarity": 0.9523809523809523,
+      "changes": [
+        {
+          "kind": "replace",
+          "oldRange": [
+            31,
+            31
+          ],
+          "newRange": [
+            31,
+            31
+          ],
+          "newLines": [
+            "  var cache=new TestNativeCache(\"https://fixture.invalid/display04-ready\",store);var raw=WatchUi.loadResource(Rez.JsonData.D04Feed)[\"raw\"];"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            33,
+            33
+          ],
+          "newRange": [
+            33,
+            33
+          ],
+          "newLines": [
+            "  store.data={};var build=new TestNativeSfrBuild(store,\"https://fixture.invalid/display04-ready\",cache.packet);var steps=0;"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "43d0ef",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/15c3774008966d7a43bd2d64e39479c503bda32736980497383837534eb6946f.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 30,
+          "new_start": 1,
+          "new_end": 30
+        },
+        {
+          "kind": "replace",
+          "old_start": 31,
+          "old_end": 31,
+          "new_start": 31,
+          "new_end": 31
+        },
+        {
+          "kind": "equal",
+          "old_start": 32,
+          "old_end": 32,
+          "new_start": 32,
+          "new_end": 32
+        },
+        {
+          "kind": "replace",
+          "old_start": 33,
+          "old_end": 33,
+          "new_start": 33,
+          "new_end": 33
+        },
+        {
+          "kind": "equal",
+          "old_start": 34,
+          "old_end": 42,
+          "new_start": 34,
+          "new_end": 42
+        }
+      ]
+    },
+    {
+      "livePath": "tests/fixtures/display04_ready_low_trace/ReadyLowDimensions.mc",
+      "currentSHA256": "8d0ca5a622e1464a64daeb85336beae2e648eb79523980ed53e368a6a9140f21",
+      "archiveGroup": 83,
+      "archiveSHA256": "a40cc5af57b399a957ad552fd1f04023d1f37a13f1df7d20da45c026367552db",
+      "archiveRepresentative": "openspec/changes/fix-device-watchdog/evidence/release-020/prior/tests/fixtures/display04_ready_low_trace/ReadyLowDimensions.mc",
+      "reviewedBodyNotes": "archive-review-notes.json#83",
+      "lineSequenceSimilarity": 0.9672131147540983,
+      "changes": [
+        {
+          "kind": "replace",
+          "oldRange": [
+            35,
+            35
+          ],
+          "newRange": [
+            35,
+            35
+          ],
+          "newLines": [
+            "  var cache=new TestNativeCache(\"https://fixture.invalid/display04-ready\",store);var raw=WatchUi.loadResource(Rez.JsonData.D04Feed)[\"raw\"];"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            37,
+            37
+          ],
+          "newRange": [
+            37,
+            37
+          ],
+          "newLines": [
+            "  store.data={};var build=new TestNativeSfrBuild(store,\"https://fixture.invalid/display04-ready\",cache.packet);var steps=0;"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "43d0ef",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/8d0ca5a622e1464a64daeb85336beae2e648eb79523980ed53e368a6a9140f21.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 34,
+          "new_start": 1,
+          "new_end": 34
+        },
+        {
+          "kind": "replace",
+          "old_start": 35,
+          "old_end": 35,
+          "new_start": 35,
+          "new_end": 35
+        },
+        {
+          "kind": "equal",
+          "old_start": 36,
+          "old_end": 36,
+          "new_start": 36,
+          "new_end": 36
+        },
+        {
+          "kind": "replace",
+          "old_start": 37,
+          "old_end": 37,
+          "new_start": 37,
+          "new_end": 37
+        },
+        {
+          "kind": "equal",
+          "old_start": 38,
+          "old_end": 61,
+          "new_start": 38,
+          "new_end": 61
+        }
+      ]
+    },
+    {
+      "livePath": "tests/fixtures/display04_ready_low_trace/ReadyLowTrace.mc",
+      "currentSHA256": "d8a07dadde65325abb99738dd493fa421d89b0271af92ddb8600194866e407cb",
+      "archiveGroup": 84,
+      "archiveSHA256": "21086e491877dbb287f401601e47921c9a92db58ab370f8b951c7de121757270",
+      "archiveRepresentative": "openspec/changes/fix-device-watchdog/evidence/release-020/prior/tests/fixtures/display04_ready_low_trace/ReadyLowTrace.mc",
+      "reviewedBodyNotes": "archive-review-notes.json#84",
+      "lineSequenceSimilarity": 0.9615384615384616,
+      "changes": [
+        {
+          "kind": "replace",
+          "oldRange": [
+            35,
+            35
+          ],
+          "newRange": [
+            35,
+            35
+          ],
+          "newLines": [
+            "  var cache=new TestNativeCache(\"https://fixture.invalid/display04-ready\",store);var raw=WatchUi.loadResource(Rez.JsonData.D04Feed)[\"raw\"];"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            37,
+            37
+          ],
+          "newRange": [
+            37,
+            37
+          ],
+          "newLines": [
+            "  store.data={};var build=new TestNativeSfrBuild(store,\"https://fixture.invalid/display04-ready\",cache.packet);var steps=0;"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "43d0ef",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/d8a07dadde65325abb99738dd493fa421d89b0271af92ddb8600194866e407cb.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 34,
+          "new_start": 1,
+          "new_end": 34
+        },
+        {
+          "kind": "replace",
+          "old_start": 35,
+          "old_end": 35,
+          "new_start": 35,
+          "new_end": 35
+        },
+        {
+          "kind": "equal",
+          "old_start": 36,
+          "old_end": 36,
+          "new_start": 36,
+          "new_end": 36
+        },
+        {
+          "kind": "replace",
+          "old_start": 37,
+          "old_end": 37,
+          "new_start": 37,
+          "new_end": 37
+        },
+        {
+          "kind": "equal",
+          "old_start": 38,
+          "old_end": 52,
+          "new_start": 38,
+          "new_end": 52
+        }
+      ]
+    },
+    {
+      "livePath": "tests/fixtures/display04_ready_mask/ReadyObserver.mc",
+      "currentSHA256": "57c3c1bbbb406ea108d20bc11189e3809a5840432bcdf537d8395d1201a298a1",
+      "archiveGroup": 85,
+      "archiveSHA256": "82856b5e32d6291c4cafadfb3475b0eeb2315e4f2bfb73f72b99308092d0747c",
+      "archiveRepresentative": "openspec/changes/fix-device-watchdog/evidence/release-020/prior/tests/fixtures/display04_ready_mask/ReadyObserver.mc",
+      "reviewedBodyNotes": "archive-review-notes.json#85",
+      "lineSequenceSimilarity": 0.9733333333333334,
+      "changes": [
+        {
+          "kind": "replace",
+          "oldRange": [
+            35,
+            35
+          ],
+          "newRange": [
+            35,
+            35
+          ],
+          "newLines": [
+            "   if(job==null){System.println(\"D04_READY_BUILD_START\");job=new TestNativeSfrBuild(adapter,\"https://fixture.invalid/display04-ready\",packet);}"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            66,
+            66
+          ],
+          "newRange": [
+            66,
+            66
+          ],
+          "newLines": [
+            "  var cache=new TestNativeCache(\"https://fixture.invalid/display04-ready\",store);var raw=WatchUi.loadResource(Rez.JsonData.D04Feed)[\"raw\"];"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "43d0ef",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/57c3c1bbbb406ea108d20bc11189e3809a5840432bcdf537d8395d1201a298a1.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 34,
+          "new_start": 1,
+          "new_end": 34
+        },
+        {
+          "kind": "replace",
+          "old_start": 35,
+          "old_end": 35,
+          "new_start": 35,
+          "new_end": 35
+        },
+        {
+          "kind": "equal",
+          "old_start": 36,
+          "old_end": 65,
+          "new_start": 36,
+          "new_end": 65
+        },
+        {
+          "kind": "replace",
+          "old_start": 66,
+          "old_end": 66,
+          "new_start": 66,
+          "new_end": 66
+        },
+        {
+          "kind": "equal",
+          "old_start": 67,
+          "old_end": 75,
+          "new_start": 67,
+          "new_end": 75
+        }
+      ]
+    },
+    {
+      "livePath": "tests/fixtures/display04_ready_operation_trace/ReadyTrace.mc",
+      "currentSHA256": "6c7d1dc5786d4d767ab01b27d9c047a1519fd99376713836bc028644c0f9fd9c",
+      "archiveGroup": 86,
+      "archiveSHA256": "b3a8b47b0b961dab75404a9f499aee781aa2de5ca1fb2ba365338d1505f5f54d",
+      "archiveRepresentative": "openspec/changes/fix-device-watchdog/evidence/release-020/prior/tests/fixtures/display04_ready_operation_trace/ReadyTrace.mc",
+      "reviewedBodyNotes": "archive-review-notes.json#86",
+      "lineSequenceSimilarity": 0.9772727272727273,
+      "changes": [
+        {
+          "kind": "replace",
+          "oldRange": [
+            34,
+            34
+          ],
+          "newRange": [
+            34,
+            34
+          ],
+          "newLines": [
+            " var cache=new TestNativeCache(\"https://fixture.invalid/display04-point\",store);var raw=WatchUi.loadResource(Rez.JsonData.D04Feed)[\"raw\"];"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "43d0ef",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/6c7d1dc5786d4d767ab01b27d9c047a1519fd99376713836bc028644c0f9fd9c.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 33,
+          "new_start": 1,
+          "new_end": 33
+        },
+        {
+          "kind": "replace",
+          "old_start": 34,
+          "old_end": 34,
+          "new_start": 34,
+          "new_end": 34
+        },
+        {
+          "kind": "equal",
+          "old_start": 35,
+          "old_end": 44,
+          "new_start": 35,
+          "new_end": 44
+        }
+      ]
+    },
+    {
+      "livePath": "tests/fixtures/final_native_timing_settings/Assertions.mc",
+      "currentSHA256": "27988221d3fb637fbc43692dba72a020979e86121d9926ca79ebd7bf8f88af10",
+      "archiveGroup": 87,
+      "archiveSHA256": "3bb343869764414c924a4e91531dc92b9ae969b8c85484fc87e924211db7d4a7",
+      "archiveRepresentative": "openspec/changes/fix-device-watchdog/evidence/release-020/prior/tests/fixtures/final_native_timing_settings/Assertions.mc",
+      "reviewedBodyNotes": "archive-review-notes.json#87",
+      "lineSequenceSimilarity": 0.9672131147540983,
+      "changes": [
+        {
+          "kind": "replace",
+          "oldRange": [
+            12,
+            12
+          ],
+          "newRange": [
+            12,
+            12
+          ],
+          "newLines": [
+            " var p=new TestNativeBridgeFeed(raw,1794576343,new FinalPacketStore(data));"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            41,
+            41
+          ],
+          "newRange": [
+            41,
+            41
+          ],
+          "newLines": [
+            " var data=WatchUi.loadResource(Rez.JsonData.FinalPackets);var rejected=false;try{new TestNativeBridgeFeed(data[\"invalid\"],1794576343,new FinalPacketStore(data));}catch(e){rejected=true;}Test.assert(rejected);"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "43d0ef",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/27988221d3fb637fbc43692dba72a020979e86121d9926ca79ebd7bf8f88af10.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 11,
+          "new_start": 1,
+          "new_end": 11
+        },
+        {
+          "kind": "replace",
+          "old_start": 12,
+          "old_end": 12,
+          "new_start": 12,
+          "new_end": 12
+        },
+        {
+          "kind": "equal",
+          "old_start": 13,
+          "old_end": 40,
+          "new_start": 13,
+          "new_end": 40
+        },
+        {
+          "kind": "replace",
+          "old_start": 41,
+          "old_end": 41,
+          "new_start": 41,
+          "new_end": 41
+        },
+        {
+          "kind": "equal",
+          "old_start": 42,
+          "old_end": 61,
+          "new_start": 42,
+          "new_end": 61
+        }
+      ]
+    },
+    {
+      "livePath": "tests/fixtures/native_timing/TimingCases.mc",
+      "currentSHA256": "906a7de4df8510add6f1b65e798f0aebf36f71aa29346c53bd10d34940b571c2",
+      "archiveGroup": 88,
+      "archiveSHA256": "a157a06a68be43e8103670a1664409002b5fbf86d35e15ba87622805e1e0c940",
+      "archiveRepresentative": "openspec/changes/fix-device-watchdog/evidence/release-020/prior/tests/fixtures/native_timing/TimingCases.mc",
+      "reviewedBodyNotes": "archive-review-notes.json#88",
+      "lineSequenceSimilarity": 0.9523809523809523,
+      "changes": [
+        {
+          "kind": "replace",
+          "oldRange": [
+            15,
+            16
+          ],
+          "newRange": [
+            15,
+            16
+          ],
+          "newLines": [
+            " var s=new TimingStore();var c=new TestNativeCache(\"https://fixture.invalid/clock\",s);",
+            " Test.assert(c.accept(raw,1800000000l));var reopened=new TestNativeCache(\"https://fixture.invalid/clock\",s);"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "43d0ef",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/906a7de4df8510add6f1b65e798f0aebf36f71aa29346c53bd10d34940b571c2.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 14,
+          "new_start": 1,
+          "new_end": 14
+        },
+        {
+          "kind": "replace",
+          "old_start": 15,
+          "old_end": 16,
+          "new_start": 15,
+          "new_end": 16
+        },
+        {
+          "kind": "equal",
+          "old_start": 17,
+          "old_end": 42,
+          "new_start": 17,
+          "new_end": 42
+        }
+      ]
+    },
+    {
+      "livePath": "tests/fixtures/sourced_ascent_end/Assertions.mc",
+      "currentSHA256": "c31364985b487e2a6ff8b54ecd3946a5cd6ddba5756872b88a5f7a31857982df",
+      "archiveGroup": 89,
+      "archiveSHA256": "c65d82439009ffa9ead953cb2a2dc24c4e67abeaaf729b04d224253cc24d6d40",
+      "archiveRepresentative": "openspec/changes/fix-device-watchdog/evidence/release-020/prior/tests/fixtures/sourced_ascent_end/Assertions.mc",
+      "reviewedBodyNotes": "archive-review-notes.json#89",
+      "lineSequenceSimilarity": 0.8181818181818182,
+      "changes": [
+        {
+          "kind": "replace",
+          "oldRange": [
+            10,
+            11
+          ],
+          "newRange": [
+            10,
+            11
+          ],
+          "newLines": [
+            "(:test,:typecheck(false)) function ascentAdmissionPositive(log){var data=WatchUi.loadResource(Rez.JsonData.FinalPackets);var p=new TestNativeBridgeFeed(data[\"ascentGood\"],1794576345,new TestStore(data));Test.assertEqual(p.document[\"launch\"][\"ascent_end\"][\"end_utc\"],1794585343);Test.assertEqual(p.launchId(),\"ll2:launch:ef9850ad-1096-425b-9d27-f7bbd186e61a\");var store=new TestStore(data);var cache=new TestNativeCache(\"https://fixture.invalid/ascent\",store);Test.assert(cache.accept(data[\"exact\"],1794576345));var originalHash=cache.packet.recordHash;Test.assert(cache.accept(data[\"ascentGood\"],1794576345));Test.assertEqual(cache.packet.recordHash,originalHash);var reopened=new TestNativeCache(\"https://fixture.invalid/ascent\",store);Test.assert(reopened.load(1794576345)!=null);Test.assertEqual(reopened.packet.launchId(),p.launchId());Test.assertEqual(reopened.packet.validation,1794576343);Test.assert(!reopened.accept(data[\"ascentBadTarget\"],1794576345));Test.assertEqual(reopened.packet.launchId(),p.launchId());return true;}",
+            "(:test,:typecheck(false)) function ascentAdmissionNegative(log){var data=WatchUi.loadResource(Rez.JsonData.FinalPackets);var names=[\"ascentBadId\",\"ascentBadTarget\",\"ascentBadEnd\",\"ascentBadUrl\",\"ascentBadFuture\"];for(var i=0;i<names.size();i+=1){var rejected=false;try{new TestNativeBridgeFeed(data[names[i]],1794576345,new TestStore(data));}catch(e){rejected=true;}Test.assert(rejected);}return true;}"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "707700",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/c31364985b487e2a6ff8b54ecd3946a5cd6ddba5756872b88a5f7a31857982df.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 9,
+          "new_start": 1,
+          "new_end": 9
+        },
+        {
+          "kind": "replace",
+          "old_start": 10,
+          "old_end": 11,
+          "new_start": 10,
+          "new_end": 11
+        }
+      ]
+    },
+    {
+      "livePath": "tests/fixtures/watch_refresh_cache/AdditionalAssertions.mc",
+      "currentSHA256": "94eed9cda4cee00ee1dbcd5c7880736a97b66a7e4984f4b1abd07bb89f4c7d9c",
+      "archiveGroup": 90,
+      "archiveSHA256": "fb028638abdef1303705338f79bb4d8368dffa4024cf054a15d6c112f1102e8f",
+      "archiveRepresentative": "openspec/changes/fix-device-watchdog/evidence/release-020/prior/tests/fixtures/watch_refresh_cache/AdditionalAssertions.mc",
+      "reviewedBodyNotes": "archive-review-notes.json#90",
+      "lineSequenceSimilarity": 0.9207547169811321,
+      "changes": [
+        {
+          "kind": "replace",
+          "oldRange": [
+            28,
+            28
+          ],
+          "newRange": [
+            28,
+            28
+          ],
+          "newLines": [
+            " var incoming=new TestNativeIncoming(s,service.transfer.base);Test.assert(incoming.admitFeed(c,1794551202l));"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            44,
+            44
+          ],
+          "newRange": [
+            44,
+            44
+          ],
+          "newLines": [
+            " var d=refreshInputs();var s=new RefreshFaultStore(null);refreshSeed(s,d);var raw=integrityPacket(\"wide\");var p=new TestNativeBridgeFeed(raw,1794551202l,s);var c=refreshCache(s);"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            66,
+            67
+          ],
+          "newRange": [
+            66,
+            67
+          ],
+          "newLines": [
+            " var a=new TestNativeBridgeFeed(integrityPacket(\"nullId\"),1794551202l,store);Test.assert(a.document[\"launch\"][\"source_status_id\"]==null);",
+            " var wide=new TestNativeBridgeFeed(integrityPacket(\"widePrecision\"),1794551202l,store);"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            77,
+            77
+          ],
+          "newRange": [
+            77,
+            77
+          ],
+          "newLines": [
+            " var c=new TestNativeCache(url,store);Test.assert(c.accept(refreshFinalPacket(\"exact\"),1794576343l));"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            79,
+            79
+          ],
+          "newRange": [
+            79,
+            79
+          ],
+          "newLines": [
+            " var r=new TestNativeCache(url,store);Test.assert(r.load(1794585344l)!=null);Test.assert(r.packet.stale);Test.assert(r.packet.interval(1794585344l)==3600);"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            82,
+            82
+          ],
+          "newRange": [
+            82,
+            82
+          ],
+          "newLines": [
+            " var again=new TestNativeCache(url,store);Test.assert(again.load(1794585344l)!=null&&!again.packet.stale);"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            89,
+            89
+          ],
+          "newRange": [
+            89,
+            89
+          ],
+          "newLines": [
+            " var c=new TestNativeCache(\"https://fixture.invalid/omission\",store);Test.assert(c.accept(first[\"raw\"],1800000000l));"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            92,
+            92
+          ],
+          "newRange": [
+            92,
+            92
+          ],
+          "newLines": [
+            " var parsed=new TestNativeBridgeFeed(omitted[\"raw\"],1800003600l,store);Test.assert(parsed.document[\"launch\"][\"status\"].equals(\"pending\"));"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            95,
+            95
+          ],
+          "newRange": [
+            95,
+            95
+          ],
+          "newLines": [
+            " var r=new TestNativeCache(\"https://fixture.invalid/omission\",store);Test.assert(r.load(1800003600l)!=null&&r.packet.stale&&r.packet.validation==1800000000l);"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            100,
+            100
+          ],
+          "newRange": [
+            100,
+            100
+          ],
+          "newLines": [
+            " Test.assert(view.packet==null&&view.context==null);var snap=view.snapshot();Test.assert(snap.countdown.equals(\"--:--:--\")&&!snap.stale);"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            135,
+            135
+          ],
+          "newRange": [
+            135,
+            135
+          ],
+          "newLines": [
+            " var empty=new TestNativeCache(\"\",s);Test.assert(!empty.accept(refreshPacket(\"initial\"),1794551202l));"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            141,
+            141
+          ],
+          "newRange": [
+            141,
+            141
+          ],
+          "newLines": [
+            " var a=new TestNativeBridgeFeed(refreshPacket(\"initial\"),1794551202l,s);var b=new TestNativeBridgeFeed(refreshPacket(\"moved\"),1794551202l,s);"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            180,
+            180
+          ],
+          "newRange": [
+            180,
+            180
+          ],
+          "newLines": [
+            " var p=new TestNativeBridgeFeed(raw,1794576345l,s);Test.assert(p.document[\"launch\"][\"ascent_end\"][\"end_utc\"]==1794585343l);"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            182,
+            183
+          ],
+          "newRange": [
+            182,
+            183
+          ],
+          "newLines": [
+            " var c=new TestNativeCache(\"https://fixture.invalid/ascent\",s);Test.assert(c.accept(refreshFinalPacket(\"exact\"),1794576345l));var hash=c.packet.recordHash;",
+            " Test.assert(c.accept(raw,1794576345l));Test.assert(c.packet.recordHash.equals(hash));var r=new TestNativeCache(\"https://fixture.invalid/ascent\",s);"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            186,
+            186
+          ],
+          "newRange": [
+            186,
+            186
+          ],
+          "newLines": [
+            " for(var i=0;i<names.size();i+=1){var rejected=false;try{new TestNativeBridgeFeed(ascentPacket(names[i]),1794576345l,s);}catch(e){rejected=true;}Test.assertMessage(rejected,names[i]);}"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            204,
+            204
+          ],
+          "newRange": [
+            204,
+            204
+          ],
+          "newLines": [
+            " var s=new RefreshFaultStore(null);unresolvedSeed(s);var p=new TestNativeBridgeFeed(unresolvedResource(\"real2\"),1794551192l,s);"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            208,
+            208
+          ],
+          "newRange": [
+            208,
+            208
+          ],
+          "newLines": [
+            " var technical=new TestNativeBridgeFeed(unresolvedResource(\"technical1\"),1794551192l,s);var next=feedScene(technical,1794551192l);renderer.prepare(next,new SceneSettings(null));"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            260,
+            261
+          ],
+          "newRange": [
+            260,
+            261
+          ],
+          "newLines": [
+            " var date=new TestNativeBridgeFeed(WatchUi.loadResource(Rez.JsonData.IntegrityMinuteDate)[\"raw\"],1794602700l,ns);",
+            " var window=new TestNativeBridgeFeed(WatchUi.loadResource(Rez.JsonData.IntegrityMinuteWindow)[\"raw\"],1794602700l,ns);"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "707700",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/94eed9cda4cee00ee1dbcd5c7880736a97b66a7e4984f4b1abd07bb89f4c7d9c.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 27,
+          "new_start": 1,
+          "new_end": 27
+        },
+        {
+          "kind": "replace",
+          "old_start": 28,
+          "old_end": 28,
+          "new_start": 28,
+          "new_end": 28
+        },
+        {
+          "kind": "equal",
+          "old_start": 29,
+          "old_end": 43,
+          "new_start": 29,
+          "new_end": 43
+        },
+        {
+          "kind": "replace",
+          "old_start": 44,
+          "old_end": 44,
+          "new_start": 44,
+          "new_end": 44
+        },
+        {
+          "kind": "equal",
+          "old_start": 45,
+          "old_end": 65,
+          "new_start": 45,
+          "new_end": 65
+        },
+        {
+          "kind": "replace",
+          "old_start": 66,
+          "old_end": 67,
+          "new_start": 66,
+          "new_end": 67
+        },
+        {
+          "kind": "equal",
+          "old_start": 68,
+          "old_end": 76,
+          "new_start": 68,
+          "new_end": 76
+        },
+        {
+          "kind": "replace",
+          "old_start": 77,
+          "old_end": 77,
+          "new_start": 77,
+          "new_end": 77
+        },
+        {
+          "kind": "equal",
+          "old_start": 78,
+          "old_end": 78,
+          "new_start": 78,
+          "new_end": 78
+        },
+        {
+          "kind": "replace",
+          "old_start": 79,
+          "old_end": 79,
+          "new_start": 79,
+          "new_end": 79
+        },
+        {
+          "kind": "equal",
+          "old_start": 80,
+          "old_end": 81,
+          "new_start": 80,
+          "new_end": 81
+        },
+        {
+          "kind": "replace",
+          "old_start": 82,
+          "old_end": 82,
+          "new_start": 82,
+          "new_end": 82
+        },
+        {
+          "kind": "equal",
+          "old_start": 83,
+          "old_end": 88,
+          "new_start": 83,
+          "new_end": 88
+        },
+        {
+          "kind": "replace",
+          "old_start": 89,
+          "old_end": 89,
+          "new_start": 89,
+          "new_end": 89
+        },
+        {
+          "kind": "equal",
+          "old_start": 90,
+          "old_end": 91,
+          "new_start": 90,
+          "new_end": 91
+        },
+        {
+          "kind": "replace",
+          "old_start": 92,
+          "old_end": 92,
+          "new_start": 92,
+          "new_end": 92
+        },
+        {
+          "kind": "equal",
+          "old_start": 93,
+          "old_end": 94,
+          "new_start": 93,
+          "new_end": 94
+        },
+        {
+          "kind": "replace",
+          "old_start": 95,
+          "old_end": 95,
+          "new_start": 95,
+          "new_end": 95
+        },
+        {
+          "kind": "equal",
+          "old_start": 96,
+          "old_end": 99,
+          "new_start": 96,
+          "new_end": 99
+        },
+        {
+          "kind": "replace",
+          "old_start": 100,
+          "old_end": 100,
+          "new_start": 100,
+          "new_end": 100
+        },
+        {
+          "kind": "equal",
+          "old_start": 101,
+          "old_end": 134,
+          "new_start": 101,
+          "new_end": 134
+        },
+        {
+          "kind": "replace",
+          "old_start": 135,
+          "old_end": 135,
+          "new_start": 135,
+          "new_end": 135
+        },
+        {
+          "kind": "equal",
+          "old_start": 136,
+          "old_end": 140,
+          "new_start": 136,
+          "new_end": 140
+        },
+        {
+          "kind": "replace",
+          "old_start": 141,
+          "old_end": 141,
+          "new_start": 141,
+          "new_end": 141
+        },
+        {
+          "kind": "equal",
+          "old_start": 142,
+          "old_end": 179,
+          "new_start": 142,
+          "new_end": 179
+        },
+        {
+          "kind": "replace",
+          "old_start": 180,
+          "old_end": 180,
+          "new_start": 180,
+          "new_end": 180
+        },
+        {
+          "kind": "equal",
+          "old_start": 181,
+          "old_end": 181,
+          "new_start": 181,
+          "new_end": 181
+        },
+        {
+          "kind": "replace",
+          "old_start": 182,
+          "old_end": 183,
+          "new_start": 182,
+          "new_end": 183
+        },
+        {
+          "kind": "equal",
+          "old_start": 184,
+          "old_end": 185,
+          "new_start": 184,
+          "new_end": 185
+        },
+        {
+          "kind": "replace",
+          "old_start": 186,
+          "old_end": 186,
+          "new_start": 186,
+          "new_end": 186
+        },
+        {
+          "kind": "equal",
+          "old_start": 187,
+          "old_end": 203,
+          "new_start": 187,
+          "new_end": 203
+        },
+        {
+          "kind": "replace",
+          "old_start": 204,
+          "old_end": 204,
+          "new_start": 204,
+          "new_end": 204
+        },
+        {
+          "kind": "equal",
+          "old_start": 205,
+          "old_end": 207,
+          "new_start": 205,
+          "new_end": 207
+        },
+        {
+          "kind": "replace",
+          "old_start": 208,
+          "old_end": 208,
+          "new_start": 208,
+          "new_end": 208
+        },
+        {
+          "kind": "equal",
+          "old_start": 209,
+          "old_end": 259,
+          "new_start": 209,
+          "new_end": 259
+        },
+        {
+          "kind": "replace",
+          "old_start": 260,
+          "old_end": 261,
+          "new_start": 260,
+          "new_end": 261
+        },
+        {
+          "kind": "equal",
+          "old_start": 262,
+          "old_end": 265,
+          "new_start": 262,
+          "new_end": 265
+        }
+      ]
+    },
+    {
+      "livePath": "tests/fixtures/watch_refresh_cache/Assertions.mc",
+      "currentSHA256": "7ac443a23d5a3fa45b7de8eadba9a14c124aca6006f0538e15fcf646540814c9",
+      "archiveGroup": 91,
+      "archiveSHA256": "1fb6d0b3a46202a4588a29388b88087a0d55eb00f799fc4171d86ee67a21640d",
+      "archiveRepresentative": "openspec/changes/fix-device-watchdog/evidence/release-020/prior/tests/fixtures/watch_refresh_cache/Assertions.mc",
+      "reviewedBodyNotes": "archive-review-notes.json#91",
+      "lineSequenceSimilarity": 0.9515570934256056,
+      "changes": [
+        {
+          "kind": "replace",
+          "oldRange": [
+            62,
+            62
+          ],
+          "newRange": [
+            62,
+            62
+          ],
+          "newLines": [
+            "(:typecheck(false)) function refreshCache(store){return new TestNativeCache(\"https://fixture.invalid/refresh\",store);}"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            73,
+            73
+          ],
+          "newRange": [
+            73,
+            73
+          ],
+          "newLines": [
+            "    var accepted=c.accept(refreshPacket(\"initial\"),1794551202l);log.debug(\"cache initial accepted=\"+accepted+\" failure=\"+c.failure+\" id=\"+(c.packet==null?\"null\":c.packet.launchId()));Test.assert(accepted);Test.assert(refreshId(c.packet));"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            82,
+            82
+          ],
+          "newRange": [
+            82,
+            82
+          ],
+          "newLines": [
+            "    var unknown=new TestNativeBridgeFeed(refreshPacket(\"withdrawn\"),1794551202l,s);"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            116,
+            116
+          ],
+          "newRange": [
+            116,
+            116
+          ],
+          "newLines": [
+            "    var d=refreshFinal();var s=new RefreshFaultStore(null);refreshSeed(s,d);var p=new TestNativeBridgeFeed(refreshFinalPacket(\"exact\"),1794576343l,s);"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            133,
+            133
+          ],
+          "newRange": [
+            133,
+            133
+          ],
+          "newLines": [
+            "    var b=new TestNativeCache(\"https://fixture.invalid/other\",s);Test.assert(b.accept(refreshPacket(\"initial\"),1794551202l));"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            155,
+            155
+          ],
+          "newRange": [
+            155,
+            155
+          ],
+          "newLines": [
+            "    var d=refreshFinal();var s=new RefreshFaultStore(null);refreshSeed(s,d);var c=new TestNativeCache(\"https://fixture.invalid/parser\",s);"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            158,
+            158
+          ],
+          "newRange": [
+            158,
+            158
+          ],
+          "newLines": [
+            "    var r=new TestNativeCache(\"https://fixture.invalid/parser\",s);Test.assert(r.load(1794576343l)!=null);"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            198,
+            198
+          ],
+          "newRange": [
+            198,
+            198
+          ],
+          "newLines": [
+            "    var s=new RefreshFaultStore(null);unresolvedSeed(s);var c=new TestNativeCache(\"https://fixture.invalid/unresolved\",s);"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            202,
+            202
+          ],
+          "newRange": [
+            202,
+            202
+          ],
+          "newLines": [
+            "    var a=new TestNativeCache(\"https://fixture.invalid/unresolved\",s);Test.assert(a.load(1794551192l)!=null);"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            206,
+            206
+          ],
+          "newRange": [
+            206,
+            206
+          ],
+          "newLines": [
+            "    var r=new TestNativeCache(\"https://fixture.invalid/unresolved\",s);Test.assert(r.load(1794551192l)!=null);"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            213,
+            213
+          ],
+          "newRange": [
+            213,
+            213
+          ],
+          "newLines": [
+            "    var p=new TestNativeBridgeFeed(unresolvedResource(\"real2\"),1794551192l,s);var row=p.document[\"launch\"];"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            221,
+            221
+          ],
+          "newRange": [
+            221,
+            221
+          ],
+          "newLines": [
+            "    var scene=new TestNativeSfrBuild(s,\"https://fixture.invalid/unresolved\",p);Test.assert(scene.scene[\"position\"]==null);"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            223,
+            223
+          ],
+          "newRange": [
+            223,
+            223
+          ],
+          "newLines": [
+            "    var t=new TestNativeBridgeFeed(unresolvedResource(\"technical1\"),1794551192l,s);var tr=t.document[\"launch\"];"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            229,
+            229
+          ],
+          "newRange": [
+            229,
+            229
+          ],
+          "newLines": [
+            "    var ts=new TestNativeSfrBuild(s,\"https://fixture.invalid/unresolved\",t);Test.assert(ts.scene[\"position\"]==null);"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "707700",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/7ac443a23d5a3fa45b7de8eadba9a14c124aca6006f0538e15fcf646540814c9.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 61,
+          "new_start": 1,
+          "new_end": 61
+        },
+        {
+          "kind": "replace",
+          "old_start": 62,
+          "old_end": 62,
+          "new_start": 62,
+          "new_end": 62
+        },
+        {
+          "kind": "equal",
+          "old_start": 63,
+          "old_end": 72,
+          "new_start": 63,
+          "new_end": 72
+        },
+        {
+          "kind": "replace",
+          "old_start": 73,
+          "old_end": 73,
+          "new_start": 73,
+          "new_end": 73
+        },
+        {
+          "kind": "equal",
+          "old_start": 74,
+          "old_end": 81,
+          "new_start": 74,
+          "new_end": 81
+        },
+        {
+          "kind": "replace",
+          "old_start": 82,
+          "old_end": 82,
+          "new_start": 82,
+          "new_end": 82
+        },
+        {
+          "kind": "equal",
+          "old_start": 83,
+          "old_end": 115,
+          "new_start": 83,
+          "new_end": 115
+        },
+        {
+          "kind": "replace",
+          "old_start": 116,
+          "old_end": 116,
+          "new_start": 116,
+          "new_end": 116
+        },
+        {
+          "kind": "equal",
+          "old_start": 117,
+          "old_end": 132,
+          "new_start": 117,
+          "new_end": 132
+        },
+        {
+          "kind": "replace",
+          "old_start": 133,
+          "old_end": 133,
+          "new_start": 133,
+          "new_end": 133
+        },
+        {
+          "kind": "equal",
+          "old_start": 134,
+          "old_end": 154,
+          "new_start": 134,
+          "new_end": 154
+        },
+        {
+          "kind": "replace",
+          "old_start": 155,
+          "old_end": 155,
+          "new_start": 155,
+          "new_end": 155
+        },
+        {
+          "kind": "equal",
+          "old_start": 156,
+          "old_end": 157,
+          "new_start": 156,
+          "new_end": 157
+        },
+        {
+          "kind": "replace",
+          "old_start": 158,
+          "old_end": 158,
+          "new_start": 158,
+          "new_end": 158
+        },
+        {
+          "kind": "equal",
+          "old_start": 159,
+          "old_end": 197,
+          "new_start": 159,
+          "new_end": 197
+        },
+        {
+          "kind": "replace",
+          "old_start": 198,
+          "old_end": 198,
+          "new_start": 198,
+          "new_end": 198
+        },
+        {
+          "kind": "equal",
+          "old_start": 199,
+          "old_end": 201,
+          "new_start": 199,
+          "new_end": 201
+        },
+        {
+          "kind": "replace",
+          "old_start": 202,
+          "old_end": 202,
+          "new_start": 202,
+          "new_end": 202
+        },
+        {
+          "kind": "equal",
+          "old_start": 203,
+          "old_end": 205,
+          "new_start": 203,
+          "new_end": 205
+        },
+        {
+          "kind": "replace",
+          "old_start": 206,
+          "old_end": 206,
+          "new_start": 206,
+          "new_end": 206
+        },
+        {
+          "kind": "equal",
+          "old_start": 207,
+          "old_end": 212,
+          "new_start": 207,
+          "new_end": 212
+        },
+        {
+          "kind": "replace",
+          "old_start": 213,
+          "old_end": 213,
+          "new_start": 213,
+          "new_end": 213
+        },
+        {
+          "kind": "equal",
+          "old_start": 214,
+          "old_end": 220,
+          "new_start": 214,
+          "new_end": 220
+        },
+        {
+          "kind": "replace",
+          "old_start": 221,
+          "old_end": 221,
+          "new_start": 221,
+          "new_end": 221
+        },
+        {
+          "kind": "equal",
+          "old_start": 222,
+          "old_end": 222,
+          "new_start": 222,
+          "new_end": 222
+        },
+        {
+          "kind": "replace",
+          "old_start": 223,
+          "old_end": 223,
+          "new_start": 223,
+          "new_end": 223
+        },
+        {
+          "kind": "equal",
+          "old_start": 224,
+          "old_end": 228,
+          "new_start": 224,
+          "new_end": 228
+        },
+        {
+          "kind": "replace",
+          "old_start": 229,
+          "old_end": 229,
+          "new_start": 229,
+          "new_end": 229
+        },
+        {
+          "kind": "equal",
+          "old_start": 230,
+          "old_end": 289,
+          "new_start": 230,
+          "new_end": 289
+        }
+      ]
+    },
+    {
+      "livePath": "tests/fixtures/watch_refresh_cache/CrossVmApp.mc",
+      "currentSHA256": "0f864602845e13e9da53715617d817ecc9b550b91cfcef2a5b4f4f0fa4b39e0a",
+      "archiveGroup": 92,
+      "archiveSHA256": "36430173227ca2ce28bcda09e41fc96d82bdaa2ec1cee9c404393ccd5a099ff1",
+      "archiveRepresentative": "openspec/changes/fix-device-watchdog/evidence/release-020/prior/tests/fixtures/watch_refresh_cache/CrossVmApp.mc",
+      "reviewedBodyNotes": "archive-review-notes.json#92",
+      "lineSequenceSimilarity": 0.9516129032258065,
+      "changes": [
+        {
+          "kind": "replace",
+          "oldRange": [
+            19,
+            19
+          ],
+          "newRange": [
+            19,
+            19
+          ],
+          "newLines": [
+            "  store=new NativeStore();c=new TestNativeCache(\"https://fixture.invalid/crossvm\",store);"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            42,
+            42
+          ],
+          "newRange": [
+            42,
+            42
+          ],
+          "newLines": [
+            "   before=store.writes;var other=new TestNativeCache(\"https://fixture.invalid/other-crossvm\",store);ensure(other.load(1794612901l)==null,\"namespace isolated\");"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            56,
+            56
+          ],
+          "newRange": [
+            56,
+            56
+          ],
+          "newLines": [
+            "   var reopened=new TestNativeCache(\"https://fixture.invalid/crossvm\",store);ensure(reopened.load(1794612901l)!=null&&reopened.packet.validation==1794612901l&&!reopened.packet.stale&&reopened.packet.rescheduled,\"newer persisted\");"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "43d0ef",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/0f864602845e13e9da53715617d817ecc9b550b91cfcef2a5b4f4f0fa4b39e0a.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 18,
+          "new_start": 1,
+          "new_end": 18
+        },
+        {
+          "kind": "replace",
+          "old_start": 19,
+          "old_end": 19,
+          "new_start": 19,
+          "new_end": 19
+        },
+        {
+          "kind": "equal",
+          "old_start": 20,
+          "old_end": 41,
+          "new_start": 20,
+          "new_end": 41
+        },
+        {
+          "kind": "replace",
+          "old_start": 42,
+          "old_end": 42,
+          "new_start": 42,
+          "new_end": 42
+        },
+        {
+          "kind": "equal",
+          "old_start": 43,
+          "old_end": 55,
+          "new_start": 43,
+          "new_end": 55
+        },
+        {
+          "kind": "replace",
+          "old_start": 56,
+          "old_end": 56,
+          "new_start": 56,
+          "new_end": 56
+        },
+        {
+          "kind": "equal",
+          "old_start": 57,
+          "old_end": 62,
+          "new_start": 57,
+          "new_end": 62
+        }
+      ]
+    },
+    {
+      "livePath": "tests/fixtures/watch_refresh_cache/IdentityAssertions.mc",
+      "currentSHA256": "fffbea26526a006f0d01389070170165ea95dc38c8bce5201b6e82cd45f595e3",
+      "archiveGroup": 93,
+      "archiveSHA256": "3974a692cb85144a70ee5077968eece2e6584e66a833d64b9e94075ae51ea7c7",
+      "archiveRepresentative": "openspec/changes/fix-device-watchdog/evidence/release-020/prior/tests/fixtures/watch_refresh_cache/IdentityAssertions.mc",
+      "reviewedBodyNotes": "archive-review-notes.json#93",
+      "lineSequenceSimilarity": 0.7222222222222222,
+      "changes": [
+        {
+          "kind": "replace",
+          "oldRange": [
+            3,
+            4
+          ],
+          "newRange": [
+            3,
+            4
+          ],
+          "newLines": [
+            " var s=new RefreshFaultStore(null);unresolvedSeed(s);var p=new TestNativeBridgeFeed(unresolvedResource(\"real2\"),1794551192l,s);",
+            " var b=new TestNativeSfrBuild(s,\"https://fixture.invalid/unresolved\",p);"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            12,
+            14
+          ],
+          "newRange": [
+            12,
+            14
+          ],
+          "newLines": [
+            " for(var i=0;i<5;i+=1){var p=new TestNativeBridgeFeed(unresolvedResource(\"real2\"),1794551192l,s);p.bridge[\"ids\"][i]=i==4?\"ll2:country:999999\":null;",
+            "  var rejected=false;try{new TestNativeSfrBuild(s,\"https://fixture.invalid/unresolved\",p);}catch(e){rejected=true;}Test.assertMessage(rejected,\"root identity mismatch \"+i);}",
+            " var p=new TestNativeBridgeFeed(unresolvedResource(\"real2\"),1794551192l,s);var b=new TestNativeSfrBuild(s,\"https://fixture.invalid/unresolved\",p);"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "707700",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/fffbea26526a006f0d01389070170165ea95dc38c8bce5201b6e82cd45f595e3.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 2,
+          "new_start": 1,
+          "new_end": 2
+        },
+        {
+          "kind": "replace",
+          "old_start": 3,
+          "old_end": 4,
+          "new_start": 3,
+          "new_end": 4
+        },
+        {
+          "kind": "equal",
+          "old_start": 5,
+          "old_end": 11,
+          "new_start": 5,
+          "new_end": 11
+        },
+        {
+          "kind": "replace",
+          "old_start": 12,
+          "old_end": 14,
+          "new_start": 12,
+          "new_end": 14
+        },
+        {
+          "kind": "equal",
+          "old_start": 15,
+          "old_end": 18,
+          "new_start": 15,
+          "new_end": 18
+        }
+      ]
+    },
+    {
+      "livePath": "tests/fixtures/watch_refresh_cache/TimingAssertions.mc",
+      "currentSHA256": "fd60ac1490798f1aede8aafa77cc4fd7c6f7c86b1dcd69cdb23a7c502038164d",
+      "archiveGroup": 94,
+      "archiveSHA256": "86b73c8964578ad4349e4e039e16c26c9aded519ced81b906ec7ae6cf752b625",
+      "archiveRepresentative": "openspec/changes/fix-device-watchdog/evidence/release-020/prior/tests/fixtures/watch_refresh_cache/TimingAssertions.mc",
+      "reviewedBodyNotes": "archive-review-notes.json#94",
+      "lineSequenceSimilarity": 0.9710144927536232,
+      "changes": [
+        {
+          "kind": "replace",
+          "oldRange": [
+            20,
+            20
+          ],
+          "newRange": [
+            20,
+            20
+          ],
+          "newLines": [
+            " var p=new TestNativeBridgeFeed(raw,1794576343,new FinalPacketStore(data));"
+          ]
+        },
+        {
+          "kind": "replace",
+          "oldRange": [
+            49,
+            49
+          ],
+          "newRange": [
+            49,
+            49
+          ],
+          "newLines": [
+            " var data=WatchUi.loadResource(Rez.JsonData.TimingCatalog);var rejected=false;try{new TestNativeBridgeFeed(finalPacket(\"invalid\"),1794576343,new FinalPacketStore(data));}catch(e){rejected=true;}Test.assert(rejected);"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "43d0ef",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/fd60ac1490798f1aede8aafa77cc4fd7c6f7c86b1dcd69cdb23a7c502038164d.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 19,
+          "new_start": 1,
+          "new_end": 19
+        },
+        {
+          "kind": "replace",
+          "old_start": 20,
+          "old_end": 20,
+          "new_start": 20,
+          "new_end": 20
+        },
+        {
+          "kind": "equal",
+          "old_start": 21,
+          "old_end": 48,
+          "new_start": 21,
+          "new_end": 48
+        },
+        {
+          "kind": "replace",
+          "old_start": 49,
+          "old_end": 49,
+          "new_start": 49,
+          "new_end": 49
+        },
+        {
+          "kind": "equal",
+          "old_start": 50,
+          "old_end": 69,
+          "new_start": 50,
+          "new_end": 69
+        }
+      ]
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_phases.py",
+      "currentSHA256": "f0b1be4d64a0172f94e2adb097fa8ad2148e3f4cc8690d3f1b2e678be2f9cbbe",
+      "archiveGroup": 812,
+      "archiveSHA256": "791c780455ec2cf40a4320f7092a9e8a70936a0912a089778189458f7e09a25f",
+      "archiveRepresentative": "openspec/changes/spacefox-watchface/evidence/sfr1m-current/raw/build_phases.py",
+      "reviewedBodyNotes": "archive-review-notes.json#812",
+      "lineSequenceSimilarity": 0.9620253164556962,
+      "changes": [
+        {
+          "kind": "replace",
+          "oldRange": [
+            18,
+            19
+          ],
+          "newRange": [
+            18,
+            18
+          ],
+          "newLines": [
+            "app='''import Toybox.Application;import Toybox.Lang;import Toybox.System;import Toybox.Time;import Toybox.WatchUi;"
+          ]
+        }
+      ],
+      "status": "COMPLETE_PARENT_PLUS_ALL_CURRENT_DELTAS_MODEL_REVIEWED",
+      "delivery_chunk": "43d0ef",
+      "raw_snapshot": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/f0b1be4d64a0172f94e2adb097fa8ad2148e3f4cc8690d3f1b2e678be2f9cbbe.raw",
+      "full_line_partition": [
+        {
+          "kind": "equal",
+          "old_start": 1,
+          "old_end": 17,
+          "new_start": 1,
+          "new_end": 17
+        },
+        {
+          "kind": "replace",
+          "old_start": 18,
+          "old_end": 19,
+          "new_start": 18,
+          "new_end": 18
+        },
+        {
+          "kind": "equal",
+          "old_start": 20,
+          "old_end": 40,
+          "new_start": 19,
+          "new_end": 39
+        }
+      ]
+    }
+  ]
+}

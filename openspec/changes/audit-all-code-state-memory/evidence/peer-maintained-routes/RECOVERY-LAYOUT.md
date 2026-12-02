@@ -21,3 +21,11 @@ A real Chromium test then aborted only the font stylesheet request and observed 
 ## Audit boundary
 
 These are focused host and browser observations. The complete live-code audit and final independent stable root/browser batch review remain OPEN. Native campaign inputs were untouched. Existing valid tests and image/resource proofs were retained. No physical-watch or crash-root-cause claim follows.
+
+## H30 native-image checker boundaries
+
+Full body review found original false GREEN results for a wholly outside-image crop and a one-pixel RGB mask used as a larger RGBA mask. Bounded actual exported-checker controls preserve those failures. PNG controls also observed acceptance of malformed CRC, missing/trailing termination, wrong chunk order, unknown filters, short/extra inflated rows and compressed tails. The shared decoder now validates those boundaries and bounds inflate by the exact IHDR-derived scanline length.
+
+JPEG reads now decode the current original into an owned temporary directory with cleanup in `finally`. They ignore historical decoded sidecars. ON/HIDE replicas are normalized explicitly, crop bounds and mask dimensions/channels are checked, and decoded-image caching is local to one audit invocation. Five focused methods are GREEN, including partial-conversion cleanup and repeated/interleaved-replica controls. Original REDs and the first fixture-error attempt are retained.
+
+The eight PNG paths used by the old native-motion capture recipe are absent in this tree. Its failed equivalence attempt is recorded. Eight available representative current drawable PNGs retain identical decoded pixels, including RGB and RGBA with dimensions up to the existing 391×391 rest mask. No full-capture, full-corpus, actual JPEG-converter, browser or native execution claim follows from these host controls.
