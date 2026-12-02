@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from tests.model_pixel_support import restore
-from tools.monkeyc_source import mask_non_code
+from tests.model_binding_support import native_model_bindings
 from tools.spacefox.catalog import build_catalog
 from tools.spacefox.graphics import export_svg, fit_model_visual
 from tools.spacefox.native_profile import decode_raster, png_pixels, rasterize
@@ -18,16 +18,7 @@ class OfflineModelBindings(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         source = (ROOT / 'watchface/source/generated/NativeModels.mc').read_text()
-        code = mask_non_code(source)
-        rows = [match.groups() for match in re.finditer(
-            r'id\.equals\("([^"]+)"\)\)\{return Rez\.Drawables\.(BundledModel\d+);\}', source)
-            if code.startswith('id.equals', match.start())]
-        mapping = {}
-        for identity, resource in rows:
-            if identity in mapping:
-                raise AssertionError('duplicate native model identity: ' + identity)
-            mapping[identity] = resource
-        cls.mapping = mapping
+        cls.mapping = native_model_bindings(source)
         cls.catalog = build_catalog(ROOT)
 
     def test_current_carriers_have_a_real_bound_model(self):
@@ -103,7 +94,9 @@ class ModelBindingOracleTest(unittest.TestCase):
         source = (ROOT / 'watchface/source/generated/NativeModels.mc').read_text()
         first = re.search(r'id\.equals\("([^"]+)"\)\)\{return Rez\.Drawables\.(BundledModel\d+);\}', source)
         self.assertIsNotNone(first)
-        duplicate = first.group(0).replace(first.group(2), 'BundledModel999999')
+        alternative = next(resource for resource in re.findall(r'Rez\.Drawables\.(BundledModel\d+)', source)
+                           if resource != first.group(2))
+        duplicate = first.group(0).replace(first.group(2), alternative)
         changed = source[:first.start()] + duplicate + 'if(' + source[first.start():]
 
         class BindingProbe(OfflineModelBindings):

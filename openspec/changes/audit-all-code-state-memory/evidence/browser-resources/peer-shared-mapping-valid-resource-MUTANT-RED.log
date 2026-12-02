@@ -1,0 +1,45 @@
+test_proportion_guards_refuse_duplicate_before_decoding (tests.test_native_model_binding_guard.NativeModelBindingGuards.test_proportion_guards_refuse_duplicate_before_decoding) ... 
+  test_proportion_guards_refuse_duplicate_before_decoding (tests.test_native_model_binding_guard.NativeModelBindingGuards.test_proportion_guards_refuse_duplicate_before_decoding) (method='test_radial_boosters_form_one_attached_stack') ... FAIL
+  test_proportion_guards_refuse_duplicate_before_decoding (tests.test_native_model_binding_guard.NativeModelBindingGuards.test_proportion_guards_refuse_duplicate_before_decoding) (method='test_primary_launch_envelopes') ... FAIL
+test_reviewed_setup_refuses_duplicate_before_catalog (tests.test_native_model_binding_guard.NativeModelBindingGuards.test_reviewed_setup_refuses_duplicate_before_catalog) ... FAIL
+
+======================================================================
+FAIL: test_proportion_guards_refuse_duplicate_before_decoding (tests.test_native_model_binding_guard.NativeModelBindingGuards.test_proportion_guards_refuse_duplicate_before_decoding) (method='test_radial_boosters_form_one_attached_stack')
+----------------------------------------------------------------------
+AssertionError: pixel decoder boundary reached
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_native_model_binding_guard.py", line 44, in test_proportion_guards_refuse_duplicate_before_decoding
+    with self.assertRaisesRegex(AssertionError, 'duplicate native model identity'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "duplicate native model identity" does not match "pixel decoder boundary reached"
+
+======================================================================
+FAIL: test_proportion_guards_refuse_duplicate_before_decoding (tests.test_native_model_binding_guard.NativeModelBindingGuards.test_proportion_guards_refuse_duplicate_before_decoding) (method='test_primary_launch_envelopes')
+----------------------------------------------------------------------
+AssertionError: pixel decoder boundary reached
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_native_model_binding_guard.py", line 44, in test_proportion_guards_refuse_duplicate_before_decoding
+    with self.assertRaisesRegex(AssertionError, 'duplicate native model identity'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "duplicate native model identity" does not match "pixel decoder boundary reached"
+
+======================================================================
+FAIL: test_reviewed_setup_refuses_duplicate_before_catalog (tests.test_native_model_binding_guard.NativeModelBindingGuards.test_reviewed_setup_refuses_duplicate_before_catalog)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_native_model_binding_guard.py", line 56, in test_reviewed_setup_refuses_duplicate_before_catalog
+    with self.assertRaisesRegex(AssertionError, 'duplicate native model identity'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.006s
+
+FAILED (failures=3)
+EXPECTED MUTANT REFUSAL: both actual proportion methods and reviewed setup discriminate valid existing-resource duplicate first branches from old last-write dictionary projection. No decoder/catalog operation passed the negative port.

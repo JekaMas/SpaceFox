@@ -1,9 +1,9 @@
 """Compare the reviewed per-identity art choices to actual shipped resources."""
 import json
 from pathlib import Path
-import re
 import unittest
 from tests.model_pixel_support import restore
+from tests.model_binding_support import native_model_bindings
 from tools.spacefox.catalog import build_catalog
 from tools.spacefox.graphics import export_svg, fit_model_visual
 from tools.spacefox.native_profile import png_pixels, rasterize
@@ -28,10 +28,10 @@ def assert_bindings(rows, catalog, mapping, pixels):
 class ReviewedModelBindings(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        source=(ROOT/'watchface/source/generated/NativeModels.mc').read_text()
+        cls.mapping=native_model_bindings(source)
         cls.rows=json.loads(MATRIX.read_text())['rows']
         cls.catalog=build_catalog(ROOT)
-        source=(ROOT/'watchface/source/generated/NativeModels.mc').read_text()
-        cls.mapping=dict(re.findall(r'id\.equals\("([^\"]+)"\)\)\{return Rez\.Drawables\.(BundledModel\d+);\}',source))
         cls.cache={}
 
     @classmethod

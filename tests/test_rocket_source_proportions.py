@@ -6,6 +6,7 @@ import unittest
 import xml.etree.ElementTree as ET
 
 from tools.spacefox.native_profile import png_pixels
+from tests.model_binding_support import native_model_bindings
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,7 +31,7 @@ class PublishedRocketProportions(unittest.TestCase):
                     'll2:configuration:38', 'll2:configuration:19',
                     'll2:configuration:202', 'll2:configuration:204')
         source = (ROOT / 'watchface/source/generated/NativeModels.mc').read_text()
-        mapping = dict(re.findall(r'id\.equals\("([^\"]+)"\)\)\{return Rez\.Drawables\.(BundledModel\d+);\}', source))
+        mapping = native_model_bindings(source)
         for identity in selected:
             with self.subTest(identity=identity):
                 w, h, pixels = png_pixels((ROOT / 'watchface/resources/drawables' / (mapping[identity] + '.png')).read_bytes())
@@ -66,7 +67,7 @@ class PublishedRocketProportions(unittest.TestCase):
             'll2:configuration:143': ('SLS Block 1', (8.4 + 2 * 3.6576) / 98.1456, 0.035),
         }
         source = (ROOT / 'watchface/source/generated/NativeModels.mc').read_text()
-        mapping = dict(re.findall(r'id\.equals\("([^\"]+)"\)\)\{return Rez\.Drawables\.(BundledModel\d+);\}', source))
+        mapping = native_model_bindings(source)
         for identity, (name, expected, margin) in limits.items():
             with self.subTest(name=name, identity=identity):
                 w, h, pixels = png_pixels((ROOT / 'watchface/resources/drawables' / (mapping[identity] + '.png')).read_bytes())
