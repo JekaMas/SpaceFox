@@ -1,0 +1,155 @@
+test_map_provenance_json_roots_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_map_provenance_json_roots_are_refused_consistently) ... 
+  test_map_provenance_json_roots_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_map_provenance_json_roots_are_refused_consistently) (value=None, validator='_validate_corresponding') ... ERROR
+  test_map_provenance_json_roots_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_map_provenance_json_roots_are_refused_consistently) (value=None, validator='_validate_map_notices') ... ERROR
+  test_map_provenance_json_roots_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_map_provenance_json_roots_are_refused_consistently) (value=7, validator='_validate_corresponding') ... ERROR
+  test_map_provenance_json_roots_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_map_provenance_json_roots_are_refused_consistently) (value=7, validator='_validate_map_notices') ... ERROR
+  test_map_provenance_json_roots_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_map_provenance_json_roots_are_refused_consistently) (value=True, validator='_validate_corresponding') ... ERROR
+  test_map_provenance_json_roots_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_map_provenance_json_roots_are_refused_consistently) (value=True, validator='_validate_map_notices') ... ERROR
+  test_map_provenance_json_roots_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_map_provenance_json_roots_are_refused_consistently) (value=[], validator='_validate_corresponding') ... ERROR
+  test_map_provenance_json_roots_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_map_provenance_json_roots_are_refused_consistently) (value=[], validator='_validate_map_notices') ... ERROR
+  test_map_provenance_json_roots_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_map_provenance_json_roots_are_refused_consistently) (value='invalid', validator='_validate_corresponding') ... ERROR
+  test_map_provenance_json_roots_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_map_provenance_json_roots_are_refused_consistently) (value='invalid', validator='_validate_map_notices') ... ERROR
+test_supported_coastline_does_not_exhaust_the_call_stack (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_supported_coastline_does_not_exhaust_the_call_stack) ... ERROR
+
+======================================================================
+ERROR: test_map_provenance_json_roots_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_map_provenance_json_roots_are_refused_consistently) (value=None, validator='_validate_corresponding')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 85, in test_map_provenance_json_roots_are_refused_consistently
+    validate(reference, {reference['path']: raw}, set())
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/visual_bridge.py", line 193, in _validate_corresponding
+    _require(proof.get('format')=='corresponding-selected-geographic-source-v1'
+             ^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+
+======================================================================
+ERROR: test_map_provenance_json_roots_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_map_provenance_json_roots_are_refused_consistently) (value=None, validator='_validate_map_notices')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 85, in test_map_provenance_json_roots_are_refused_consistently
+    validate(reference, {reference['path']: raw}, set())
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/visual_bridge.py", line 183, in _validate_map_notices
+    _require(record.get('format')=='accepted04-source-notices-v1'
+             ^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+
+======================================================================
+ERROR: test_map_provenance_json_roots_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_map_provenance_json_roots_are_refused_consistently) (value=7, validator='_validate_corresponding')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 85, in test_map_provenance_json_roots_are_refused_consistently
+    validate(reference, {reference['path']: raw}, set())
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/visual_bridge.py", line 193, in _validate_corresponding
+    _require(proof.get('format')=='corresponding-selected-geographic-source-v1'
+             ^^^^^^^^^
+AttributeError: 'int' object has no attribute 'get'
+
+======================================================================
+ERROR: test_map_provenance_json_roots_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_map_provenance_json_roots_are_refused_consistently) (value=7, validator='_validate_map_notices')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 85, in test_map_provenance_json_roots_are_refused_consistently
+    validate(reference, {reference['path']: raw}, set())
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/visual_bridge.py", line 183, in _validate_map_notices
+    _require(record.get('format')=='accepted04-source-notices-v1'
+             ^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'get'
+
+======================================================================
+ERROR: test_map_provenance_json_roots_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_map_provenance_json_roots_are_refused_consistently) (value=True, validator='_validate_corresponding')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 85, in test_map_provenance_json_roots_are_refused_consistently
+    validate(reference, {reference['path']: raw}, set())
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/visual_bridge.py", line 193, in _validate_corresponding
+    _require(proof.get('format')=='corresponding-selected-geographic-source-v1'
+             ^^^^^^^^^
+AttributeError: 'bool' object has no attribute 'get'
+
+======================================================================
+ERROR: test_map_provenance_json_roots_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_map_provenance_json_roots_are_refused_consistently) (value=True, validator='_validate_map_notices')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 85, in test_map_provenance_json_roots_are_refused_consistently
+    validate(reference, {reference['path']: raw}, set())
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/visual_bridge.py", line 183, in _validate_map_notices
+    _require(record.get('format')=='accepted04-source-notices-v1'
+             ^^^^^^^^^^
+AttributeError: 'bool' object has no attribute 'get'
+
+======================================================================
+ERROR: test_map_provenance_json_roots_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_map_provenance_json_roots_are_refused_consistently) (value=[], validator='_validate_corresponding')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 85, in test_map_provenance_json_roots_are_refused_consistently
+    validate(reference, {reference['path']: raw}, set())
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/visual_bridge.py", line 193, in _validate_corresponding
+    _require(proof.get('format')=='corresponding-selected-geographic-source-v1'
+             ^^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+
+======================================================================
+ERROR: test_map_provenance_json_roots_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_map_provenance_json_roots_are_refused_consistently) (value=[], validator='_validate_map_notices')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 85, in test_map_provenance_json_roots_are_refused_consistently
+    validate(reference, {reference['path']: raw}, set())
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/visual_bridge.py", line 183, in _validate_map_notices
+    _require(record.get('format')=='accepted04-source-notices-v1'
+             ^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+
+======================================================================
+ERROR: test_map_provenance_json_roots_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_map_provenance_json_roots_are_refused_consistently) (value='invalid', validator='_validate_corresponding')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 85, in test_map_provenance_json_roots_are_refused_consistently
+    validate(reference, {reference['path']: raw}, set())
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/visual_bridge.py", line 193, in _validate_corresponding
+    _require(proof.get('format')=='corresponding-selected-geographic-source-v1'
+             ^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+
+======================================================================
+ERROR: test_map_provenance_json_roots_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_map_provenance_json_roots_are_refused_consistently) (value='invalid', validator='_validate_map_notices')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 85, in test_map_provenance_json_roots_are_refused_consistently
+    validate(reference, {reference['path']: raw}, set())
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/visual_bridge.py", line 183, in _validate_map_notices
+    _require(record.get('format')=='accepted04-source-notices-v1'
+             ^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+
+======================================================================
+ERROR: test_supported_coastline_does_not_exhaust_the_call_stack (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_supported_coastline_does_not_exhaust_the_call_stack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 89, in test_supported_coastline_does_not_exhaust_the_call_stack
+    result = _simplify(points, 0.3)
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/geographic_context.py", line 233, in _simplify
+    return _simplify(points[:i+1],tolerance)[:-1]+_simplify(points[i:],tolerance)
+                                                  ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/geographic_context.py", line 233, in _simplify
+    return _simplify(points[:i+1],tolerance)[:-1]+_simplify(points[i:],tolerance)
+                                                  ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/geographic_context.py", line 233, in _simplify
+    return _simplify(points[:i+1],tolerance)[:-1]+_simplify(points[i:],tolerance)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 983 more times]
+RecursionError: maximum recursion depth exceeded
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.432s
+
+FAILED (errors=11)

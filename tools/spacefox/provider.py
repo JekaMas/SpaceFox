@@ -91,7 +91,9 @@ def bounded_json(raw):
             elif type(item) is list:
                 todo.extend(item)
         return value
-    except (UnicodeError, RecursionError, json.JSONDecodeError) as error:
+    except ProviderError:
+        raise
+    except (ValueError, RecursionError) as error:
         raise ProviderError('malformed strict UTF8 provider JSON') from error
 
 

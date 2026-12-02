@@ -221,16 +221,27 @@ def _clip(a,b):
 
 
 def _simplify(points,tolerance):
-    if len(points) <= 2:return points
-    a,b=points[0],points[-1];dx,dy=b[0]-a[0],b[1]-a[1];den=dx*dx+dy*dy
-    best=(-1,0)
-    for i,p in enumerate(points[1:-1],1):
-        t=0 if not den else max(0,min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/den))
-        d=math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)
-        if d > best[0]:best=(d,i)
-    if best[0] <= tolerance:return [a,b]
-    i=best[1]
-    return _simplify(points[:i+1],tolerance)[:-1]+_simplify(points[i:],tolerance)
+    if len(points) <= 2:
+        return points
+    retained={0,len(points)-1}
+    pending=[(0,len(points)-1)]
+    while pending:
+        first,last=pending.pop()
+        a,b=points[first],points[last]
+        dx,dy=b[0]-a[0],b[1]-a[1]
+        denominator=dx*dx+dy*dy
+        distance,index=-1,first
+        for i in range(first+1,last):
+            p=points[i]
+            t=0 if not denominator else max(0,min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/denominator))
+            candidate=math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)
+            if candidate>distance:
+                distance,index=candidate,i
+        if distance>tolerance:
+            retained.add(index)
+            pending.append((index,last))
+            pending.append((first,index))
+    return [points[i] for i in sorted(retained)]
 
 
 def _segments(lines,center,kind,scale,tolerance):

@@ -1,0 +1,84 @@
+{
+  "worker": "/root/fr165m_crash_peer",
+  "status": "HARDSTOP_CORRECTION_NOT_VERIFIED_LIVE",
+  "personal": {
+    "path": "/Users/jekamas/.codex/AGENTS.md",
+    "resolved_path": "/Users/jekamas/.local/share/agent-workflow/releases/2950448aac4b9447442882ab7a2cb2e11f456977/defaults/personal.md",
+    "bytes": 9625,
+    "sha256": "4620789aa20c4d1518d8ec4663cd10fc9ceefcad4e7f7d09166ca2c6f86ca8e1",
+    "full_read_through_own_tools": true
+  },
+  "project_instructions": [
+    {
+      "path": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/AGENTS.md",
+      "resolved_path": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/AGENTS.md",
+      "bytes": 794,
+      "sha256": "0683e117f44624af3ef9a532acd1d4049a9fa5983e2b2a3c2d37a1cbbb7d3eee",
+      "full_read_through_own_tools": true
+    }
+  ],
+  "applicable_ancestor_or_nested_disk_instructions": [],
+  "instruction_search": "all ancestors of exact worktree plus worktree nested AGENTS.md; project AGENTS.override.md absent",
+  "runtime_tool_limits": {
+    "functions.exec_default_max_output_tokens": 10000,
+    "exec_command_default_max_output_tokens": 10000,
+    "exec_command_prior_explicit_max_output_tokens": "1000..7000 per actual calls, some output truncated",
+    "exec_command_diagnostic_max_output_tokens": 1000000,
+    "functions.exec_diagnostic_max_output_tokens": "omitted, retained10000default",
+    "diagnostic_observation": "tool result e29066 outer output truncated, original24110tokens despite inner requested1000000",
+    "runtime_context_window": "not directly introspectable via exposed tool; catalog not proof effective worker runtime",
+    "provider_limits_removed": false
+  },
+  "local_catalog": {
+    "path": "/Users/jekamas/.codex/model_catalog_combined.json",
+    "resolved_path": "/Users/jekamas/.codex/model_catalog_combined.json",
+    "selected_model_config": "gpt-6.1-sol",
+    "model_fields": {
+      "truncation_policy": {
+        "mode": "tokens",
+        "limit": 10000
+      },
+      "context_window": 500000,
+      "max_context_window": 872000,
+      "effective_context_window_percent": 95,
+      "supports_experimental_context": false
+    }
+  },
+  "preservation": {
+    "prior_truncated_attempts": "existing tool outputs retained in current task; no erased sources or receipts",
+    "prior_read_disposition": "truncated unseen ranges were reread before REVIEWED_GAPS where summary records completion; last wholly truncated Display02/Reminder/B1Timer call reread fully this turn",
+    "model_or_provider_spend": "not exposed to worker; no paid external API used",
+    "running_audit_children": 0
+  },
+  "next_step": "affected full-output read route stopped, no recipe/SDK/test running; root notified and no model/pathswitch or newagent; await explicit direction or corrected authorized normalentry verification",
+  "normal_entry_verification": {
+    "chunk_id": "c6face",
+    "source": "tests/test_metadata_page_policy.py",
+    "source_bytes": 43187,
+    "source_sha256": "dd9b2ecae974cd744845353b715a79420ec9bedced41ee03b7507d1e124b04fb",
+    "original_tool_output_tokens": 10851,
+    "outer_functions_exec_max_output_tokens": 1000000,
+    "inner_exec_command_max_output_tokens": 1000000,
+    "begin_and_end_marker_delivered": true,
+    "truncation_observed": false,
+    "scope": "10851token delivery observed beyond10000numericdefault, insufficient to establish removal beyond12000serialization boundary; root reported sibling12110token truncated withboth overrides, retained as parent observation"
+  },
+  "catalog_qualification": "local catalog fields inspected. Catalog truncation10000 did not bind the successful10851token normal-tool delivery. Root owns global config. Effective runtime context not exposed, no claim local500000 actually enforced on current worker.",
+  "stronger_normal_entry_verification": {
+    "chunk_id": "af6bf3",
+    "path": "tests/native_scene_diagnostics/life-seed/Probe.mc",
+    "source_bytes": 60351,
+    "source_sha256": "49b22786f797e534e6723f4f155378468c81790f8e7483ed77d757267fb5ab32",
+    "original_output_tokens": 15176,
+    "outer_functions_exec_max_output_tokens": 1000000,
+    "inner_exec_command_max_output_tokens": 1000000,
+    "begin_end_delivered": true,
+    "model_visible_truncation": "\u20263849 tokens truncated\u2026",
+    "result": "failed full model-visible output delivery",
+    "raw_stdout_private": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-limits-20261202/life-seed-full-stdout.txt",
+    "command_receipt_private": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-limits-20261202/command-receipt.json",
+    "config_change": "root reports ~/.codex/config.toml tool_output_token_limit=1000000, activeworker effect not proven",
+    "billing": "not exposed, unknown",
+    "paid_external_api_calls": 0
+  }
+}

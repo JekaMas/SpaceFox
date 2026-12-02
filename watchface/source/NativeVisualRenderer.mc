@@ -9,6 +9,7 @@ class NativeVisualRenderer {
     function initialize(){}
     function draw(dc,progress,ascent){
         if(bitmap==null){return;}
-        dc.setClip(22,118,54,124);dc.drawBitmap(22,118,bitmap);dc.clearClip();
+        dc.setClip(22,118,54,124);
+        try{dc.drawBitmap(22,118,bitmap);}finally{dc.clearClip();}
     }
 }

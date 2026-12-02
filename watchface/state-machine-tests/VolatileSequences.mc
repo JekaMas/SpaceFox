@@ -24,7 +24,7 @@ import Toybox.WatchUi;
   var expected=1795042200l;var expectedSlots=1;var expectedPointers=1;var coverage={"start_applied"=>0,"failure_observed_no_mutation"=>0,"delivery_applied"=>0,"late_observed_no_mutation"=>0,"stale_observed_no_mutation"=>0,"wrongSource_observed_no_mutation"=>0,"reopen_observed_no_mutation"=>0,"retry_applied"=>0,"hide_applied"=>0,"show_applied"=>0,"render_applied"=>0};
   var events=["start","failure","hide","delivery","stale","show","render","late","wrongSource","reopen","retry"];
   for(var i=0;i<events.size();i+=1){var event=events[i];
-   if(event.equals("start")){svc.request("watch",svc.method(:receiveSnapshot));coverage["start_applied"]+=1;}
+   if(event.equals("start")){svc.request("watch",0);coverage["start_applied"]+=1;}
    else if(event.equals("failure")){store.failKind=(seed&1)==0?1:2;svc.sent[0].invoke(200,{"data"=>next});store.failKind=0;if((seed&1)==0){expectedSlots+=1;}Test.assert(svc.delivered!=null);coverage["failure_observed_no_mutation"]+=1;}
    else if(event.equals("hide")){var beforeHide=Toybox.Graphics.createBufferedBitmap({:width=>390,:height=>390}).get().getDc();view.updateForDisplayMode(beforeHide,Toybox.System.DISPLAY_MODE_LOW_POWER);Test.assert(view.lastLowFrameMinute()!=null);view.onHide();coverage["hide_applied"]+=1;}
    else if(event.equals("delivery")){app.onBackgroundData({"base"=>base,"volatileSnapshot"=>svc.delivered});coverage["delivery_applied"]+=1;}
@@ -54,7 +54,7 @@ import Toybox.WatchUi;
 }
 (:test,:typecheck(false)) function volatileDeliveryLimit(logger){
  var base="https://jekamas.github.io/SpaceFox";var store=new SequenceStore();var writer=new NativeTrustedStore(store,base);Test.assert(writer.save(WatchUi.loadResource(Rez.JsonData.Coarse)["payload"]));
- var service=new PayloadFailService();service.transfer=new NativeTransfer(base,store);service.startDeadline();service.request("watch",service.method(:receiveSnapshot));
+ var service=new PayloadFailService();service.transfer=new NativeTransfer(base,store);service.startDeadline();service.request("watch",0);
  var newer=WatchUi.loadResource(Rez.JsonData.Coarse)["payload"];newer[3][20]=1795042260l;store.failKind=2;service.sent.invoke(200,{"data"=>newer});store.failKind=0;
  Test.assertEqual(service.calls,2);Test.assert(service.outcome["volatileDeliveryFailed"]==true&&service.volatileSnapshot==null);Test.assert(new NativeTrustedPacket(writer.load()).presentation.displayTarget==1795042200l);
  logger.debug("IPC_LIMIT failure_event=true pointer_unchanged=true single_payload=true");return true;
@@ -63,7 +63,7 @@ import Toybox.WatchUi;
 (:test,:typecheck(false)) function networkFailureRetainsMap(logger){
  var base="https://jekamas.github.io/SpaceFox";var store=new SequenceStore();var writer=new NativeTrustedStore(store,base);Test.assert(writer.save(WatchUi.loadResource(Rez.JsonData.Coarse)["payload"]));
  var app=new SpaceFoxApp();var view=new SpaceFoxView(new WatchClock(),new ScheduleState(null,"empty"));app.view=view;app.feed=new NativeCache(base,store);view.onShow();app.performReload();view.onEnterSleep();
- var service=new VolatileService();service.transfer=new NativeTransfer(base,store);service.startDeadline();service.request("watch",service.method(:receiveSnapshot));service.sent[0].invoke(503,null);app.onBackgroundData({});
+ var service=new VolatileService();service.transfer=new NativeTransfer(base,store);service.startDeadline();service.request("watch",0);service.sent[0].invoke(503,null);app.onBackgroundData({});
  Test.assert(view.context!=null&&view.context.launchId.equals("ll2:launch:e0a11eb1-0bda-4872-b36b-140247fd5c60")&&view.context.displayTarget==1795042200l);
  Test.assert(view.mapDecision.pointVisible(view.visible())&&view.mapDecision.identity.equals("ll2:launch:e0a11eb1-0bda-4872-b36b-140247fd5c60"));Test.assertEqual(view.displayMode(),view.LOW);Test.assertEqual(service.sent.size(),1);Test.assertEqual(service.exits,1);view.onHide();
  logger.debug("NETWORK_FAILURE prior_facts=true point=true low=true no_duplicate_request=true");return true;

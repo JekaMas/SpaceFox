@@ -40,6 +40,7 @@ import Toybox.System;
     var flight;var delivered=0;
     function initialize(){flight=new NativeRequestLifecycle();}
     function receive(code,data){if(flight.consume()){delivered+=1;}}
+    function receiveResponse(kind,code,data){receive(code,data);}
 }
 (:typecheck(false)) function runGeneratedRequestOwners(firstSeed,seedCount){
     var count=0;
@@ -48,7 +49,7 @@ import Toybox.System;
         var coverage={"start_applied"=>0,"start_no"=>0,"callback_applied"=>0,"callback_no"=>0,"reset_applied"=>0,"session_no"=>0,"finish_cancel"=>0,"finish_idle"=>0};
         var prefix=[0,2,0,1,1,0,3,1,2,3,2,0,1,3];var events=prefix.size()+12+random.draw(37);
         for(var i=0;i<events;i+=1){var event=0;if(i<prefix.size()){event=prefix[i];}else{event=random.draw(4);}var which=0;if(callbacks.size()>0&&i>=prefix.size()){which=random.draw(callbacks.size());}trace.add([event,which]);
-            if(event==0){var id=owner.flight.begin();if(state==0){coverage["start_applied"]+=1;serial+=1;state=1;ids.add(serial);callbacks.add(new NativeRequestCallback(owner,id,owner.method(:receive)));}else{coverage["start_no"]+=1;ownerCheck(id==null,"request-start",seed,i,trace,"null",id);}}
+            if(event==0){var id=owner.flight.begin();if(state==0){coverage["start_applied"]+=1;serial+=1;state=1;ids.add(serial);callbacks.add(new NativeRequestCallback(owner,id,0));}else{coverage["start_no"]+=1;ownerCheck(id==null,"request-start",seed,i,trace,"null",id);}}
             else if(event==1){if(callbacks.size()>0){if(state==1&&ids[which]==serial){coverage["callback_applied"]+=1;state=0;delivered+=1;}else{coverage["callback_no"]+=1;}callbacks[which].deliver(200,null);}}
             else if(event==2){var allowed=state!=1;if(allowed){coverage["reset_applied"]+=1;serial+=1;state=0;}else{coverage["session_no"]+=1;}var action=owner.flight.startSession(false);var expectedAction=0;if(allowed){expectedAction=1;}ownerCheck(action==expectedAction,"request-session",seed,i,trace,expectedAction,action);}
             else{var expectedCancel=state==1;if(expectedCancel){coverage["finish_cancel"]+=1;}else{coverage["finish_idle"]+=1;}state=2;serial+=1;var cancelled=owner.flight.finish();ownerCheck(cancelled==expectedCancel,"request-cancel",seed,i,trace,expectedCancel,cancelled);}

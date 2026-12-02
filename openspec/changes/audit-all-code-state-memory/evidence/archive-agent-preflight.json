@@ -1,0 +1,132 @@
+{
+  "agent": "/root/complete_archive_code_audit",
+  "at": "2026-12-02T17:22:00.903654+00:00",
+  "records": [
+    {
+      "path": "/Users/jekamas/.codex/AGENTS.md",
+      "resolvedPath": "/Users/jekamas/.local/share/agent-workflow/releases/2950448aac4b9447442882ab7a2cb2e11f456977/defaults/personal.md",
+      "bytes": 9625,
+      "sha256": "4620789aa20c4d1518d8ec4663cd10fc9ceefcad4e7f7d09166ca2c6f86ca8e1",
+      "fullReadByAgent": true
+    },
+    {
+      "path": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/AGENTS.md",
+      "resolvedPath": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/AGENTS.md",
+      "bytes": 794,
+      "sha256": "0683e117f44624af3ef9a532acd1d4049a9fa5983e2b2a3c2d37a1cbbb7d3eee",
+      "fullReadByAgent": true
+    },
+    {
+      "path": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/README.md",
+      "resolvedPath": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/README.md",
+      "bytes": 6369,
+      "sha256": "eeed888ad2f8c66557ecc95b652ed332d9c593d0e309fb59f67a3e3ba1601572",
+      "fullReadByAgent": true
+    },
+    {
+      "path": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/docs/SDD_WORKFLOW.md",
+      "resolvedPath": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/docs/SDD_WORKFLOW.md",
+      "bytes": 7765,
+      "sha256": "c8934b0026a0f3749a7b42275275c67c687afb1da3bf80f5554f688cd2be8be4",
+      "fullReadByAgent": true
+    },
+    {
+      "path": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/audit-all-code-state-memory/PLAN.md",
+      "resolvedPath": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/audit-all-code-state-memory/PLAN.md",
+      "bytes": 5722,
+      "sha256": "0a99c6d05672976c35d2ead126580910f9181773e6f5f43d313417439a45455f",
+      "fullReadByAgent": true
+    },
+    {
+      "path": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/audit-all-code-state-memory/tasks.md",
+      "resolvedPath": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/audit-all-code-state-memory/tasks.md",
+      "bytes": 1430,
+      "sha256": "88c16bfa9c147059c493953dd721a611b962c788a510d512c61cbb6990326659",
+      "fullReadByAgent": true
+    },
+    {
+      "path": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/audit-all-code-state-memory/PROGRESS.md",
+      "resolvedPath": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/audit-all-code-state-memory/PROGRESS.md",
+      "bytes": 4656,
+      "sha256": "f5b07abad61dbae4b462b906d75d525ca51c28b1f5e42fb010c00a9794908ce0",
+      "fullReadByAgent": true
+    }
+  ],
+  "effectiveLimits": {
+    "execCommandSchemaDefaultMaxOutputTokens": 10000,
+    "functionsExecSchemaDefaultMaxOutputTokens": 10000,
+    "perCallOverride": 200000,
+    "probe": {
+      "generatedLines": 12001,
+      "receivedLines": 12001,
+      "receivedBytes": 372023,
+      "reportedOriginalTokenCount": 93006,
+      "lastLine": "END-VERIFICATION-12000",
+      "truncationNotice": false,
+      "exitCode": 0
+    },
+    "providerContextLimits": "No configurable context/output/quota/truncation keys found in ~/.codex/config.toml. Provider/runtime context and response ceilings are not exposed or removable by this agent. No claim of removal.",
+    "archiveHelper": {
+      "priorLiteralReplacementThreshold": 1024,
+      "priorBehavior": "Replaced long valid Monkey C quoted literals in review views with a digest/JSON structure marker. Such literal data remained QA OPEN.",
+      "repair": "Removed replacement entirely. view reads complete strict UTF-8 bytes. Original external HTML invalid UTF-8 needs explicitly declared byte-preserving alternative.",
+      "originalSHA256": "bb6bcf60737225fd86346a339e59fc5cd48b109bcce5e3826387b630234ddfee",
+      "currentSHA256": "dffc0dad2898ffb95b13ada3a07f9cb0f2d1810fe1a01012ce87c95603c97164",
+      "originalSnapshot": "archive-helper-before-preflight.py.txt",
+      "verification": {
+        "entryPoint": [
+          "python3",
+          "/Users/jekamas/.codex/tmp/spacefox_archive_review.py",
+          "3",
+          "4"
+        ],
+        "group": 305,
+        "sourceBytes": 60351,
+        "outputBytes": 60662,
+        "allChangedSourceLinesExactInNormalEntryOutput": true,
+        "unchangedLines": "Inherited exact parent diff representation, no new review inferred",
+        "fixtureReplacementMarkerPresent": false,
+        "exitCode": 0,
+        "priorProbeFailure": "First verification incorrectly expected a full-file suffix from a declared parent-diff view; assertion failed and no clean receipt was issued. Corrected probe checks every actual changed line against raw source."
+      }
+    },
+    "playwrightWrapper": "Read complete wrapper. Uses npx --yes --package @playwright/cli with no pinned version. Will avoid triggering installation by using already-cached exact CLI package after verification.",
+    "priorFailures": "Several previous exec outputs explicitly truncated, including one last pre-compaction multi-read. Unknown portions were never counted reviewed. Earlier exact missing spans were reread and pending long fixture data remains OPEN. Browser resource implementation has not started."
+  },
+  "status": "PREFLIGHT_READ_COMPLETE; output override verified to93006tokens; literal replacement removed and exact normal-entry changed-source output verified; provider/runtime ceilings remain unexposed",
+  "outerTruncationIncident": {
+    "at": "2026-12-02T17:26:04.694482+00:00",
+    "command": "python3 -m unittest tests.test_browser_resources -v",
+    "execPragmaMaxOutputTokens": 200000,
+    "execCommandMaxOutputTokens": 200000,
+    "reportedOriginalTokenCount": 12110,
+    "observedMarker": "\u2026322 tokens truncated\u2026",
+    "observedExitCode": 1,
+    "observedTests": 2,
+    "observedFailures": 54,
+    "fullRawOutputPersisted": false,
+    "preservedEvidence": "Tool-call history and tests/test_browser_resources.py. No production edits have occurred.",
+    "limits": "The full model-visible outer output path truncated despite both requested overrides. The earlier synthetic probe verified complete inner output inside functions.exec and compact outer metadata only. It never established unlimited/model-visible outer full output.",
+    "status": "Affected full-output/log read route stopped, root notified. Need explicit direction to resume affected route, no retry or limit bypass performed."
+  },
+  "configCorrectionVerification": {
+    "at": "2026-12-02T17:29:32.368918+00:00",
+    "rootConfigReceipt": "tool-output-config-correction.json",
+    "requestedOuterMaxOutputTokens": 1000000,
+    "requestedInnerMaxOutputTokens": 1000000,
+    "command": "python3 -m unittest tests.test_browser_resources -v",
+    "testSourceAndProductionUnchangedSinceOriginalRED": true,
+    "rawLog": "openspec/changes/audit-all-code-state-memory/evidence/browser-resources/resource-red-config-verification.log",
+    "rawBytes": 48439,
+    "rawSHA256": "25bba3428ca0d39053f980595575f0e08874e2148872e5ef69c388cbc126d1bd",
+    "rawContainsTruncationMarker": false,
+    "rawTestExitCode": 1,
+    "observedTestFailures": 54,
+    "printedEntireRawWithBeginEndMarkers": true,
+    "reportedOriginalTokenCount": 12197,
+    "modelVisibleTruncationMarker": "\u2026411 tokens truncated\u2026",
+    "result": "FAILED_MODEL_VISIBLE_COMPLETENESS_CONFIG_NOT_PROVEN_APPLIED_LIVE",
+    "action": "HARDSTOP affected full-output/log/source-read route. No bypass or retries. Root notified. No production edits.",
+    "spend": "No paid API invoked. Agent provider token billing visibility unknown."
+  }
+}

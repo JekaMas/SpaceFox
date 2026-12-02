@@ -1,0 +1,24 @@
+------------------------------------------------------------------------------
+Executing test rocketDrawFailureRestoresClip...
+PASS
+------------------------------------------------------------------------------
+Executing test callbackFailureTerminatesAndRecovers...
+
+Error: Unhandled Exception
+Exception: injected response failure
+Stack: 
+  - failResponse() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/ResourceEffects.mc:20 0x1001b658 
+  - deliver() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/source/FeedService.mc:122 0x50005788 
+  - callbackFailureTerminatesAndRecovers() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/ResourceEffects.mc:29 0x1000e46f 
+  - evaluate_test_entries_120_to_140() at /Users/jekamas/.codex/tmp/spacefox-store31-native-red/gen/006-B4433-00/source/UnitTests.mcgen:500 0x1001fc76 
+  - runTest() at /Users/jekamas/.codex/tmp/spacefox-store31-native-red/gen/006-B4433-00/source/UnitTests.mcgen:543 0x1001fdeb 
+PASS
+
+==============================================================================
+RESULTS
+Test:                                Status:
+rocketDrawFailureRestoresClip        PASS
+callbackFailureTerminatesAndRecovers PASS
+Ran 2 tests
+
+PASSED (passed=2, failed=0, errors=0)

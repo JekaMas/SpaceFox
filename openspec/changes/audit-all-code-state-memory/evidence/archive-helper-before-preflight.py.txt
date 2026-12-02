@@ -1,0 +1,57 @@
+import json,re,difflib,sys,ast,hashlib
+from pathlib import Path
+D=Path('openspec/changes/audit-all-code-state-memory/evidence')
+x=json.loads((D/'archive-source-index.json').read_text())
+
+def view(i):
+ p=x['groups'][i]['representative'];s=Path(p).read_text(errors='replace')
+ if Path(p.removesuffix('.txt')).suffix=='.mc':
+  def literal(m):
+   t=m.group()
+   if len(t)<1024:return t
+   try:
+    value=json.loads(t)
+    try:
+     obj=json.loads(value)
+     desc=('keys='+','.join(obj.keys()) if isinstance(obj,dict) else 'items='+str(len(obj)) if isinstance(obj,list) else repr(obj))
+    except Exception:desc='non-JSON fixed string'
+    return '"<FIXTURE_LITERAL bytes='+str(len(value.encode()))+' sha256='+hashlib.sha256(value.encode()).hexdigest()+' '+desc+'>"'
+   except Exception:return t
+  s=re.sub(r'"(?:\\.|[^"\\])*"',literal,s)
+ return s.splitlines(True)
+order=[]
+def add(i):
+ if i in order:return
+ parent=x['review_parents'][str(i)]
+ if parent is not None:add(parent)
+ order.append(i)
+for i in range(len(x['groups'])):add(i)
+x['review_order']=order
+(D/'archive-source-index.json').write_text(json.dumps(x,indent=2)+'\n')
+if len(sys.argv)>1:
+ start=int(sys.argv[1]);end=int(sys.argv[2]) if len(sys.argv)>2 else start+1
+ for n in range(start,min(end,len(order))):
+  i=order[n];g=x['groups'][i];parent=x['review_parents'][str(i)]
+  print('\nREVIEW ORDER',n,'GROUP',i,'ALL',len(g['paths']),'PATHS representative',g['representative'],'LINES',g['lines'],'PARENT',parent)
+  if parent is None:
+   for no,line in enumerate(view(i),1):print(f'{no} '+line,end='')
+  else:
+   print('PARENT_PATH',x['groups'][parent]['representative'])
+   
+   a,b=view(parent),view(i)
+   for tag,oldstart,oldend,newstart,newend in difflib.SequenceMatcher(None,a,b).get_opcodes():
+    if tag=='equal':continue
+    print(f'CHANGE {tag} oldlines {oldstart+1}-{oldend} newlines {newstart+1}-{newend}')
+    for no,line in enumerate(b[newstart:newend],newstart+1):print(f'{no} '+line,end='')
+if len(sys.argv)==1:
+ pieces=[];spans=[];offset=0
+ for n,i in enumerate(order):
+  g=x['groups'][i];parent=x['review_parents'][str(i)]
+  title=f'\nREVIEW ORDER {n} GROUP {i} COPIES {len(g["paths"])} PATH {g["representative"]} LINES {g["lines"]} PARENT {parent}\n'
+  if parent is None:body=''.join(f'{no} '+line for no,line in enumerate(view(i),1))
+  else:body='PARENT_PATH '+x['groups'][parent]['representative']+'\n'+''.join(difflib.unified_diff(view(parent),view(i),n=3))
+  text=title+body;pieces.append(text);spans.append({'order':n,'group':i,'start':offset,'end':offset+len(text)});offset+=len(text)
+ corpus=''.join(pieces)
+ Path('/Users/jekamas/.codex/tmp/spacefox-archive-review-corpus.txt').write_text(corpus)
+ (D/'archive-review-spans.json').write_text(json.dumps(spans,indent=2)+'\n')
+ print('chars',len(corpus),'pages',-(-len(corpus)//18000))

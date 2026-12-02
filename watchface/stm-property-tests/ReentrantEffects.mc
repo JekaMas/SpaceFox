@@ -75,37 +75,78 @@ import Toybox.System;
  Test.assert(current!=null&&view.sfrTimer==current);view.onHide();return true;
 }
 
-// Every delivery is a controllable event, including queued callbacks retained
-// after failed SDK stop. Invariants run after each event and at trace end.
-(:test,:typecheck(false)) function generatedLifecycleEffects(logger){
- var total=0;
- for(var seed=1;seed<=64;seed+=1){
-  var random=new OwnerRandom(seed);var view=seed%2==0?new PbtView():new StopFailureView();
-  var shown=false;var mode=System.DISPLAY_MODE_HIGH_POWER;var deliveries=[];var trace=[];
-  var prefix=[0,1,0,6,3,6,2,5,6,4,0,2,5,1,6];var count=prefix.size()+12+random.draw(33);
-  for(var i=0;i<count;i+=1){
-   var event=i<prefix.size()?prefix[i]:random.draw(7);var which=deliveries.size()==0?0:random.draw(deliveries.size());
-   trace.add([event,which]);var before=view.timers.size();
-   if(event==0){shown=true;view.onShow();view.queueResumeAfterFrame();}
-   else if(event==1){shown=false;view.onHide();}
-   else if(event>=2&&event<=4){
-    mode=event==2?System.DISPLAY_MODE_HIGH_POWER:(event==3?System.DISPLAY_MODE_LOW_POWER:System.DISPLAY_MODE_OFF);
-    view.fakeMode=mode;view.syncDisplayMode(mode);
-   }else if(event==5){view.queueResumeAfterFrame();}
-   else if(deliveries.size()>0){
-    var entry=deliveries[which];var oldCalls=view.fitnessCalls;var oldUpdates=view.updates;var oldReady=view.canForegroundWork();
-    entry[0].invoke();
-    if(!entry[1]){ownerCheck(view.fitnessCalls==oldCalls&&view.updates==oldUpdates&&view.canForegroundWork()==oldReady,"cancelled-timer-no-effects",seed,i,trace,[oldCalls,oldUpdates,oldReady],[view.fitnessCalls,view.updates,view.canForegroundWork()]);}
-    entry[1]=false;
-   }
-   var active=shown&&mode==System.DISPLAY_MODE_HIGH_POWER;
-   if(!active){for(var j=0;j<deliveries.size();j+=1){deliveries[j][1]=false;}}
-   for(var j=before;j<view.timers.size();j+=1){if(view.timers[j].callback!=null){deliveries.add([view.timers[j].callback,active]);}}
-   ownerCheck(view.visible()==shown&&(active||!view.canForegroundWork()),"effect-lifecycle-owner",seed,i,trace,[shown,active],[view.visible(),view.canForegroundWork()]);total+=1;
-  }
-  view.onHide();var calls=view.fitnessCalls;var updates=view.updates;
-  for(var i=0;i<deliveries.size();i+=1){deliveries[i][0].invoke();}
-  ownerCheck(!view.visible()&&view.fitnessCalls==calls&&view.updates==updates,"effect-trace-end",seed,count,trace,[calls,updates],[view.fitnessCalls,view.updates]);
+// Independent timer ownership model. Expected acquisitions are derived from
+// events, never discovered by enumerating the implementation's timers.
+(:test,:typecheck(false)) class LifecycleEffectTrace {
+ var view;var state=0;var mode=System.DISPLAY_MODE_HIGH_POWER;
+ var pending=false;var current=-1;var expected=[];var callbacks=[];
+ var sampled=null;var fitness=0;var trace=[];
+ var coverage={"show_applied"=>0,"show_duplicate"=>0,"hide_applied"=>0,"hide_duplicate"=>0,"mode_applied"=>0,"mode_duplicate"=>0,"mode_hidden"=>0,"queue_applied"=>0,"queue_rejected"=>0,"delivery_applied"=>0,"delivery_consumed"=>0,"delivery_cancelled"=>0,"delivery_empty"=>0,"clock"=>0};
+ function initialize(target){view=target;}
+ function cancel(){if(current>=0){expected[current][0]+=1;expected[current][1]=false;current=-1;}}
+ function observe(){
+  if(state==0){coverage["mode_hidden"]+=1;return;}
+  var next=mode==System.DISPLAY_MODE_HIGH_POWER?2:(mode==System.DISPLAY_MODE_OFF?3:1);
+  if(next==state){coverage["mode_duplicate"]+=1;return;}
+  coverage["mode_applied"]+=1;state=next;sampled=null;
+  if(next==2){pending=true;}else{pending=false;cancel();}
  }
- logger.debug("GENERATED_LIFECYCLE_EFFECTS seeds=64 events="+total+" after_each=true end=true external_timer=fake");return true;
+ function queue(){
+  if(state==2&&pending&&current<0){coverage["queue_applied"]+=1;pending=false;current=expected.size();expected.add([0,true,false]);}
+  else{coverage["queue_rejected"]+=1;}
+  view.queueResumeAfterFrame();
+  while(callbacks.size()<expected.size()){
+   var index=callbacks.size();callbacks.add(index<view.timers.size()?view.timers[index].callback:null);
+  }
+ }
+ function step(event,arg){
+  trace.add([event,arg]);
+  if(event==0){if(state==0){coverage["show_applied"]+=1;state=3;observe();}else{coverage["show_duplicate"]+=1;}view.onShow();queue();}
+  else if(event==1){if(state!=0){coverage["hide_applied"]+=1;state=0;pending=false;sampled=null;cancel();}else{coverage["hide_duplicate"]+=1;}view.onHide();}
+  else if(event>=2&&event<=4){mode=event==2?System.DISPLAY_MODE_HIGH_POWER:(event==3?System.DISPLAY_MODE_LOW_POWER:System.DISPLAY_MODE_OFF);observe();view.fakeMode=mode;view.syncDisplayMode(mode);}
+  else if(event==5){queue();}
+  else if(event==7){coverage["clock"]+=1;view.clock.now+=arg;}
+  else if(callbacks.size()==0){coverage["delivery_empty"]+=1;}
+  else{
+   var index=arg%callbacks.size();var entry=expected[index];var active=state==2&&current==index&&entry[1];
+   var oldUpdates=view.updates;var oldFitness=view.fitnessCalls;var oldReady=view.canForegroundWork();
+   if(active){coverage["delivery_applied"]+=1;current=-1;entry[1]=false;entry[2]=true;
+    var now=view.clock.now;if(sampled==null||now<sampled||now-sampled>=60){fitness+=1;sampled=now;}
+   }else if(entry[2]){coverage["delivery_consumed"]+=1;}else{coverage["delivery_cancelled"]+=1;}
+   if(callbacks[index]!=null){callbacks[index].invoke();}
+   if(!active&&(oldUpdates!=view.updates||oldFitness!=view.fitnessCalls||oldReady!=view.canForegroundWork())){return false;}
+  }
+  return matches();
+ }
+ function matches(){
+  if(view.visible()!=(state!=0)||view.canForegroundWork()!=(state==2&&!pending&&current<0)||view.timers.size()!=expected.size()||view.fitnessCalls!=fitness){return false;}
+  for(var i=0;i<expected.size();i+=1){var timer=view.timers[i];if(timer.starts!=1||timer.period!=50||timer.repeating||timer.stops!=expected[i][0]||callbacks[i]==null){return false;}}
+  return true;
+ }
+ function finish(){step(1,0);var updates=view.updates;var calls=view.fitnessCalls;for(var i=0;i<callbacks.size();i+=1){callbacks[i].invoke();}return matches()&&view.updates==updates&&view.fitnessCalls==calls;}
+}
+(:test,:typecheck(false)) class MissingResumeSchedule extends PbtView {
+ function initialize(){PbtView.initialize();}
+ function queueResumeAfterFrame() as Void {}
+}
+(:test,:typecheck(false)) function lifecycleEffectOracleRejectsMissingSchedule(logger){
+ var mutant=new LifecycleEffectTrace(new MissingResumeSchedule());
+ Test.assertMessage(!mutant.step(0,0),"independent oracle must reject a missing first timer acquisition");return true;
+}
+(:typecheck(false)) function runGeneratedLifecycleEffects(firstSeed,seedCount){
+ var total=0;
+ for(var seed=firstSeed;seed<firstSeed+seedCount;seed+=1){
+  var random=new OwnerRandom(seed);var run=new LifecycleEffectTrace(seed%2==0?new PbtView():new StopFailureView());
+  var prefix=[[6,0],[0,0],[0,0],[6,0],[6,0],[7,61],[3,0],[2,0],[2,0],[5,0],[1,0],[1,0],[6,1],[4,0],[0,0],[3,0],[2,0],[5,0],[6,2],[4,0],[3,0],[1,0]];
+  var count=prefix.size()+12+random.draw(33);
+  for(var i=0;i<count;i+=1){var event=i<prefix.size()?prefix[i][0]:random.draw(8);var arg=i<prefix.size()?prefix[i][1]:(event==7?random.draw(181)-60:random.draw(100));
+   ownerCheck(run.step(event,arg),"effect-transition",seed,i,run.trace,[run.state,run.pending,run.current,run.expected.size(),run.fitness],[run.view.visible(),run.view.canForegroundWork(),run.view.timers.size(),run.view.fitnessCalls]);total+=1;
+  }
+  ownerCheck(run.finish(),"effect-trace-end",seed,count,run.trace,true,false);
+  var keys=run.coverage.keys();for(var i=0;i<keys.size();i+=1){ownerCheck(run.coverage[keys[i]]>0,"effect-required-coverage",seed,count,run.trace,keys[i],run.coverage[keys[i]]);}recordCoverage(run.coverage);
+ }
+ return total;
+}
+(:test,:typecheck(false)) function generatedLifecycleEffects(logger){
+ var total=runGeneratedLifecycleEffects(1,64);logger.debug("GENERATED_LIFECYCLE_EFFECTS seeds=64 events="+total+" after_each=true end=true external_timer=fake independent_effects=true");return true;
 }

@@ -1,0 +1,378 @@
+test_integer_conversion_failure_is_a_provider_failure (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_integer_conversion_failure_is_a_provider_failure) ... ERROR
+test_provider_failure_keeps_its_specific_reason (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_provider_failure_keeps_its_specific_reason) ... ok
+test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) ... 
+  test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='launch_id', value=7) ... ERROR
+  test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='launch_id', value=True) ... ERROR
+  test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='launch_id', value=[]) ... ERROR
+  test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='launch_id', value={}) ... ERROR
+  test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='configuration_id', value=7) ... ERROR
+  test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='configuration_id', value=True) ... ERROR
+  test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='configuration_id', value=[]) ... ERROR
+  test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='configuration_id', value={}) ... ERROR
+  test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='operator_id', value=7) ... ERROR
+  test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='operator_id', value=True) ... ERROR
+  test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='operator_id', value=[]) ... ERROR
+  test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='operator_id', value={}) ... ERROR
+  test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='site_id', value=7) ... ERROR
+  test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='site_id', value=True) ... ERROR
+  test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='site_id', value=[]) ... ERROR
+  test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='site_id', value={}) ... ERROR
+  test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='country_id', value=7) ... ERROR
+  test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='country_id', value=True) ... ERROR
+  test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='country_id', value=[]) ... ERROR
+  test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='country_id', value={}) ... ERROR
+test_terminal_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_terminal_identity_shapes_are_refused_consistently) ... 
+  test_terminal_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_terminal_identity_shapes_are_refused_consistently) (value=None) ... ERROR
+  test_terminal_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_terminal_identity_shapes_are_refused_consistently) (value=7) ... ERROR
+  test_terminal_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_terminal_identity_shapes_are_refused_consistently) (value=True) ... ERROR
+  test_terminal_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_terminal_identity_shapes_are_refused_consistently) (value=[]) ... ERROR
+  test_terminal_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_terminal_identity_shapes_are_refused_consistently) (value={}) ... ERROR
+test_optional_failures_preserve_primary_and_old_source (tests.test_schedule_producer_transport.ScheduleProducerTransportTest.test_optional_failures_preserve_primary_and_old_source) ... 
+  test_optional_failures_preserve_primary_and_old_source (tests.test_schedule_producer_transport.ScheduleProducerTransportTest.test_optional_failures_preserve_primary_and_old_source) (kind='large-integer') ... ERROR
+
+======================================================================
+ERROR: test_integer_conversion_failure_is_a_provider_failure (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_integer_conversion_failure_is_a_provider_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 29, in test_integer_conversion_failure_is_a_provider_failure
+    bounded_json(b'{"n":' + b'9' * (limit + 1) + b'}')
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/provider.py", line 83, in bounded_json
+    value = json.loads(source, object_pairs_hook=_pairs, parse_constant=_bad_constant)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 365, in loads
+    return cls(**kw).decode(s)
+           ~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit
+
+======================================================================
+ERROR: test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='launch_id', value=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 42, in test_selected_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 197, in validate_current_feed
+    namespace, kind, identity = value.split(':', 2)
+                                ^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'split'
+
+======================================================================
+ERROR: test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='launch_id', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 42, in test_selected_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 197, in validate_current_feed
+    namespace, kind, identity = value.split(':', 2)
+                                ^^^^^^^^^^^
+AttributeError: 'bool' object has no attribute 'split'
+
+======================================================================
+ERROR: test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='launch_id', value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 42, in test_selected_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 197, in validate_current_feed
+    namespace, kind, identity = value.split(':', 2)
+                                ^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'split'
+
+======================================================================
+ERROR: test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='launch_id', value={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 42, in test_selected_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 197, in validate_current_feed
+    namespace, kind, identity = value.split(':', 2)
+                                ^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'split'
+
+======================================================================
+ERROR: test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='configuration_id', value=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 42, in test_selected_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 197, in validate_current_feed
+    namespace, kind, identity = value.split(':', 2)
+                                ^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'split'
+
+======================================================================
+ERROR: test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='configuration_id', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 42, in test_selected_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 197, in validate_current_feed
+    namespace, kind, identity = value.split(':', 2)
+                                ^^^^^^^^^^^
+AttributeError: 'bool' object has no attribute 'split'
+
+======================================================================
+ERROR: test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='configuration_id', value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 42, in test_selected_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 197, in validate_current_feed
+    namespace, kind, identity = value.split(':', 2)
+                                ^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'split'
+
+======================================================================
+ERROR: test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='configuration_id', value={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 42, in test_selected_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 197, in validate_current_feed
+    namespace, kind, identity = value.split(':', 2)
+                                ^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'split'
+
+======================================================================
+ERROR: test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='operator_id', value=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 42, in test_selected_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 197, in validate_current_feed
+    namespace, kind, identity = value.split(':', 2)
+                                ^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'split'
+
+======================================================================
+ERROR: test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='operator_id', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 42, in test_selected_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 197, in validate_current_feed
+    namespace, kind, identity = value.split(':', 2)
+                                ^^^^^^^^^^^
+AttributeError: 'bool' object has no attribute 'split'
+
+======================================================================
+ERROR: test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='operator_id', value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 42, in test_selected_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 197, in validate_current_feed
+    namespace, kind, identity = value.split(':', 2)
+                                ^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'split'
+
+======================================================================
+ERROR: test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='operator_id', value={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 42, in test_selected_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 197, in validate_current_feed
+    namespace, kind, identity = value.split(':', 2)
+                                ^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'split'
+
+======================================================================
+ERROR: test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='site_id', value=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 42, in test_selected_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 197, in validate_current_feed
+    namespace, kind, identity = value.split(':', 2)
+                                ^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'split'
+
+======================================================================
+ERROR: test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='site_id', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 42, in test_selected_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 197, in validate_current_feed
+    namespace, kind, identity = value.split(':', 2)
+                                ^^^^^^^^^^^
+AttributeError: 'bool' object has no attribute 'split'
+
+======================================================================
+ERROR: test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='site_id', value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 42, in test_selected_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 197, in validate_current_feed
+    namespace, kind, identity = value.split(':', 2)
+                                ^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'split'
+
+======================================================================
+ERROR: test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='site_id', value={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 42, in test_selected_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 197, in validate_current_feed
+    namespace, kind, identity = value.split(':', 2)
+                                ^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'split'
+
+======================================================================
+ERROR: test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='country_id', value=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 42, in test_selected_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 197, in validate_current_feed
+    namespace, kind, identity = value.split(':', 2)
+                                ^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'split'
+
+======================================================================
+ERROR: test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='country_id', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 42, in test_selected_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 197, in validate_current_feed
+    namespace, kind, identity = value.split(':', 2)
+                                ^^^^^^^^^^^
+AttributeError: 'bool' object has no attribute 'split'
+
+======================================================================
+ERROR: test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='country_id', value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 42, in test_selected_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 197, in validate_current_feed
+    namespace, kind, identity = value.split(':', 2)
+                                ^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'split'
+
+======================================================================
+ERROR: test_selected_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently) (field='country_id', value={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 42, in test_selected_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 197, in validate_current_feed
+    namespace, kind, identity = value.split(':', 2)
+                                ^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'split'
+
+======================================================================
+ERROR: test_terminal_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_terminal_identity_shapes_are_refused_consistently) (value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 54, in test_terminal_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 238, in validate_current_feed
+    namespace, kind, token = terminal['launch_id'].split(':', 2)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'split'
+
+======================================================================
+ERROR: test_terminal_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_terminal_identity_shapes_are_refused_consistently) (value=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 54, in test_terminal_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 238, in validate_current_feed
+    namespace, kind, token = terminal['launch_id'].split(':', 2)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'split'
+
+======================================================================
+ERROR: test_terminal_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_terminal_identity_shapes_are_refused_consistently) (value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 54, in test_terminal_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 238, in validate_current_feed
+    namespace, kind, token = terminal['launch_id'].split(':', 2)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'bool' object has no attribute 'split'
+
+======================================================================
+ERROR: test_terminal_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_terminal_identity_shapes_are_refused_consistently) (value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 54, in test_terminal_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 238, in validate_current_feed
+    namespace, kind, token = terminal['launch_id'].split(':', 2)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'split'
+
+======================================================================
+ERROR: test_terminal_identity_shapes_are_refused_consistently (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_terminal_identity_shapes_are_refused_consistently) (value={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 54, in test_terminal_identity_shapes_are_refused_consistently
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 238, in validate_current_feed
+    namespace, kind, token = terminal['launch_id'].split(':', 2)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'split'
+
+======================================================================
+ERROR: test_optional_failures_preserve_primary_and_old_source (tests.test_schedule_producer_transport.ScheduleProducerTransportTest.test_optional_failures_preserve_primary_and_old_source) (kind='large-integer')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_schedule_producer_transport.py", line 1284, in test_optional_failures_preserve_primary_and_old_source
+    result=update(pub,client,NOW+3600,build_catalog(ROOT),detail_limit=1)
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/update_feed.py", line 130, in update
+    record = normalize_detail_launch(bounded_json(response.body), validation_epoch(response, sample()))
+                                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/provider.py", line 83, in bounded_json
+    value = json.loads(source, object_pairs_hook=_pairs, parse_constant=_bad_constant)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 365, in loads
+    return cls(**kw).decode(s)
+           ~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit
+
+----------------------------------------------------------------------
+Ran 5 tests in 77.174s
+
+FAILED (errors=27)

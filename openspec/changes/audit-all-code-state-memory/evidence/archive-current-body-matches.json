@@ -1,0 +1,657 @@
+[
+  {
+    "group": 0,
+    "matches": [
+      "catalog/geography/regional-20261112-r3/spc-metadata-original.html"
+    ],
+    "archive_paths": [
+      "catalog/geography/regional-20261112-r3/spc-metadata-original.html"
+    ]
+  },
+  {
+    "group": 6,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/FeedService.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/add-launch-reminders/evidence/locale-015/prior/watchface/source/FeedService.mc",
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/FeedService.mc"
+    ]
+  },
+  {
+    "group": 7,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/NativeFeed.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/add-launch-reminders/evidence/locale-015/prior/watchface/source/NativeFeed.mc",
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/NativeFeed.mc"
+    ]
+  },
+  {
+    "group": 8,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/NativeForegroundApp.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/add-launch-reminders/evidence/locale-015/prior/watchface/source/NativeForegroundApp.mc",
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/NativeForegroundApp.mc"
+    ]
+  },
+  {
+    "group": 9,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/NativeJson.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/add-launch-reminders/evidence/locale-015/prior/watchface/source/NativeJson.mc"
+    ]
+  },
+  {
+    "group": 37,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/NativeSourceTimes.mc",
+      "tests/fixtures/watch_refresh_cache/NativeSourceTimes.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/close-static-runtime-audit/evidence/prior/watchface/source/NativeSourceTimes.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/basic-selected-scene-whole/public/network/production-snapshot/watchface/source/NativeSourceTimes.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/NativeSourceTimes.mc",
+      "openspec/changes/spacefox-watchface/evidence/final-local-review-20261115/historical-low-recovery/sources/watchface/source/NativeSourceTimes.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/cold/production-snapshot/watchface/source/NativeSourceTimes.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/english/production-snapshot/watchface/source/NativeSourceTimes.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/observer/production-snapshot/watchface/source/NativeSourceTimes.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/unit/production-snapshot/watchface/source/NativeSourceTimes.mc.txt"
+    ]
+  },
+  {
+    "group": 42,
+    "matches": [
+      "watchface/current-language-tests/CurrentUi.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/coherent-physical-frames/evidence/current-native/CurrentUi.mc",
+      "openspec/changes/coherent-physical-frames/evidence/peer-current-native/CurrentUi.mc",
+      "openspec/changes/fix-physical-six/evidence/current-native-qualification/CurrentUi.mc.txt",
+      "openspec/changes/optimize-native-image-memory/evidence/current-native-qualification/CurrentUi.mc",
+      "openspec/changes/permanent-runtime-cadence/evidence/current-native-qualification/CurrentUi.mc",
+      "openspec/changes/qualify-current-rocket-art/evidence/current-native-qualification/CurrentUi.mc.txt",
+      "openspec/changes/remove-legacy-fallbacks/evidence/P1-peer-native/CurrentUi.mc.txt",
+      "openspec/changes/repair-activity-menu-frame/evidence/current-native-qualification/CurrentUi.mc",
+      "openspec/changes/repair-countdown-lineage/evidence/current-native-qualification/CurrentUi.mc.txt",
+      "openspec/changes/repair-health-snapshot/evidence/current-native-qualification/CurrentUi.mc",
+      "openspec/changes/repair-low-display-stm/evidence/current-native-final/CurrentUi.mc",
+      "openspec/changes/repair-low-display-stm/evidence/current-native/CurrentUi.mc",
+      "openspec/changes/repair-low-display-stm/evidence/peer-current-native/CurrentUi.mc",
+      "openspec/changes/repair-steps-countdown/evidence/current-native-final/CurrentUi.mc",
+      "openspec/changes/repair-steps-countdown/evidence/current-native-qualification/CurrentUi.mc",
+      "openspec/changes/repair-steps-countdown/evidence/peer-current-native/CurrentUi.mc"
+    ]
+  },
+  {
+    "group": 43,
+    "matches": [
+      "watchface/stm-property-tests/PbtApp.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/coherent-physical-frames/evidence/current-native/PbtApp.mc",
+      "openspec/changes/optimize-native-image-memory/evidence/current-native-qualification/PbtApp.mc",
+      "openspec/changes/permanent-runtime-cadence/evidence/current-native-qualification/PbtApp.mc",
+      "openspec/changes/repair-activity-menu-frame/evidence/current-native-qualification/PbtApp.mc",
+      "openspec/changes/repair-health-snapshot/evidence/current-native-qualification/PbtApp.mc",
+      "openspec/changes/repair-low-display-stm/evidence/current-native-final/PbtApp.mc",
+      "openspec/changes/repair-low-display-stm/evidence/current-native/PbtApp.mc",
+      "openspec/changes/repair-low-display-stm/evidence/peer-current-native/PbtApp.mc",
+      "openspec/changes/repair-steps-countdown/evidence/current-native-final/PbtApp.mc",
+      "openspec/changes/repair-steps-countdown/evidence/current-native-qualification/PbtApp.mc",
+      "openspec/changes/repair-steps-countdown/evidence/peer-current-native/PbtApp.mc"
+    ]
+  },
+  {
+    "group": 45,
+    "matches": [
+      "prototype/relay/header-renderer.js"
+    ],
+    "archive_paths": [
+      "openspec/changes/compose-brighter-geography/evidence/relay-header/observed-source/header-renderer.js"
+    ]
+  },
+  {
+    "group": 46,
+    "matches": [
+      "prototype/relay/header-review.js"
+    ],
+    "archive_paths": [
+      "openspec/changes/compose-brighter-geography/evidence/relay-header/observed-source/header-review.js"
+    ]
+  },
+  {
+    "group": 48,
+    "matches": [
+      "prototype/relay/index.html"
+    ],
+    "archive_paths": [
+      "openspec/changes/compose-brighter-geography/evidence/relay-refinement/first-source/index.html"
+    ]
+  },
+  {
+    "group": 51,
+    "matches": [
+      "prototype/composition/core.js"
+    ],
+    "archive_paths": [
+      "openspec/changes/compose-brighter-geography/evidence/versions/G1-v1/core.js",
+      "openspec/changes/compose-brighter-geography/evidence/versions/G2/core.js",
+      "openspec/changes/compose-brighter-geography/evidence/versions/G3/core.js",
+      "openspec/changes/compose-brighter-geography/evidence/versions/pre-v3/core.js"
+    ]
+  },
+  {
+    "group": 52,
+    "matches": [
+      "prototype/composition/index.html"
+    ],
+    "archive_paths": [
+      "openspec/changes/compose-brighter-geography/evidence/versions/G1-v1/index.html",
+      "openspec/changes/compose-brighter-geography/evidence/versions/G2/index.html",
+      "openspec/changes/compose-brighter-geography/evidence/versions/G3/index.html",
+      "openspec/changes/compose-brighter-geography/evidence/versions/pre-v3/index.html"
+    ]
+  },
+  {
+    "group": 58,
+    "matches": [
+      "prototype/composition/renderer.js"
+    ],
+    "archive_paths": [
+      "openspec/changes/compose-brighter-geography/evidence/versions/G3/renderer.js",
+      "openspec/changes/compose-brighter-geography/evidence/versions/pre-v3/renderer.js"
+    ]
+  },
+  {
+    "group": 59,
+    "matches": [
+      "prototype/composition/lab.js"
+    ],
+    "archive_paths": [
+      "openspec/changes/compose-brighter-geography/evidence/versions/pre-v3/lab.js"
+    ]
+  },
+  {
+    "group": 60,
+    "matches": [
+      "prototype/composition/review.html"
+    ],
+    "archive_paths": [
+      "openspec/changes/compose-brighter-geography/evidence/versions/pre-v3/review.html"
+    ]
+  },
+  {
+    "group": 61,
+    "matches": [
+      "prototype/composition/review.js"
+    ],
+    "archive_paths": [
+      "openspec/changes/compose-brighter-geography/evidence/versions/pre-v3/review.js"
+    ]
+  },
+  {
+    "group": 62,
+    "matches": [
+      "prototype/countdown-status/countdown-status.js"
+    ],
+    "archive_paths": [
+      "openspec/changes/enlarge-relay-fields/evidence/countdown-status/before-relocation/countdown-status.js"
+    ]
+  },
+  {
+    "group": 134,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/NativeForegroundCache.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-020/prior/watchface/source/NativeForegroundCache.mc",
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/NativeForegroundCache.mc",
+      "openspec/changes/spacefox-watchface/evidence/performance021/a/prior/watchface/source/NativeForegroundCache.mc"
+    ]
+  },
+  {
+    "group": 135,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/NativeImmutable.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-020/prior/watchface/source/NativeImmutable.mc",
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/NativeImmutable.mc",
+      "openspec/changes/spacefox-watchface/evidence/performance021/a/prior/watchface/source/NativeImmutable.mc"
+    ]
+  },
+  {
+    "group": 245,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/Fitness.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/basic-selected-scene-whole/public/network/production-snapshot/watchface/source/Fitness.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/baseline/watchface/source/Fitness.mc",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/cold/production-snapshot/watchface/source/Fitness.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/english/production-snapshot/watchface/source/Fitness.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/observer/production-snapshot/watchface/source/Fitness.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/unit/production-snapshot/watchface/source/Fitness.mc.txt"
+    ]
+  },
+  {
+    "group": 247,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/NativeAnimation.mc",
+      "watchface/source/NativeAnimation.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/basic-selected-scene-whole/public/network/production-snapshot/watchface/source/NativeAnimation.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/NativeAnimation.mc",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/cold/production-snapshot/watchface/source/NativeAnimation.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/english/production-snapshot/watchface/source/NativeAnimation.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/observer/production-snapshot/watchface/source/NativeAnimation.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/unit/production-snapshot/watchface/source/NativeAnimation.mc.txt"
+    ]
+  },
+  {
+    "group": 257,
+    "matches": [
+      "tests/fixtures/native/NativeMetrics.mc",
+      "tests/fixtures/retained-pre-display03/tests/fixtures/native/NativeMetrics.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/basic-selected-scene-whole/public/network/production-snapshot/watchface/source/NativeMetrics.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/display02/prior/watchface/source/NativeMetrics.mc",
+      "openspec/changes/spacefox-watchface/evidence/final-local-review-20261115/historical-low-recovery/sources/watchface/source/NativeMetrics.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/cold/production-snapshot/watchface/source/NativeMetrics.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/english/production-snapshot/watchface/source/NativeMetrics.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/observer/production-snapshot/watchface/source/NativeMetrics.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/unit/production-snapshot/watchface/source/NativeMetrics.mc.txt"
+    ]
+  },
+  {
+    "group": 269,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/generated/LocaleGraphemes.mc",
+      "watchface/source/generated/LocaleGraphemes.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/basic-selected-scene-whole/public/network/production-snapshot/watchface/source/generated/LocaleGraphemes.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/generated/LocaleGraphemes.mc",
+      "openspec/changes/spacefox-watchface/evidence/final-local-review-20261115/historical-low-recovery/sources/watchface/source/generated/LocaleGraphemes.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/baseline/watchface/source/generated/LocaleGraphemes.mc",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/cold/production-snapshot/watchface/source/generated/LocaleGraphemes.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/english/production-snapshot/watchface/source/generated/LocaleGraphemes.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/observer/production-snapshot/watchface/source/generated/LocaleGraphemes.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/unit/production-snapshot/watchface/source/generated/LocaleGraphemes.mc.txt"
+    ]
+  },
+  {
+    "group": 271,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/generated/SceneStrings.mc",
+      "watchface/source/generated/SceneStrings.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/basic-selected-scene-whole/public/network/production-snapshot/watchface/source/generated/SceneStrings.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/generated/SceneStrings.mc",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/cold/production-snapshot/watchface/source/generated/SceneStrings.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/english/production-snapshot/watchface/source/generated/SceneStrings.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/observer/production-snapshot/watchface/source/generated/SceneStrings.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/unit/production-snapshot/watchface/source/generated/SceneStrings.mc.txt"
+    ]
+  },
+  {
+    "group": 305,
+    "matches": [
+      "tests/native_scene_diagnostics/life-seed/Probe.mc",
+      "tests/native_scene_diagnostics/ru-seed/Probe.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/current-native-scene-whole/current-main-508/life-seed/Probe.mc"
+    ]
+  },
+  {
+    "group": 308,
+    "matches": [
+      "tests/native_scene_diagnostics/full-clean/Probe.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/current-native-scene-whole/full-clean/Probe.mc"
+    ]
+  },
+  {
+    "group": 309,
+    "matches": [
+      "tests/native_scene_diagnostics/full-fill/Probe.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/current-native-scene-whole/full-fill/Probe.mc"
+    ]
+  },
+  {
+    "group": 323,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/NativeVisualRenderer.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/current-native-ui/visual-applicability/NativeVisualRenderer.mc",
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/NativeVisualRenderer.mc",
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/retained-display03-native/historical-inputs/watchface/source/NativeVisualRenderer.mc"
+    ]
+  },
+  {
+    "group": 325,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/SceneSettings.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/current-native-ui/visual-applicability/SceneSettings.mc",
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/SceneSettings.mc",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/cold/production-snapshot/watchface/source/SceneSettings.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/english/production-snapshot/watchface/source/SceneSettings.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/observer/production-snapshot/watchface/source/SceneSettings.mc.txt",
+      "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/unit/production-snapshot/watchface/source/SceneSettings.mc.txt"
+    ]
+  },
+  {
+    "group": 392,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/LocalePresentation.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/devices020/prior/watchface/source/LocalePresentation.mc",
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/LocalePresentation.mc"
+    ]
+  },
+  {
+    "group": 439,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/NativeRenderSource.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/integration13/historical/settings/watchface/source/NativeRenderSource.mc",
+      "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/integration13/historical/timing/watchface/source/NativeRenderSource.mc",
+      "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/prior/watchface/source/NativeRenderSource.mc"
+    ]
+  },
+  {
+    "group": 440,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/NativeSfr.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/integration13/historical/settings/watchface/source/NativeSfr.mc",
+      "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/integration13/historical/timing/watchface/source/NativeSfr.mc",
+      "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/prior/watchface/source/NativeSfr.mc"
+    ]
+  },
+  {
+    "group": 441,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/SceneRenderer.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/integration13/historical/settings/watchface/source/SceneRenderer.mc",
+      "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/integration13/historical/timing/watchface/source/SceneRenderer.mc",
+      "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/prior/watchface/source/SceneRenderer.mc"
+    ]
+  },
+  {
+    "group": 442,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/ScheduleState.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/integration13/historical/settings/watchface/source/ScheduleState.mc",
+      "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/integration13/historical/timing/watchface/source/ScheduleState.mc",
+      "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/prior/watchface/source/ScheduleState.mc"
+    ]
+  },
+  {
+    "group": 443,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/SpaceFoxApp.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/integration13/historical/settings/watchface/source/SpaceFoxApp.mc",
+      "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/integration13/historical/timing/watchface/source/SpaceFoxApp.mc",
+      "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/prior/watchface/source/SpaceFoxApp.mc"
+    ]
+  },
+  {
+    "group": 444,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/SpaceFoxView.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/integration13/historical/settings/watchface/source/SpaceFoxView.mc",
+      "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/integration13/historical/timing/watchface/source/SpaceFoxView.mc",
+      "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/prior/watchface/source/SpaceFoxView.mc"
+    ]
+  },
+  {
+    "group": 445,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/generated/NativeAssets.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/integration13/historical/settings/watchface/source/generated/NativeAssets.mc",
+      "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/integration13/historical/timing/watchface/source/generated/NativeAssets.mc",
+      "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/prior/watchface/source/generated/NativeAssets.mc"
+    ]
+  },
+  {
+    "group": 446,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/generated/NativeVersion.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/integration13/historical/settings/watchface/source/generated/NativeVersion.mc"
+    ]
+  },
+  {
+    "group": 471,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/NativeAssetTypes.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/prior/watchface/source/NativeAssetTypes.mc",
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/NativeAssetTypes.mc",
+      "openspec/changes/spacefox-watchface/evidence/performance021/a/prior/watchface/source/NativeAssetTypes.mc"
+    ]
+  },
+  {
+    "group": 485,
+    "matches": [
+      "tools/native_display04_conditional_probe.py"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/conditional-390/conditional-generator.py",
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/conditional-454/conditional-generator.py"
+    ]
+  },
+  {
+    "group": 490,
+    "matches": [
+      "tools/native_display04_ready_mask_probe.py"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/conditional-390/ready-generator.py",
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/conditional-454/ready-generator.py",
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/ready-low-en390-clockdate/ready-generator.py",
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/ready-low-en390/ready-generator.py",
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/ready-low-en454-all/ready-generator.py",
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/ready-low-ru390-datebattery/ready-generator.py",
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/ready-low-ru454-datebattery/ready-generator.py"
+    ]
+  },
+  {
+    "group": 508,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/NativeBridgeFeed.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/NativeBridgeFeed.mc"
+    ]
+  },
+  {
+    "group": 509,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/NativeCache.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/NativeCache.mc"
+    ]
+  },
+  {
+    "group": 510,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/NativeIncoming.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/NativeIncoming.mc"
+    ]
+  },
+  {
+    "group": 512,
+    "matches": [
+      "watchface/source/NativeRenderSource.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/NativeRenderSource.mc"
+    ]
+  },
+  {
+    "group": 514,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/NativeTransfer.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/NativeTransfer.mc"
+    ]
+  },
+  {
+    "group": 518,
+    "matches": [
+      "watchface/source/ScheduleState.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/ScheduleState.mc"
+    ]
+  },
+  {
+    "group": 519,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/SettingsMenu.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/SettingsMenu.mc",
+      "openspec/changes/spacefox-watchface/evidence/settings-readable-013/prior/watchface/source/SettingsMenu.mc"
+    ]
+  },
+  {
+    "group": 520,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/SettingsMenuText.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/SettingsMenuText.mc",
+      "openspec/changes/spacefox-watchface/evidence/settings-readable-013/prior/watchface/source/SettingsMenuText.mc"
+    ]
+  },
+  {
+    "group": 523,
+    "matches": [
+      "tests/fixtures/retained-pre-display03/watchface/source/WatchClock.mc",
+      "watchface/source/WatchClock.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/WatchClock.mc"
+    ]
+  },
+  {
+    "group": 555,
+    "matches": [
+      "watchface/incident-tests/FirstInstallTests.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/reconciled-other-native/FirstInstallTests/tests/FirstInstallTests.mc"
+    ]
+  },
+  {
+    "group": 556,
+    "matches": [
+      "watchface/localization-tests/LocaleTests.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/reconciled-other-native/LocaleTests/tests/LocaleTests.mc"
+    ]
+  },
+  {
+    "group": 558,
+    "matches": [
+      "watchface/ux-tests/Ux03Tests.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/reconciled-other-native/Ux03Tests/tests/Ux03Tests.mc"
+    ]
+  },
+  {
+    "group": 561,
+    "matches": [
+      "watchface/ux-tests/UxSettingsTests.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/reconciled-other-native/UxSettingsTests/tests/UxSettingsTests.mc"
+    ]
+  },
+  {
+    "group": 562,
+    "matches": [
+      "watchface/ux-tests/UxUpgradeTests.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/reconciled-other-native/UxUpgradeTests/tests/UxUpgradeTests.mc"
+    ]
+  },
+  {
+    "group": 579,
+    "matches": [
+      "watchface/source/SceneSettings.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/fields018/stock-oom/changed-inputs/watchface/source/SceneSettings.mc",
+      "openspec/changes/spacefox-watchface/evidence/fields018/stock-watchdog/changed-inputs/watchface/source/SceneSettings.mc"
+    ]
+  },
+  {
+    "group": 585,
+    "matches": [
+      "watchface/source/FieldText.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/fields018/stock-watchdog/changed-inputs/watchface/source/FieldText.mc"
+    ]
+  },
+  {
+    "group": 900,
+    "matches": [
+      "tests/native_scene_diagnostics/RunInstalled.java"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/watch-refresh-cache-whole/independent-minute-r1/cross-vm/RunInstalled.java"
+    ]
+  },
+  {
+    "group": 922,
+    "matches": [
+      "tests/fixtures/final_design/LifecycleProbe.mc"
+    ],
+    "archive_paths": [
+      "openspec/changes/spacefox-watchface/evidence/watch-refresh-cache-whole/linux-runtime/lifecycle/Probe.mc"
+    ]
+  }
+]

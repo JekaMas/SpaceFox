@@ -159,12 +159,14 @@ def optional_failure(kind):
         def do_GET(self):
             calls.append(self.path);n=len(calls)
             if n==2 and kind=='timeout':time.sleep(0.2)
-            status=200 if n==1 or kind in ('malformed','timeout') else 304 if kind=='304' else 429
+            status=200 if n==1 or kind in ('malformed','timeout','large-integer') else 304 if kind=='304' else 429
             self.send_response_only(status);self.send_header('Date',formatdate(NOW+3600,usegmt=True))
             self.send_header('Content-Type','application/json')
             if status==429:self.send_header('Retry-After','600')
             self.end_headers()
             body=json.dumps({'count':1,'next':None,'previous':None,'results':[row]}).encode() if n==1 else b'{' if kind=='malformed' else b''
+            if n==2 and kind=='large-integer':
+                body=b'{"n":'+b'9'*(sys.get_int_max_str_digits()+1)+b'}'
             try:self.wfile.write(body)
             except (BrokenPipeError,ConnectionResetError):pass
         def log_message(self,*args):pass
@@ -1267,7 +1269,7 @@ class ScheduleProducerTransportTest(unittest.TestCase):
             self.assertFalse(entry.rescheduled)
 
     def test_optional_failures_preserve_primary_and_old_source(self):
-        for kind in ('304','timeout','429','malformed'):
+        for kind in ('304','timeout','429','malformed','large-integer'):
             with self.subTest(kind=kind),local_authority() as (pub,store,code),optional_failure(kind) as (port,calls):
                 original=normalize_launch(captured_starship(),NOW)
                 token=pub.reserve(pub.head,NOW,trigger='manual');pub.accept_source(pub.head,token,(original,),NOW,selection_validated_utc=NOW)

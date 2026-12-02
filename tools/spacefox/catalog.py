@@ -207,7 +207,7 @@ def loads_json(data):
 
     try:
         return json.loads(data, parse_float=Decimal, object_pairs_hook=pairs, parse_constant=invalid)
-    except (ValueError, UnicodeError, TypeError) as exc:
+    except (ValueError, UnicodeError, TypeError, RecursionError) as exc:
         raise CatalogError(f'invalid catalog JSON: {exc}') from exc
 
 
@@ -241,6 +241,8 @@ def canonical_bytes(value):
         return encode(value).encode('utf-8')
     except UnicodeError as exc:
         raise CatalogError('invalid Unicode scalar in catalog') from exc
+    except RecursionError as exc:
+        raise CatalogError('catalog nesting exceeds encoder capacity') from exc
 
 
 def _row(kind, facts, source, record_id):

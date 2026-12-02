@@ -180,9 +180,12 @@ def _validate_map_notices(ref,files,seen):
     raw=read_ref(ref,files,prefix='sources',maximum=65536);seen.add(ref['path'])
     record=loads_json(raw)
     from .bridge_map import ORIGINAL_MAP_NOTICES
-    _require(record.get('format')=='accepted04-source-notices-v1'
+    _require(type(record) is dict and record.get('format')=='accepted04-source-notices-v1'
              and record.get('worldSha256')=='c3791187af0ef51b0d238c156058399fc9603c9974f960eb2889cdbee268a736'
              and type(record.get('notices')) is list,'map source notice envelope')
+    _require(all(type(n) is dict and {'path','sha256','text'} <= n.keys()
+                 and type(n['path']) is str and type(n['sha256']) is str and type(n['text']) is str
+                 for n in record['notices']), 'invalid map source notice')
     _require({n['path']:n['sha256'] for n in record['notices']}==ORIGINAL_MAP_NOTICES
              and all(sha(n['text'].encode('utf-8'))==n['sha256'] for n in record['notices']), 'original map source notices missing/corrupt')
 
@@ -190,19 +193,22 @@ def _validate_map_notices(ref,files,seen):
 def _validate_corresponding(ref, files, seen):
     raw=read_ref(ref,files,prefix='sources',maximum=1048576)
     seen.add(ref['path']);proof=loads_json(raw)
-    _require(proof.get('format')=='corresponding-selected-geographic-source-v1'
-             and type(proof.get('clips')) is list, 'corresponding source schema')
+    _require(type(proof) is dict and proof.get('format')=='corresponding-selected-geographic-source-v1'
+             and type(proof.get('clips')) is list and 'common' in proof, 'corresponding source schema')
     common_ref=proof['common'];common_raw=read_ref(common_ref,files,prefix='sources',maximum=1048576)
     seen.add(common_ref['path']);common=loads_json(common_raw)
     from .geographic_context import _validate_original_notices
-    _require(common.get('license')=='LGPL-3.0-or-later', 'corresponding source rights')
+    _require(type(common) is dict and common.get('license')=='LGPL-3.0-or-later', 'corresponding source rights')
     _validate_original_notices(common.get('notices'))
     admitted=set()
-    for notice in common.get('supplementNotices',[]):
+    notices=common.get('supplementNotices',[])
+    _require(type(notices) is list and all(type(n) is dict for n in notices), 'supplement notice schema')
+    for notice in notices:
         text=notice.get('originalMetadata')
         _require(notice.get('license')=='LicenseRef-PacIOOS-free-redistribution'
                  and notice.get('originalMetadataEncoding')=='iso-8859-1'
                  and type(text) is str and 'redistributed for free' in text
                  and sha(text.encode('iso-8859-1'))==notice.get('originalMetadataSha256'), 'supplement original rights')
         admitted.add(notice.get('sourceSha256'))
-    _require(all('sourceSha256' not in clip or clip['sourceSha256'] in admitted for clip in proof['clips']), 'unadmitted supplement')
+    _require(all(type(clip) is dict and ('sourceSha256' not in clip or clip['sourceSha256'] in admitted)
+                 for clip in proof['clips']), 'unadmitted supplement')

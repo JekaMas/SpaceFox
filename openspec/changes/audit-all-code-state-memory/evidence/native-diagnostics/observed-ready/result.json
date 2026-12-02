@@ -1,0 +1,16 @@
+{
+  "status": "failed",
+  "raw_exit_code": 1,
+  "expected_tests": [
+    "rocketDrawFailureRestoresClip",
+    "lifecycleEffectOracleRejectsMissingSchedule",
+    "generatedLifecycleEffects"
+  ],
+  "observed_tests": {
+    "rocketDrawFailureRestoresClip": "ERROR",
+    "lifecycleEffectOracleRejectsMissingSchedule": "PASS",
+    "generatedLifecycleEffects": "PASS"
+  },
+  "observed_count": 3,
+  "launcher_nonzero_framework_pass": false
+}

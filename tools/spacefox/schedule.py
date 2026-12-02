@@ -238,7 +238,7 @@ class LaunchRecord:
             if type(identity) is not StableId or identity.kind is not kind:
                 raise ScheduleError(f'{field} must carry the matching typed identity')
         if self.site_position is not None:
-            if type(self.site_position) is not dict or set(self.site_position) != {'latitude', 'longitude'}:
+            if not isinstance(self.site_position, Mapping) or set(self.site_position) != {'latitude', 'longitude'}:
                 raise ScheduleError('invalid source point')
             try:
                 coords = []
@@ -254,6 +254,7 @@ class LaunchRecord:
                     raise ScheduleError('zero source point is not a qualified pad')
             except InvalidOperation as error:
                 raise ScheduleError('invalid source coordinate') from error
+            object.__setattr__(self, 'site_position', MappingProxyType(dict(self.site_position)))
         if type(self.timing) is not Timing or type(self.status) is not LaunchStatus:
             raise ScheduleError('record requires validated Timing and LaunchStatus')
         _utc(self.source_validated_utc, 'source_validated_utc')
@@ -321,6 +322,8 @@ class LaunchRecord:
                 result[field] = getattr(self, field)
         if self.ascent_end is not None:
             result['ascent_end'] = dict(self.ascent_end)
+        if self.site_position is not None:
+            result['site_position'] = dict(self.site_position)
         result['status'] = self.status.value
         return result
 

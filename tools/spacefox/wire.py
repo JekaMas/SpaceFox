@@ -194,6 +194,8 @@ def validate_current_feed(raw, *, now=None):
         for key in ('launch_id', 'configuration_id', 'operator_id', 'site_id', 'country_id'):
             value = record[key]
             if value is not None:
+                if type(value) is not str:
+                    raise ValueError('feed identity must be text')
                 namespace, kind, identity = value.split(':', 2)
                 record[key] = dict(kind=kind, namespace=namespace, value=identity)
         evaluation = now
@@ -235,6 +237,8 @@ def validate_current_feed(raw, *, now=None):
                         or type(terminal['source_updated_subsecond']) is not int or not 0 <= terminal['source_updated_subsecond'] <= 999999
                         or terminal['source_updated_utc'] is None and terminal['source_updated_subsecond'] != 0):
                     raise ValueError('invalid terminal update')
+                if type(terminal['launch_id']) is not str:
+                    raise ValueError('terminal identity must be text')
                 namespace, kind, token = terminal['launch_id'].split(':', 2)
                 StableId(IdKind(kind), namespace, token)
                 if kind != 'launch' or terminal['launch_id'] in identities:

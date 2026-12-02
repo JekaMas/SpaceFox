@@ -1,0 +1,326 @@
+{
+  "baseline": "341656ee6658d5e363b7521ada3fe74bd6263ae2",
+  "files": [
+    {
+      "path": "watchface/source/FeedScene.mc",
+      "bytes": 372,
+      "sha256": "928408d6f228deeedfd0cda92190122bf0404ff95c6ad98c558061ac6046e572",
+      "lines": 7,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Pure accepted packet-to-context projection and freshness delegation. No external resources."
+    },
+    {
+      "path": "watchface/source/FeedService.mc",
+      "bytes": 14089,
+      "sha256": "30bbd446eaf177817ae4d63d60bbc07e6cdc6dcbab1bc53a214982629b1c29cc",
+      "lines": 209,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Session/request serials admit one current callback. Snapshot and immutable assets have separate success boundaries. Callback target invoke is unguarded. Expiry/send/cancel/exit/rearm and reentrancy require a complete effect matrix."
+    },
+    {
+      "path": "watchface/source/FieldSources.mc",
+      "bytes": 27375,
+      "sha256": "24bd33968e03e7f93f1b37ce6a6e1e8fcca1efd1b2eae37189ed47fa25694119",
+      "lines": 321,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "SelectedFields owns one callback, four selected sources and distinct subscriptions. Epoch cancels reentrant acquisition. Stop detaches before external unsubscribe/unregister. Provider/history values retain explicit availability and age. Complete generated effect and cleanup coverage remains open."
+    },
+    {
+      "path": "watchface/source/FieldText.mc",
+      "bytes": 1098,
+      "sha256": "38ea7704627315455b6228a8ea1f14358df230064e5413ac6f0e08a3db8689d0",
+      "lines": 12,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Resource dictionary loads occur for picker/selected text. Callers handle resource errors. Finite resource references need validation."
+    },
+    {
+      "path": "watchface/source/Fitness.mc",
+      "bytes": 6017,
+      "sha256": "01e57070a62237162e020d173be9be3a6ea0f928040983e1ae034cc4cb135519",
+      "lines": 72,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Reads actual selected Garmin values. READY/WAITING/UNAVAILABLE and reasons remain separate. Provider errors are caught. Explicit ActivityMonitor steps reader is retained. Every selectable source update remains a coverage obligation."
+    },
+    {
+      "path": "watchface/source/LaunchReminder.mc",
+      "bytes": 9474,
+      "sha256": "7497094533758eaf60a466d86ce2dfbcf33bd00d6e78b366f13d2d9d7acd66fc",
+      "lines": 103,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Background-only posting. Durable consumption precedes quiet/source recheck and notification. Errors fail closed. Watermark, source/sequence and quiet transitions require event coverage."
+    },
+    {
+      "path": "watchface/source/LaunchReminderForeground.mc",
+      "bytes": 2022,
+      "sha256": "72abb4df8748ac83dc897675e9ba94188979d6789422118071bf2c2f8c967468",
+      "lines": 22,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Publishes accepted compact three-scene queue. Failed write attempts removal and catches cleanup failure. No foreground posting."
+    },
+    {
+      "path": "watchface/source/LocalePresentation.mc",
+      "bytes": 9684,
+      "sha256": "797acd4461c9d3266af08975d7151fad25fb7a184881e6d939b62de97e0adb98",
+      "lines": 170,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Mandatory font set publishes atomically through restore. Failure suspends partial set. Locale/AOD font preparation, dictionary and grapheme table have explicit release fields. Fitting work depends on bounded selected text."
+    },
+    {
+      "path": "watchface/source/NativeAnimation.mc",
+      "bytes": 928,
+      "sha256": "87d1baaad814772abfd06c83c2bbef7b1be29ce8b6b73670f240e2971ae226d8",
+      "lines": 14,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Validates bounded descriptor timeline. Current renderer always draws a fixed image. No runtime rocket animation timer exists."
+    },
+    {
+      "path": "watchface/source/NativeAssetHelpers.mc",
+      "bytes": 1681,
+      "sha256": "0423ebee2e5076214413376e7626c34c7f9a7b57d34c15031fadf81a14d55670",
+      "lines": 26,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Recursive semantic equality and resumable descriptor hashing. NativeFeedHashJob remains live through NativeSfrReadJob. Bounded string/hash ownership persists until digest."
+    },
+    {
+      "path": "watchface/source/NativeAssetTypes.mc",
+      "bytes": 152,
+      "sha256": "79321f8121b65dc76f8088067aba26f43a00f691e65c47d48252ada312c2c9e6",
+      "lines": 2,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Source-closure anchor comment, no executable code or memory."
+    },
+    {
+      "path": "watchface/source/NativeCache.mc",
+      "bytes": 1956,
+      "sha256": "478ed98683fdf5da9fec22ade762840ac59c5d1ace7591dfd5e8edfbeba89f88",
+      "lines": 32,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "EMPTY/VOLATILE/DURABLE accepted RAM and one pending volatile lease. Publisher comparison precedes replacement. Storage adapter errors propagate to foreground/service handlers."
+    },
+    {
+      "path": "watchface/source/NativeDisplayLifecycle.mc",
+      "bytes": 1968,
+      "sha256": "d60b8cc5171173f0c5bff5eac846a7d77f719d77372a74881706c730aeb6ebf1",
+      "lines": 29,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "HIDDEN/LOW/ACTIVE/OFF plus frame minute, last fitness and initial LOW lease. Pure scalar transitions. Every context flag, cadence and backward-time transition requires independent assertions."
+    },
+    {
+      "path": "watchface/source/NativeFeed.mc",
+      "bytes": 1363,
+      "sha256": "35246b0ed1e5abe4b1adc17b7bc7b85cbfd9576c5ae9d321adab7ff5f3448321",
+      "lines": 17,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Shared descriptor shape/typed-ID/hex helpers and accepted packet interface. Base no-op methods are implemented by NativeTrustedPacket. Every helper throw is owned by art/admission boundary."
+    },
+    {
+      "path": "watchface/source/NativeForegroundApp.mc",
+      "bytes": 7798,
+      "sha256": "f17e7dd958a854a71fb3e2a887cfc7b67e13b64fa77976435040b8dd31f53cc4",
+      "lines": 87,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Owns source selection, durable/volatile admission, trusted/failed tokens and queue handoff. Graphics suspension preserves compact facts. savePlan/read failures and source replacement require complete recovery traces."
+    },
+    {
+      "path": "watchface/source/NativeImmutable.mc",
+      "bytes": 11144,
+      "sha256": "693d6c13324cec65be889d6cb6a4ed37c521c5ab26cb212b969642ff5c762cf2",
+      "lines": 73,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Bounded raw objects and index with protected active/recovery/batch roots. Index/object and paired marker writes can fail separately. Missing objects must remain retryable. Corrupt index currently refuses put, requiring explicit recovery disposition."
+    },
+    {
+      "path": "watchface/source/NativeIncrementalJson.mc",
+      "bytes": 9210,
+      "sha256": "ff177f16cd22256addb68b5e3d1539654b24b16bf7542830bb02fa653220ad91",
+      "lines": 89,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Incremental descriptor parser has bounded lexical work, stack and tokens. dispose releases owner callbacks and source. Old feed projection branches need caller-based removal decision."
+    },
+    {
+      "path": "watchface/source/NativeJson.mc",
+      "bytes": 15890,
+      "sha256": "dbd889bc1e6ce23212ecc48e3292d71d9594041efd2cec5bd2a9a43d2afac547",
+      "lines": 135,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Generic parser, exact overflow integer lexemes, canonical serializer and hash. Bounds on depth/nodes/bytes. Residual feed-mode parsing is still used for descriptors, while launch-specific projection branches need reachability review."
+    },
+    {
+      "path": "watchface/source/NativeRenderSource.mc",
+      "bytes": 1420,
+      "sha256": "4e94f775eada28f80376229fd62cbda80876fcaa96724f594fe680e08d8397ce",
+      "lines": 18,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Source-bound completed head/pending/transfer projection. Storage failure makes ready false. No bitmap owned."
+    },
+    {
+      "path": "watchface/source/NativeSfr.mc",
+      "bytes": 26962,
+      "sha256": "e8891e59ee512a938570f365625cd4013b7d6bb1dd61f9369d8904779a68f03b",
+      "lines": 217,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Read/hash/parser jobs retain build references and detach on completion/dispose. Decoder retains one shard/block/row plus bounded bitmaps. Closure publishes only complete pixel-verified scene. Actual SDK allocation peaks and constructor/step/dispose errors require complementary tests."
+    },
+    {
+      "path": "watchface/source/NativeTransfer.mc",
+      "bytes": 2999,
+      "sha256": "99829eb7e5b8b367bd2c13606dad5445fdb8381d2fa1d9625846388ca9e4ba54",
+      "lines": 37,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Owns hourly success cadence, connected retry, disconnected five-minute retry and persisted attempt. Valid future targets derive from matching pointer/plan. Backward clock forces due."
+    },
+    {
+      "path": "watchface/source/NativeTrustedSnapshot.mc",
+      "bytes": 9484,
+      "sha256": "cf9019fbe9345110a63a200726f26269510f919c53f09f589416295f9659d42f",
+      "lines": 120,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "CANDIDATE/SLOT_WRITTEN/COMMITTED two-slot write ordering. Pointer advances after slot. Trusted positional normalization can throw at input boundary. Equal revisions require equal normalized facts. Packet owns projected scene references."
+    },
+    {
+      "path": "watchface/source/NativeUpcomingCache.mc",
+      "bytes": 1174,
+      "sha256": "36f9e89589836782f7a10dc5dd77657e5a5a0bac1ef642da50185fe1edcba613",
+      "lines": 16,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "At most three source-bound scenes. load mutates returned row to add numeric point and may throw on corrupt point text. Foreground caller catches. Restart and malformed-row recovery remain to verify."
+    },
+    {
+      "path": "watchface/source/NativeVisualRenderer.mc",
+      "bytes": 432,
+      "sha256": "ee899a4fab31fff0786daf503fd5449b66e7d9a4c8ee0a52288c534c08abef96",
+      "lines": 14,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Fixed rocket frame bitmap. draw sets DC clip and clears only on success. A draw exception can leave clip active in the caller, requiring deterministic restoration test."
+    },
+    {
+      "path": "watchface/source/SceneContext.mc",
+      "bytes": 6332,
+      "sha256": "8971304d49c07ca32557b719601b74f1c37ef8dde66fbafd48dbf09ef266d018",
+      "lines": 93,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Owns copied numeric point and scalar scene metadata. pointText/freshnessPolicy reference accepted packet data. cacheRow preserves bounded queue facts. Retention and freshness are arithmetic."
+    },
+    {
+      "path": "watchface/source/SceneLifecycle.mc",
+      "bytes": 5219,
+      "sha256": "3f72f7cb4f1bc1c70352ee74fd303240c22c31fc5088e795aae3b3c782bb500d",
+      "lines": 92,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Art job generation rejects obsolete completion. MapPresentation retains compact identity/coordinates only. bind publishes identity before coordinate lookup finishes, requiring a transient-failure recovery decision."
+    },
+    {
+      "path": "watchface/source/SceneRenderer.mc",
+      "bytes": 27623,
+      "sha256": "98ad0b1c63569e3792cd09126011a41b680381bb06d0d7530cc5a60142fba958",
+      "lines": 312,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Owns prepared icons/fonts/rocket/map/LOW resources and fitted layout caches. Optional art/map drawing catches preserve facts. MenuTests include real resource controls. Complete draw-error and stale-DC state coverage remains open."
+    },
+    {
+      "path": "watchface/source/SceneSettings.mc",
+      "bytes": 2998,
+      "sha256": "264304ed331374ed730a93da642998813dd9b9c15d2cff8043f92afb53e2efc4",
+      "lines": 54,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Owns four slot and color arrays, five-language policy and property load. Validated choices/defaults. Automatic-language API can throw to caller."
+    },
+    {
+      "path": "watchface/source/ScheduleState.mc",
+      "bytes": 2196,
+      "sha256": "4a9f22b9d01398fa60eb2ce6e430b09d878380b93b88f93058972e340780f3c4",
+      "lines": 50,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Long UTC arithmetic, null absence and signed T-/T+ formatting. LOW rounds future minutes up. No accumulation timer. UTC inputs and countdown transitions need integration proof."
+    },
+    {
+      "path": "watchface/source/SettingsMenu.mc",
+      "bytes": 7324,
+      "sha256": "8992ee366d912736084eed4c4527ffc06cef47022f34304d6e920c304365d796",
+      "lines": 101,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "SDK view stack retains delegates/app. Property/storage effects can throw. Page navigation and menu-return graphics ownership require normal and failure traces."
+    },
+    {
+      "path": "watchface/source/SettingsMenuText.mc",
+      "bytes": 4306,
+      "sha256": "90bc3e1a5f59125667a64903f4f4fb4829022921fcaf3ef031cf16c596da974c",
+      "lines": 63,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Five-language text arrays. Current callers use groups0..3. Invalid group indexes empty array. Caller guards and invalid-input disposition remain to verify."
+    },
+    {
+      "path": "watchface/source/SpaceFoxApp.mc",
+      "bytes": 5377,
+      "sha256": "b9977e891ee2e3490ff3fb4087bc843ec9b2072b3be5f3ac75d6bc3571f8e8d1",
+      "lines": 73,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Application owns view/cache and their Method cycle. Stop clears loader/cancel callbacks before hiding. A throwing teardown could skip final app references. Settings/menu/display/background callback effects require injected failures."
+    },
+    {
+      "path": "watchface/source/SpaceFoxView.mc",
+      "bytes": 37392,
+      "sha256": "04d513f3af50f53f4fb41a45f03b7ed49867e7b53415a3477470cb58f265df5b",
+      "lines": 469,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Display owner gates all redraw and work. Deferred resume and repeating art delivery cancel Method references before SDK stop. Renderer, decoded art, fonts, mask and scaled canvas are released on hide/settings/admission. cancelAdmission has no live assignment. Real resource failures remain outside the substituted PBT view."
+    },
+    {
+      "path": "watchface/source/WatchClock.mc",
+      "bytes": 867,
+      "sha256": "e1cb5dd3ac35fb8bc52efad2ef85c7b909cb15fe7a04b4710302d4d34ddec100",
+      "lines": 28,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "External UTC, local clock and local calendar ports. Hidden events are inert. Existing clock test read-count assertions are stale."
+    },
+    {
+      "path": "watchface/source/generated/FallbackWorld.mc",
+      "bytes": 3130,
+      "sha256": "1769a15e91d74b875fdcdeb95cda266946659d8e09603adb7928c67a8025f6fc",
+      "lines": 12,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Fixed coastline segment drawing. Byte values checked0..255. Four-byte segment alignment and generator provenance remain to validate."
+    },
+    {
+      "path": "watchface/source/generated/LocaleGraphemes.mc",
+      "bytes": 1776,
+      "sha256": "5ad65d6328908a7f251cd5ddbac83244de9b51929c2c46cb746bfb168a4f6c80",
+      "lines": 15,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Trusted packed Unicode property resource and bounded generated lookup counts. Validate offsets, varints, codepoints and pinned generator output."
+    },
+    {
+      "path": "watchface/source/generated/NativeAssets.mc",
+      "bytes": 8315,
+      "sha256": "42e8533be95f3ec4382e886bb63ba6292adbfc310853dd1db28da4de23bef4bd",
+      "lines": 10,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Generated map/AOD resource switches and six icon resources inspected. Byte values checked0..255. Coordinate decode, table shape and resource correspondence remain to validate."
+    },
+    {
+      "path": "watchface/source/generated/NativeModels.mc",
+      "bytes": 26536,
+      "sha256": "566d218d267ed15b60b9da1adbf33790c15e1f0cb304931de52706dd0fd59659",
+      "lines": 276,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Generated configuration IDs, bitmap resources and trim anchors inspected. Actual drawable availability and anchor/bitmap bounds need catalog validation."
+    },
+    {
+      "path": "watchface/source/generated/NativeVersion.mc",
+      "bytes": 181,
+      "sha256": "179dceec68c2ebbb433e593eac6482c0e588762ce80378b4f2a73d91b541de7c",
+      "lines": 3,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Release/build identity constants. No mutable resources. Exact input provenance gate required before build."
+    },
+    {
+      "path": "watchface/source/generated/SceneStrings.mc",
+      "bytes": 4017,
+      "sha256": "dd8a910b53d2493ec8760e0148186c9535c05a5e0644ae5b6e6eccb6dd651109",
+      "lines": 12,
+      "status": "SOURCE_REVIEWED_COVERAGE_OPEN",
+      "review": "Retained36locale table, five available languages and English default. Resource/system mapping must match current five-language qualification."
+    }
+  ],
+  "coverage_closed": false
+}

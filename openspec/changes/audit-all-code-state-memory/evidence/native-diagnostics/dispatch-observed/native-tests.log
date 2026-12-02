@@ -1,0 +1,20 @@
+------------------------------------------------------------------------------
+Executing test rocketDrawFailureRestoresClip...
+PASS
+------------------------------------------------------------------------------
+Executing test callbackFailureTerminatesAndRecovers...
+PASS
+------------------------------------------------------------------------------
+Executing test generatedRequestOwners...
+DEBUG (21:10): GENERATED_REQUESTOWNERS seeds=64 events=2760 after_each=true end=true
+PASS
+
+==============================================================================
+RESULTS
+Test:                                Status:
+rocketDrawFailureRestoresClip        PASS
+callbackFailureTerminatesAndRecovers PASS
+generatedRequestOwners               PASS
+Ran 3 tests
+
+PASSED (passed=3, failed=0, errors=0)
