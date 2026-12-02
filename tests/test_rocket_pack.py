@@ -129,6 +129,30 @@ class RocketPackTest(unittest.TestCase):
         c = audit_pack(); extra = copy.deepcopy(c['models'][0]); extra.update(id='new-explicit-model', aliases=['New Explicit Model']); c['models'].append(extra)
         self.assertEqual(identity([{'rocketName': 'New Explicit Model'}], c)[0]['modelId'], 'new-explicit-model')
 
+    def test_identity_refuses_cross_category_resource_aliases(self):
+        catalog = json.loads((PACK / 'catalog.json').read_text())
+        self.assertEqual(identity([{'rocketName': 'Falcon 9'}], catalog)[0]['modelId'], 'falcon-9')
+        for left, right in [('models', 'companies'), ('models', 'countries'), ('companies', 'countries')]:
+            mutated = copy.deepcopy(catalog)
+            mutated[right][0]['id'] = mutated[left][0]['id']
+            with self.subTest(left=left, right=right), self.assertRaises(subprocess.CalledProcessError):
+                identity([], mutated)
+
+    def test_identity_refuses_non_string_ids_and_property_key_coercion(self):
+        catalog = json.loads((PACK / 'catalog.json').read_text())
+        self.assertEqual(identity([{'rocketName': 'Falcon 9'}], catalog)[0]['modelId'], 'falcon-9')
+        for group in ('models', 'companies', 'countries'):
+            for value in (True, 1, 1.5, {}, []):
+                mutated = copy.deepcopy(catalog)
+                mutated[group][0]['id'] = value
+                with self.subTest(group=group, value=value), self.assertRaises(subprocess.CalledProcessError):
+                    identity([], mutated)
+        mutated = copy.deepcopy(catalog)
+        mutated['models'][0]['id'] = 1
+        mutated['countries'][0]['id'] = '1'
+        with self.assertRaises(subprocess.CalledProcessError):
+            identity([], mutated)
+
     def test_identity_negative(self):
         fixtures = [
             ({'rocketName': 'Falcon 9 turbo', 'operatorName': ''}, ('generic', None, None)),
@@ -144,13 +168,13 @@ class RocketPackTest(unittest.TestCase):
         data = load_bound()
         for row in data['rows']:
             if row['variant'] != 'oversize':
-                with self.subTest(size=row['variant'], scene=row['scene'], origin=row['originMode']): self.assertTrue(accept(row))
+                with self.subTest(size=row['variant'], scene=row['scene'], origin=row['originMode']): self.assertTrue(accept(row, data['recordedCatalog'], data['recordedAssetRoot']))
 
     def test_layout_negative(self):
         data = load_bound()
         for row in data['rows']:
             if row['variant'] == 'oversize':
-                with self.subTest(scene=row['scene']), self.assertRaises(ValueError): accept(row)
+                with self.subTest(scene=row['scene']), self.assertRaises(ValueError): accept(row, data['recordedCatalog'], data['recordedAssetRoot'])
         source = next(r for r in data['rows'] if r['variant'] == 'large' and r['rocket']['marks'])
         for fault in ('model', 'country', 'mark', 'position', 'body'):
             row = copy.deepcopy(source)
@@ -159,4 +183,4 @@ class RocketPackTest(unittest.TestCase):
             elif fault == 'mark': row['rocket']['marks'].pop()
             elif fault == 'position': row['rocket']['marks'][0]['box']['x'] = 350
             else: row['rocket']['marks'][0]['box']['x'] = row['rocket']['box']['x'] + 1
-            with self.subTest(fault=fault), self.assertRaises(ValueError): accept(row)
+            with self.subTest(fault=fault), self.assertRaises(ValueError): accept(row, data['recordedCatalog'], data['recordedAssetRoot'])

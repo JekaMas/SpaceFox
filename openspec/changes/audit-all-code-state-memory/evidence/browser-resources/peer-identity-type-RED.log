@@ -1,0 +1,166 @@
+test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) ... 
+  test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='models', value=True) ... FAIL
+  test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='models', value=1) ... FAIL
+  test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='models', value=1.5) ... FAIL
+  test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='models', value={}) ... FAIL
+  test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='models', value=[]) ... FAIL
+  test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='companies', value=True) ... FAIL
+  test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='companies', value=1) ... FAIL
+  test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='companies', value=1.5) ... FAIL
+  test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='companies', value={}) ... FAIL
+  test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='companies', value=[]) ... FAIL
+  test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='countries', value=True) ... FAIL
+  test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='countries', value=1) ... FAIL
+  test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='countries', value=1.5) ... FAIL
+  test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='countries', value={}) ... FAIL
+  test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='countries', value=[]) ... FAIL
+test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) ... FAIL
+
+======================================================================
+FAIL: test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='models', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_rocket_pack.py", line 148, in test_identity_refuses_non_string_ids_and_property_key_coercion
+    with self.subTest(group=group, value=value), self.assertRaises(subprocess.CalledProcessError):
+                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CalledProcessError not raised
+
+======================================================================
+FAIL: test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='models', value=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_rocket_pack.py", line 148, in test_identity_refuses_non_string_ids_and_property_key_coercion
+    with self.subTest(group=group, value=value), self.assertRaises(subprocess.CalledProcessError):
+                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CalledProcessError not raised
+
+======================================================================
+FAIL: test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='models', value=1.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_rocket_pack.py", line 148, in test_identity_refuses_non_string_ids_and_property_key_coercion
+    with self.subTest(group=group, value=value), self.assertRaises(subprocess.CalledProcessError):
+                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CalledProcessError not raised
+
+======================================================================
+FAIL: test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='models', value={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_rocket_pack.py", line 148, in test_identity_refuses_non_string_ids_and_property_key_coercion
+    with self.subTest(group=group, value=value), self.assertRaises(subprocess.CalledProcessError):
+                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CalledProcessError not raised
+
+======================================================================
+FAIL: test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='models', value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_rocket_pack.py", line 148, in test_identity_refuses_non_string_ids_and_property_key_coercion
+    with self.subTest(group=group, value=value), self.assertRaises(subprocess.CalledProcessError):
+                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CalledProcessError not raised
+
+======================================================================
+FAIL: test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='companies', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_rocket_pack.py", line 148, in test_identity_refuses_non_string_ids_and_property_key_coercion
+    with self.subTest(group=group, value=value), self.assertRaises(subprocess.CalledProcessError):
+                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CalledProcessError not raised
+
+======================================================================
+FAIL: test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='companies', value=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_rocket_pack.py", line 148, in test_identity_refuses_non_string_ids_and_property_key_coercion
+    with self.subTest(group=group, value=value), self.assertRaises(subprocess.CalledProcessError):
+                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CalledProcessError not raised
+
+======================================================================
+FAIL: test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='companies', value=1.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_rocket_pack.py", line 148, in test_identity_refuses_non_string_ids_and_property_key_coercion
+    with self.subTest(group=group, value=value), self.assertRaises(subprocess.CalledProcessError):
+                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CalledProcessError not raised
+
+======================================================================
+FAIL: test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='companies', value={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_rocket_pack.py", line 148, in test_identity_refuses_non_string_ids_and_property_key_coercion
+    with self.subTest(group=group, value=value), self.assertRaises(subprocess.CalledProcessError):
+                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CalledProcessError not raised
+
+======================================================================
+FAIL: test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='companies', value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_rocket_pack.py", line 148, in test_identity_refuses_non_string_ids_and_property_key_coercion
+    with self.subTest(group=group, value=value), self.assertRaises(subprocess.CalledProcessError):
+                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CalledProcessError not raised
+
+======================================================================
+FAIL: test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='countries', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_rocket_pack.py", line 148, in test_identity_refuses_non_string_ids_and_property_key_coercion
+    with self.subTest(group=group, value=value), self.assertRaises(subprocess.CalledProcessError):
+                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CalledProcessError not raised
+
+======================================================================
+FAIL: test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='countries', value=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_rocket_pack.py", line 148, in test_identity_refuses_non_string_ids_and_property_key_coercion
+    with self.subTest(group=group, value=value), self.assertRaises(subprocess.CalledProcessError):
+                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CalledProcessError not raised
+
+======================================================================
+FAIL: test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='countries', value=1.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_rocket_pack.py", line 148, in test_identity_refuses_non_string_ids_and_property_key_coercion
+    with self.subTest(group=group, value=value), self.assertRaises(subprocess.CalledProcessError):
+                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CalledProcessError not raised
+
+======================================================================
+FAIL: test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='countries', value={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_rocket_pack.py", line 148, in test_identity_refuses_non_string_ids_and_property_key_coercion
+    with self.subTest(group=group, value=value), self.assertRaises(subprocess.CalledProcessError):
+                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CalledProcessError not raised
+
+======================================================================
+FAIL: test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion) (group='countries', value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_rocket_pack.py", line 148, in test_identity_refuses_non_string_ids_and_property_key_coercion
+    with self.subTest(group=group, value=value), self.assertRaises(subprocess.CalledProcessError):
+                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CalledProcessError not raised
+
+======================================================================
+FAIL: test_identity_refuses_non_string_ids_and_property_key_coercion (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_rocket_pack.py", line 153, in test_identity_refuses_non_string_ids_and_property_key_coercion
+    with self.assertRaises(subprocess.CalledProcessError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CalledProcessError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 1.065s
+
+FAILED (failures=16)

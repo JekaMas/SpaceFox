@@ -1,0 +1,51 @@
+{
+  "status": "INDEPENDENT_FOCUSED_GREEN",
+  "reviewer": "retained-independent-peer",
+  "sources": [
+    {
+      "path": "prototype/wide-map/exposure.js",
+      "sha256": "aae417852899b005c0582fc75f1a7f4d8590dbec6d3b59f1d8fc027526040824",
+      "bytes": 3580
+    },
+    {
+      "path": "prototype/rocket-models/core.js",
+      "sha256": "2e4e558c3955a5b7ad02995725fa640ed119703f62708d7d13d4f72162e58916",
+      "bytes": 2172
+    },
+    {
+      "path": "tests/test_rocket_pack.py",
+      "sha256": "c74d7c71686bc83b20e28a4cad0d72468246db550484caf44c3791e876962f1c",
+      "bytes": 11216
+    },
+    {
+      "path": "tests/test_browser_resources.py",
+      "sha256": "e549b18fd1694a721af6313516d426628f34d20665ae3caefe533861b6510a10",
+      "bytes": 21236
+    }
+  ],
+  "author_observations": {
+    "receipt": "wide-identity-self-green.json",
+    "unique_methods": 5,
+    "reuse": "Source/ports/assertions and raw results reviewed, unchanged valid observations retained."
+  },
+  "peer_counterexample": {
+    "red": "peer-identity-type-RED.log",
+    "accepted_bad_cases": 16,
+    "mechanism": "Global Set permits Number1 versus String1 identities while flat assets property access aliases them and current review requires startsWith. Fifteen non-string types across three categories plus explicit coercion pair refused after string-ID guard."
+  },
+  "peer_green": {
+    "log": "peer-identity-type-GREEN.log",
+    "methods": 4,
+    "seconds": 1.514,
+    "selectors": [
+      "RocketPackTest.test_identity_refuses_non_string_ids_and_property_key_coercion",
+      "RocketPackTest.test_identity_refuses_cross_category_resource_aliases",
+      "RocketPackTest.test_identity_positive",
+      "RocketPackTest.test_identity_negative"
+    ]
+  },
+  "proof_boundary": "Focused JS public image/canvas/URL ports and Python/Node current identity validation. No fresh full browser, SDK, raster generation or physical qualification. Whole audit pending.",
+  "remaining_open": [
+    "Current new-measurement UI source equality at rocket-models/review.js19 and wide-map/review.js17 compares changed owners against retained historical control hashes. Historical load_bound qualification alone does not establish current browser measurement applicability."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "status": "STATIC_REVIEW_COVERAGE_OPEN",
+  "sources": [
+    {
+      "path": "watchface/stm-property-tests/AssetBatchPbt.mc",
+      "sha256": "403d74930e1925251b9be4db849829860cab867601558ae9764ee86a9c33029e"
+    },
+    {
+      "path": "watchface/source/NativeImmutable.mc",
+      "sha256": "77d1cbec5eb26ddebed9ce9e0624693ff3bb8979f18f758c5f2c43fb295c5c10"
+    }
+  ],
+  "complete_body_chunks": [
+    "552889"
+  ],
+  "additional_scope": "CampaignPilot full dispatch, GeneratedOwners1-95, NativeTransfer complete class, NativeJson1-115 and FeedService155-210 read in95bdc3/6645f7. No full remaining source-body claim.",
+  "observations": [
+    "No explicit owner back-cycle found in trace/batch/immutable/store/plain refs; no Method lease in these owners.",
+    "missingReference oracle accepts any missing SHA, omits expected path/decodedBytes/order.",
+    "Coverage values recorded without per-seed positive assertions. Fault branch permits already-present no-op. Terminal field clearing is not an independent live-owner count."
+  ],
+  "author_attributed_evidence": [
+    "Two600s asset runs RED TooManyObjects, original and explicit-detach; other18family greens retained.",
+    "Bounded actual SDK controls full trace construction5000, parseIndex20000, headCopy/read100000 passed. Repeated fake-store exception path alone StackOverflow before5000; root isolating direct versus cross-bank throws and contained-catch-to-null.",
+    "Crypto allocate/reuse100000 each GREEN. None of these identifies physical crash root cause."
+  ],
+  "current_owner": "Root implements native causal repair and revalidates invalidated asset/fault selectors. Peer performs final stable independent source/oracle/raw-log review.",
+  "proof_boundary": "Static independent source assessment and explicitly attributed author diagnostics. No peer SDK run or physical qualification."
+}

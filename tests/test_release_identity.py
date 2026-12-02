@@ -2,7 +2,7 @@
 
 The obsolete initial-production SDK campaign was retired after publication.
 Its immutable production restore/export receipts remain historical evidence;
-current published history admission lives in test_published_release_history.
+current published history admission lives in test_release_history_current.
 Signed higher-version export controls remain in test_release. No production
 private key or recovery password is opened by this suite.
 """

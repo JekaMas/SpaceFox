@@ -1,0 +1,783 @@
+{
+  "created": "2026-12-02T21:29:39.241302+00:00",
+  "root_authorization": "same retained archive auditor read-only current unittest extension",
+  "scope": "All remaining pending live tests/test_*.py current bodies, callers, states/errors/recovery/ownership and actual coverage. No source mutation. N05 retirement mutations remain retained peer. These remain PENDING until actual complete body/delta and semantics receipts delivered.",
+  "count": 86,
+  "paths": [
+    {
+      "path": "tests/test_basic_publisher_clock.py",
+      "bytes": 24437,
+      "current_sha256": "a543484728a2cbba4f4283177db4cd63eed72832efd1f3c02970a2c425c7118c",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_basic_selected_scene.py",
+      "bytes": 27033,
+      "current_sha256": "90343c88317e6a07026b7f809c9b12377a8dc155eb0826834e76417fe3c699d5",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_catalog.py",
+      "bytes": 28095,
+      "current_sha256": "0970bea4834165f15a503b06b7ab28bae20b67a42b73a55ae661167c3aca0edb",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_catalog_activation_whole.py",
+      "bytes": 34186,
+      "current_sha256": "8e2f94b54f3ced23eff3b9672ea137be5fe2d8af1028cc201d00e14e75af74b5",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_catalog_core.py",
+      "bytes": 21016,
+      "current_sha256": "07d729430ed1c19beb272b33c068cfa1b81cd6eadb1e7597b429c63fce4d09c3",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_catalog_coverage_budget.py",
+      "bytes": 21659,
+      "current_sha256": "256a0393d2c2297a3a206a42ddd972b1066ca0e858c8e1fbadc9bf9fd62af1df",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_catalog_editing_whole.py",
+      "bytes": 23847,
+      "current_sha256": "2265e80e37068383aaabea03c3268270482bb0917ad335b2015759ab695d9c9d",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_cloud_geography_inputs.py",
+      "bytes": 11133,
+      "current_sha256": "33bb11e97293275098fad914f3af6e4826be2f07bafa4c6a3d6221c58510d9d2",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_countdown_lineage.py",
+      "bytes": 7283,
+      "current_sha256": "839ec719dfbb7c4229e83cb52f403294938e2bd22383732d19f1f6fd0cb00453",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_cross_vm_persistence.py",
+      "bytes": 7909,
+      "current_sha256": "159aa332d00f26b7f0516ac73f5cfe55147ae7a56109bd50ac027a4046349945",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_current_catalog_closure.py",
+      "bytes": 12969,
+      "current_sha256": "540cadf2cc1b9a508a85db29f21216e23351e933768c5e9ddf0c26aa95f3a56d",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_current_format_acceptance.py",
+      "bytes": 30614,
+      "current_sha256": "3ef254ec14d85c8d3a149c5b6811408d4b89a201e452841dab8f5e4f7fc52771",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_current_geography_durable.py",
+      "bytes": 5488,
+      "current_sha256": "0699598d6a9e944d226ed50e35de877709ae19459b0a5433bb38ff2be556e288",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_current_geography_whole.py",
+      "bytes": 20234,
+      "current_sha256": "a151dd624d07219e508645e822be5c441e68875cf000f4bc597715ee1129114c",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_current_global_context.py",
+      "bytes": 26219,
+      "current_sha256": "b0667489432538863aa744d0e504d5a2cc6d5b34860a8ab565e54b4344b62c0e",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_current_metadata_publisher.py",
+      "bytes": 13628,
+      "current_sha256": "6380a2dc1bbd59815fbbf122cc1c6c4542c8a011767fce686ee3b0919eb2cb52",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_current_motion_publisher.py",
+      "bytes": 26652,
+      "current_sha256": "7b2fe38c7799407d250d0ad02e26f8df87f5aadf17e7d7e5b23a2909c18f94e3",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_current_native_scene_whole.py",
+      "bytes": 8561,
+      "current_sha256": "d372be40a73f91be6eb3ec0115bfc4773c1fa1b0636948112e16cb5c34768d47",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_current_role_convergence.py",
+      "bytes": 5858,
+      "current_sha256": "f960521f5486d6f5078a1a5b231eab971fb61c7505717c5f7dd8c5fa0636b315",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_current_selected_metadata.py",
+      "bytes": 5554,
+      "current_sha256": "861cd81d1a281659e3575cd6c7e858243ecdba35a439c2f457c07e8afaa6ef1f",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_current_source_reader.py",
+      "bytes": 4488,
+      "current_sha256": "b439dc2b167b7dcedf9172c6f23efc1717f9475854d0f38caf1ec92edc10e4d9",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_devices020_admission.py",
+      "bytes": 9805,
+      "current_sha256": "30086716bd2fe0462381a8b1e43b28dfcd23d8d152330fdac06bc9051e4f5235",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_display03_receipt_binding.py",
+      "bytes": 42010,
+      "current_sha256": "0326d854da95ab3f99fbe200110630b13893a40870c0d965f61b1ae028119a58",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_display04_conditional_pixels.py",
+      "bytes": 8219,
+      "current_sha256": "32e7c97f13636e5732686ab3f5618c96b574c25e02fe1e009f8ac9a69f8fd605",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_display04_low_geometry.py",
+      "bytes": 7878,
+      "current_sha256": "e21caac52772d6fc74efce1695ad82e73c5ee900129da85d419b8025ca952adf",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_display04_native_mask_pixels.py",
+      "bytes": 11627,
+      "current_sha256": "da4fca93df528a14fbdc2c6d27d52f95b5e02179f5c943c1428c4d505b217702",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_display04_operation_trace.py",
+      "bytes": 13798,
+      "current_sha256": "0da5d713bb8742c5b5f2f992aad651784e15b2b82b2c453a2cbcba7d893a0ed5",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_display04_pending_pixels.py",
+      "bytes": 11429,
+      "current_sha256": "5fd011c67642d9f51ac2d2ba9a759780f9528e843443effa61a1b97713e8c4ff",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_display04_preclip_evidence.py",
+      "bytes": 8262,
+      "current_sha256": "fa2ddf77b39148dc9e4b20c40b3d2757d5f2249682fa86335c17c44915e230da",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_display04_ready_mask_pixels.py",
+      "bytes": 17297,
+      "current_sha256": "cf1b68e8f38ad05ba31f3256ec95dd6dcadb0fa8dd03d8ccba933beae55e01b6",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_durable_delivery_whole.py",
+      "bytes": 38638,
+      "current_sha256": "31d97e16be7e88f4cc0659a59760c9471211f624a90bb5f2b9325f0c40d8944f",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_durable_publisher_whole.py",
+      "bytes": 26871,
+      "current_sha256": "a667449a1701dd17066f8c8b9d2e70739c252183f4cee028b02f02b39d6b5486",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_feature_research.py",
+      "bytes": 14994,
+      "current_sha256": "75084df668a94d1bb2a6a58fa6cae75a4e085a439fcd7a5fe385fba016425c1d",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_fields018_graph_receipts.py",
+      "bytes": 5809,
+      "current_sha256": "4b5181c96e616326220776eba2e2fafd563be24c9ee6fc84916d8215029755e8",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_final_native_timing_settings.py",
+      "bytes": 8083,
+      "current_sha256": "d6787bdf913e4ec72ed1f2454bda65599d3c7ba5196fd7d7da94d21634293263",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_final_site_flag.py",
+      "bytes": 9577,
+      "current_sha256": "ad4ba9459dd412b773920dd030559cd0267f6485ccd82056cd8963dc169088a4",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_foundation.py",
+      "bytes": 4902,
+      "current_sha256": "35c83a91d9ee68d9ac4a946ae6e2360ebc8a49bf8468328696ed7c8aeb08cddc",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_further_art_r2.py",
+      "bytes": 13418,
+      "current_sha256": "0b1f6be1fe871de4d6d9203891b396675d3c6e29a04c8544a73c70bd6671a305",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_global_content.py",
+      "bytes": 15714,
+      "current_sha256": "a45e5eb73a5e74d23b532bec0b681851a49eaef2b35481ab0491056e387832b3",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_global_content_creation_r3.py",
+      "bytes": 10430,
+      "current_sha256": "b930749651bdc5be119cdd239ff1677f5b808196c2f124270c9bd47166959b51",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_global_content_identity.py",
+      "bytes": 4481,
+      "current_sha256": "1e413a6dd110c0d13870187f04033f19ef55f04eb5349a31d12d49211ab47d0d",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_global_content_retained_unknown.py",
+      "bytes": 7037,
+      "current_sha256": "1ece058d8c84aac6809febe044ad323c686116059bde6781c1d08d95ee196e58",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_global_content_unknown_country.py",
+      "bytes": 5555,
+      "current_sha256": "26f5f9a15e6efc48e8da98db01de2debc380ca0aac3cd75e51ba559be4560f6f",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_hosted_delivery_controls.py",
+      "bytes": 27318,
+      "current_sha256": "c64e31ac5d8490dc30243e06f057c41bb6332b4972ec80d87826d51b01c6ed0b",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_hosted_durable_controls.py",
+      "bytes": 9162,
+      "current_sha256": "0addeb13d36fec78ef83ae76a635d0e708de9a3ed44bf149ef353a16547d004a",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_hosted_rocket_controls.py",
+      "bytes": 6768,
+      "current_sha256": "dc008d2c305a65aaf6631e5167f5ff56ca01471164fc434fffea3dc4491986b9",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_language_support.py",
+      "bytes": 4629,
+      "current_sha256": "3ec725b4213ca62ed127eaa7cb329b31c6710163e01f0f61675cfd14046a399b",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_launch_reminders.py",
+      "bytes": 4494,
+      "current_sha256": "4f25ccc6db675c213e49e7ef039044cbc1b37329e26d94ccc36f8199fc0ee97f",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_native_cache_budget_whole.py",
+      "bytes": 7224,
+      "current_sha256": "53154b0a0d7eaa2e92d5ace61dd1d2498a188847d3644286f1af4526d2df729f",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_native_finite_evidence.py",
+      "bytes": 7944,
+      "current_sha256": "2882a06898886641c89bb893e4ad50bf29bd4bc3d908fd2c5ca672a40e2734ec",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_native_geography.py",
+      "bytes": 6537,
+      "current_sha256": "9f5eb3d43f68cd7d32f8a3bf54e7c959dd6912d46ebf98939c2945c6707569ee",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_native_global_geography.py",
+      "bytes": 10761,
+      "current_sha256": "2b7c5a59a75382d006db120e14d836d75684cd0d7c28bf0444bdc3e019d29518",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_native_map_detail.py",
+      "bytes": 4626,
+      "current_sha256": "5f15bda9da67255b9a7280e61c0ffc1b0ce797f6e63747c48113fc3eb4f5b4d5",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_pages_readback_freshness.py",
+      "bytes": 7191,
+      "current_sha256": "f139dec8b715bc2edaf4c743bd3f9aa8c7f9c6ff862b29245ecf8dd56df0c5fd",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_pages_stale_prepost.py",
+      "bytes": 8478,
+      "current_sha256": "61e7ccb0d0098bea1f72243b61d1f445c28195f727f2d4180b8e04c6d0ac7471",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_performance021_a.py",
+      "bytes": 28778,
+      "current_sha256": "d0bd23a81466418a6bb885ae22014103426645c0afe201af1349466492b0522f",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_performance021_b.py",
+      "bytes": 40571,
+      "current_sha256": "c43c956f68fc9ca30ca5f2ac6882af626e46ad2ea36653eea66482df5637364f",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_performance021_b_cloud.py",
+      "bytes": 11782,
+      "current_sha256": "efd74d100f4eaed13eab6e423b43683b8224a5d041a346eadf6cc366541bc132",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_performance021_b_peer.py",
+      "bytes": 6317,
+      "current_sha256": "6262a265c0e58d2784318e1e0dda16d19a25e0f1e6cc18f05223bf82e80408cb",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_performance021_d_receipts.py",
+      "bytes": 10242,
+      "current_sha256": "3a32efe898910ed32c36433993a1cfc32382dfaec07af1ffc971e76ec7233db7",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_performance021_factory.py",
+      "bytes": 4151,
+      "current_sha256": "b738dbe3b483f114eb2d308cd9ea1645477183264db39c5729cc7d7861247ff3",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_phone_text_transport.py",
+      "bytes": 12430,
+      "current_sha256": "82aacbf2226a4a7dab50cd8c0ad9f60642b40fdd2a719bfc9f7d85ccac4b6de4",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_physical_model_resources.py",
+      "bytes": 4792,
+      "current_sha256": "b0dc85e5cacde2982a447d599a77c37717fcfcb037995ebf87b40817a98662f7",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_public_case_mappings.py",
+      "bytes": 13039,
+      "current_sha256": "c3854b0b20b15829444b73567478aaf6560c9eb78dae8b5e0a5baf6289e0a69d",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_public_metadata_faults.py",
+      "bytes": 10298,
+      "current_sha256": "8545b9d5c7a96a00177fcb93f95718a1b97f01cfaa3b21f3fe57cb3630b48feb",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_public_proof_portability.py",
+      "bytes": 9401,
+      "current_sha256": "61265312eb208412c39c17c84f516f7e34935bca4fa575393b5491502913269e",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_release_content_rollback.py",
+      "bytes": 9318,
+      "current_sha256": "f84686d0e6eafc01682143007d8ea7a7393c7311d1f50a5b47d0c7a80e8341df",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_remaining_art.py",
+      "bytes": 13564,
+      "current_sha256": "1572263f7b1cce0dbda2b7309d6d76bacea197f0e6c35a9f8feb2f16d5d52b5d",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_remaining_art_r3.py",
+      "bytes": 20383,
+      "current_sha256": "8f7a1e0a6b9626f38fbeb59a267d9c5f9dc9ddf370774e9cd2d009bea1ef9620",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_remaining_art_verify_r1.py",
+      "bytes": 10546,
+      "current_sha256": "76c65cabb91f23446b80129748e5101d2d453c9595eba97867bb8a256c4bd1f7",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_reviewed_model_bindings.py",
+      "bytes": 6295,
+      "current_sha256": "b3b2734423c4324ff0b5242277f65afcb5fda38d9e91ff813d5829f25cd6f6cf",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_rocket_generation85_reopen.py",
+      "bytes": 10742,
+      "current_sha256": "93a11e4b82e6315cc3a22dd6118531a373c92ec6141149b378ea4c22684b2fa7",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_rocket_source_proportions.py",
+      "bytes": 5081,
+      "current_sha256": "612734038e615eae703b2e7fa570b24708eb3a54620b352fd1a2d9b216d1a90d",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_rollover017_hosted_delivery.py",
+      "bytes": 7276,
+      "current_sha256": "57ed88c89b5025b1194288ba39a10e562fdba4d896fdee270dfb1573e13f0d9b",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_schedule_prepost_recovery.py",
+      "bytes": 6944,
+      "current_sha256": "1eb83040783e68d59b91b1f56230671a34cbcf4523726bad64c024c8d27dedd4",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_sfr1m_current_receipts.py",
+      "bytes": 4984,
+      "current_sha256": "4b4d0b6db0f6c4207b6f614d827b33b6e4a61c39f3a1d5957b7f85b3d529dfb8",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_sfr1m_offline_current.py",
+      "bytes": 12688,
+      "current_sha256": "151fff51d5207f995b028b19317e96d7095f2675c31bd67da1ebd6dd4a223ffd",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_site_metadata_enrichment.py",
+      "bytes": 8661,
+      "current_sha256": "dbe593dcb9b7c884b0b0082ad2a80cc1d155cd133da307ad013e72d424a3b871",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_sourced_ascent_end.py",
+      "bytes": 14947,
+      "current_sha256": "8ea886702e830dabe7c716f525006474a2bd3d31eafcc116df62e9936d398fe9",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_typed_dictionaries_whole.py",
+      "bytes": 6866,
+      "current_sha256": "035184d888d957ca2cf83d5f09ddd37c9e7dac068e9abbfe5f70bf0c814a61a9",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_ux02_geometry.py",
+      "bytes": 4521,
+      "current_sha256": "0656444d63ad886ae9bea1bd749e0a70054bf6272f8494a75f1b4dd7105f3871",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_visual_protocol.py",
+      "bytes": 19966,
+      "current_sha256": "2a52180f117cca7362e5baf28fbd447dfe8137fc7b57979692dde5f5ff90349e",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_watchdog_release_qualification.py",
+      "bytes": 5780,
+      "current_sha256": "364c856787ccb60bd61c9b6bec09d5efb0ee01b907eff7d5b50018381dce82f4",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_wide_map.py",
+      "bytes": 4722,
+      "current_sha256": "90b9c4c1be35d89427e30acec497f92225610c2cbf249383d71a3b9e911f6454",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_complete_boundary_audit.py",
+      "bytes": 12384,
+      "current_sha256": "72d28e2eb1d1bd252f6a689f45187884b93ba2b8ecf8639fb28470744ef222d3",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    },
+    {
+      "path": "tests/test_native_runtime_cohort.py",
+      "bytes": 10956,
+      "current_sha256": "42d86debd8eae48ac886e080343d69d965e36ed14d7df4e3626b8e6904a051b4",
+      "status": "PENDING_READ_ONLY_ARCHIVE_WORKER_EXTENSION",
+      "body_credit": false,
+      "write_owner": "fr165m_crash_peer; root reserved files unchanged",
+      "caller_proof_required": true
+    }
+  ],
+  "delivery_constraint": "Current peer collaboration tool cannot resolve archive worker. Root must deliver through existing retained worker route. No new worker created."
+}

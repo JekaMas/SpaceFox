@@ -1,0 +1,128 @@
+{
+  "status": "AUTHOR_GREEN_FIRST_FIVE_ROUTES",
+  "scope": "N05firstfive fullyread standalone obsolete active test entrypoints",
+  "routes": [
+    {
+      "live_path": "tests/test_canonical_sdk_export.py",
+      "historical_source": "openspec/changes/audit-all-code-state-memory/evidence/retired-routes/original/tests/test_canonical_sdk_export.py.txt",
+      "sha256": "ed005585f3b1097f409e3c9bb2eb18cf26611f15d57b343a17d3dd80f3ba4719",
+      "bytes": 4568,
+      "historical_boundary": "Obsolete fixed0.1.x source/version/receipt/removed-API test route. Exact original source retained as historical proof input. Its old SDK/signature observations remain bound to their actual original source and artifacts. No historical SDK or obsolete parser reconstruction is run here.",
+      "current_guarantees": [
+        {
+          "entrypoint": "tests/test_release_history_current.py::CurrentReleaseHistory",
+          "proof": "Current-version-derived pure previous/public-package byte guards and actual build_release history gate. Synthetic public tempfixtures and explicit preceding ports, custody/SDK/export never reached.",
+          "status": "NEW_FOCUSED_HOST_CHECK"
+        },
+        {
+          "entrypoint": "tools/release.py::build_release and inspect_iq",
+          "proof": "Normal signed source-bound release/package/signature readback remains required for final release. Host port controls do not establish this.",
+          "status": "FINAL_ROOT_RELEASE_PENDING"
+        }
+      ]
+    },
+    {
+      "live_path": "tests/test_published_release_history.py",
+      "historical_source": "openspec/changes/audit-all-code-state-memory/evidence/retired-routes/original/tests/test_published_release_history.py.txt",
+      "sha256": "efb93c862cf891d4a791ca99945589c155ae56e63c26472a2d5f7d3bc63ccd2a",
+      "bytes": 6391,
+      "historical_boundary": "Obsolete fixed0.1.x source/version/receipt/removed-API test route. Exact original source retained as historical proof input. Its old SDK/signature observations remain bound to their actual original source and artifacts. No historical SDK or obsolete parser reconstruction is run here.",
+      "current_guarantees": [
+        {
+          "entrypoint": "tests/test_release_history_current.py::CurrentReleaseHistory",
+          "proof": "Current-version-derived pure previous/public-package byte guards and actual build_release history gate. Synthetic public tempfixtures and explicit preceding ports, custody/SDK/export never reached.",
+          "status": "NEW_FOCUSED_HOST_CHECK"
+        },
+        {
+          "entrypoint": "tools/release.py::build_release and inspect_iq",
+          "proof": "Normal signed source-bound release/package/signature readback remains required for final release. Host port controls do not establish this.",
+          "status": "FINAL_ROOT_RELEASE_PENDING"
+        }
+      ]
+    },
+    {
+      "live_path": "tests/test_postpublication_predecessor.py",
+      "historical_source": "openspec/changes/audit-all-code-state-memory/evidence/retired-routes/original/tests/test_postpublication_predecessor.py.txt",
+      "sha256": "869af01782aab46768a9ea7c45f013a0369b7c115cfdafe39239a96c6c7900bd",
+      "bytes": 8714,
+      "historical_boundary": "Obsolete fixed0.1.x source/version/receipt/removed-API test route. Exact original source retained as historical proof input. Its old SDK/signature observations remain bound to their actual original source and artifacts. No historical SDK or obsolete parser reconstruction is run here.",
+      "current_guarantees": [
+        {
+          "entrypoint": "tests/test_release_history_current.py::CurrentReleaseHistory",
+          "proof": "Current-version-derived pure previous/public-package byte guards and actual build_release history gate. Synthetic public tempfixtures and explicit preceding ports, custody/SDK/export never reached.",
+          "status": "NEW_FOCUSED_HOST_CHECK"
+        },
+        {
+          "entrypoint": "tools/release.py::build_release and inspect_iq",
+          "proof": "Normal signed source-bound release/package/signature readback remains required for final release. Host port controls do not establish this.",
+          "status": "FINAL_ROOT_RELEASE_PENDING"
+        }
+      ]
+    },
+    {
+      "live_path": "tests/test_release_update_native.py",
+      "historical_source": "openspec/changes/audit-all-code-state-memory/evidence/retired-routes/original/tests/test_release_update_native.py.txt",
+      "sha256": "178ec2595cfa50c387de5db57e411387806cf15ed28e65127619899421cf0cb4",
+      "bytes": 9355,
+      "historical_boundary": "Obsolete fixed0.1.x source/version/receipt/removed-API test route. Exact original source retained as historical proof input. Its old SDK/signature observations remain bound to their actual original source and artifacts. No historical SDK or obsolete parser reconstruction is run here.",
+      "current_guarantees": [
+        {
+          "entrypoint": "tests/test_release_history_current.py::CurrentReleaseHistory",
+          "proof": "Current-version-derived pure previous/public-package byte guards and actual build_release history gate. Synthetic public tempfixtures and explicit preceding ports, custody/SDK/export never reached.",
+          "status": "NEW_FOCUSED_HOST_CHECK"
+        },
+        {
+          "entrypoint": "tools/release.py::build_release and inspect_iq",
+          "proof": "Normal signed source-bound release/package/signature readback remains required for final release. Host port controls do not establish this.",
+          "status": "FINAL_ROOT_RELEASE_PENDING"
+        },
+        {
+          "entrypoint": "tools/current_language_admission.py::validate, tests/test_current_language_admission.py",
+          "proof": "Retained10hostadmission controls and actual five-primary source/resource/native observations. ROOT will update stable applicability metadata, no old0.1.x code reconstruction or new locale execution claimed.",
+          "status": "RETAINED_BOUND_GREEN_PLUS_FINAL_METADATA_PENDING"
+        },
+        {
+          "entrypoint": "tools/run_runtime_regressions.py exact selectors nativeInputFuzzBatch, menuAffectedBatch, countdownAffectedBatch, offLateSettingsAndFirstFrame; tools/current_language_probe.py",
+          "proof": "Current native parser/entry/menu/timing/locale resource contracts use current source-bound native checks. Original0.1.x parser/menu outputs remain tied to original immutable bytes.",
+          "status": "RETAINED_CURRENT_NATIVE_OBSERVATIONS_ROOT_FINAL_RECONCILIATION_PENDING"
+        }
+      ]
+    },
+    {
+      "live_path": "tests/test_b1_021_admission.py",
+      "historical_source": "openspec/changes/audit-all-code-state-memory/evidence/retired-routes/original/tests/test_b1_021_admission.py.txt",
+      "sha256": "622b46415a13618e1ebe394b216707f8dec3aa9765dfad06a8af30207569479f",
+      "bytes": 5082,
+      "historical_boundary": "Obsolete fixed0.1.x source/version/receipt/removed-API test route. Exact original source retained as historical proof input. Its old SDK/signature observations remain bound to their actual original source and artifacts. No historical SDK or obsolete parser reconstruction is run here.",
+      "current_guarantees": [
+        {
+          "entrypoint": "tests/test_release_history_current.py::CurrentReleaseHistory",
+          "proof": "Current-version-derived pure previous/public-package byte guards and actual build_release history gate. Synthetic public tempfixtures and explicit preceding ports, custody/SDK/export never reached.",
+          "status": "NEW_FOCUSED_HOST_CHECK"
+        },
+        {
+          "entrypoint": "tools/release.py::build_release and inspect_iq",
+          "proof": "Normal signed source-bound release/package/signature readback remains required for final release. Host port controls do not establish this.",
+          "status": "FINAL_ROOT_RELEASE_PENDING"
+        },
+        {
+          "entrypoint": "tools/current_language_admission.py::validate, tests/test_current_language_admission.py",
+          "proof": "Retained10hostadmission controls and actual five-primary source/resource/native observations. ROOT will update stable applicability metadata, no old0.1.x code reconstruction or new locale execution claimed.",
+          "status": "RETAINED_BOUND_GREEN_PLUS_FINAL_METADATA_PENDING"
+        },
+        {
+          "entrypoint": "tools/run_runtime_regressions.py exact selectors nativeInputFuzzBatch, menuAffectedBatch, countdownAffectedBatch, offLateSettingsAndFirstFrame; tools/current_language_probe.py",
+          "proof": "Current native parser/entry/menu/timing/locale resource contracts use current source-bound native checks. Original0.1.x parser/menu outputs remain tied to original immutable bytes.",
+          "status": "RETAINED_CURRENT_NATIVE_OBSERVATIONS_ROOT_FINAL_RECONCILIATION_PENDING"
+        }
+      ]
+    }
+  ],
+  "proof_boundary": "Retirement/source-preservation plus current-version-derived hosthistory guards. Current normal signed release, stable language applicability, native production verification and whole audit closure remain separately required.",
+  "observations": {
+    "red": "current-history-retirement-RED.log, three behavior methods GREEN plus expected five obsolete file presence failures",
+    "green": "current-history-retirement-GREEN.log, only invalidated structural preservation selector rerun GREEN",
+    "unique_methods": 4,
+    "no_sdk_custody_or_export": true
+  }
+}

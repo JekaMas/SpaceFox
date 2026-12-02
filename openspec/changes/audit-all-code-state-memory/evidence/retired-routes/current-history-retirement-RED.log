@@ -1,0 +1,59 @@
+test_higher_version_preserves_identity_without_claiming_migration (tests.test_release_history_current.CurrentReleaseHistory.test_higher_version_preserves_identity_without_claiming_migration) ... ok
+test_normal_history_admission_reaches_the_pre_custody_boundary (tests.test_release_history_current.CurrentReleaseHistory.test_normal_history_admission_reaches_the_pre_custody_boundary) ... ok
+test_previous_receipt_checks_exact_bytes_and_safe_package_path (tests.test_release_history_current.CurrentReleaseHistory.test_previous_receipt_checks_exact_bytes_and_safe_package_path) ... ok
+test_obsolete_entrypoints_are_absent_and_originals_are_preserved (tests.test_release_history_current.RetiredActiveRouteBindings.test_obsolete_entrypoints_are_absent_and_originals_are_preserved) ... 
+  test_obsolete_entrypoints_are_absent_and_originals_are_preserved (tests.test_release_history_current.RetiredActiveRouteBindings.test_obsolete_entrypoints_are_absent_and_originals_are_preserved) (route='tests/test_canonical_sdk_export.py') ... FAIL
+  test_obsolete_entrypoints_are_absent_and_originals_are_preserved (tests.test_release_history_current.RetiredActiveRouteBindings.test_obsolete_entrypoints_are_absent_and_originals_are_preserved) (route='tests/test_published_release_history.py') ... FAIL
+  test_obsolete_entrypoints_are_absent_and_originals_are_preserved (tests.test_release_history_current.RetiredActiveRouteBindings.test_obsolete_entrypoints_are_absent_and_originals_are_preserved) (route='tests/test_postpublication_predecessor.py') ... FAIL
+  test_obsolete_entrypoints_are_absent_and_originals_are_preserved (tests.test_release_history_current.RetiredActiveRouteBindings.test_obsolete_entrypoints_are_absent_and_originals_are_preserved) (route='tests/test_release_update_native.py') ... FAIL
+  test_obsolete_entrypoints_are_absent_and_originals_are_preserved (tests.test_release_history_current.RetiredActiveRouteBindings.test_obsolete_entrypoints_are_absent_and_originals_are_preserved) (route='tests/test_b1_021_admission.py') ... FAIL
+
+======================================================================
+FAIL: test_obsolete_entrypoints_are_absent_and_originals_are_preserved (tests.test_release_history_current.RetiredActiveRouteBindings.test_obsolete_entrypoints_are_absent_and_originals_are_preserved) (route='tests/test_canonical_sdk_export.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_release_history_current.py", line 151, in test_obsolete_entrypoints_are_absent_and_originals_are_preserved
+    self.assertFalse((ROOT / row["live_path"]).exists())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_obsolete_entrypoints_are_absent_and_originals_are_preserved (tests.test_release_history_current.RetiredActiveRouteBindings.test_obsolete_entrypoints_are_absent_and_originals_are_preserved) (route='tests/test_published_release_history.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_release_history_current.py", line 151, in test_obsolete_entrypoints_are_absent_and_originals_are_preserved
+    self.assertFalse((ROOT / row["live_path"]).exists())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_obsolete_entrypoints_are_absent_and_originals_are_preserved (tests.test_release_history_current.RetiredActiveRouteBindings.test_obsolete_entrypoints_are_absent_and_originals_are_preserved) (route='tests/test_postpublication_predecessor.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_release_history_current.py", line 151, in test_obsolete_entrypoints_are_absent_and_originals_are_preserved
+    self.assertFalse((ROOT / row["live_path"]).exists())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_obsolete_entrypoints_are_absent_and_originals_are_preserved (tests.test_release_history_current.RetiredActiveRouteBindings.test_obsolete_entrypoints_are_absent_and_originals_are_preserved) (route='tests/test_release_update_native.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_release_history_current.py", line 151, in test_obsolete_entrypoints_are_absent_and_originals_are_preserved
+    self.assertFalse((ROOT / row["live_path"]).exists())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_obsolete_entrypoints_are_absent_and_originals_are_preserved (tests.test_release_history_current.RetiredActiveRouteBindings.test_obsolete_entrypoints_are_absent_and_originals_are_preserved) (route='tests/test_b1_021_admission.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_release_history_current.py", line 151, in test_obsolete_entrypoints_are_absent_and_originals_are_preserved
+    self.assertFalse((ROOT / row["live_path"]).exists())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.012s
+
+FAILED (failures=5)
