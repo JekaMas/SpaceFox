@@ -1,0 +1,37 @@
+test_layout_font_status_refuses_missing_faces_and_recovers (tests.test_layout_research.ResearchTest.test_layout_font_status_refuses_missing_faces_and_recovers) ... FAIL
+
+======================================================================
+FAIL: test_layout_font_status_refuses_missing_faces_and_recovers (tests.test_layout_research.ResearchTest.test_layout_font_status_refuses_missing_faces_and_recovers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_layout_research.py", line 116, in test_layout_font_status_refuses_missing_faces_and_recovers
+            self.run_js(r"""
+            ~~~~~~~~~~~^^^^^
+    (async()=>{
+    ^^^^^^^^^^^
+    ...<16 lines>...
+    })().catch(error=>{console.error(error);process.exitCode=1;});
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """)
+    ^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_layout_research.py", line 35, in run_js
+    self.assertEqual(0, result.returncode, result.stderr or result.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : AssertionError [ERR_ASSERTION]: missing font index 0
+
+true !== false
+
+    at [eval]:35:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.076s
+
+FAILED (failures=1)

@@ -1,0 +1,71 @@
+### Result
+[
+  {
+    "variant": "A",
+    "state": "tbd",
+    "changeHidden": false,
+    "changeDisplay": "flex",
+    "staleHidden": true,
+    "countdown": "Время уточняется"
+  },
+  {
+    "variant": "B",
+    "state": "tbd",
+    "changeHidden": false,
+    "changeDisplay": "flex",
+    "staleHidden": true,
+    "countdown": "Время уточняется"
+  },
+  {
+    "variant": "C",
+    "state": "tbd",
+    "changeHidden": false,
+    "changeDisplay": "flex",
+    "staleHidden": true,
+    "countdown": "Время уточняется"
+  },
+  {
+    "variant": "D",
+    "state": "tbd",
+    "changeHidden": false,
+    "changeDisplay": "flex",
+    "staleHidden": true,
+    "countdown": "Время уточняется"
+  },
+  {
+    "variant": "E",
+    "state": "tbd",
+    "changeHidden": false,
+    "changeDisplay": "flex",
+    "staleHidden": true,
+    "countdown": "Время уточняется"
+  },
+  {
+    "variant": "F",
+    "state": "tbd",
+    "changeHidden": false,
+    "changeDisplay": "flex",
+    "staleHidden": true,
+    "countdown": "Время уточняется"
+  },
+  {
+    "variant": "G",
+    "state": "tbd",
+    "changeHidden": false,
+    "changeDisplay": "flex",
+    "staleHidden": true,
+    "countdown": "Время уточняется"
+  },
+  {
+    "variant": "H",
+    "state": "tbd",
+    "changeHidden": false,
+    "changeDisplay": "flex",
+    "staleHidden": true,
+    "countdown": "Время уточняется"
+  }
+]
+### Ran Playwright code
+```js
+await page.evaluate('() => [...document.querySelectorAll(\'.gallery .face\')].map(face => ({variant:face.dataset.variant,state:face.dataset.state,changeHidden:face.querySelector(\'.change-badge\').hidden,changeDisplay:getComputedStyle(face.querySelector(\'.change-badge\')).display,staleHidden:face.querySelector(\'.stale-badge\').hidden,countdown:face.querySelector(\'.countdown\').textContent}))');
+```

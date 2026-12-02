@@ -1,0 +1,24 @@
+{
+  "command": [
+    "node",
+    "/Users/jekamas/.npm/_npx/31e32ef8478fbf80/node_modules/@playwright/cli/playwright-cli.js",
+    "--session",
+    "sf-peer-layout-status",
+    "run-code",
+    "async (page) => {\n const expected={scheduled:{change:false,stale:false,text:'T\u22122\u0447 14\u043c'},changed:{change:true,stale:false,text:'T\u22122\u0447 34\u043c'},tbd:{change:false,stale:false,text:'\u0412\u0440\u0435\u043c\u044f \u0443\u0442\u043e\u0447\u043d\u044f\u0435\u0442\u0441\u044f'},both:{change:true,stale:true,text:'T\u22122\u0447 34\u043c'}};\n const transitions=[];\n for(const from of Object.keys(expected))for(const to of Object.keys(expected)){\n  await page.locator('#lab-state').selectOption(from);\n  await page.locator('#lab-state').selectOption(to);\n  const rows=await page.locator('.gallery .face').evaluateAll(faces=>faces.map(face=>({variant:face.dataset.variant,state:face.dataset.state,change:!face.querySelector('.change-badge').hidden&&getComputedStyle(face.querySelector('.change-badge')).display!=='none',stale:!face.querySelector('.stale-badge').hidden&&getComputedStyle(face.querySelector('.stale-badge')).display!=='none',text:face.querySelector('.countdown').textContent})));\n  if(rows.length!==8||rows.map(row=>row.variant).join('')!=='ABCDEFGH')throw Error('Missing layout');\n  if(rows.some(row=>row.state!==to||row.change!==expected[to].change||row.stale!==expected[to].stale||row.text!==expected[to].text))throw Error(JSON.stringify({from,to,rows}));\n  transitions.push({from,to,layouts:rows.map(row=>row.variant),expected:expected[to],passed:true});\n }\n console.log(JSON.stringify({status:'PASS',transitions,transitionCount:transitions.length,faceAssertions:transitions.length*8}));\n}"
+  ],
+  "source_sha256": {
+    "prototype/layouts.js": "dd91629b57728fac037b4e986f8bcce661c0a2576c091caf92236bd8f696b581",
+    "prototype/layouts.html": "60dbb3e5d3c7dee8a604e3086d442a9529115c55105012d6679cfd10b9dffbd7",
+    "prototype/layout-data.js": "6029a0754fedf7e8c9960df1e86e3649999137b659ef042524e4fd442d65f166",
+    "prototype/layouts.css": "b82325c96bf7f44d372a24362becbb8bb54f05d60e2a12d32b93815c5dfcaa9b",
+    "prototype/layout-rocket.css": "f4846b5c465853c9bb1ed6bfff2853d5377fd6600bfb786a4641eeb7286a99df",
+    "prototype/fonts/fonts.css": "baa80974801ddc7095f7ba690cddfbad441f4813390c1e9f98e75b567e3591d8",
+    "prototype/vendor/d3-7.9.0.min.js": "f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539",
+    "prototype/vendor/topojson-client-3.1.0.min.js": "25cd02ae486cc5063e0215a4e4cfb15de83700c87ac48bac4d57dc6aaf3ebb89",
+    "prototype/vendor/lucide-0.468.0.min.js": "3411692820cb8d47543f69496aa25fd603a358f4498046f41c508a5a3342210e"
+  },
+  "scope": "Actual Chromium CLI normal page/UI select handlers and computed visible badge states, all16orderedstatuspairs\u00d78layouts. Fixed default launch/font/language. No watch/native/physical qualification.",
+  "setup": "Existing cached@playwright/cli0.1.25, no install. Own127.0.0.1HTTPserver and isolatedsession. Initial absentcwd process creation failure4d5386 preserved in taskhistory. First normalreload still observed originalbehavior while no-storefetch sawrepairedsource; retained failed observation, closed browser and reopened sameentry.",
+  "browser_pid": 88322
+}

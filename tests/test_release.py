@@ -21,6 +21,8 @@ from tools.build_watchface import ROOT, NS, BuildBlocked, discover, discover_too
 
 
 class ReleaseTest(unittest.TestCase):
+    maxDiff = None
+
     @classmethod
     def setUpClass(cls):
         cls.temp = tempfile.TemporaryDirectory(prefix="spacefox-release-qualification-")
@@ -257,15 +259,16 @@ class ReleaseTest(unittest.TestCase):
     def test_changed_source_during_sdk_build_negative(self):
         output = self.base / "source-race"
         observed = threading.Event()
+        stop = threading.Event()
         def mutate_after_snapshot():
             deadline = time.monotonic() + 180
-            while time.monotonic() < deadline:
+            while not stop.is_set() and time.monotonic() < deadline:
                 if (output / "SpaceFox-fr165.prg").exists():
                     with (self.root / "watchface/source/SpaceFoxApp.mc").open("a") as stream:
                         stream.write("\n// qualification-only concurrent source mutation\n")
                     observed.set()
                     return
-                time.sleep(0.05)
+                stop.wait(0.05)
         writer = threading.Thread(target=mutate_after_snapshot, daemon=True)
         writer.start()
         try:
@@ -277,7 +280,9 @@ class ReleaseTest(unittest.TestCase):
             self.assertFalse((output / "SpaceFox.iq").exists())
             self.assertTrue((output / "SpaceFox-fr165.prg.rejected").exists())
         finally:
+            stop.set()
             writer.join(timeout=1)
+            self.assertFalse(writer.is_alive(), "source race writer must terminate")
 
     def test_container_and_signature_tamper_negative(self):
         first = self.base / "first"
@@ -361,10 +366,11 @@ class ReleaseTest(unittest.TestCase):
             with self.subTest(generated_input=name):
                 output = self.base / ("generated-race-" + name.replace(".", "-"))
                 observed = threading.Event()
+                stop = threading.Event()
 
                 def mutate_after_first_program():
                     deadline = time.monotonic() + 180
-                    while time.monotonic() < deadline:
+                    while not stop.is_set() and time.monotonic() < deadline:
                         if (output / "SpaceFox-fr165.prg").exists():
                             path = output / "inputs" / name
                             if name == "monkey.jungle":
@@ -380,7 +386,7 @@ class ReleaseTest(unittest.TestCase):
                                 path.write_text(path.read_text() + "\n<!-- concurrent generated input mutation -->\n")
                             observed.set()
                             return
-                        time.sleep(0.005)
+                        stop.wait(0.005)
 
                 writer = threading.Thread(target=mutate_after_first_program, daemon=True)
                 writer.start()
@@ -394,7 +400,9 @@ class ReleaseTest(unittest.TestCase):
                     self.assertTrue((output / "SpaceFox-fr165.prg.rejected").is_file())
                     self.assertFalse((output / "SpaceFox.iq").exists())
                 finally:
+                    stop.set()
                     writer.join(timeout=1)
+                    self.assertFalse(writer.is_alive(), "generated input race writer must terminate")
 
     def test_added_snapshot_inputs_during_sdk_build_negative(self):
         for mutation in ("source", "resource", "directory", "directory-symlink"):

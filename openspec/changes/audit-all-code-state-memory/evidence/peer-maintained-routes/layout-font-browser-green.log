@@ -1,0 +1,21 @@
+### Ran Playwright code
+```js
+await (async (page) => {
+ await page.route('**/prototype/fonts/fonts.css',route=>route.abort());
+ await page.reload();
+ await page.waitForFunction(()=>document.querySelector('#font-status').textContent.includes('fallback'));
+ const failed=await page.evaluate(()=>({status:document.querySelector('#font-status').textContent,faces:document.fonts.size}));
+ if(failed.faces!==0)throw Error('Missing stylesheet must produce no declared faces');
+ await page.unroute('**/prototype/fonts/fonts.css');
+ await page.reload();
+ await page.waitForFunction(()=>document.querySelector('#font-status').textContent==='Локальные шрифты загружены');
+ const recovered=await page.evaluate(()=>({status:document.querySelector('#font-status').textContent,faces:[...document.fonts].map(face=>({family:face.family,status:face.status}))}));
+ for(const family of ['Roboto Condensed','Barlow Semi Condensed','Rajdhani','Space Grotesk','Noto Sans'])if(!recovered.faces.some(face=>face.family.replaceAll('"','')===family&&face.status==='loaded'))throw Error('Missing loaded family '+family);
+ await page.evaluate(result=>window.__spacefoxPeerFontResult=result,{failed,recovered,status:'PASS'});
+})(page);
+```
+### Page
+- Page URL: http://127.0.0.1:18743/prototype/layouts.html
+- Page Title: SpaceFox · восемь компоновок
+### Events
+- New console entries: .playwright-cli/console-2026-12-02T19-57-46-672Z.log#L2

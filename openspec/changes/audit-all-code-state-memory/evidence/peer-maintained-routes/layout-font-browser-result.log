@@ -1,0 +1,45 @@
+### Result
+{
+  "failed": {
+    "status": "Проверьте загрузку шрифтов: возможен системный fallback",
+    "faces": 0
+  },
+  "recovered": {
+    "status": "Локальные шрифты загружены",
+    "faces": [
+      {
+        "family": "Roboto Condensed",
+        "status": "loaded"
+      },
+      {
+        "family": "Barlow Semi Condensed",
+        "status": "loaded"
+      },
+      {
+        "family": "Rajdhani",
+        "status": "loaded"
+      },
+      {
+        "family": "Space Grotesk",
+        "status": "loaded"
+      },
+      {
+        "family": "Noto Sans",
+        "status": "loaded"
+      },
+      {
+        "family": "Noto Sans",
+        "status": "unloaded"
+      },
+      {
+        "family": "Noto Sans",
+        "status": "loaded"
+      }
+    ]
+  },
+  "status": "PASS"
+}
+### Ran Playwright code
+```js
+await page.evaluate('() => window.__spacefoxPeerFontResult');
+```

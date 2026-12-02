@@ -1,0 +1,38 @@
+test_early_build_failure_joins_each_race_writer (tests.test_audit_host_recovery.ReleaseRaceWorkerRecovery.test_early_build_failure_joins_each_race_writer) ... 
+  test_early_build_failure_joins_each_race_writer (tests.test_audit_host_recovery.ReleaseRaceWorkerRecovery.test_early_build_failure_joins_each_race_writer) (method='test_changed_source_during_sdk_build_negative') ... ERROR
+  test_early_build_failure_joins_each_race_writer (tests.test_audit_host_recovery.ReleaseRaceWorkerRecovery.test_early_build_failure_joins_each_race_writer) (method='test_changed_generated_inputs_during_sdk_build_negative') ... ERROR
+
+======================================================================
+ERROR: test_early_build_failure_joins_each_race_writer (tests.test_audit_host_recovery.ReleaseRaceWorkerRecovery.test_early_build_failure_joins_each_race_writer) (method='test_changed_source_during_sdk_build_negative')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 603, in test_early_build_failure_joins_each_race_writer
+    getattr(case, method)()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_release.py", line 273, in test_changed_source_during_sdk_build_negative
+    self.build(output)
+    ~~~~~~~~~~^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 585, in <lambda>
+    case.build = lambda output: (_ for _ in ()).throw(localization.BuildBlocked(reason))
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'tools.run_native_localization' has no attribute 'BuildBlocked'
+
+======================================================================
+ERROR: test_early_build_failure_joins_each_race_writer (tests.test_audit_host_recovery.ReleaseRaceWorkerRecovery.test_early_build_failure_joins_each_race_writer) (method='test_changed_generated_inputs_during_sdk_build_negative')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 603, in test_early_build_failure_joins_each_race_writer
+    getattr(case, method)()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_release.py", line 389, in test_changed_generated_inputs_during_sdk_build_negative
+    self.build(output)
+    ~~~~~~~~~~^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 585, in <lambda>
+    case.build = lambda output: (_ for _ in ()).throw(localization.BuildBlocked(reason))
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'tools.run_native_localization' has no attribute 'BuildBlocked'
+
+----------------------------------------------------------------------
+Ran 1 test in 2.047s
+
+FAILED (errors=2)

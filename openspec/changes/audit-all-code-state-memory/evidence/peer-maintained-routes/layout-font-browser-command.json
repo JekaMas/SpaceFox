@@ -1,0 +1,23 @@
+{
+  "command": [
+    "node",
+    "/Users/jekamas/.npm/_npx/31e32ef8478fbf80/node_modules/@playwright/cli/playwright-cli.js",
+    "--session",
+    "sf-peer-layout-status",
+    "run-code",
+    "async (page) => {\n await page.route('**/prototype/fonts/fonts.css',route=>route.abort());\n await page.reload();\n await page.waitForFunction(()=>document.querySelector('#font-status').textContent.includes('fallback'));\n const failed=await page.evaluate(()=>({status:document.querySelector('#font-status').textContent,faces:document.fonts.size}));\n if(failed.faces!==0)throw Error('Missing stylesheet must produce no declared faces');\n await page.unroute('**/prototype/fonts/fonts.css');\n await page.reload();\n await page.waitForFunction(()=>document.querySelector('#font-status').textContent==='\u041b\u043e\u043a\u0430\u043b\u044c\u043d\u044b\u0435 \u0448\u0440\u0438\u0444\u0442\u044b \u0437\u0430\u0433\u0440\u0443\u0436\u0435\u043d\u044b');\n const recovered=await page.evaluate(()=>({status:document.querySelector('#font-status').textContent,faces:[...document.fonts].map(face=>({family:face.family,status:face.status}))}));\n for(const family of ['Roboto Condensed','Barlow Semi Condensed','Rajdhani','Space Grotesk','Noto Sans'])if(!recovered.faces.some(face=>face.family.replaceAll('\"','')===family&&face.status==='loaded'))throw Error('Missing loaded family '+family);\n await page.evaluate(result=>window.__spacefoxPeerFontResult=result,{failed,recovered,status:'PASS'});\n}"
+  ],
+  "source_sha256": {
+    "prototype/layouts.js": "ab45d843a55f3674f96d065a3a5fdcd1047b4ba8ed8286a6a257404075cbe5e5",
+    "prototype/layouts.html": "60dbb3e5d3c7dee8a604e3086d442a9529115c55105012d6679cfd10b9dffbd7",
+    "prototype/fonts/fonts.css": "baa80974801ddc7095f7ba690cddfbad441f4813390c1e9f98e75b567e3591d8",
+    "prototype/fonts/NotoSans-cyrillic-500.woff2": "1376c49e5a162f8d23a35c62d085d03e0a6a8cd363e7a1bb45da80b518153cd5",
+    "prototype/fonts/NotoSans-latin-500.woff2": "f857d092bc3adc4cc6c5e14475248093d18184e474cc2ad98b2cd57d0ff41eb1",
+    "prototype/fonts/SpaceGrotesk-latin-600.woff2": "564c913b0f490680c150486d120600c3a75f5aca3026ae6dd07d82c76aff6c1b",
+    "prototype/fonts/Rajdhani-latin-600.woff2": "35f7e628ec8e7dd3bf434e95ce28289803401f12d8605c56ca83db2b4b301d33",
+    "prototype/fonts/NotoSans-latin-ext-500.woff2": "2916797aae3951a6f2b80f886ba02b089ebf885f5f30cf124c4c2cbff9bfe8bd",
+    "prototype/fonts/BarlowSemiCondensed-latin-600.woff2": "6850e108c9e552f6f6e5fbce8aabee3eea301936a9198fb470626beda8c203c0",
+    "prototype/fonts/RobotoCondensed-latin-600.woff2": "bc8afff05ba2d847e9c93afd5f13a1fe3b4e785facbffdfd09abd775df8564ff"
+  },
+  "scope": "Actual Chromium normal entry with only fonts stylesheet request aborted, then real request recovery. Checks truthful fontstatus and all5requiredloadedfamilies. No native/watch/physical proof."
+}

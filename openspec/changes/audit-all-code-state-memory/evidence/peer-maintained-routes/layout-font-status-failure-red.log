@@ -1,0 +1,10 @@
+### Result
+{
+  "fontStatus": "Локальные шрифты загружены",
+  "declaredFaces": [],
+  "state": "both"
+}
+### Ran Playwright code
+```js
+await page.evaluate('() => ({fontStatus:document.querySelector(\'#font-status\').textContent,declaredFaces:[...document.fonts].map(face=>({family:face.family,status:face.status})),state:document.querySelector(\'#lab-state\').value})');
+```

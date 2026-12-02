@@ -1,0 +1,327 @@
+{
+  "original_tool_chunk": "c02c99",
+  "original_problem": "Later positive rg globs overrode earlier vendor exclusion and emitted full minified source lines; model-visible output100427tokens was truncated97245tokens. No complete source-body read inferred. Original emitted search raw was not separately persisted before this unexpected large emission. Original vendor raw bytes separately preserved by source reader.",
+  "repair": "Exclusion globs ordered last and normal-entry JSON search result saved completely before emitting structured path/line/matched-token inventory. This is search metadata, source bodies still require accounted reading.",
+  "command": [
+    "rg",
+    "--json",
+    "-n",
+    "topojson\\.|topojson-client|lucide\\.|lucide-",
+    "prototype",
+    "tools",
+    "tests",
+    "--glob",
+    "*.js",
+    "--glob",
+    "*.html",
+    "--glob",
+    "*.py",
+    "--glob",
+    "!**/vendor/**",
+    "--glob",
+    "!test_public_proof_portability.py"
+  ],
+  "raw_path": "/Users/jekamas/.codex/tmp/spacefox-store31-peer-fragments-20261202/vendor-caller-search-corrected.jsonl",
+  "raw_bytes": 63980,
+  "raw_sha256": "4c0f3f76dcd01599d96d87b85139d721611109ce46b90ca1e17f564b09ae2b3d",
+  "match_locations": [
+    {
+      "path": "prototype/mission.js",
+      "line": 46,
+      "matched_tokens": [
+        "topojson."
+      ]
+    },
+    {
+      "path": "prototype/mission.js",
+      "line": 114,
+      "matched_tokens": [
+        "lucide."
+      ]
+    },
+    {
+      "path": "prototype/qualification/review.html",
+      "line": 1,
+      "matched_tokens": [
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "prototype/qualification/index.html",
+      "line": 1,
+      "matched_tokens": [
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "prototype/qualification/renderer.js",
+      "line": 28,
+      "matched_tokens": [
+        "topojson."
+      ]
+    },
+    {
+      "path": "prototype/marker/review.html",
+      "line": 2,
+      "matched_tokens": [
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "prototype/marker/index.html",
+      "line": 2,
+      "matched_tokens": [
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "prototype/marker/compare.html",
+      "line": 1,
+      "matched_tokens": [
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "prototype/relay/header.html",
+      "line": 1,
+      "matched_tokens": [
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "prototype/relay/index.html",
+      "line": 2,
+      "matched_tokens": [
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "prototype/mission.html",
+      "line": 131,
+      "matched_tokens": [
+        "topojson-client",
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "prototype/mission.html",
+      "line": 216,
+      "matched_tokens": [
+        "topojson."
+      ]
+    },
+    {
+      "path": "prototype/mission.html",
+      "line": 284,
+      "matched_tokens": [
+        "lucide."
+      ]
+    },
+    {
+      "path": "prototype/layouts.js",
+      "line": 20,
+      "matched_tokens": [
+        "topojson."
+      ]
+    },
+    {
+      "path": "prototype/layouts.js",
+      "line": 69,
+      "matched_tokens": [
+        "lucide."
+      ]
+    },
+    {
+      "path": "prototype/layouts.js",
+      "line": 72,
+      "matched_tokens": [
+        "lucide."
+      ]
+    },
+    {
+      "path": "prototype/layouts.js",
+      "line": 73,
+      "matched_tokens": [
+        "lucide."
+      ]
+    },
+    {
+      "path": "prototype/countdown-status/index.html",
+      "line": 1,
+      "matched_tokens": [
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "prototype/focus/index.html",
+      "line": 1,
+      "matched_tokens": [
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "prototype/focus/renderer.js",
+      "line": 17,
+      "matched_tokens": [
+        "topojson."
+      ]
+    },
+    {
+      "path": "prototype/composition/recheck.html",
+      "line": 2,
+      "matched_tokens": [
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "prototype/composition/review.html",
+      "line": 2,
+      "matched_tokens": [
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "prototype/composition/index.html",
+      "line": 4,
+      "matched_tokens": [
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "prototype/composition/renderer.js",
+      "line": 43,
+      "matched_tokens": [
+        "topojson."
+      ]
+    },
+    {
+      "path": "prototype/rocket-models/index.html",
+      "line": 1,
+      "matched_tokens": [
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "prototype/mission.template.html",
+      "line": 131,
+      "matched_tokens": [
+        "topojson-client",
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "prototype/wide-map/index.html",
+      "line": 1,
+      "matched_tokens": [
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "prototype/layouts.html",
+      "line": 7,
+      "matched_tokens": [
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "prototype/layouts.html",
+      "line": 8,
+      "matched_tokens": [
+        "lucide-"
+      ]
+    },
+    {
+      "path": "prototype/features/bounds-probe.html",
+      "line": 1,
+      "matched_tokens": [
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "tools/native_map_paths.js",
+      "line": 4,
+      "matched_tokens": [
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "tools/native_map_paths.js",
+      "line": 5,
+      "matched_tokens": [
+        "topojson."
+      ]
+    },
+    {
+      "path": "prototype/wide-map/renderer.js",
+      "line": 24,
+      "matched_tokens": [
+        "topojson."
+      ]
+    },
+    {
+      "path": "prototype/features/sheet.html",
+      "line": 1,
+      "matched_tokens": [
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "prototype/research/renderer.js",
+      "line": 18,
+      "matched_tokens": [
+        "topojson."
+      ]
+    },
+    {
+      "path": "prototype/research/index.html",
+      "line": 4,
+      "matched_tokens": [
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "tools/spacefox/bridge_map_render.js",
+      "line": 12,
+      "matched_tokens": [
+        "topojson."
+      ]
+    },
+    {
+      "path": "prototype/features/index.html",
+      "line": 1,
+      "matched_tokens": [
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "prototype/features/review.html",
+      "line": 1,
+      "matched_tokens": [
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "tools/spacefox/bridge_map.py",
+      "line": 17,
+      "matched_tokens": [
+        "topojson-client"
+      ]
+    },
+    {
+      "path": "tools/spacefox/bridge_map.py",
+      "line": 54,
+      "matched_tokens": [
+        "topojson."
+      ]
+    },
+    {
+      "path": "prototype/features/renderer.js",
+      "line": 37,
+      "matched_tokens": [
+        "topojson."
+      ]
+    }
+  ],
+  "output_cap": "Unchanged, user-accounted-fragment continuation remains in force. No config investigation or cap-removal claim.",
+  "verification": "Current corrected structured inventory delivered fully with end marker, no vendor path in match set."
+}

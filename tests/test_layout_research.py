@@ -27,6 +27,8 @@ const healthy=()=>({kind:'map',pointExpected:false,pin:null,rocket:{x:290,y:205,
 
 
 class ResearchTest(unittest.TestCase):
+    maxDiff = None
+
     def run_js(self, source):
         result = subprocess.run(['node', '-e', PRELUDE + source], cwd=ROOT,
                                 capture_output=True, text=True, timeout=30)
@@ -93,6 +95,44 @@ assert.ok(saved.finalists.every(f=>f.scenes.length===24&&f.validation.failures==
  c=>c.detectorQualification.tests.pop(),
  c=>c.generations[0].candidates[1]={...c.generations[0].candidates[0],id:'duplicate-visual'}
 ]){const c=campaign();change(c);assert.equal(M.qualifyCampaign(c).passed,false);}""")
+
+
+    def test_layout_status_badges_follow_only_the_corresponding_flag(self):
+        self.run_js(r"""
+const source=require('node:fs').readFileSync('prototype/layouts.js','utf8');
+for(const [badge,expected] of [
+ ['change-badge',{scheduled:'hidden',changed:'',tbd:'hidden',both:''}],
+ ['stale-badge',{scheduled:'hidden',changed:'hidden',tbd:'hidden',both:''}]
+]){
+ const marker='class="'+badge+'" ${',start=source.indexOf(marker)+marker.length;
+ assert.ok(start>=marker.length,'actual badge policy must be present');
+ const expression=source.slice(start,source.indexOf('}',start));
+ const policy=new Function('state','return ('+expression+');');
+ for(const [status,visibility] of Object.entries(expected))assert.equal(policy({status}),visibility,badge+'/'+status);
+}
+""")
+
+    def test_layout_font_status_refuses_missing_faces_and_recovers(self):
+        self.run_js(r"""
+(async()=>{
+ const vm=require('node:vm'),source=require('node:fs').readFileSync('prototype/layouts.js','utf8');
+ const start=source.indexOf('Promise.all(Object.values(fonts)'),end=source.lastIndexOf('\n})();');
+ assert.ok(start>=0&&end>start,'actual font acquisition boundary must be present');
+ const boundary=source.slice(start,end),loaded='Локальные шрифты загружены';
+ for(const failedIndex of [0,1,2,3,4,-1]){
+  const status={textContent:'pending'},calls=[];
+  const document={getElementById:()=>status,fonts:{load:(font,text)=>{
+   const index=calls.length;calls.push({font,text});
+   return Promise.resolve(index===failedIndex?[]:[{status:'loaded'}]);
+  }}};
+  const fonts=Object.fromEntries(['Roboto Condensed','Barlow Semi Condensed','Rajdhani','Space Grotesk'].map(name=>[name,{name}]));
+  await vm.runInNewContext(boundary,{document,fonts});
+  assert.equal(calls.length,5);
+  assert.equal(status.textContent===loaded,failedIndex===-1,'missing font index '+failedIndex);
+  if(failedIndex===-1)assert.ok(calls[4].text.includes('Россия')&&calls[4].text.includes('USA'));
+ }
+})().catch(error=>{console.error(error);process.exitCode=1;});
+""")
 
 
 if __name__ == '__main__':

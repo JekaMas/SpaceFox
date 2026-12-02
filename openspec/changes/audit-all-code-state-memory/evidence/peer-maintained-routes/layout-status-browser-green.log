@@ -1,0 +1,16 @@
+### Ran Playwright code
+```js
+await (async (page) => {
+ const expected={scheduled:{change:false,stale:false,text:'T−2ч 14м'},changed:{change:true,stale:false,text:'T−2ч 34м'},tbd:{change:false,stale:false,text:'Время уточняется'},both:{change:true,stale:true,text:'T−2ч 34м'}};
+ const transitions=[];
+ for(const from of Object.keys(expected))for(const to of Object.keys(expected)){
+  await page.locator('#lab-state').selectOption(from);
+  await page.locator('#lab-state').selectOption(to);
+  const rows=await page.locator('.gallery .face').evaluateAll(faces=>faces.map(face=>({variant:face.dataset.variant,state:face.dataset.state,change:!face.querySelector('.change-badge').hidden&&getComputedStyle(face.querySelector('.change-badge')).display!=='none',stale:!face.querySelector('.stale-badge').hidden&&getComputedStyle(face.querySelector('.stale-badge')).display!=='none',text:face.querySelector('.countdown').textContent})));
+  if(rows.length!==8||rows.map(row=>row.variant).join('')!=='ABCDEFGH')throw Error('Missing layout');
+  if(rows.some(row=>row.state!==to||row.change!==expected[to].change||row.stale!==expected[to].stale||row.text!==expected[to].text))throw Error(JSON.stringify({from,to,rows}));
+  transitions.push({from,to,layouts:rows.map(row=>row.variant),expected:expected[to],passed:true});
+ }
+ console.log(JSON.stringify({status:'PASS',transitions,transitionCount:transitions.length,faceAssertions:transitions.length*8}));
+})(page);
+```

@@ -1,0 +1,10 @@
+### Result
+{
+  "html": "<span class=\"change-badge\" aria-label=\"Новое время известно\">!</span>",
+  "source": "    const countdown=document.createElement('div');countdown.className='countdown-line';place(countdown,v.countdown);countdown.innerHTML=`<span class=\"change-badge\" ${['changed','both'].includes(state.status)?'':'hidden'} aria-label=\"${t('changed')}\">!</span><span class=\"countdown\"></span><span class=\"stale-badge\" ${state.status==='both'?'':'hidden'} aria-label=\"${t('stale')}\"><i data-lucide=\"cloud-off\" aria-hidden=\"true\"></i></span>`;",
+  "url": "http://127.0.0.1:18743/prototype/layouts.html"
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => ({html:document.querySelector(\'.change-badge\').outerHTML,source:(await(await fetch(\'layouts.js\',{cache:\'no-store\'})).text()).split(\'\\n\')[56],url:location.href})');
+```

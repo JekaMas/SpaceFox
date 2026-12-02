@@ -566,5 +566,54 @@ class NativeClosureRecovery(unittest.TestCase):
         self.assertEqual(visited, ['root.json', 'catalog.json', 'c.json', 'a.json'])
 
 
+class ReleaseRaceWorkerRecovery(unittest.TestCase):
+    maxDiff = None
+
+    def test_early_build_failure_joins_each_race_writer(self):
+        from tests import test_release
+
+        methods = (
+            ('test_changed_source_during_sdk_build_negative', 'source inputs changed'),
+            ('test_changed_generated_inputs_during_sdk_build_negative', 'generated build inputs changed'),
+        )
+        original_thread = threading.Thread
+        for method, reason in methods:
+            with self.subTest(method=method), tempfile.TemporaryDirectory() as directory:
+                case = test_release.ReleaseTest(method)
+                case.base = Path(directory)
+                case.root = case.base / 'source'
+
+                def fail_build(output):
+                    raise test_release.BuildBlocked(reason)
+
+                case.build = fail_build
+                abort_clock = threading.Event()
+                writers = []
+
+                def clock():
+                    return 1000 if abort_clock.is_set() else 0
+
+                def create_writer(*args, **kwargs):
+                    writer = original_thread(*args, **kwargs)
+                    writers.append(writer)
+                    return writer
+
+                with patch.object(test_release.time, 'monotonic', side_effect=clock), \
+                     patch.object(test_release.threading, 'Thread', side_effect=create_writer):
+                    try:
+                        # The deliberate early refusal leaves the original
+                        # race witness unobserved, so its assertion must fail.
+                        with self.assertRaises(AssertionError):
+                            getattr(case, method)()
+                        self.assertEqual(len(writers), 1)
+                        self.assertFalse(writers[0].is_alive(), 'race writer must end before its test returns')
+                    finally:
+                        # This also terminates the preserved pre-repair control.
+                        abort_clock.set()
+                        for writer in writers:
+                            writer.join(timeout=2)
+                        self.assertTrue(all(not writer.is_alive() for writer in writers))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -54,7 +54,7 @@
     const rocket=document.createElement('div');rocket.className='rocket-box';place(rocket,v.rocket);rocket.style.height=`${v.rocket[3]/3.9}%`;rocket.innerHTML=rocketMarkup(state.launch);rocket.setAttribute('aria-label',`${t('schematic')}: ${launch.rocket}`);face.appendChild(rocket);
     const mission=document.createElement('div');mission.className='mission';place(mission,v.mission);const text=document.createElement('div');text.className='mission-text';text.style.width='100%';
     for(const [name,value] of [['rocket-title',launch.rocket],['company',launch.operator],['purpose',t(launch.purpose)]]){const line=document.createElement('div');line.className=name;line.textContent=value;line.setAttribute('aria-label',value);text.appendChild(line);}mission.appendChild(text);face.appendChild(mission);
-    const countdown=document.createElement('div');countdown.className='countdown-line';place(countdown,v.countdown);countdown.innerHTML=`<span class="change-badge" ${state.status==='scheduled'?'hidden':''} aria-label="${t('changed')}">!</span><span class="countdown"></span><span class="stale-badge" ${state.status==='both'?'':'hidden'} aria-label="${t('stale')}"><i data-lucide="cloud-off" aria-hidden="true"></i></span>`;
+    const countdown=document.createElement('div');countdown.className='countdown-line';place(countdown,v.countdown);countdown.innerHTML=`<span class="change-badge" ${['changed','both'].includes(state.status)?'':'hidden'} aria-label="${t('changed')}">!</span><span class="countdown"></span><span class="stale-badge" ${state.status==='both'?'':'hidden'} aria-label="${t('stale')}"><i data-lucide="cloud-off" aria-hidden="true"></i></span>`;
     const value=countdown.querySelector('.countdown');value.style.fontSize=`${v.countdown[3]/3.9}cqw`;value.textContent=state.status==='tbd'?t('tbd'):state.status==='scheduled'?'T−2h 14m':'T−2h 34m';if(state.language==='ru'&&state.status!=='tbd')value.textContent=value.textContent.replace('h','ч').replace('m','м');face.appendChild(countdown);
     const site=textNode('site',loc(launch),v.site,v.site[3]);site.setAttribute('aria-label',`${loc(launch)}, ${launch.pad}`);face.appendChild(site);
     face.setAttribute('aria-label',`${v.title}; ${state.clock}; ${fields.map(([,number,name])=>`${name}: ${number}`).join('; ')}; ${launch.rocket}, ${launch.operator}, ${t(launch.purpose)}; ${value.textContent}; ${state.status==='both'?t('stale')+'; ':''}${loc(launch)}`);
@@ -74,5 +74,11 @@
   }
   for(const [id,key] of [['lab-launch','launch'],['lab-font','font'],['lab-state','status'],['lab-roll','roll'],['lab-clock','clock'],['lab-language','language']]){const input=document.getElementById(id);input.value=state[key];input.addEventListener('change',()=>{state[key]=input.value;render();try{localStorage.setItem('spacefox.layout-lab',JSON.stringify(state));}catch{}});}
   document.getElementById('detail-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{openId=null;});
-  render();Promise.all(Object.values(fonts).map(font=>document.fonts.load(`600 64px "${font.name}"`)).concat(document.fonts.load('500 18px "Noto Sans"'))).then(()=>{document.getElementById('font-status').textContent='Локальные шрифты загружены';}).catch(()=>{document.getElementById('font-status').textContent='Проверьте загрузку шрифтов: возможен системный fallback';});
+  render();
+  Promise.all(Object.values(fonts).map(font=>document.fonts.load(`600 64px "${font.name}"`)).concat(document.fonts.load('500 18px "Noto Sans"','Россия USA'))).then(loadedFaces=>{
+    if(loadedFaces.some(faces=>faces.length===0||faces.some(face=>face.status!=='loaded')))throw Error('Local font face unavailable');
+    document.getElementById('font-status').textContent='Локальные шрифты загружены';
+  }).catch(()=>{
+    document.getElementById('font-status').textContent='Проверьте загрузку шрифтов: возможен системный fallback';
+  });
 })();
