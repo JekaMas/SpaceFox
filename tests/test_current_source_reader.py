@@ -11,11 +11,6 @@ EVIDENCE = data.EVIDENCE
 
 
 class CurrentSourceReaderTest(unittest.TestCase):
-    def setUp(self):
-        reader_module.CurrentFormatAcceptanceTest._historical_cache.clear()
-        reader_module.CurrentFormatAcceptanceTest._route_cache.clear()
-        reader_module.CurrentFormatAcceptanceTest._current_ready = False
-
     def test_current_owner_mutation_refuses(self):
         target = ROOT / 'watchface/source/NativeFeed.mc'
         original = Path.read_bytes
@@ -66,7 +61,6 @@ class CurrentSourceReaderTest(unittest.TestCase):
 
 
     def test_changed_current_ui_owner_refuses_cached_route(self):
-        reader_module.CurrentFormatAcceptanceTest._route_cache.add('current-ui')
         target = ROOT / 'watchface/source/SceneRenderer.mc'
         original = Path.read_bytes
         def mutated(path):

@@ -1,0 +1,52 @@
+test_current_route_reauthenticates_bound_proof_after_warm_probe (tests.test_source_authentication_rechecks.SourceAuthenticationRechecks.test_current_route_reauthenticates_bound_proof_after_warm_probe) ... FAIL
+test_historical_source_match_reauthenticates_changed_or_deleted_snapshot (tests.test_source_authentication_rechecks.SourceAuthenticationRechecks.test_historical_source_match_reauthenticates_changed_or_deleted_snapshot) ... 
+  test_historical_source_match_reauthenticates_changed_or_deleted_snapshot (tests.test_source_authentication_rechecks.SourceAuthenticationRechecks.test_historical_source_match_reauthenticates_changed_or_deleted_snapshot) (change='changed') ... FAIL
+  test_historical_source_match_reauthenticates_changed_or_deleted_snapshot (tests.test_source_authentication_rechecks.SourceAuthenticationRechecks.test_historical_source_match_reauthenticates_changed_or_deleted_snapshot) (change='deleted') ... FAIL
+test_trace_predicates_reauthenticate_after_warmed_evidence (tests.test_source_authentication_rechecks.SourceAuthenticationRechecks.test_trace_predicates_reauthenticate_after_warmed_evidence) ... 
+  test_trace_predicates_reauthenticate_after_warmed_evidence (tests.test_source_authentication_rechecks.SourceAuthenticationRechecks.test_trace_predicates_reauthenticate_after_warmed_evidence) (function='verify_text_trace') ... FAIL
+  test_trace_predicates_reauthenticate_after_warmed_evidence (tests.test_source_authentication_rechecks.SourceAuthenticationRechecks.test_trace_predicates_reauthenticate_after_warmed_evidence) (function='verify_font_and_mask_inputs') ... FAIL
+
+======================================================================
+FAIL: test_current_route_reauthenticates_bound_proof_after_warm_probe (tests.test_source_authentication_rechecks.SourceAuthenticationRechecks.test_current_route_reauthenticates_bound_proof_after_warm_probe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_source_authentication_rechecks.py", line 73, in test_current_route_reauthenticates_bound_proof_after_warm_probe
+    with self.assertRaisesRegex(ValueError, 'bound historical proof changed'):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_historical_source_match_reauthenticates_changed_or_deleted_snapshot (tests.test_source_authentication_rechecks.SourceAuthenticationRechecks.test_historical_source_match_reauthenticates_changed_or_deleted_snapshot) (change='changed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_source_authentication_rechecks.py", line 39, in test_historical_source_match_reauthenticates_changed_or_deleted_snapshot
+    with self.assertRaises((AssertionError, FileNotFoundError)):
+AssertionError: (<class 'AssertionError'>, <class 'FileNotFoundError'>) not raised
+
+======================================================================
+FAIL: test_historical_source_match_reauthenticates_changed_or_deleted_snapshot (tests.test_source_authentication_rechecks.SourceAuthenticationRechecks.test_historical_source_match_reauthenticates_changed_or_deleted_snapshot) (change='deleted')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_source_authentication_rechecks.py", line 39, in test_historical_source_match_reauthenticates_changed_or_deleted_snapshot
+    with self.assertRaises((AssertionError, FileNotFoundError)):
+AssertionError: (<class 'AssertionError'>, <class 'FileNotFoundError'>) not raised
+
+======================================================================
+FAIL: test_trace_predicates_reauthenticate_after_warmed_evidence (tests.test_source_authentication_rechecks.SourceAuthenticationRechecks.test_trace_predicates_reauthenticate_after_warmed_evidence) (function='verify_text_trace')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_source_authentication_rechecks.py", line 124, in test_trace_predicates_reauthenticate_after_warmed_evidence
+    with self.assertRaisesRegex(ValueError, 'bound native evidence changed'):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_trace_predicates_reauthenticate_after_warmed_evidence (tests.test_source_authentication_rechecks.SourceAuthenticationRechecks.test_trace_predicates_reauthenticate_after_warmed_evidence) (function='verify_font_and_mask_inputs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_source_authentication_rechecks.py", line 124, in test_trace_predicates_reauthenticate_after_warmed_evidence
+    with self.assertRaisesRegex(ValueError, 'bound native evidence changed'):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.010s
+
+FAILED (failures=5)

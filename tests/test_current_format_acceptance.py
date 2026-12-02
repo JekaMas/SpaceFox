@@ -128,9 +128,6 @@ ROUTE_METHODS = {
 }
 
 class CurrentFormatAcceptanceTest(unittest.TestCase):
- _historical_cache = set()
- _route_cache = set()
- _current_ready = False
  @classmethod
  def current_route(cls, name):
   if name == 'refreshNotModifiedCallback':
@@ -139,47 +136,33 @@ class CurrentFormatAcceptanceTest(unittest.TestCase):
    if name not in WITNESS_ROUTES:raise AssertionError('unclassified historical witness: '+name)
    route,probe=WITNESS_ROUTES[name]
   from tests.test_current_data_convergence import CurrentDataConvergenceTest as Current
-  if cls._current_ready:
-   for path,stamp in Current.input_stamps.items():
-    info=Path(path).stat()
-    if (info.st_mtime_ns,info.st_size,info.st_ino)!=stamp:
-     cls._current_ready=False;cls._route_cache.clear();break
-  if not cls._current_ready:
-   Current.setUpClass();cls._current_ready=True
-  if route not in cls._route_cache:
-   comparison=json.loads((ROOT/'openspec/changes/spacefox-watchface/evidence/current-native-data-applicability/method-comparison.json').read_text())
-   for path,owner in ROUTE_METHODS[route]:
-    row=next(x for x in comparison['rows'] if x['file']==path and x['method']==owner)
-    if not row['byte_identical']:raise AssertionError('changed route owner '+path+':'+owner)
-    prior=original_source(row['prior']+':'+path,text=True)
-    current=(ROOT/path).read_text()
-    if sha(method(prior,owner).encode()) != row['old_sha256'] or sha(method(current,owner).encode()) != row['current_sha256']:
-     raise AssertionError('route owner differs '+path+':'+owner)
-   if route=='feed':
-    # These changed owners differ only by removed instrumentation. The exact
-    # current source is also checked by Current.setUpClass and current probes.
-    for path,owners in (('watchface/source/NativeBridgeFeed.mc',('parse','header')),('watchface/source/NativeJson.mc',('parse',))):
-     prior=original_source('b9dbfd26:'+path,text=True);current=(ROOT/path).read_text()
-     for owner in owners:
-      a=re.sub(r'NativeMetrics\.sample\("[^"]+"\);','',method(prior,owner));b=method(current,owner)
-      if re.sub(r'\s+','',a)!=re.sub(r'\s+','',b):raise AssertionError('changed admission method '+path+':'+owner)
-   cls._route_cache.add(route)
-  key=('probe',probe)
-  if key not in cls._route_cache:
-   getattr(Current(probe),probe)();cls._route_cache.add(key)
+  # Reauthenticate mutable owner, source snapshot and observation files each call.
+  Current.setUpClass()
+  comparison=json.loads((ROOT/'openspec/changes/spacefox-watchface/evidence/current-native-data-applicability/method-comparison.json').read_text())
+  for path,owner in ROUTE_METHODS[route]:
+   row=next(x for x in comparison['rows'] if x['file']==path and x['method']==owner)
+   if not row['byte_identical']:raise AssertionError('changed route owner '+path+':'+owner)
+   prior=original_source(row['prior']+':'+path,text=True)
+   current=(ROOT/path).read_text()
+   if sha(method(prior,owner).encode()) != row['old_sha256'] or sha(method(current,owner).encode()) != row['current_sha256']:
+    raise AssertionError('route owner differs '+path+':'+owner)
+  if route=='feed':
+   for path,owners in (('watchface/source/NativeBridgeFeed.mc',('parse','header')),('watchface/source/NativeJson.mc',('parse',))):
+    prior=original_source('b9dbfd26:'+path,text=True);current=(ROOT/path).read_text()
+    for owner in owners:
+     a=re.sub(r'NativeMetrics\.sample\("[^"]+"\);','',method(prior,owner));b=method(current,owner)
+     if re.sub(r'\s+','',a)!=re.sub(r'\s+','',b):raise AssertionError('changed admission method '+path+':'+owner)
+  getattr(Current(probe),probe)()
  def source_matches(self,source,digest,*,retained=False,source_head=BASE):
-  key=(source,digest)
-  if key in self._historical_cache:return
   path=ROOT/source
   if path.is_file() and sha(path.read_bytes())==digest:
-   self._historical_cache.add(key);return
+   return
   # Original sourceHead is dirty in r10 only for four named files; b9dbfd26
   # contains those exact recorded bytes. The old hash is never rewritten.
   if source in ('tests/fixtures/watch_refresh_cache/Assertions.mc','tests/fixtures/watch_refresh_cache/AdditionalAssertions.mc'):
    saved=ROOT/'openspec/changes/spacefox-watchface/evidence/canonical-current-convergence/historical'/(Path(source).name+'.txt')
-   if saved.is_file() and sha(saved.read_bytes())==digest:self._historical_cache.add(key);return
+   if saved.is_file() and sha(saved.read_bytes())==digest:return
   recorded_input(source,digest)
-  self._historical_cache.add(key)
  def observe(self,*names):
   expected_resources=resources()
   for name in names:
@@ -232,8 +215,7 @@ class CurrentFormatAcceptanceTest(unittest.TestCase):
   build=json.loads((INDEPENDENT/'native-r10/build.json').read_text())
   for path,digest in build['additionalInputs'].items():self.source_matches(path,digest,source_head=build['sourceHead'])
   from tests.test_minute_refresh import MinuteRefreshTest
-  if 'minute-host' not in self._route_cache:
-   MinuteRefreshTest('test_captured_minute_cadence_and_slept_through_stale').test_captured_minute_cadence_and_slept_through_stale();self._route_cache.add('minute-host')
+  MinuteRefreshTest('test_captured_minute_cadence_and_slept_through_stale').test_captured_minute_cadence_and_slept_through_stale()
   captured=json.loads(json.loads((F/'packets.json').read_text())['packets']['initial'])
   def encoded(doc):return sha(json.dumps({'raw':json.dumps(doc,ensure_ascii=False,sort_keys=True,separators=(',',':'))},ensure_ascii=False,separators=(',',':')).encode())
   captured['launch']['source_validated_utc']=1794602700;captured['publisher']['selectionValidatedUtc']=1794602700
@@ -252,8 +234,7 @@ class CurrentFormatAcceptanceTest(unittest.TestCase):
   for source,digest in {**build['productionSources'],**build['productionResources'],**build['assertionInputs']}.items():self.source_matches(source,digest,source_head=build['sourceHead'])
   self.current_route('moreTypedMetadata')
   from tests.test_current_timing_convergence import CurrentTimingConvergenceTest
-  if 'current-paired-timing' not in self._route_cache:
-   CurrentTimingConvergenceTest('test_retained_native_countdown_pair_positive').test_retained_native_countdown_pair_positive();self._route_cache.add('current-paired-timing')
+  CurrentTimingConvergenceTest('test_retained_native_countdown_pair_positive').test_retained_native_countdown_pair_positive()
   probe=(path/'Probe.mc').read_bytes();self.assertEqual(sha(probe),build['probeSha256'])
   raw=(path/'timing-run.stdout').read_text();self.assertFalse((path/'timing-run.stderr').read_text())
   result=parse_output(raw,int((path/'timing-run.exit').read_text()),NATIVE);self.assertEqual(result['status'],'passed')

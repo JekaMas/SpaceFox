@@ -1,0 +1,22 @@
+test_source_authentication_rechecks (unittest.loader._FailedTest.test_source_authentication_rechecks) ... ERROR
+
+======================================================================
+ERROR: test_source_authentication_rechecks (unittest.loader._FailedTest.test_source_authentication_rechecks)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_source_authentication_rechecks
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py", line 141, in loadTestsFromName
+    module = __import__(module_name)
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_source_authentication_rechecks.py", line 13, in <module>
+    from tests import test_display04_operation_trace as traces
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_display04_operation_trace.py", line 10, in <module>
+    from tests import test_display04_native_mask_pixels as masks
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_display04_native_mask_pixels.py", line 11, in <module>
+    from PIL import Image
+ModuleNotFoundError: No module named 'PIL'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

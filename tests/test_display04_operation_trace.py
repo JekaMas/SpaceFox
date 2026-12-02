@@ -4,7 +4,6 @@ A matched text/icon operation is a reuse candidate at the same device size. It
 is not complete visible-alpha, bitmap, LOW, READY, preclip or release evidence.
 """
 import json,unittest
-from functools import lru_cache
 from pathlib import Path
 from tools.run_native_tests import parse_output
 from tests import test_display04_native_mask_pixels as masks
@@ -38,7 +37,6 @@ def operations(log):
  if any(len(rows)!=len(IDS) for rows in result.values()):raise ValueError('native trace inventory differs')
  return {language:dict(zip(IDS,rows)) for language,rows in result.items()}
 
-@lru_cache(maxsize=1)
 def verify_text_trace():
  self=unittest.TestCase()
  a=operations(bound('trace-pending-390','tests/fixtures/display04_operation_trace/Trace.mc'))
@@ -53,7 +51,6 @@ def verify_text_trace():
  self.assertIn('target=454x454|buffer=390x390|draw=390x390|end=454.000000,454.000000|filter=0',scale)
  return True
 
-@lru_cache(maxsize=1)
 def verify_font_and_mask_inputs():
  self=unittest.TestCase()
  log=bound('font-trace-390-corrected','tests/fixtures/display04_font_trace/TraceFonts.mc')
