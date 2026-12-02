@@ -39,9 +39,6 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def source_at(revision, name):
-    return subprocess.run(['git', 'show', revision + ':' + name], cwd=ROOT,
-                          check=True, capture_output=True).stdout
 
 
 @contextmanager
@@ -180,22 +177,6 @@ class BasicPublisherClockTest(unittest.TestCase):
         self.assertEqual(len(self.pub.ledger['requests']), 1)
         self.assertEqual(self.pub.pending_files(), self.files)
 
-    def test_personal_publication_positive(self):
-        # Actual current G1/G2, complete artifact and unchanged deployed owners.
-        observation = self.operational()
-        self.assertEqual(observation['workflowRun'], 43433017023)
-        public = read(PUBLICATION / 'twelve-closure-publication.json')
-        self.assertFalse(public['privateHistoryAncestor'])
-        # Check actual public ancestry from local objects; do not export private
-        # history or turn an old snapshot's exact parent into a current contract.
-        roots = subprocess.check_output(['git', 'rev-list', '--max-parents=0', 'HEAD'], cwd=ROOT).decode().splitlines()
-        for root in roots:
-            result = subprocess.run(['git', 'merge-base', '--is-ancestor', root, public['publicCommit']], cwd=ROOT)
-            self.assertEqual(result.returncode, 1)
-        bindings = read(PACKET / 'source-bindings.json')
-        for name, digest in bindings['deployedRuntime'].items():
-            self.assertEqual(sha((ROOT / name).read_bytes()), digest, name)
-            self.assertEqual(sha(source_at(observation['sourceCommit'], name)), digest, name)
 
     def test_personal_privacy_positive(self):
         # Technical injection into an actual provider record: normalization has
@@ -357,33 +338,6 @@ class BasicPublisherClockTest(unittest.TestCase):
         self.assertEqual(deployed['sourceSha256'], sha((ROOT / 'deploy/cloudflare-schedule/worker.mjs').read_bytes()))
         return observation
 
-    def test_current_linux_retained(self):
-        # Reuse actual Ubuntu11 with exact source/data/renderer inputs.
-        text = (PUBLICATION / 'ubuntu-43417089608.log').read_text(encoding='utf-8-sig')
-        original = '4db280e92f8cd29f5523a15d9f8b239a7733bba6'
-        self.assertIn(original, text)
-        self.assertIn('rsvg-convert version 2.58.0', text)
-        observed = re.findall(r'Z (test_\w+) \((tests\.test_current_\w+\.\w+\.test_\w+)\) \.\.\. ok', text)
-        expected = {
-            'test_actual_launch_whole_publication_and_refusal', 'test_cloud_journal_updates_current_state_ref',
-            'test_current_integer_discriminators', 'test_current_policy_requires_complete_explicit_envelope',
-            'test_durable_policy_and_selected_cadence_bind_current_artifact', 'test_operator_cli_prepares_current_artifact',
-            'test_shared_rolling_hour_quota_survives_reopen',
-            'test_captured_whole_traversal_reopens_preserves_ages_and_source_headroom',
-            'test_current_policy_is_the_only_default', 'test_expired_current_prefix_restarts_without_renewing_source_or_quota',
-            'test_obsolete_metadata_journals_are_refused'}
-        self.assertEqual({name for name, _ in observed}, expected)
-        self.assertEqual(len(observed), 11)
-        self.assertRegex(text, r'Ran 11 tests in [0-9.]+s')
-        self.assertNotIn('FAILED (', text)
-        names = set(read(PACKET / 'source-bindings.json')['deployedRuntime']) | set(current_source_closure()) | {
-            'tests/test_current_motion_publisher.py', 'tests/test_current_metadata_publisher.py',
-            'tests/fixtures/provider/current-starship/captured-page.json.gz',
-            'tests/fixtures/provider/current-starship/receipt.json',
-            'tests/fixtures/metadata-current/captured-schema3.zip',
-            'tests/fixtures/metadata-current/captured-schema3-receipt.json'}
-        for name in sorted(names):
-            self.assertEqual((ROOT / name).read_bytes(), source_at(original, name), name)
 
     def test_clock_operational_positive(self):
         self.operational()

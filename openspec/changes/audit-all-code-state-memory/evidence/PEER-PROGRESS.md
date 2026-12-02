@@ -55,3 +55,7 @@ All279706bytes read through12 accounted complete fragments, exact tools copy reu
 ## Owned source-body closure
 
 All remaining live/vendor/generatedliteral bodies are now read. Host/test ledgers contain zero PENDING/PARTIAL owned body rows. ArchiveTRANSFERRED rows remain explicit. Layout114254B andmarker28916B fullydelivered, all literaldataQA actualGREEN543f70 including177features288rings10647decodedpoints and7D3projections. Cloud correctedcurrentday/futuretiming normalintegrationGREEN1test185.375s, prior2fixturefailuresretained. Wholeaudit remainsOPEN for N05currentacceptance and finalindependentnativebatch.
+
+## Finite N05 active-route retirement
+
+Eightobsolete whole routes plusfourmethodgroups nowdisposed, exactoriginalsourcepreserved. BasicSelectedScene olddefaultSDK/nativebuilder/24methods removed, usefulmarkerhelpers retained andemptyRGBfalsePASS2counterexamples repaired,3currentmarkercontrolsGREEN. BasicPublisherClock2obsoleteoldsource-equalitymethods retired,15currentmethods retained.13pre-existingcanonical stalebindings recoveredexact4sourceepochs andmapped16currententrypoints. Currentgraph source unchanged, full315publicmapping/HOLDS34 andall570distinctimplementedrunnability-or-retirement/authentication structuralcheckGREEN. Laststructuralclass-removaltest correctedGREEN withoriginalStopIterationattemptretained. Wholecurrent-native acceptance remainsOPEN awaitingROOTstablecohort andfinalindependentreview.

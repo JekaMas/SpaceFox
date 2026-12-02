@@ -1,0 +1,21 @@
+test_complete_inventory_and_runnable_implemented_bindings (tests.test_public_proof_portability.PublicProofPortabilityTest.test_complete_inventory_and_runnable_implemented_bindings) ... FAIL
+
+======================================================================
+FAIL: test_complete_inventory_and_runnable_implemented_bindings (tests.test_public_proof_portability.PublicProofPortabilityTest.test_complete_inventory_and_runnable_implemented_bindings)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_public_proof_portability.py", line 24, in test_complete_inventory_and_runnable_implemented_bindings
+    self.assertEqual((len(graph['requirements']),len(graph['properties']),len(graph['cases'])),(63,142,682))
+AssertionError: Tuples differ: (71, 168, 767) != (63, 142, 682)
+
+First differing element 0:
+71
+63
+
+- (71, 168, 767)
++ (63, 142, 682)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.013s
+
+FAILED (failures=1)

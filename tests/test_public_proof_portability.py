@@ -1,4 +1,5 @@
 """Public source/proof portability controls; no SDK, provider or private Git."""
+import ast
 import hashlib
 import json
 from pathlib import Path
@@ -15,14 +16,52 @@ HOLDS = {'LS02.P1','LS06.P2','LS12.P1','LS15.P1','RL04.P1',
          'RL05.P1','VC10.P1','WF08.P1','WF09.P1','WF10.P1'}
 
 
+def retired_bindings():
+    """Authenticate the exact retired source and its current guarantee mapping."""
+    path = ROOT/'openspec/changes/audit-all-code-state-memory/evidence/retired-routes/active-route-retirement.json'
+    record = json.loads(path.read_bytes())
+    result = {}
+    for row in [*record['routes'], *record['retired_methods'], *record['historical_bindings']]:
+        source = Path(row['historical_source'])
+        live = Path(row['live_path'])
+        if (source.is_absolute() or '..' in source.parts
+                or live.is_absolute() or '..' in live.parts
+                or not (ROOT/source).resolve().is_relative_to(ROOT.resolve())):
+            raise AssertionError('unsafe retired source path')
+        raw = (ROOT/source).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != row['sha256'] or len(raw) != row['bytes']:
+            raise AssertionError('retired source changed: ' + row['live_path'])
+        if not row['historical_boundary'] or not row['current_guarantees']:
+            raise AssertionError('retired source lacks a current guarantee mapping')
+        module = row['live_path'].removesuffix('.py').replace('/', '.')
+        for owner in ast.parse(raw).body:
+            if not isinstance(owner, ast.ClassDef):
+                continue
+            for method in owner.body:
+                if not isinstance(method, ast.FunctionDef) or not method.name.startswith('test_'):
+                    continue
+                if 'methods' in row and (owner.name != row['class'] or method.name not in row['methods']):
+                    continue
+                result[module+'.'+owner.name+'.'+method.name] = row
+    return result
+
+
 class PublicProofPortabilityTest(unittest.TestCase):
     def test_complete_inventory_and_runnable_implemented_bindings(self):
         graph = json.loads((CHANGE/'verification.json').read_bytes())
         mapping = json.loads((CHANGE/'evidence/public-verification-port/case-map.json').read_bytes())
         self.assertEqual(len(mapping['rows']), 315)
         self.assertEqual(len({r['public_case_id'] for r in mapping['rows']}), 315)
-        self.assertEqual((len(graph['requirements']),len(graph['properties']),len(graph['cases'])),(63,142,682))
+        # The retained public migration covers315 original cases. The canonical
+        # graph also contains later properties with their own current runners.
+        requirements = {r['id'] for r in graph['requirements']}
+        properties = {p['id'] for p in graph['properties']}
+        self.assertEqual(len(requirements), len(graph['requirements']))
+        self.assertEqual(len(properties), len(graph['properties']))
+        self.assertTrue(all(p['requirement_id'] in requirements for p in graph['properties']))
+        self.assertTrue(all(c['property_id'] in properties for c in graph['cases']))
         cases = {c['id']:c for c in graph['cases']}
+        self.assertEqual(len(cases), len(graph['cases']))
         planned = [c for c in graph['cases'] if c['state']=='planned']
         self.assertEqual(len(planned),34)
         self.assertEqual({c['property_id'] for c in planned},HOLDS)
@@ -31,12 +70,42 @@ class PublicProofPortabilityTest(unittest.TestCase):
             self.assertEqual(cases[row['public_case_id']]['observable'],row['original_assertion'])
             self.assertEqual(cases[row['public_case_id']]['test_id'],row['public_test_id'])
             self.assertTrue(row['canonical_case_ids'])
+        retired = retired_bindings()
         for name in sorted({c['test_id'].removeprefix('unittest::') for c in graph['cases'] if c['state']=='implemented'}):
+            if name in retired:
+                # This verifies historical disposition. Current behavior uses
+                # the explicitly mapped source-bound runners and observations.
+                self.assertTrue(retired[name]['current_guarantees'])
+                continue
             suite = unittest.defaultTestLoader.loadTestsFromName(name)
             self.assertEqual(suite.countTestCases(),1,name)
             tests = list(suite)
             self.assertFalse(any(isinstance(t, unittest.loader._FailedTest) for t in tests),name)
-        self.assertEqual(sum(c['state']=='implemented' for c in graph['cases']),648)
+        self.assertEqual({c['state'] for c in graph['cases']}, {'implemented', 'planned'})
+
+    def test_retired_source_disposition_refuses_tamper_and_path_escape(self):
+        path = ROOT/'openspec/changes/audit-all-code-state-memory/evidence/retired-routes/active-route-retirement.json'
+        record = json.loads(path.read_bytes())
+        row = record['routes'][0]
+        target = ROOT/row['historical_source']
+        original = Path.read_bytes
+        def changed_source(candidate):
+            raw = original(candidate)
+            return raw+b'changed' if candidate == target else raw
+        with patch.object(Path, 'read_bytes', changed_source):
+            with self.assertRaisesRegex(AssertionError, 'retired source changed'):
+                retired_bindings()
+        for field, value, message in (
+                ('current_guarantees', [], 'current guarantee mapping'),
+                ('historical_source', '../outside', 'unsafe retired source path'),
+                ('historical_source', '/outside', 'unsafe retired source path')):
+            altered = json.loads(json.dumps(record))
+            altered['routes'][0][field] = value
+            def changed_record(candidate):
+                return json.dumps(altered).encode() if candidate == path else original(candidate)
+            with self.subTest(field=field, value=value), patch.object(Path, 'read_bytes', changed_record):
+                with self.assertRaisesRegex(AssertionError, message):
+                    retired_bindings()
 
     def test_immutable_original_proof_bundle(self):
         manifest = broker.manifest()

@@ -1,0 +1,60 @@
+{
+  "status": "OPEN",
+  "implementedBindings": 570,
+  "explicitRetiredBindings": 8,
+  "missing": [
+    {
+      "test_id": "tests.test_current_ui_batch.CurrentUiBatchTest.test_current_finite_corpus_negative",
+      "error": "type object 'CurrentUiBatchTest' has no attribute 'test_current_finite_corpus_negative'"
+    },
+    {
+      "test_id": "tests.test_current_ui_batch.CurrentUiBatchTest.test_current_finite_corpus_positive",
+      "error": "type object 'CurrentUiBatchTest' has no attribute 'test_current_finite_corpus_positive'"
+    },
+    {
+      "test_id": "tests.test_performance021_c.GroupCTest.test_changed_retired_snapshot_refuses",
+      "error": "type object 'GroupCTest' has no attribute 'test_changed_retired_snapshot_refuses'"
+    },
+    {
+      "test_id": "tests.test_performance021_c.GroupCTest.test_source_capture_single_read_and_fresh_fence",
+      "error": "type object 'GroupCTest' has no attribute 'test_source_capture_single_read_and_fresh_fence'"
+    },
+    {
+      "test_id": "tests.test_performance021_proof.HostProofTest.test_changed_current_source_refuses",
+      "error": "Failed to import test module: test_performance021_proof\nTraceback (most recent call last):\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.1_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/loader.py\", line 137, in loadTestsFromName\n    module = __import__(module_name)\n             ^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'tests.test_performance021_proof'\n"
+    },
+    {
+      "test_id": "tests.test_performance021_proof.HostProofTest.test_changed_group_b_receipt_refuses",
+      "error": "Failed to import test module: test_performance021_proof\nTraceback (most recent call last):\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.1_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/loader.py\", line 137, in loadTestsFromName\n    module = __import__(module_name)\n             ^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'tests.test_performance021_proof'\n"
+    },
+    {
+      "test_id": "tests.test_performance021_proof.HostProofTest.test_changed_peer_receipt_refuses",
+      "error": "Failed to import test module: test_performance021_proof\nTraceback (most recent call last):\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.1_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/loader.py\", line 137, in loadTestsFromName\n    module = __import__(module_name)\n             ^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'tests.test_performance021_proof'\n"
+    },
+    {
+      "test_id": "tests.test_performance021_proof.HostProofTest.test_changed_real_readback_input_refuses",
+      "error": "Failed to import test module: test_performance021_proof\nTraceback (most recent call last):\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.1_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/loader.py\", line 137, in loadTestsFromName\n    module = __import__(module_name)\n             ^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'tests.test_performance021_proof'\n"
+    },
+    {
+      "test_id": "tests.test_performance021_proof.HostProofTest.test_changed_receipt_refuses",
+      "error": "Failed to import test module: test_performance021_proof\nTraceback (most recent call last):\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.1_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/loader.py\", line 137, in loadTestsFromName\n    module = __import__(module_name)\n             ^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'tests.test_performance021_proof'\n"
+    },
+    {
+      "test_id": "tests.test_performance021_proof.HostProofTest.test_missing_group_b_host_source_refuses",
+      "error": "Failed to import test module: test_performance021_proof\nTraceback (most recent call last):\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.1_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/loader.py\", line 137, in loadTestsFromName\n    module = __import__(module_name)\n             ^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'tests.test_performance021_proof'\n"
+    },
+    {
+      "test_id": "tests.test_performance021_proof.HostProofTest.test_missing_prior_source_refuses",
+      "error": "Failed to import test module: test_performance021_proof\nTraceback (most recent call last):\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.1_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/loader.py\", line 137, in loadTestsFromName\n    module = __import__(module_name)\n             ^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'tests.test_performance021_proof'\n"
+    },
+    {
+      "test_id": "tests.test_performance021_proof.HostProofTest.test_missing_real_readback_input_refuses",
+      "error": "Failed to import test module: test_performance021_proof\nTraceback (most recent call last):\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.1_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/loader.py\", line 137, in loadTestsFromName\n    module = __import__(module_name)\n             ^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'tests.test_performance021_proof'\n"
+    },
+    {
+      "test_id": "tests.test_schedule_producer_transport.ScheduleProducerTransportTest.test_fast_policy_persists_twelve_due_reservations",
+      "error": "type object 'ScheduleProducerTransportTest' has no attribute 'test_fast_policy_persists_twelve_due_reservations'"
+    }
+  ],
+  "scope": "unittest name loading only, no testcase/setUp/SDK execution"
+}

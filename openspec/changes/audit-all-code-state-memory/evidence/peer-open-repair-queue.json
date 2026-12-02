@@ -24,9 +24,9 @@
       "path": "tests/test_performance021_b_cloud.py",
       "reported_lines": "23,85-86",
       "required_disposition": "now=int(time.time), now+7200 sameUTCday fails daily22Z+. If currentroute fixsame-dayfixtureepoch preservingassertions. If unsupportedoldroute preserve/retire, no oldSDK/HTTPrecipeexecution.",
-      "status": "FIXED_NOW_EPOCH_ACTUAL_INTEGRATION_RUNNING",
+      "status": "CURRENT_NORMAL_INTEGRATION_GREEN",
       "write_owner": "fr165m_crash_peer",
-      "receipt": "retired-routes/cloud-fixed-epoch-GREEN.log"
+      "receipt": "retired-routes/cloud-current-day-future-GREEN.log"
     },
     {
       "id": "N05-old-catalog",
@@ -96,24 +96,27 @@
       "path": "tests/test_basic_selected_scene.py",
       "reported_lines": "70-128,155-164",
       "required_disposition": "setUpClassdefaultnativeoutputoldremovedAPI, sourcehashaftercompile/reusedPRGunfenced, SCENE_REUSE opt-in. Preserve/retireoldSDKdefault/currentclaims, no accidentaldiscoveryrun.",
-      "status": "OPEN",
-      "write_owner": "fr165m_crash_peer"
+      "status": "OBSOLETE_SDK_ROUTE_RETIRED_HOST_HELPER_GREEN_NATIVE_MAPPING_OPEN",
+      "write_owner": "fr165m_crash_peer",
+      "receipt": "retired-routes/marker-and-graph-GREEN.log"
     },
     {
       "id": "ORACLE-point-cardinality",
       "path": "tests/test_basic_selected_scene.py",
       "reported_lines": "591",
       "required_disposition": "zip(g,expected3) short/emptyvacuity. If routekept, enforceexact3beforepair comparison.",
-      "status": "OPEN",
-      "write_owner": "fr165m_crash_peer"
+      "status": "OLD_CLASS_RETIRED_CURRENT_MARKER_RGB_CARDINALITY_GREEN",
+      "write_owner": "fr165m_crash_peer",
+      "receipt": "retired-routes/marker-helper-RED.log and marker-and-graph-first-disposition-RED.log normal3marker methodsPASS"
     },
     {
       "id": "N05-basic-publisher",
       "path": "tests/test_basic_publisher_clock.py",
       "reported_lines": "183-198,347-386",
       "required_disposition": "Currentdeployed/worker/sourcebodies exact0.1.x4db280Linuxepoch. Qualifyoriginalinputs withoutrepin, retain independentlycurrentPythoncontrols.",
-      "status": "OPEN",
-      "write_owner": "fr165m_crash_peer"
+      "status": "TWO_OBSOLETE_METHODS_RETIRED_15_CURRENT_METHODS_RETAINED",
+      "write_owner": "fr165m_crash_peer",
+      "receipt": "retired-routes/active-route-retirement.json"
     }
   ]
 }

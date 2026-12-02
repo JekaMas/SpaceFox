@@ -158,16 +158,17 @@ class RetiredActiveRouteBindings(unittest.TestCase):
     def test_retired_catalog_methods_preserve_originals_and_current_atomic_controls(self):
         import ast
         record = json.loads(RETIREMENT.read_text())
-        self.assertEqual(len(record["retired_methods"]), 2)
+        self.assertEqual(len(record["retired_methods"]), 4)
         for row in record["retired_methods"]:
             with self.subTest(path=row["live_path"]):
                 original = ROOT / row["historical_source"]
                 self.assertEqual(release.digest(original), row["sha256"])
                 self.assertEqual(original.stat().st_size, row["bytes"])
                 tree = ast.parse((ROOT / row["live_path"]).read_text())
-                owner = next(node for node in tree.body if isinstance(node, ast.ClassDef)
-                             and node.name == row["class"])
-                current = {node.name for node in owner.body if isinstance(node, ast.FunctionDef)}
+                owner = next((node for node in tree.body if isinstance(node, ast.ClassDef)
+                              and node.name == row["class"]), None)
+                self.assertTrue(owner is not None or not row["retained_methods"])
+                current = {node.name for node in owner.body if isinstance(node, ast.FunctionDef)} if owner else set()
                 self.assertTrue(set(row["methods"]).isdisjoint(current))
                 self.assertTrue(set(row["retained_methods"]) <= current)
                 self.assertTrue(row["current_guarantees"])
