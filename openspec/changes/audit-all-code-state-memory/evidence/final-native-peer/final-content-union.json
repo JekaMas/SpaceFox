@@ -10845,8 +10845,8 @@
     },
     {
       "path": "openspec/changes/audit-all-code-state-memory/spec.md",
-      "sha256": "aff55ca1df11ff86c74eb0cfc74146fa698ffcdfb1e404692422257e38d352eb",
-      "bytes": 10822,
+      "sha256": "0188d28f223065e69ab1f086fc393bb6c65f230077ec89b88cee352739925438",
+      "bytes": 11150,
       "status": "CURRENT_UTF8_OR_JSON_CONTENT_READ"
     },
     {
@@ -180193,5 +180193,19 @@
       "sha256": "ff2512749509a9792d05842eec6d53d2d21daa78f820c2d115d76301b2b60901"
     }
   ],
-  "scope": "Existing complete content/format receipts plus newly read current metadata/source archives. Failed/opaque historical artifacts retain explicit dispositions."
+  "scope": "Existing complete content/format receipts plus newly read current metadata/source archives. Failed/opaque historical artifacts retain explicit dispositions.",
+  "last_spec_status_review": {
+    "at": "2026-12-03T10:14:01.138038+00:00",
+    "path": "openspec/changes/audit-all-code-state-memory/spec.md",
+    "priorContentSha256": "aff55ca1df11ff86c74eb0cfc74146fa698ffcdfb1e404692422257e38d352eb",
+    "currentContentSha256": "0188d28f223065e69ab1f086fc393bb6c65f230077ec89b88cee352739925438",
+    "scope": "Only two stale current-status sentences corrected. Historical witnesses and failure wording preserved. Software/source GREEN and actual signed/GitHub delivery retained, Garmin/physical pending.",
+    "instructionReceipt": {
+      "source": "/Users/jekamas/.codex/AGENTS.md",
+      "resolved": "/Users/jekamas/.local/share/agent-workflow/releases/55d39c4376a0f569e41a827cccf00bbb4332c89c/defaults/personal.md",
+      "bytes": 6895,
+      "sha256": "50e5389053fb3a499125f331bc8ff414937378279ac61418007d5f3c6b78a641",
+      "read": "Complete own tool delivery on metadata-only spec status correction resume."
+    }
+  }
 }

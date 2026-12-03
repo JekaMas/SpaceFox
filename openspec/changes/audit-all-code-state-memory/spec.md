@@ -45,13 +45,13 @@ The current targeted11selector SDK batches passed on both FR165 and FR165Music. 
 
 ## Retained implementation and evidence checkpoints
 
-The canonical progress log and per-file ledgers retain original failures and exact observation scopes. Final current source and evidence reconciliation remains required.
+The canonical progress log and per-file ledgers retain original failures and exact observation scopes. Current source review and software evidence reconciliation are GREEN. The signed 0.2.23 export and GitHub delivery are observed. Garmin submission and physical acceptance remain pending. [Publication record](evidence/release-023/PUBLICATION.md)
 
 Eighteen state-owner families completed separate600second productive campaigns. Fields and fitness initially failed because generated fixtures retained active callback leases at trace end. Corrected generators explicitly stop, assert subscription/callback release and passed their long runs. Added field-lease and cache-retention owners also passed. Completed unchanged owners retain their source boundaries. At that earlier checkpoint the nineteenth asset-batch owner was RED with TooManyObjects under composite repeated storage lifetimes. The later checksum ownership repair and completed nineteenth campaign are recorded above.
 
 The native batch represents storage failure explicitly as FAILED with owner-driven retry. Asset read/write failures are contained. The compact immutable index supports simultaneous active and pending closures. An ordinary FR165Music watchface probe passed84writes and84reads with real Storage at82984bytes observed peak against its131072byte budget. Unit-test memory results and physical-device observations remain qualified separately.
 
-Confirmed retained repair witnesses include callback teardown reentry, stale timer delivery, settings/menu effect failure, cache publisher-floor release/restart ordering, failed default-loader retry, provider/feed shape boundaries, browser resource cleanup and host child-process ownership. Current final SDK admission, independent peer acceptance, checklist reconciliation and release remain required.
+Confirmed retained repair witnesses include callback teardown reentry, stale timer delivery, settings/menu effect failure, cache publisher-floor release/restart ordering, failed default-loader retry, provider/feed shape boundaries, browser resource cleanup and host child-process ownership. Current SDK admission, independent peer acceptance and software checklist reconciliation are GREEN. Signed export and GitHub delivery are recorded, with Garmin submission and physical acceptance pending. [Publication record](evidence/release-023/PUBLICATION.md)
 
 ## Typed schedule boundaries and necessary refusals
 
