@@ -999,7 +999,7 @@
       ],
       "substitution": {
         "classification": "PENDING_EXTERNAL_OBSERVATION",
-        "note": "Actual signed export and GitHub readback retained. Garmin is prepared with the exact IQ and version, legal confirmation is awaited, and physical execution is unobserved. The combined case remains planned until the required observations exist."
+        "note": "Signed export, GitHub publication and Garmin validation, submission and refreshed anonymous public version 0.2.23 are observed. The delivery conjunct is GREEN. Physical report attribution and execution remain unobserved, so this combined case remains planned."
       },
       "evidence": [
         "evidence/final-native-peer/final-software-acceptance.json",
@@ -1007,8 +1007,11 @@
         "evidence/release-023/PUBLICATION.md",
         "evidence/release-023/signed-export-and-store-preparation.json",
         "evidence/release-023/github-readback.json",
-        "evidence/release-023/package-summary.json"
-      ]
+        "evidence/release-023/package-summary.json",
+        "evidence/release-023/garmin-publication.json"
+      ],
+      "delivery_status": "GREEN",
+      "physical_status": "UNOBSERVED"
     },
     {
       "id": "A12.complete.negative",
@@ -1034,7 +1037,7 @@
       ],
       "substitution": {
         "classification": "PENDING_EXTERNAL_OBSERVATION",
-        "note": "Actual signed export and GitHub readback retained. Garmin is prepared with the exact IQ and version, legal confirmation is awaited, and physical execution is unobserved. The combined case remains planned until the required observations exist."
+        "note": "Signed export, GitHub publication and Garmin validation, submission and refreshed anonymous public version 0.2.23 are observed. The delivery conjunct is GREEN. Physical report attribution and execution remain unobserved, so this combined case remains planned."
       },
       "evidence": [
         "evidence/final-native-peer/final-software-acceptance.json",
@@ -1042,8 +1045,11 @@
         "evidence/release-023/PUBLICATION.md",
         "evidence/release-023/signed-export-and-store-preparation.json",
         "evidence/release-023/github-readback.json",
-        "evidence/release-023/package-summary.json"
-      ]
+        "evidence/release-023/package-summary.json",
+        "evidence/release-023/garmin-publication.json"
+      ],
+      "delivery_status": "GREEN",
+      "physical_status": "UNOBSERVED"
     },
     {
       "id": "A07.campaign-contract.positive",
@@ -1402,7 +1408,7 @@
     }
   ],
   "coverage_complete": false,
-  "note": "A01\u2013A11 software GREEN remains source-bound. The actual signed 0.2.23 export and GitHub delivery of 53 assets are recorded. Two A12 cases remain planned for Garmin and physical observations. Original failures, custody qualifications and finite proof domains remain retained.",
+  "note": "A01–A11 software GREEN remains source-bound. Signed 0.2.23 export, GitHub delivery of 53 assets and public Garmin version 0.2.23 are observed. The A12 delivery conjunct is GREEN. Its two combined cases remain planned for physical report attribution and execution observations. Original failures, custody qualifications and finite proof domains remain retained.",
   "property_results": {
     "A05.complete": {
       "status": "GREEN",
@@ -1493,16 +1499,19 @@
       "scope": "Complete source/content/provenance and finite recorded production/port property domains reconciled. Explicit historical/source-only/opaque/device limits remain visible."
     },
     "A12.complete": {
-      "status": "PENDING_GARMIN_AND_PHYSICAL",
+      "status": "DELIVERY_GREEN_PHYSICAL_PENDING",
       "evidence": [
         "evidence/final-native-peer/final-software-acceptance.json",
         "evidence/usb-recheck-20261203.json",
         "evidence/release-023/PUBLICATION.md",
         "evidence/release-023/signed-export-and-store-preparation.json",
         "evidence/release-023/github-readback.json",
-        "evidence/release-023/package-summary.json"
+        "evidence/release-023/package-summary.json",
+        "evidence/release-023/garmin-publication.json"
       ],
-      "scope": "Signed0.2.23one-IQ export and GitHub publication are observed. Garmin upload/publication and physical report attribution remain external pending observations."
+      "scope": "Signed 0.2.23 one-IQ export, GitHub publication and Garmin validation, submission and refreshed anonymous public version 0.2.23 are observed. Physical report attribution and corrected-watch execution remain pending.",
+      "delivery_status": "GREEN",
+      "physical_status": "UNOBSERVED"
     },
     "A07.campaign-contract": {
       "status": "GREEN",
@@ -1517,12 +1526,15 @@
   "delivery_observations": {
     "signed_export": "GREEN_ONE_EXPORT_IQ_AND_91_PROGRAM_SIGNATURES",
     "github": "GREEN_REGULAR_RELEASE_53_MATCHING_SERVER_DIGESTS",
-    "garmin": "PREPARED_NOT_SUBMITTED",
+    "garmin": "GREEN_VALIDATED_SUBMITTED_AND_ANONYMOUS_PUBLIC_READBACK",
     "garmin_public_predecessor": "0.2.22/Internal31",
     "physical": "UNOBSERVED",
     "source_revision": "a9939e032fbad3d65e751ec255ee0faf813e1b87",
     "native_id": "60ab14d1",
     "package_sha256": "ca957e694619a7a00278699b93a8fff37d27dda3b876cffd4872781592d8fab0",
-    "original_receipt_sha256": "76b83e1033f2725d9f90898c095899c9f461ed34ff9401b08b33fc27c84e2602"
+    "original_receipt_sha256": "76b83e1033f2725d9f90898c095899c9f461ed34ff9401b08b33fc27c84e2602",
+    "garmin_public_version": "0.2.23",
+    "garmin_owner_version": "0.2.23/Internal32",
+    "garmin_evidence": "evidence/release-023/garmin-publication.json"
   }
 }

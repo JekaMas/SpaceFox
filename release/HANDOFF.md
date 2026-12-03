@@ -9,9 +9,9 @@ and disaster recovery are not claimed.
 
 ## Current audit release
 
-Version 0.2.23 is the next update using the existing production identity. The current independent native software verdict binds native identity `60ab14d1`, 102 selected SDK tests on each FR165 and FR165 Music profile, and the original source scope of all 19 long-running owner campaigns. The complete file, state, failure and ownership audit and delivery status live in [the current resume](../openspec/changes/audit-all-code-state-memory/RESUME.md).
+Version 0.2.23 is published on GitHub and observed on the refreshed anonymous Garmin listing using the existing production identity. The signed source/tag is `a9939e032fbad3d65e751ec255ee0faf813e1b87`, and the Garmin owner page showed Internal32. The current independent native software verdict binds native identity `60ab14d1`, 102 selected SDK tests on each FR165 and FR165 Music profile, and the original source scope of all 19 long-running owner campaigns. The complete file, state, failure and ownership audit and delivery status live in [the current resume](../openspec/changes/audit-all-code-state-memory/RESUME.md).
 
-The observed published predecessor on 3 December 2026 is 0.2.22. `signing-identity.json` records its exact original receipt and IQ digests. The [0.2.22 publication record](../openspec/changes/spacefox-watchface/evidence/fr165m-store30-crash/PUBLICATION.md) distinguishes signed export, GitHub publication, Garmin submission and public promotion. Physical corrected-watch observations are recorded separately.
+`signing-identity.json` records the exact 0.2.23 original receipt and IQ digests as the predecessor for the next update. Garmin verified the package and signature and Submit completed before the public version 0.2.23 readback. Corrected physical-watch execution and report attribution remain unobserved. The earlier 0.2.22 delivery keeps its original historical scope. [Current publication record](../openspec/changes/audit-all-code-state-memory/evidence/release-023/PUBLICATION.md) · [0.2.22 publication record](../openspec/changes/spacefox-watchface/evidence/fr165m-store30-crash/PUBLICATION.md)
 
 The dated entries below preserve their original publication and verification scope.
 

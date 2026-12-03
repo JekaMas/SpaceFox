@@ -7789,8 +7789,8 @@
     },
     {
       "path": "docs/RELEASE_AND_UPDATES.md",
-      "sha256": "50990bcd5bfc29050012a707f21f6c0a3695430280f93025bd0fa609310d54f5",
-      "bytes": 9508,
+      "sha256": "2b53361d93f83109cd120a01d8aaccb76b075047f78ac54086299db5dcec1822",
+      "bytes": 9772,
       "status": "CURRENT_UTF8_OR_JSON_CONTENT_READ"
     },
     {
@@ -9548,14 +9548,14 @@
     },
     {
       "path": "openspec/changes/audit-all-code-state-memory/PROGRESS.md",
-      "sha256": "4728e5d2a2c7076be21f73049fdda4871db46afad6791571c4ff1daa2d2140aa",
-      "bytes": 60565,
+      "sha256": "e43e3c5087358eee49271d3e3eeb6c7169ce4a947faaadee7624b045a911ce8c",
+      "bytes": 62779,
       "status": "CURRENT_UTF8_OR_JSON_CONTENT_READ"
     },
     {
       "path": "openspec/changes/audit-all-code-state-memory/RESUME.md",
-      "sha256": "e9d95064dcbf9c52a289a098f7198910eca35e92e23c926df9aae0628cbf8bad",
-      "bytes": 2829,
+      "sha256": "6b4dff953964024de398f66b02a38444ddda22d787946ec0bd6240d78e47cc97",
+      "bytes": 3826,
       "status": "CURRENT_UTF8_OR_JSON_CONTENT_READ"
     },
     {
@@ -10845,8 +10845,8 @@
     },
     {
       "path": "openspec/changes/audit-all-code-state-memory/spec.md",
-      "sha256": "0188d28f223065e69ab1f086fc393bb6c65f230077ec89b88cee352739925438",
-      "bytes": 11150,
+      "sha256": "06023c7c5b81597cdbc6e351297e1fee3462ee87c7654cb0b10a6547052a5b86",
+      "bytes": 11191,
       "status": "CURRENT_UTF8_OR_JSON_CONTENT_READ"
     },
     {
@@ -10857,14 +10857,14 @@
     },
     {
       "path": "openspec/changes/audit-all-code-state-memory/tasks.md",
-      "sha256": "835a55d7ad804b79186cdf23b504f124f3cf1b9a813b769000ee624650fcbef5",
-      "bytes": 1430,
+      "sha256": "0da7a8d1705a864431f6963f1fb18b7b7a102f2990fa8df5c3baeab7f7012cff",
+      "bytes": 1592,
       "status": "CURRENT_UTF8_OR_JSON_CONTENT_READ"
     },
     {
       "path": "openspec/changes/audit-all-code-state-memory/verification.json",
-      "sha256": "34082e337ffa7f9ff222b1c83f0ca486ad7fefe7fdd60c81a564956514ce7039",
-      "bytes": 78543,
+      "sha256": "8360b0296339267afed1014f67c28099caf7d4e0ecbd0e9d401af609f2dc3bd6",
+      "bytes": 80682,
       "status": "CURRENT_UTF8_OR_JSON_CONTENT_READ"
     },
     {
@@ -159800,8 +159800,8 @@
     },
     {
       "path": "release/HANDOFF.md",
-      "sha256": "29a78257ea50c0eaad7d6b8c2b61c76d5a94de3a4953b3c05c1225f049dab94f",
-      "bytes": 18006,
+      "sha256": "19b6b1a5862927754d73ccfa8b2c82a11fac7543b455c314725c62359ae6be59",
+      "bytes": 18369,
       "status": "CURRENT_UTF8_OR_JSON_CONTENT_READ"
     },
     {
@@ -160059,9 +160059,9 @@
     {
       "path": "release/signing-identity.json",
       "format": ".json",
-      "status": "STRUCTURAL_DATA_VALIDATED",
-      "bytes": 23365,
-      "sha256": "3a25af7c986e3d68ad34b7bd03dba78828b4886156af46b49c5f83b8242a0dd4",
+      "status": "CURRENT_UTF8_OR_JSON_CONTENT_READ",
+      "bytes": 24459,
+      "sha256": "719332b274aa8f51cb4945fa68ac8e9d70b78aa27d2408c5d555bd2d31a55d1d",
       "root_type": "dict"
     },
     {
@@ -179871,6 +179871,24 @@
       "sha256": "f216e4de7839b24491af6b13b506266a5d1655512e1a994b32d406b5ff4f8727",
       "bytes": 2634,
       "status": "CURRENT_UTF8_OR_JSON_CONTENT_READ"
+    },
+    {
+      "path": "openspec/changes/audit-all-code-state-memory/evidence/release-023/PUBLICATION.md",
+      "sha256": "343cab5c3c9cbddd465e72fb05e67f2c0652a1d1b307e322d87c38c6a28ea94a",
+      "bytes": 3597,
+      "status": "CURRENT_UTF8_OR_JSON_CONTENT_READ"
+    },
+    {
+      "path": "openspec/changes/audit-all-code-state-memory/evidence/release-023/delivery-state.json",
+      "sha256": "343b61fd13d0634cf93cca06294e2ad2f697b2144a1a43ffa5b928793adba8ab",
+      "bytes": 4937,
+      "status": "CURRENT_UTF8_OR_JSON_CONTENT_READ"
+    },
+    {
+      "path": "openspec/changes/audit-all-code-state-memory/evidence/release-023/garmin-publication.json",
+      "sha256": "0224bc3d02ebad2f3d21d629f89f01437e7568b65bcf95538085606151d5b257",
+      "bytes": 1660,
+      "status": "CURRENT_UTF8_OR_JSON_CONTENT_READ"
     }
   ],
   "exceptionDispositions": [
@@ -180207,5 +180225,10 @@
       "sha256": "50e5389053fb3a499125f331bc8ff414937378279ac61418007d5f3c6b78a641",
       "read": "Complete own tool delivery on metadata-only spec status correction resume."
     }
+  },
+  "last_delivery_status_review": {
+    "at": "2026-12-03T12:11:06.687848+00:00",
+    "scope": "Directly edited current publication metadata and given Garmin observation only. A12 delivery GREEN, physical report/execution pending. Original receipts and software proof domains retained.",
+    "evidence": "openspec/changes/audit-all-code-state-memory/evidence/release-023/delivery-state.json"
   }
 }

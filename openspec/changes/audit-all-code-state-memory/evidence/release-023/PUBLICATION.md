@@ -24,10 +24,12 @@ The GitHub readback records the published timestamp, main/tag revision, asset co
 
 ## Garmin status
 
-Garmin is **PREPARED_NOT_SUBMITTED**. The existing SpaceFox account update form has the exact signed IQ selected with version 0.2.23. Upload and publication remain pending the fresh action-time legal confirmation required by the browser tool. The current public Garmin version remains 0.2.22/Internal31. [Store preparation record](signed-export-and-store-preparation.json)
+Garmin verified the application and signature for the exact signed 0.2.23 IQ. Following the explicit user publication request, Upload and publish and Submit completed. The owner page showed version 0.2.23/Internal32 with a pending notice. A subsequent reload of the public listing in a separate logged-out browser showed version 0.2.23, a latest release date of 3 December 2026 and the current release notes. The public delivery observation was recorded at 12:03:15 UTC. [Garmin publication record](garmin-publication.json)
+
+The original prepared-form observation remains retained as an earlier checkpoint. The release description now states that the four activity fields and rocket artwork are omitted in LOW. [Store preparation checkpoint](signed-export-and-store-preparation.json)
 
 ## Physical and software scope
 
-Corrected 0.2.23 physical execution, fresh device-log/version-symbol attribution and phone acceptance remain **UNOBSERVED**. The latest USB inventory found no Garmin device. The native software verdict retains its exact 102 selectors per FR165 profile, 204 reconciled observations and nineteen source-scoped owner campaigns. [Native software verdict](../final-native-peer/final-native-verdict.json) · [Current external observations](../final-native-peer/external-status-final.json)
+Corrected 0.2.23 physical execution, fresh device-log/version-symbol attribution and phone acceptance remain **UNOBSERVED**. The latest USB inventory found no Garmin device. The native software verdict retains its exact 102 selectors per FR165 profile, 204 reconciled observations and nineteen source-scoped owner campaigns. [Native software verdict](../final-native-peer/final-native-verdict.json) · [Current Garmin and physical observations](garmin-publication.json)
 
 The original software failures and custody qualifications remain recorded. The earlier dictionary diagnostic lost generated source/program while its logs survive. The prior typed-shape compressed archive container was replaced, and all 539 decoded prior input members were reconstructed and independently matched to original build hashes. Original SDK programs and raw results remain retained. [Custody correction](../final-native-peer/native-archive-custody-correction.json) · [Custody record](../final-native-peer/custody.json)
