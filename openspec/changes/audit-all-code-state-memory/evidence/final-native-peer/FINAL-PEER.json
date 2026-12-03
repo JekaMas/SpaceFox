@@ -3,8 +3,8 @@
   "status": "GREEN",
   "version": "0.2.23",
   "native_id": "60ab14d1",
-  "source_revision": "e2cf09dffbaaa05a726a59e5447cd89149db48ee",
-  "source_binding_status": "EXACT_REVIEWED_WORKTREE_INPUTS_COMMIT_BINDING_PENDING",
+  "source_revision": "a65fbd0b27466ecf52d7519ff3df0074a073bad4",
+  "source_binding_status": "BOUND_TO_EXACT_REVIEWED_COMMIT",
   "proof_boundary": "Complete software source/content/provenance and recorded finite property/evidence reconciliation. Actual source-bound native/host/browser observations retain original domains. Signed export/publication and physical device acceptance remain external. Reviewed source commit will be rebound by the same peer after Root stable code commit, with no unchanged behavior replay.",
   "software_acceptance": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/final-software-acceptance.json",
   "native_acceptance": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/final-native-verdict.json",
@@ -2340,5 +2340,24 @@
     "Actual GitHub/Garmin publication and public package readback",
     "Fresh physical watch report/version-symbol attribution and corrected-watch execution, current device unavailable",
     "Native-speaker/phone settings and opaque firmware/VM/hardware observations retain their explicit external scope"
-  ]
+  ],
+  "source_binding": {
+    "at": "2026-12-03T09:36:09.201882+00:00",
+    "prior_review_base": "e2cf09dffbaaa05a726a59e5447cd89149db48ee",
+    "reviewed_commit": "a65fbd0b27466ecf52d7519ff3df0074a073bad4",
+    "reviewed_release_source_inputs": 2296,
+    "changed_reviewed_inputs_compared_to_retained_hashes": 87,
+    "unchanged_inputs_same_git_blobs": 2209,
+    "mismatches": [],
+    "worktree_clean_before_binding": true,
+    "unchanged_input_fence": "HEAD equals reviewed commit and target-to-HEAD release-input diff empty. Receipt metadata changes follow in the Root metadata commit. Existing production ancestry/source-change guards remain in force.",
+    "scope": "Commit binding only. Retained review hashes unchanged, behavior/native/checker observations retained."
+  },
+  "source_binding_instruction_receipt": {
+    "source": "/Users/jekamas/.codex/AGENTS.md",
+    "resolved": "/Users/jekamas/.local/share/agent-workflow/releases/55d39c4376a0f569e41a827cccf00bbb4332c89c/defaults/personal.md",
+    "bytes": 6895,
+    "sha256": "50e5389053fb3a499125f331bc8ff414937378279ac61418007d5f3c6b78a641",
+    "read": "Complete own tool delivery on source-binding resume. Same source as final closure personal receipt."
+  }
 }
