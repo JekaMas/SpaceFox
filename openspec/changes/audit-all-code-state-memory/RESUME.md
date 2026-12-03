@@ -17,10 +17,14 @@ Use evidence/final-native-peer/final-native-verdict.json, native-edge-reconcilia
 
 ## External obligations
 
-Root performs the actual signed export and public GitHub/Garmin delivery after stable source review and commit binding. Public Garmin currently shows0.2.22. The latest USB inventory found no Garmin device. Corrected0.2.23physical behavior and current log/symbol attribution remain unobserved. Native-speaker review, phone settings rendering and opaque firmware/VM or actual hardware delivery retain their explicit limits.
+Root completed the signed 0.2.23 export from a9939e032fbad3d65e751ec255ee0faf813e1b87 and published the regular GitHub release with all 53 server asset digests matching. Garmin is PREPARED_NOT_SUBMITTED, with the exact IQ and version selected and fresh action-time legal confirmation pending. Public Garmin currently shows 0.2.22/Internal31. The latest USB inventory found no Garmin device. Corrected0.2.23physical behavior and current log/symbol attribution remain unobserved. Native-speaker review, phone settings rendering and opaque firmware/VM or actual hardware delivery retain their explicit limits.
 
 ## Custody and settings
 
 An older private dictionary diagnostic lost original generated source/program while logs survive. The previous typed-shape compressed source container was replaced during the animation extension. All539decoded prior members were reconstructed and independently compared to original build inputs, mismatches0. Original SDK program/raw results remain retained. The current540archive and reconstructed539archive are frozen with distinct identities. Future archives use exclusive names.
 
 Parent submitted gpt-6.1-sol/high/fork_turnsnone. Effective backend/context are unexposed. Tool output limits remain. No local or paid model API calls were launched. Own personal reread receipt is evidence/final-native-peer/final-closure-personal.json.
+
+## Actual delivery records
+
+The canonical publication record is evidence/release-023/PUBLICATION.md. The IQ is 49,706,386 bytes with SHA-256 `ca957e694619a7a00278699b93a8fff37d27dda3b876cffd4872781592d8fab0`. One SDK export covers 42 profiles and 49 embedded variants, with 91 program checks passed. Original receipt SHA-256 `76b83e1033f2725d9f90898c095899c9f461ed34ff9401b08b33fc27c84e2602` is authenticated by the public package summary. Task 14 and A12 remain pending Garmin and physical observations. The signed source/tag remain fixed while later publication metadata advances main.

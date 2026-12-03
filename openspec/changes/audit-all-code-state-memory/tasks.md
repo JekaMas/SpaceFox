@@ -13,5 +13,5 @@
 - [x] Complete fuzz harnesses, input corpora, bounded campaigns and regression replays.
 - [x] Pass the complete required current verification set with actual native/rendering evidence.
 - [x] Complete one independent peer repair/review through GREEN and reconcile every ledger row.
-- [ ] Merge, build the next corrected version and publish GitHub and Garmin with observed status.
+- [ ] Merge, build the next corrected version and publish GitHub and Garmin with observed status. Signed 0.2.23 export and GitHub delivery of 53 assets are observed. Garmin remains PREPARED_NOT_SUBMITTED.
 - [ ] Record physical-watch execution observations for the corrected build without substituting simulator results.

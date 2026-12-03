@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "at": "2026-12-03T10:03:06.944709+00:00",
+  "status": "GITHUB_DELIVERED_GARMIN_PREPARED_PHYSICAL_UNOBSERVED",
+  "source_revision": "a9939e032fbad3d65e751ec255ee0faf813e1b87",
+  "version": "0.2.23",
+  "native_id": "60ab14d1",
+  "signed_export": "ONE_EXPORT_SIGNATURES_VERIFIED",
+  "github": {
+    "state": "PUBLISHED_REGULAR_RELEASE",
+    "url": "https://github.com/JekaMas/SpaceFox/releases/tag/v0.2.23",
+    "publishedAt": "2026-12-03T09:51:27Z",
+    "assets": 53,
+    "matchingServerDigests": 53
+  },
+  "garmin": {
+    "state": "PREPARED_NOT_SUBMITTED",
+    "publicVersion": "0.2.22/Internal31",
+    "pending": "Root awaits requested action-time legal confirmation before Upload and publish."
+  },
+  "physical": "UNOBSERVED",
+  "software": "RETAINED_GREEN_WITH_ORIGINAL_SOURCE_DOMAINS",
+  "inputIdentities": {
+    "release/signing-identity.json": {
+      "bytes": 24373,
+      "sha256": "a2ebc173674fe287c7ef5a6042954600f7cffff6c84c478c0aee392e07794d7d",
+      "format": "JSON_PARSED"
+    },
+    "openspec/changes/audit-all-code-state-memory/PROGRESS.md": {
+      "bytes": 61979,
+      "sha256": "7c03e0af94447b6fdf3716db976b8e6556b18ed757c1fee6fcd8ec204ede4a76",
+      "format": "UTF8_TEXT_READ"
+    },
+    "openspec/changes/audit-all-code-state-memory/RESUME.md": {
+      "bytes": 3603,
+      "sha256": "1012a10d35992bbbf1cee25e7da04125929a2ac73921e5552d53f19d0796c151",
+      "format": "UTF8_TEXT_READ"
+    },
+    "openspec/changes/audit-all-code-state-memory/tasks.md": {
+      "bytes": 1537,
+      "sha256": "9a878dfac6f8e7ccd3cc54c62b88fe4345a663c8fd20d5bd6a5825ad3194a2f7",
+      "format": "UTF8_TEXT_READ"
+    },
+    "openspec/changes/audit-all-code-state-memory/verification.json": {
+      "bytes": 79925,
+      "sha256": "bda9464fd28b7d3762b6f2db8e1cf8f2368636f698d63a3ec7137b963aee7fc0",
+      "format": "JSON_PARSED"
+    },
+    "openspec/changes/audit-all-code-state-memory/evidence/release-023/PUBLICATION.md": {
+      "bytes": 3199,
+      "sha256": "9c0d394e6f638f5a5ef24a3e2fe525af7a9233c121343331a8bf2341dd0ea6e8",
+      "format": "UTF8_TEXT_READ"
+    },
+    "openspec/changes/audit-all-code-state-memory/evidence/release-023/github-readback.json": {
+      "bytes": 1040,
+      "sha256": "5c142ba197c6a8354ddb76df48f57a754c64669538309d612aa03439d36cc96d",
+      "format": "JSON_PARSED"
+    },
+    "openspec/changes/audit-all-code-state-memory/evidence/release-023/github-release.json": {
+      "bytes": 26280,
+      "sha256": "43a925a5d898148a897097c9c0e02800ab9571813a283393124a7e574e6cc349",
+      "format": "JSON_PARSED"
+    },
+    "openspec/changes/audit-all-code-state-memory/evidence/release-023/package-summary.json": {
+      "bytes": 8904,
+      "sha256": "aaddb6cc800ff2265ec139e8ce6f9fdcfad093239a4bb7b834c43bd231d06471",
+      "format": "JSON_PARSED"
+    },
+    "openspec/changes/audit-all-code-state-memory/evidence/release-023/signed-export-and-store-preparation.json": {
+      "bytes": 1343,
+      "sha256": "562e01274aa4dbcc700f1486c08dd94ac0b5bced0c3df855a39e893ed162bb26",
+      "format": "JSON_PARSED"
+    }
+  },
+  "policyChange": "latest_release advanced to 0.2.23 with established kind github_release. The exact prior latest 0.2.22 record remains historical_release_022. UUID/key and other historical fields are unchanged.",
+  "validationScope": "Directly added/edited publication doc/config/data reading and identity dispositions only. Software/native/checker observations and signed binaries retain their original scope.",
+  "instructionReceipt": {
+    "source": "/Users/jekamas/.codex/AGENTS.md",
+    "resolved": "/Users/jekamas/.local/share/agent-workflow/releases/55d39c4376a0f569e41a827cccf00bbb4332c89c/defaults/personal.md",
+    "bytes": 6895,
+    "sha256": "50e5389053fb3a499125f331bc8ff414937378279ac61418007d5f3c6b78a641",
+    "read": "Complete own tool delivery on actual-delivery metadata resume."
+  }
+}

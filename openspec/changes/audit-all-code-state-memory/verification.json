@@ -999,11 +999,15 @@
       ],
       "substitution": {
         "classification": "PENDING_EXTERNAL_OBSERVATION",
-        "note": "Root signs one IQ from the reviewed committed tree, publishes GitHub/Garmin and records actual public/physical status. Existing software proof supplies its stated scope."
+        "note": "Actual signed export and GitHub readback retained. Garmin is prepared with the exact IQ and version, legal confirmation is awaited, and physical execution is unobserved. The combined case remains planned until the required observations exist."
       },
       "evidence": [
         "evidence/final-native-peer/final-software-acceptance.json",
-        "evidence/usb-recheck-20261203.json"
+        "evidence/usb-recheck-20261203.json",
+        "evidence/release-023/PUBLICATION.md",
+        "evidence/release-023/signed-export-and-store-preparation.json",
+        "evidence/release-023/github-readback.json",
+        "evidence/release-023/package-summary.json"
       ]
     },
     {
@@ -1030,11 +1034,15 @@
       ],
       "substitution": {
         "classification": "PENDING_EXTERNAL_OBSERVATION",
-        "note": "Root signs one IQ from the reviewed committed tree, publishes GitHub/Garmin and records actual public/physical status. Existing software proof supplies its stated scope."
+        "note": "Actual signed export and GitHub readback retained. Garmin is prepared with the exact IQ and version, legal confirmation is awaited, and physical execution is unobserved. The combined case remains planned until the required observations exist."
       },
       "evidence": [
         "evidence/final-native-peer/final-software-acceptance.json",
-        "evidence/usb-recheck-20261203.json"
+        "evidence/usb-recheck-20261203.json",
+        "evidence/release-023/PUBLICATION.md",
+        "evidence/release-023/signed-export-and-store-preparation.json",
+        "evidence/release-023/github-readback.json",
+        "evidence/release-023/package-summary.json"
       ]
     },
     {
@@ -1394,7 +1402,7 @@
     }
   ],
   "coverage_complete": false,
-  "note": "All twelve requirements retain actual evidence mappings. A01-A11 software domains reconcile source/body/content and recorded finite property evidence. Two A12external cases remain planned for actual root release/device observation. Original failed/historical observations and opaque boundaries remain qualified.",
+  "note": "A01\u2013A11 software GREEN remains source-bound. The actual signed 0.2.23 export and GitHub delivery of 53 assets are recorded. Two A12 cases remain planned for Garmin and physical observations. Original failures, custody qualifications and finite proof domains remain retained.",
   "property_results": {
     "A05.complete": {
       "status": "GREEN",
@@ -1485,12 +1493,16 @@
       "scope": "Complete source/content/provenance and finite recorded production/port property domains reconciled. Explicit historical/source-only/opaque/device limits remain visible."
     },
     "A12.complete": {
-      "status": "PENDING_DELIVERY_AND_PHYSICAL",
+      "status": "PENDING_GARMIN_AND_PHYSICAL",
       "evidence": [
         "evidence/final-native-peer/final-software-acceptance.json",
-        "evidence/usb-recheck-20261203.json"
+        "evidence/usb-recheck-20261203.json",
+        "evidence/release-023/PUBLICATION.md",
+        "evidence/release-023/signed-export-and-store-preparation.json",
+        "evidence/release-023/github-readback.json",
+        "evidence/release-023/package-summary.json"
       ],
-      "scope": "Current software peer acceptance is complete. Actual signed package/public readback and physical attribution are external delivery observations."
+      "scope": "Signed0.2.23one-IQ export and GitHub publication are observed. Garmin upload/publication and physical report attribution remain external pending observations."
     },
     "A07.campaign-contract": {
       "status": "GREEN",
@@ -1501,5 +1513,16 @@
       "scope": "Existing runner certification/missing-counter controls retain actual finite host-port scope, native campaigns remain separately recorded."
     }
   },
-  "software_coverage_complete": true
+  "software_coverage_complete": true,
+  "delivery_observations": {
+    "signed_export": "GREEN_ONE_EXPORT_IQ_AND_91_PROGRAM_SIGNATURES",
+    "github": "GREEN_REGULAR_RELEASE_53_MATCHING_SERVER_DIGESTS",
+    "garmin": "PREPARED_NOT_SUBMITTED",
+    "garmin_public_predecessor": "0.2.22/Internal31",
+    "physical": "UNOBSERVED",
+    "source_revision": "a9939e032fbad3d65e751ec255ee0faf813e1b87",
+    "native_id": "60ab14d1",
+    "package_sha256": "ca957e694619a7a00278699b93a8fff37d27dda3b876cffd4872781592d8fab0",
+    "original_receipt_sha256": "76b83e1033f2725d9f90898c095899c9f461ed34ff9401b08b33fc27c84e2602"
+  }
 }
