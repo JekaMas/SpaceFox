@@ -1,0 +1,26 @@
+[
+  {
+    "source": "original-retained-source",
+    "result": {
+      "stores": 0,
+      "afterReuse": 1,
+      "afterReplacement": 2,
+      "afterOtherFace": 2,
+      "finalReads": 3,
+      "liveURLs": 1
+    }
+  },
+  {
+    "source": "current-source",
+    "result": {
+      "stores": 1,
+      "afterReuse": 1,
+      "afterReplacement": 3,
+      "afterOtherFace": 4,
+      "finalReads": 5,
+      "liveURLs": 0,
+      "firstVersion": "C",
+      "secondVersion": "A"
+    }
+  }
+]

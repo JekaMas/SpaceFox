@@ -1,0 +1,25 @@
+------------------------------------------------------------------------------
+Executing test nativeInputFuzzBatch...
+DEBUG (07:48): NATIVE_INPUT_FUZZ json=4864 raster=35 complete_prefix_control_mutations=true recovery=true
+PASS
+------------------------------------------------------------------------------
+Executing test parserDisposeReleasesOwnedBuffers...
+PASS
+------------------------------------------------------------------------------
+Executing test parserRestartDropsPartialToken...
+PASS
+------------------------------------------------------------------------------
+Executing test digestLexicalScanPreservesCanonicalIdentity...
+DEBUG (07:48): DIGEST_LEXICAL refusals=960 exact_lowercase_ascii=true
+PASS
+
+==============================================================================
+RESULTS
+Test:                                       Status:
+nativeInputFuzzBatch                        PASS
+parserDisposeReleasesOwnedBuffers           PASS
+parserRestartDropsPartialToken              PASS
+digestLexicalScanPreservesCanonicalIdentity PASS
+Ran 4 tests
+
+PASSED (passed=4, failed=0, errors=0)

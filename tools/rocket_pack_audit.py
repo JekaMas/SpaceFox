@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 
 from tools.build_rocket_pack import PACK, manifest, validate_registry
 from tools.spacefox.native_profile import png_pixels
-from tools.focus_audit import ROOT, geography, layout, require
+from tools.focus_audit import ROOT, qualify_recorded_sources, geography, layout, require
 
 EVIDENCE = ROOT / 'openspec/changes/prepare-model-rocket-assets/evidence/browser.json'
 
@@ -34,8 +34,7 @@ def audit_pack():
 
 def load_bound():
     data = json.loads(EVIDENCE.read_text())
-    for path, digest in data['sourceSHA256'].items():
-        require(hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, 'browser source drift: ' + path)
+    qualify_recorded_sources(data)
     require(len(data['rows']) == 56, 'incomplete observation count')
     scenes = [s['id'] for s in data['sourceScenes']]
     source_scenes = [*json.loads((ROOT / 'prototype/composition/scenes.json').read_text()),
@@ -49,12 +48,15 @@ def load_bound():
         for key in ('fixture', 'fields', 'clock', 'countdown', 'flags'):
             require(row['fixture'][key] == source[key], 'source fixture changed: ' + key)
         require(row['fixture']['originMode'] == row['originMode'], 'origin input mismatch')
+    source = data['sourceApplicability']['sources']['assets/rocket-pack/catalog.json']['container']
+    data['recordedCatalog'] = json.loads((ROOT / source).read_text())
+    data['recordedAssetRoot'] = ROOT / 'openspec/changes/audit-all-code-state-memory/evidence/browser-resources/historical-rocket-pack'
     control = data['retainedControl']
     require(hashlib.sha256((ROOT / control['file']).read_bytes()).hexdigest() == control['sha256'], 'control drift')
     return data
 
 
-def accept(row):
+def accept(row, catalog=None, svg_root=PACK):
     layout(row)
     geography(row)
     identity = row['rocket']['identity']
@@ -73,9 +75,12 @@ def accept(row):
     require({(m['role'], m['asset']) for m in row['rocket']['marks']} == expected
             and len(row['rocket']['marks']) == len(expected), 'missing/false body mark')
     art = row['rocket']['box']
-    catalog = json.loads((PACK / 'catalog.json').read_text())
+    if catalog is None:
+        catalog = json.loads((PACK / 'catalog.json').read_text())
     model_entry = next(m for m in catalog['models'] if m['id'] == model)
-    svg = ET.parse(PACK / model_entry['svg']['path']).getroot()
+    svg_bytes = (svg_root / model_entry['svg']['path']).read_bytes()
+    require(hashlib.sha256(svg_bytes).hexdigest() == model_entry['svg']['sha256'], 'rocket geometry source drift')
+    svg = ET.fromstring(svg_bytes)
     vx, vy, vw, vh = map(float, svg.get('viewBox').split())
     scale = min(art['w'] / vw, art['h'] / vh)
     bx, by, bw, bh = model_entry['bodyArea']

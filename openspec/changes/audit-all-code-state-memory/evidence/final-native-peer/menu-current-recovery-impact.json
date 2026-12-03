@@ -1,0 +1,14 @@
+{
+  "changedInput": "watchface/activity-menu-tests/MenuTests.mc",
+  "beforeSha256": "15f0b5f13f71f5119104f538b42dd16b295a0b8a110fe8832d49d9e896edb05d",
+  "afterSha256": "8f697cef02c0299c371b73e0d64c247950336861b0a0509580b10a25a3611a75",
+  "delta": "menu-current-recovery.diff",
+  "affectedSelector": "menuAffectedBatch",
+  "assertionsPreserved": [
+    "active write refused",
+    "candidate remains incomplete",
+    "prior active exact identity remains"
+  ],
+  "currentRecoveryKeyPolicy": "No recovery key is written by NativeSfr.closure. NativeImmutable protects active and pending closures. The stale test expectation now requires the absent key.",
+  "productionChanged": false
+}

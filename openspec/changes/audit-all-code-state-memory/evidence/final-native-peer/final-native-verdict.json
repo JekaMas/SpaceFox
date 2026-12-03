@@ -1,0 +1,2001 @@
+{
+  "schema": 1,
+  "status": "GREEN",
+  "scope": "Independent final native software acceptance over exact maintained normal selector set and current-source applicability.",
+  "version": "0.2.23",
+  "nativeId": "60ab14d1",
+  "profiles": [
+    "fr165",
+    "fr165m"
+  ],
+  "selectors": [
+    "generatedAssetBatch",
+    "assetBatchRejectsPrematureCompletion",
+    "assetIndexFuzzAndRecovery",
+    "assetTraceFixturesAreIsolated",
+    "assetStorageFaultsRecoverRepeatedly",
+    "assetBatchMalformedIndexStateRecovers",
+    "assetReferenceOracleRejectsPathAndSize",
+    "assetIndexRetainsActiveAndPendingClosures",
+    "assetIndexCompactsInstalledRowsAndRetriesWrite",
+    "assetReadbackRejectsSilentMutation",
+    "assetClosuresStayWithinWatchHeap",
+    "immutableChecksumFailureRecovers",
+    "immutableChecksumReleasedOnAppStop",
+    "nativePackedIndexStorageBudget",
+    "nativeReadAndBuildDisposeDropAllReferences",
+    "settingsEventFailuresAreContainedAndRetryable",
+    "realLowFontFailureReleasesAndRecovers",
+    "realFontAndColdLowFailuresRecover",
+    "realViewFieldCallbacksAndStop",
+    "realAssetBuildReadFaultsAndRecovery",
+    "realBitmapAllocationFailuresRecover",
+    "realAppResourceEntryAndRecovery",
+    "stopDuringAcquisition",
+    "timerStopFailureKeepsCleanup",
+    "staleTimerCannotAffectSuccessor",
+    "timerStartFailureRecovers",
+    "generatedLifecycleEffects",
+    "lifecycleEffectOracleRejectsMissingSchedule",
+    "rocketDrawFailureRestoresClip",
+    "callbackFailureTerminatesAndRecovers",
+    "callbackLeaseOwnershipAndReentrantCompletion",
+    "appStopDetachesAfterTeardownFailure",
+    "reminderPostFailureIsContained",
+    "generatedReminderOwners",
+    "timerCallbackFailureReleasesAndRecovers",
+    "timerFailureCannotCancelSuccessor",
+    "visualTimerFailureRetainsFactsAndWaitsForNewBatch",
+    "loaderFailureRetainsSceneAndAllowsRetry",
+    "lowLoaderFailureRetriesOnNextFrame",
+    "defaultLoaderFailureKeepsTheOwnedRetry",
+    "generatedCacheRetention",
+    "cacheRetentionOracleRejectsForgottenFloor",
+    "generatedFieldLease",
+    "fieldLeaseOracleRejectsForgottenRelease",
+    "malformedPublisherStampDoesNotFreezeValidUpdates",
+    "foreignPointerCannotBlockCurrentSource",
+    "failedSubscriptionReleasesPossibleAcquisition",
+    "failedSubscriptionReleaseRetainsRetryOwnership",
+    "releasedPacketRetainsAcceptedPublisherFloor",
+    "repairedPointerTokenStillAdmitsNewPublisher",
+    "initialHiddenViewDefersDisplayRead",
+    "viewEntryFaultsAreContained",
+    "appEntryModeFaultsAreContained",
+    "modeFailureQueuesVolatileUntilNextObservedFrame",
+    "terminalExitFaultDoesNotEscapeAndNextSessionRecovers",
+    "reentrantFitnessStop",
+    "notificationDoesNotTearDown",
+    "generatedSelectedFields",
+    "nativeInputFuzzBatch",
+    "parserDisposeReleasesOwnedBuffers",
+    "digestLexicalScanPreservesCanonicalIdentity",
+    "parserRestartDropsPartialToken",
+    "verifiedRocketDecode",
+    "incidentFreshHistory",
+    "incidentHistoryPolicy",
+    "incidentCustomDuplicateOrdering",
+    "incidentFreshCacheTransientFailure",
+    "incidentGeneratedHistory",
+    "incidentFirstPaintExpiry",
+    "physicalHealthRearmRegressionBatch",
+    "menuAffectedBatch",
+    "menuPeerControls",
+    "menuCadenceFrames",
+    "countdownAffectedBatch",
+    "generatedViewLifecycle",
+    "generatedFitnessOwners",
+    "foregroundArtTimerBudget",
+    "cadenceNoPeriodicTimers",
+    "coldLowAcquiresOneFieldSnapshot",
+    "generatedForegroundCadence",
+    "anchoredModelFrame",
+    "stepsCountdownBatch",
+    "offToLowReentersAod",
+    "offLowEventSequences",
+    "offLateSettingsAndFirstFrame",
+    "generatedDisplayOwners",
+    "lowPointRetainedAcrossLifecycle",
+    "generatedSourceSwitch",
+    "generatedForegroundDelivery",
+    "lateLayoutAndColdBootstrap",
+    "generatedFieldCatalog",
+    "generatedLocalFieldCatalog",
+    "generatedCatalogViewLifecycle",
+    "generatedLocalViewLifecycle",
+    "generatedBuiltinSlotMatrix",
+    "fields018CapabilityInventory",
+    "fields018ObservedProviderSizes",
+    "fields018ChangedIdAndSharedSlots",
+    "oldSourceCannotClearFailedAdmission",
+    "missingSnapshotSlotRecoversWithoutRollback",
+    "generatedTemporalService",
+    "generatedServiceFailure"
+  ],
+  "selectorCountPerProfile": 102,
+  "observationCount": 204,
+  "retainedObservations": 194,
+  "directAffectedCurrentObservations": 8,
+  "extendedResourceObservations": 2,
+  "normalEntry": "tools.run_runtime_regressions exact selector inventory and generated per-selector aliases, maintained build/discover/validate/observe/parser functions. Retained normal whole-batch logs plus direct affected observations preserve SDK test boundaries. No new CLI reuse flag.",
+  "sourceApplicability": "Each observation retains actual package/log/source scope. Current reconciliation replaces ten observations and retains194 valid domains. Both historical whole-batch REDs remain RED.",
+  "sourceArchive": {
+    "path": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/current-native-inputs.tar.gz",
+    "sha256": "d444f1544463a07ccbc14c7e2ae66422e0670506a5e02e4425b9f3e1f46dafa7"
+  },
+  "repairs": [
+    "Partial AOD font acquisition cleanup after renderer failure and OFF/wake/hide/stop.",
+    "Controlled null native bitmap refusal before getDc, then healthy allocation recovery.",
+    "Current stored snapshot envelope/numeric normalization before typed use and optional point projection for packet/saved queue.",
+    "Lossless short per-selector aliases avoid measured SDK selector transport truncation while retaining all102 independent tests.",
+    "Compiler/native observer process lifetime uses timeout=None on maintained paths, original failures retained.",
+    "Current0.2.23 source identity and reviewed locale/source admission retain exact original observations and current deltas."
+  ],
+  "resourceCoverage": {
+    "vectorFontDenials": 12,
+    "mandatoryLoadDenials": 7,
+    "nativeBitmapFailureControls": 10,
+    "realAssetReadFailureControls": 45,
+    "storedSnapshotCells": 12,
+    "packetPointShapes": 6,
+    "savedQueuePointShapes": 6,
+    "jsonMutations": 4864,
+    "rasterMutations": 35,
+    "malformedRocketAnimations": 23
+  },
+  "hostAdmission": "11current admission cases PASS, two strengthened affected cases PASS for all six original/delta references exported by exact SHA and every missing original/delta refused. Logs admission-provider-controls.log and admission-six-reference-controls.log.",
+  "retainedHostControls": "alias-admission-controls.log, process-controls.log and cohort-compiler-control.log retain their exact prior-source scopes. Compiler injected failure/TimeoutExpired/retry control asserts timeout=None.",
+  "longCampaigns": "All19prior source-bound owner campaigns retain their domains. The current storage guard valid-input transitions are rechecked through countdownAffectedBatch. No unchanged long replay.",
+  "physicalCorrectedWatchAcceptance": "UNOBSERVED",
+  "remainingExternalObligations": [
+    "Physical corrected FR165/FR165Music behavior and actual OS/hardware effects",
+    "Native-speaker locale review and phone settings rendering"
+  ],
+  "wholeAudit": "Final software reconciliation GREEN in final-software-acceptance.json. Actual root signing/public delivery and physical observations remain external.",
+  "custodyDisclosure": "Earlier private dictionary diagnostic folder lost old generated source/program during reuse, its surviving logs retain qualified scope. The prior typed-shape compressed source container was replaced during the animation extension. All539decoded prior input members were reconstructed and independently verified against original build input hashes, mismatches0. Original SDK program/generated bindings/raw results remain retained. Frozen current540and reconstructed539archives have distinct identities, original compressed predecessor container byte identity is unavailable.",
+  "settings": "Parent submitted gpt-6.1-sol/high/fork_turns=none. Effective backend/context unexposed. Tool display limits remain. No local/paid model API calls launched. Billing unknown.",
+  "observations": [
+    {
+      "profile": "fr165",
+      "selector": "generatedAssetBatch",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "assetBatchRejectsPrematureCompletion",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "assetIndexFuzzAndRecovery",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "assetTraceFixturesAreIsolated",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "assetStorageFaultsRecoverRepeatedly",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "assetBatchMalformedIndexStateRecovers",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "assetReferenceOracleRejectsPathAndSize",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "assetIndexRetainsActiveAndPendingClosures",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "assetIndexCompactsInstalledRowsAndRetriesWrite",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "assetReadbackRejectsSilentMutation",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "assetClosuresStayWithinWatchHeap",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "immutableChecksumFailureRecovers",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "immutableChecksumReleasedOnAppStop",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "nativePackedIndexStorageBudget",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "nativeReadAndBuildDisposeDropAllReferences",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "settingsEventFailuresAreContainedAndRetryable",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "realLowFontFailureReleasesAndRecovers",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "realFontAndColdLowFailuresRecover",
+      "status": "passed",
+      "sourceScope": "Exact extended resource-test source and unchanged actual renderer/font/resource production dependencies. Subsequent typed snapshot guards preserve its valid fixture inputs.",
+      "packageSha256": "8880c98d74305197eb0d04d5841ccfbee840323be44fd7a17be67a43e5b6a0ed",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-mandatory-loads2-023-20261203/fr165/run/native-tests.log",
+      "observation": "final-native-peer/mandatory-loads-green/fr165/result.json"
+    },
+    {
+      "profile": "fr165",
+      "selector": "realViewFieldCallbacksAndStop",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "realAssetBuildReadFaultsAndRecovery",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "realBitmapAllocationFailuresRecover",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "realAppResourceEntryAndRecovery",
+      "status": "passed",
+      "sourceScope": "Current0.2.23/60ab14d1 exact compiled native owner/test inputs, direct affected SDK observation.",
+      "packageSha256": "33d7beaa9186c12d4c78b1e1f87290db426e6bbb36c9c9e3c699288ae05f71f3",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-stored-shapes4-023-20261203/fr165/run/native-tests.log",
+      "observation": "final-native-peer/stored-shapes-green/fr165/result.json"
+    },
+    {
+      "profile": "fr165",
+      "selector": "stopDuringAcquisition",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "timerStopFailureKeepsCleanup",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "staleTimerCannotAffectSuccessor",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "timerStartFailureRecovers",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "generatedLifecycleEffects",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "lifecycleEffectOracleRejectsMissingSchedule",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "rocketDrawFailureRestoresClip",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "callbackFailureTerminatesAndRecovers",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "callbackLeaseOwnershipAndReentrantCompletion",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "appStopDetachesAfterTeardownFailure",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "reminderPostFailureIsContained",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "generatedReminderOwners",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "timerCallbackFailureReleasesAndRecovers",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "timerFailureCannotCancelSuccessor",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "visualTimerFailureRetainsFactsAndWaitsForNewBatch",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "loaderFailureRetainsSceneAndAllowsRetry",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "lowLoaderFailureRetriesOnNextFrame",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "defaultLoaderFailureKeepsTheOwnedRetry",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "generatedCacheRetention",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "cacheRetentionOracleRejectsForgottenFloor",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "generatedFieldLease",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "fieldLeaseOracleRejectsForgottenRelease",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "malformedPublisherStampDoesNotFreezeValidUpdates",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "foreignPointerCannotBlockCurrentSource",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "failedSubscriptionReleasesPossibleAcquisition",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "failedSubscriptionReleaseRetainsRetryOwnership",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "releasedPacketRetainsAcceptedPublisherFloor",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "repairedPointerTokenStillAdmitsNewPublisher",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "initialHiddenViewDefersDisplayRead",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "viewEntryFaultsAreContained",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "appEntryModeFaultsAreContained",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "modeFailureQueuesVolatileUntilNextObservedFrame",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "terminalExitFaultDoesNotEscapeAndNextSessionRecovers",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "reentrantFitnessStop",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "notificationDoesNotTearDown",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "generatedSelectedFields",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "nativeInputFuzzBatch",
+      "status": "passed",
+      "sourceScope": "Current0.2.23/60ab14d1 production source with added animation grammar controls through actual finishRole. Direct affected SDK observation,23malformed animations plus healthy recovery and retained JSON/raster/stored-cell mutations.",
+      "packageSha256": "9bb7eb08f69fc8a1d79100870fc3c94f523630e3ef33ee86ef6efe92db02609c",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-animation-shapes-023-20261203/fr165/run/native-tests.log",
+      "observation": "final-native-peer/animation-shapes-green/fr165/result.json"
+    },
+    {
+      "profile": "fr165",
+      "selector": "parserDisposeReleasesOwnedBuffers",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "digestLexicalScanPreservesCanonicalIdentity",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "parserRestartDropsPartialToken",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "verifiedRocketDecode",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "incidentFreshHistory",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "incidentHistoryPolicy",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "incidentCustomDuplicateOrdering",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "incidentFreshCacheTransientFailure",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "incidentGeneratedHistory",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "incidentFirstPaintExpiry",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "physicalHealthRearmRegressionBatch",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "menuAffectedBatch",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "53159394fa1ea14b1b0f8d242faaa952bacbc81282953ffd5143bf8a42e2cd78",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "menuPeerControls",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "menuCadenceFrames",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "countdownAffectedBatch",
+      "status": "passed",
+      "sourceScope": "Current0.2.23/60ab14d1 exact compiled native owner/test inputs, direct affected SDK observation.",
+      "packageSha256": "33d7beaa9186c12d4c78b1e1f87290db426e6bbb36c9c9e3c699288ae05f71f3",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-stored-shapes4-023-20261203/fr165/run/native-tests.log",
+      "observation": "final-native-peer/stored-shapes-green/fr165/result.json"
+    },
+    {
+      "profile": "fr165",
+      "selector": "generatedViewLifecycle",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "generatedFitnessOwners",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "foregroundArtTimerBudget",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "cadenceNoPeriodicTimers",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "coldLowAcquiresOneFieldSnapshot",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "generatedForegroundCadence",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "anchoredModelFrame",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "stepsCountdownBatch",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "offToLowReentersAod",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "offLowEventSequences",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "offLateSettingsAndFirstFrame",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "generatedDisplayOwners",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "lowPointRetainedAcrossLifecycle",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "generatedSourceSwitch",
+      "status": "passed",
+      "sourceScope": "Current0.2.23/60ab14d1 exact compiled native owner/test inputs, direct affected SDK observation.",
+      "packageSha256": "33d7beaa9186c12d4c78b1e1f87290db426e6bbb36c9c9e3c699288ae05f71f3",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-stored-shapes4-023-20261203/fr165/run/native-tests.log",
+      "observation": "final-native-peer/stored-shapes-green/fr165/result.json"
+    },
+    {
+      "profile": "fr165",
+      "selector": "generatedForegroundDelivery",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "lateLayoutAndColdBootstrap",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "generatedFieldCatalog",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "generatedLocalFieldCatalog",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "generatedCatalogViewLifecycle",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "generatedLocalViewLifecycle",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "generatedBuiltinSlotMatrix",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "fields018CapabilityInventory",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "fields018ObservedProviderSizes",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "fields018ChangedIdAndSharedSlots",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "oldSourceCannotClearFailedAdmission",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "missingSnapshotSlotRecoversWithoutRollback",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "generatedTemporalService",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165",
+      "selector": "generatedServiceFailure",
+      "status": "passed",
+      "sourceScope": "prior exact compiled source, unchanged by reviewed menuRasterCommitFailure assertion",
+      "packageSha256": "c00045e1fbccf8c6a6390ca0ff8cde19d4239b56d02a29df5d400edbeb135e84",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-normal-alias-023-20261203/fr165/runtime-batch-1/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "generatedAssetBatch",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "assetBatchRejectsPrematureCompletion",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "assetIndexFuzzAndRecovery",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "assetTraceFixturesAreIsolated",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "assetStorageFaultsRecoverRepeatedly",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "assetBatchMalformedIndexStateRecovers",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "assetReferenceOracleRejectsPathAndSize",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "assetIndexRetainsActiveAndPendingClosures",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "assetIndexCompactsInstalledRowsAndRetriesWrite",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "assetReadbackRejectsSilentMutation",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "assetClosuresStayWithinWatchHeap",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "immutableChecksumFailureRecovers",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "immutableChecksumReleasedOnAppStop",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "nativePackedIndexStorageBudget",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "nativeReadAndBuildDisposeDropAllReferences",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "settingsEventFailuresAreContainedAndRetryable",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "realLowFontFailureReleasesAndRecovers",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "realFontAndColdLowFailuresRecover",
+      "status": "passed",
+      "sourceScope": "Exact extended resource-test source and unchanged actual renderer/font/resource production dependencies. Subsequent typed snapshot guards preserve its valid fixture inputs.",
+      "packageSha256": "d3d4f82bc8ec671209279b2ef6d001bcdcb3178429a56b65ceae00c2d5fcc2c8",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-mandatory-loads2-023-20261203/fr165m/run/native-tests.log",
+      "observation": "final-native-peer/mandatory-loads-green/fr165m/result.json"
+    },
+    {
+      "profile": "fr165m",
+      "selector": "realViewFieldCallbacksAndStop",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "realAssetBuildReadFaultsAndRecovery",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "realBitmapAllocationFailuresRecover",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "realAppResourceEntryAndRecovery",
+      "status": "passed",
+      "sourceScope": "Current0.2.23/60ab14d1 exact compiled native owner/test inputs, direct affected SDK observation.",
+      "packageSha256": "afee344c6a3658123a545c4d8b0f22bee55f82c8bd8ff3e3bdae40709d6077c6",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-stored-shapes4-023-20261203/fr165m/run/native-tests.log",
+      "observation": "final-native-peer/stored-shapes-green/fr165m/result.json"
+    },
+    {
+      "profile": "fr165m",
+      "selector": "stopDuringAcquisition",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "timerStopFailureKeepsCleanup",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "staleTimerCannotAffectSuccessor",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "timerStartFailureRecovers",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "generatedLifecycleEffects",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "lifecycleEffectOracleRejectsMissingSchedule",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "rocketDrawFailureRestoresClip",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "callbackFailureTerminatesAndRecovers",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "callbackLeaseOwnershipAndReentrantCompletion",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "appStopDetachesAfterTeardownFailure",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "reminderPostFailureIsContained",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "generatedReminderOwners",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "timerCallbackFailureReleasesAndRecovers",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "timerFailureCannotCancelSuccessor",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "visualTimerFailureRetainsFactsAndWaitsForNewBatch",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "loaderFailureRetainsSceneAndAllowsRetry",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "lowLoaderFailureRetriesOnNextFrame",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "defaultLoaderFailureKeepsTheOwnedRetry",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "generatedCacheRetention",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "cacheRetentionOracleRejectsForgottenFloor",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "generatedFieldLease",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "fieldLeaseOracleRejectsForgottenRelease",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "malformedPublisherStampDoesNotFreezeValidUpdates",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "foreignPointerCannotBlockCurrentSource",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "failedSubscriptionReleasesPossibleAcquisition",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "failedSubscriptionReleaseRetainsRetryOwnership",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "releasedPacketRetainsAcceptedPublisherFloor",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "repairedPointerTokenStillAdmitsNewPublisher",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "initialHiddenViewDefersDisplayRead",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "viewEntryFaultsAreContained",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "appEntryModeFaultsAreContained",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "modeFailureQueuesVolatileUntilNextObservedFrame",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "terminalExitFaultDoesNotEscapeAndNextSessionRecovers",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "reentrantFitnessStop",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "notificationDoesNotTearDown",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "generatedSelectedFields",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "nativeInputFuzzBatch",
+      "status": "passed",
+      "sourceScope": "Current0.2.23/60ab14d1 production source with added animation grammar controls through actual finishRole. Direct affected SDK observation,23malformed animations plus healthy recovery and retained JSON/raster/stored-cell mutations.",
+      "packageSha256": "88e959002a641fead17717428da60aa9e13b55622a37e376117f32ab44805527",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-animation-shapes-023-20261203/fr165m/run/native-tests.log",
+      "observation": "final-native-peer/animation-shapes-green/fr165m/result.json"
+    },
+    {
+      "profile": "fr165m",
+      "selector": "parserDisposeReleasesOwnedBuffers",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "digestLexicalScanPreservesCanonicalIdentity",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "parserRestartDropsPartialToken",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "verifiedRocketDecode",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "incidentFreshHistory",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "incidentHistoryPolicy",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "incidentCustomDuplicateOrdering",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "incidentFreshCacheTransientFailure",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "incidentGeneratedHistory",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "incidentFirstPaintExpiry",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "physicalHealthRearmRegressionBatch",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "menuAffectedBatch",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "menuPeerControls",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "menuCadenceFrames",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "countdownAffectedBatch",
+      "status": "passed",
+      "sourceScope": "Current0.2.23/60ab14d1 exact compiled native owner/test inputs, direct affected SDK observation.",
+      "packageSha256": "afee344c6a3658123a545c4d8b0f22bee55f82c8bd8ff3e3bdae40709d6077c6",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-stored-shapes4-023-20261203/fr165m/run/native-tests.log",
+      "observation": "final-native-peer/stored-shapes-green/fr165m/result.json"
+    },
+    {
+      "profile": "fr165m",
+      "selector": "generatedViewLifecycle",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "generatedFitnessOwners",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "foregroundArtTimerBudget",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "cadenceNoPeriodicTimers",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "coldLowAcquiresOneFieldSnapshot",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "generatedForegroundCadence",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "anchoredModelFrame",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "stepsCountdownBatch",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "offToLowReentersAod",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "offLowEventSequences",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "offLateSettingsAndFirstFrame",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "generatedDisplayOwners",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "lowPointRetainedAcrossLifecycle",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "generatedSourceSwitch",
+      "status": "passed",
+      "sourceScope": "Current0.2.23/60ab14d1 exact compiled native owner/test inputs, direct affected SDK observation.",
+      "packageSha256": "afee344c6a3658123a545c4d8b0f22bee55f82c8bd8ff3e3bdae40709d6077c6",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-stored-shapes4-023-20261203/fr165m/run/native-tests.log",
+      "observation": "final-native-peer/stored-shapes-green/fr165m/result.json"
+    },
+    {
+      "profile": "fr165m",
+      "selector": "generatedForegroundDelivery",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "lateLayoutAndColdBootstrap",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "generatedFieldCatalog",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "generatedLocalFieldCatalog",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "generatedCatalogViewLifecycle",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "generatedLocalViewLifecycle",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "generatedBuiltinSlotMatrix",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "fields018CapabilityInventory",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "fields018ObservedProviderSizes",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "fields018ChangedIdAndSharedSlots",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "oldSourceCannotClearFailedAdmission",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "missingSnapshotSlotRecoversWithoutRollback",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "generatedTemporalService",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    },
+    {
+      "profile": "fr165m",
+      "selector": "generatedServiceFailure",
+      "status": "passed",
+      "sourceScope": "current exact compiled source",
+      "packageSha256": "dda7f48795cc37bcce84923824147df7d245fad71d4b328cea17c2b57b697541",
+      "log": "/Users/jekamas/.codex/tmp/spacefox-native-peer-reconciled-023-20261203/fr165m/run/native-tests.log",
+      "currentApplicability": "Native typed snapshot delta only adds pre-use envelope/numeric/optional-point guards. Recorded valid publisher fixtures retain values/conversions. NativeVersion changes release/log identity. Added shape controls run only inside replaced nativeInputFuzzBatch. Extended resource test changes only replaced font selector. Host finite numeric parser/admission changes are outside compiled native behavior. Original source/program/result remains its authoritative scope."
+    }
+  ],
+  "latestAffectedExtension": {
+    "profiles": 2,
+    "selector": "nativeInputFuzzBatch",
+    "productionChanges": false,
+    "nativeIdUnchanged": true
+  }
+}

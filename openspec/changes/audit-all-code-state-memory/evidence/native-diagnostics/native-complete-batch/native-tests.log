@@ -1,0 +1,72 @@
+------------------------------------------------------------------------------
+Executing test generatedAssetBatch...
+DEBUG (01:04): GENERATED_ASSET_BATCH seeds=64 events=3308 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test assetBatchRejectsPrematureCompletion...
+PASS
+------------------------------------------------------------------------------
+Executing test nativeReadAndBuildDisposeDropAllReferences...
+PASS
+------------------------------------------------------------------------------
+Executing test settingsEventFailuresAreContainedAndRetryable...
+PASS
+------------------------------------------------------------------------------
+Executing test campaignParameterSmoke...
+DEBUG (01:04): PBT_CAMPAIGN_SMOKE owners=19 seeds_per_owner=8 fresh_seed_per_owner=true after_each=true
+PASS
+------------------------------------------------------------------------------
+Executing test menuAffectedBatch...
+DEBUG (01:04): before icons=4 time=true values=4
+DEBUG (01:04): deferred icons=4 time=true values=4
+DEBUG (01:04): same immutable bitmap retained; replaced selection detaches previous bitmap
+DEBUG (01:04): optional map/art faults: canonical time and four identities retained
+DEBUG (01:04): ROOT_PROJECTION valid/maxSource accepted; missing/identity/role/provenance/duplicate/unknown refused
+DEBUG (01:04): HIDDEN_RESOURCE cycles=3 callbacks_released=true hidden_settings_no_reload=true
+DEBUG (01:04): COMPACT_CLOSURE byte_value_dedup/conflicts/order/corrupt_ref/canonical_durable passed
+DEBUG (01:04): RASTER_COMMIT failure retains old active/recovery and does not publish candidate
+DEBUG (01:04): SHARD_PROJECTION captured19 accepted; malformed digest and oversized input refused
+DEBUG (01:04): COMPACT_PIXEL valid accepted; wrong pixel hash refused
+DEBUG (01:04): MENU_GENERATED seeds=8 events=280 checks=2064 independent_art=true per_seed_effects=true after_each=true
+DEBUG (01:04): custom icon missing/released: two markers
+DEBUG (01:04): MENU_SOURCES unchanged retained; changed ID cleared
+DEBUG (01:04): FONT_PREFLIGHT no paint on failure; canonical frame after retry
+DEBUG (01:04): LOW_MAP_FAULT point retained on four phases; graphics-call observer
+DEBUG (01:04): MENU_CANONICAL identical four icon placements, Time80, Metric32 across hide/show
+DEBUG (01:04): MENU_AFFECTED directed=15 generated=1
+PASS
+------------------------------------------------------------------------------
+Executing test menuPeerControls...
+DEBUG (01:04): healthy rebind time=true icons=4 values=4 metric_draw_calls=27
+DEBUG (01:04): mandatory paint failure clears partial frame; healthy canonical rebind
+DEBUG (01:04): SLOT_LOCALE source_change=one retained=three admission_reads=0 locale_cache_cleared=four
+PASS
+------------------------------------------------------------------------------
+Executing test menuCadenceFrames...
+DEBUG (01:04): MENU_CADENCE actual_renderer=3 frames countdown_and_four_positions=true
+PASS
+------------------------------------------------------------------------------
+Executing test generatedLifecycleEffects...
+DEBUG (01:04): GENERATED_LIFECYCLE_EFFECTS seeds=64 events=4652 after_each=true end=true external_timer=fake independent_effects=true
+PASS
+------------------------------------------------------------------------------
+Executing test generatedForegroundDelivery...
+DEBUG (01:04): GENERATED_FOREGROUNDDELIVERY seeds=32 events=1494 after_each=true end=true
+PASS
+
+==============================================================================
+RESULTS
+Test:                                         Status:
+generatedAssetBatch                           PASS
+assetBatchRejectsPrematureCompletion          PASS
+nativeReadAndBuildDisposeDropAllReferences    PASS
+settingsEventFailuresAreContainedAndRetryable PASS
+campaignParameterSmoke                        PASS
+menuAffectedBatch                             PASS
+menuPeerControls                              PASS
+menuCadenceFrames                             PASS
+generatedLifecycleEffects                     PASS
+generatedForegroundDelivery                   PASS
+Ran 10 tests
+
+PASSED (passed=10, failed=0, errors=0)

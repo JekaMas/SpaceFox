@@ -1,0 +1,16 @@
+{
+  "scope": "normal maintained build attempts stopped before compiler",
+  "attempts": [
+    {
+      "directory": "/Users/jekamas/.codex/tmp/spacefox-native-peer-stored-shapes2-023-20261203",
+      "error": "BuildBlocked: native build identity is stale; regenerate NativeVersion.mc",
+      "resolution": "Regenerated identity for the stable native repair before next normal build."
+    },
+    {
+      "directory": "/Users/jekamas/.codex/tmp/spacefox-native-peer-stored-shapes3-023-20261203",
+      "error": "BuildBlocked: native language admission invalid: qualification input changed: tools/spacefox/provider.py",
+      "resolution": "Waiting for current host author GREEN and independent reviewed admission update. No compiler/test launched by this attempt."
+    }
+  ],
+  "retention": "Own tool failures retained in task history, this receipt records exact exception reason and actual pre-compiler scope."
+}

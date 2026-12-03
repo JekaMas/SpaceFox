@@ -60,30 +60,12 @@ def original_source(spec, *, text=False):
 
 
 def verify_current_closure(root=ROOT):
-    """Authenticate all current native inputs against the accepted latest proof.
-
-    This establishes current input identity, not a fresh SDK run or equivalence
-    of every changed owner with a historical observation.
-    """
-    root = Path(root)
-    proof = json.loads((root / 'locales/catalog.json').read_bytes())['supportPolicy']['softwareQualificationProof']
-    ref = proof.get('rollover017Proof', proof.get('integrated016Proof', proof.get('version14Proof', proof.get('decoderStreamProof', proof.get('settingsReadabilityProof')))))
-    relative = Path(ref['path'])
-    if relative.is_absolute() or '..' in relative.parts:
-        raise AssertionError('invalid current proof path')
-    raw = (root / relative).read_bytes()
-    if digest(raw) != ref['sha256']:
-        raise AssertionError('current integration proof changed')
-    inputs = json.loads(raw)['nativeInputs']
-    paths = {str(p.relative_to(root)) for p in (root/'watchface/source').rglob('*.mc') if p.is_file()}
-    paths |= {str(p.relative_to(root)) for d in (root/'watchface').glob('resources*') for p in d.rglob('*') if p.is_file()}
-    if not paths <= set(inputs):
-        raise AssertionError('current native proof inventory incomplete')
-    for name, expected in inputs.items():
-        path = Path(name)
-        if path.is_absolute() or '..' in path.parts or digest((root/path).read_bytes()) != expected:
-            raise AssertionError('current integration source changed: ' + name)
-    return inputs
+    """Authenticate actual current SDK input bindings and retain their proof scope."""
+    from tools.complete_audit_acceptance import native_input_bindings
+    try:
+        return native_input_bindings(Path(root))
+    except ValueError as error:
+        raise AssertionError(str(error)) from error
 
 
 def verify_original_evidence(root=ROOT):

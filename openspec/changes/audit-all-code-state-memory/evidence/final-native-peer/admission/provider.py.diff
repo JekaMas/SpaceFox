@@ -1,0 +1,34 @@
+--- tools/spacefox/provider.py-measured
++++ tools/spacefox/provider.py-0223
+@@ -60,6 +60,12 @@
+     raise ProviderError('nonfinite provider JSON')
+ 
+ 
++def _finite_float(value):
++    number = float(value)
++    _require(math.isfinite(number), 'nonfinite provider JSON')
++    return number
++
++
+ def bounded_json(raw):
+     """Check UTF8/bytes/nesting before JSON allocation, then bound cardinality."""
+     _require(type(raw) is bytes and len(raw) <= MAX_RESPONSE_BYTES, 'provider byte bound exceeded')
+@@ -81,7 +87,8 @@
+                 _require(depth <= MAX_DEPTH, 'provider nesting bound exceeded')
+             elif char in ']}':
+                 depth -= 1
+-        value = json.loads(source, object_pairs_hook=_pairs, parse_constant=_bad_constant)
++        value = json.loads(source, object_pairs_hook=_pairs, parse_constant=_bad_constant,
++                           parse_float=_finite_float)
+         todo, count = [value], 0
+         while todo:
+             item = todo.pop()
+@@ -91,8 +98,6 @@
+                 todo.extend(item.values())
+             elif type(item) is list:
+                 todo.extend(item)
+-            elif type(item) is float:
+-                _require(math.isfinite(item), 'nonfinite provider JSON')
+         return value
+     except ProviderError:
+         raise

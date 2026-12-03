@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "raw_exit_code": 1,
+  "expected_tests": [
+    "freshHexArgumentLifetimes",
+    "freshIndexArgumentLifetimes",
+    "inlineFreshIndexLifetimes"
+  ],
+  "observed_tests": {
+    "freshHexArgumentLifetimes": "PASS",
+    "freshIndexArgumentLifetimes": "PASS",
+    "inlineFreshIndexLifetimes": "PASS"
+  },
+  "observed_count": 3,
+  "launcher_nonzero_framework_pass": true,
+  "elapsedSeconds": 16.712444625096396,
+  "sourceStable": true
+}

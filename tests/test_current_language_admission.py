@@ -22,6 +22,7 @@ class CurrentLanguageAdmission(unittest.TestCase):
         receipt = json.loads((ROOT / proof['finiteReceipt']['path']).read_text())
         names = set(proof['currentInputs']) | set(receipt['observations']) | {pointer['path']}
         names.update(proof[k]['path'] for k in ('referencePeer', 'referenceGate', 'finiteReceipt', 'corpus', 'historicalToolchainLock', 'historicalViewInput', 'viewLifecycleDelta'))
+        names.update(ref['path'] for entry in proof['semanticDeltas'].values() for ref in entry.values())
         corpus_dir = Path(proof['corpus']['path']).parent
         collection = json.loads((ROOT / corpus_dir / 'collection.json').read_text())
         names.add(str(corpus_dir / 'collection.json'))
@@ -71,6 +72,37 @@ class CurrentLanguageAdmission(unittest.TestCase):
              patch('tools.build_watchface.discover_toolchain', side_effect=AssertionError('SDK discovery forbidden')), \
              patch('subprocess.run', side_effect=AssertionError('external tool execution forbidden')):
             self.assertEqual(validate(self.root, self.catalog), ['en','ru','de','fr','es'])
+
+    def test_retained_semantic_deltas_require_original_and_exact_current_bytes(self):
+        import hashlib
+        from unittest.mock import patch
+        pointer = self.catalog['supportPolicy']['softwareQualificationProof']['currentProof']
+        proof_path = self.root / pointer['path']
+        proof_bytes = proof_path.read_bytes()
+        original_pointer = pointer['sha256']
+        for name in ('watchface/source/SceneSettings.mc', 'tools/display_corpus.py', 'tools/spacefox/provider.py'):
+            with self.subTest(source=name):
+                proof = json.loads(proof_bytes)
+                for ref in proof['semanticDeltas'][name].values():
+                    retained = self.root / ref['path']
+                    retained_bytes = retained.read_bytes()
+                    retained.unlink()
+                    with self.assertRaisesRegex(ValueError, 'missing qualification input'):
+                        validate(self.root, self.catalog)
+                    retained.write_bytes(retained_bytes)
+                current = self.root / name
+                current_bytes = current.read_bytes()
+                current.write_bytes(current_bytes + b'\n')
+                proof['currentInputs'][name] = hashlib.sha256(current.read_bytes()).hexdigest()
+                proof_path.write_text(json.dumps(proof, indent=2, ensure_ascii=False) + '\n')
+                digest = hashlib.sha256(proof_path.read_bytes()).hexdigest()
+                pointer['sha256'] = digest
+                with patch('tools.current_language_admission.CURRENT_PROOF_SHA256', digest):
+                    with self.assertRaisesRegex(ValueError, 'retained semantic applicability delta differs'):
+                        validate(self.root, self.catalog)
+                current.write_bytes(current_bytes)
+                proof_path.write_bytes(proof_bytes)
+                pointer['sha256'] = original_pointer
 
     def test_profile_identity_is_not_masked_by_metadata_extensions(self):
         import hashlib
@@ -144,6 +176,11 @@ class CurrentLanguageAdmission(unittest.TestCase):
         captured=source_state(self.root)['inputs']
         self.assertIn('tools/release.py', captured)
         self.assertIn('tools/spacefox/bridge_map_render.js', captured)
+        pointer = self.catalog['supportPolicy']['softwareQualificationProof']['currentProof']
+        proof = json.loads((self.root / pointer['path']).read_text())
+        for entry in proof['semanticDeltas'].values():
+            for ref in entry.values():
+                self.assertEqual(captured[ref['path']], ref['sha256'])
         git('update-index', '--assume-unchanged', 'tools/release.py')
         target = self.root / 'tools/release.py'
         target.write_bytes(target.read_bytes() + b'\n# hidden edit\n')
@@ -200,6 +237,12 @@ class CurrentLanguageAdmission(unittest.TestCase):
         with self.assertRaisesRegex(Exception, 'independent peer binding'):
             require_combined_peer(self.root, [missing])
         require_combined_peer(self.root, [good])
+        complete={'data':dict(good['data'], kind='complete-code-state-memory-independent-peer')}
+        require_combined_peer(self.root, [complete])
+        with self.assertRaisesRegex(Exception, 'independent peer binding'):
+            require_combined_peer(self.root, [good,complete])
+        with self.assertRaisesRegex(Exception, 'independent peer binding'):
+            require_combined_peer(self.root, [{'data':dict(complete['data'],status='OPEN')}])
         git('rm', 'tests/reviewed-input.py')
         git('commit', '-qm', 'deleted reviewed input')
         with self.assertRaisesRegex(Exception, 'reviewed release inputs changed'):

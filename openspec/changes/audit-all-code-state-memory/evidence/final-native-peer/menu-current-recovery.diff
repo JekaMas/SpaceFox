@@ -1,0 +1,11 @@
+--- MenuTests-prior-assertion.mc
++++ MenuTests-current-recovery.mc
+@@ -159,7 +159,7 @@
+ (:test,:typecheck(false)) function menuRasterCommitFailure(logger){
+  var packet=new NativeTrustedPacket(WatchUi.loadResource(Rez.JsonData.RootPayload)["payload"]);var store=new MenuRasterStore();var prior={"base"=>"https://example.invalid","selectionHash"=>"old","refs"=>[[0,"old",1]]};store.write("sf.raster.active",prior);
+  var b=new NativeSfrBuild(store,"https://example.invalid",packet);b.addTuple(1,sfrCompactDigest("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"),17);b.scene={"position"=>null};store.failActive=true;
+- var refused=false;try{b.closure();}catch(e){refused=true;}Test.assert(refused&&!b.complete&&store.read("sf.raster.active")==prior&&store.read("sf.raster.recovery")==prior);b.dispose();
++ var refused=false;try{b.closure();}catch(e){refused=true;}Test.assert(refused&&!b.complete&&store.read("sf.raster.active")==prior&&store.read("sf.raster.recovery")==null);b.dispose();
+  logger.debug("RASTER_COMMIT failure retains old active/recovery and does not publish candidate");return true;
+ }
+ (:test,:typecheck(false)) function menuShardCase(resource,accepted){

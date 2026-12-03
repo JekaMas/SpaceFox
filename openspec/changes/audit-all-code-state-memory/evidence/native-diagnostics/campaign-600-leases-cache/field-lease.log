@@ -1,0 +1,24 @@
+------------------------------------------------------------------------------
+Executing test campaignPilot...
+DEBUG (20:53): PBT_CAMPAIGN_BEGIN worker=2 owner=16 first=800001 version=0.2.22 native_id=21a95ff7 budget_ms=606000
+DEBUG (20:54): PBT_CAMPAIGN_PROGRESS owner=16 next=802057 events=131601 productive_ms=60029
+DEBUG (20:55): PBT_CAMPAIGN_PROGRESS owner=16 next=804113 events=263190 productive_ms=120127
+DEBUG (20:56): PBT_CAMPAIGN_PROGRESS owner=16 next=806169 events=394767 productive_ms=180196
+DEBUG (20:57): PBT_CAMPAIGN_PROGRESS owner=16 next=808097 events=518174 productive_ms=240048
+DEBUG (20:58): PBT_CAMPAIGN_PROGRESS owner=16 next=810145 events=649249 productive_ms=300216
+DEBUG (20:59): PBT_CAMPAIGN_PROGRESS owner=16 next=812097 events=774153 productive_ms=360206
+DEBUG (21:00): PBT_CAMPAIGN_PROGRESS owner=16 next=814089 events=901645 productive_ms=420178
+DEBUG (21:01): PBT_CAMPAIGN_PROGRESS owner=16 next=816033 events=1026057 productive_ms=480097
+DEBUG (21:02): PBT_CAMPAIGN_PROGRESS owner=16 next=818073 events=1156564 productive_ms=540088
+DEBUG (21:03): PBT_CAMPAIGN_PROGRESS owner=16 next=819929 events=1275363 productive_ms=600461
+DEBUG (21:03): PBT_CAMPAIGN_COVERAGE {release_failure=>337710, callback_release_failure=>123383, register_success=>140771, acquire_before=>118423, terminal_cleanup=>215753, register_after=>45155, release_success=>565454, register_before=>45094, callback_release_success=>231020, acquire_success=>338564, acquire_after=>108467, stopped_read_no=>76835, active_read=>126504} assertions=1564371 skipped=0
+DEBUG (21:03): PBT_CAMPAIGN_END worker=2 owner=16 first=800001 next=820057 batches=2507 events=1283587 productive_ms=606157 wall_ms=606185
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+campaignPilot                       PASS
+Ran 1 test
+
+PASSED (passed=1, failed=0, errors=0)

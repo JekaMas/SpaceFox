@@ -1,0 +1,22 @@
+{
+  "from": "/Users/jekamas/projects/SpaceFox-worktrees/store31-late-recovery-20261203",
+  "to": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202",
+  "copied": [
+    "watchface/source/NativeTrustedSnapshot.mc",
+    "watchface/source/SpaceFoxApp.mc",
+    "watchface/source/NativeCache.mc",
+    "watchface/source/FieldSources.mc",
+    "watchface/source/SpaceFoxView.mc",
+    "watchface/source/NativeForegroundApp.mc",
+    "watchface/stm-property-tests/DefaultLoaderRecovery.mc",
+    "watchface/stm-property-tests/CampaignPilot.mc",
+    "watchface/stm-property-tests/CacheRetentionPbt.mc",
+    "watchface/stm-property-tests/GeneratedOwners.mc",
+    "watchface/stm-property-tests/CacheLeaseRecovery.mc",
+    "watchface/stm-property-tests/FieldLeasePbt.mc",
+    "tools/run_native_stm_campaign.py",
+    "tools/run_runtime_regressions.py",
+    "tests/test_native_stm_campaign.py"
+  ],
+  "boundary": "Root-owned changes only. Late worktree source held unchanged by active campaign."
+}

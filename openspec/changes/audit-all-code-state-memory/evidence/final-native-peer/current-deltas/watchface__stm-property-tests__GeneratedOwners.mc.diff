@@ -1,0 +1,143 @@
+diff --git a/watchface/stm-property-tests/GeneratedOwners.mc b/watchface/stm-property-tests/GeneratedOwners.mc
+index 98d960a92..cad0f96b9 100644
+--- a/watchface/stm-property-tests/GeneratedOwners.mc
++++ b/watchface/stm-property-tests/GeneratedOwners.mc
+@@ -40,6 +40,7 @@ import Toybox.System;
+     var flight;var delivered=0;
+     function initialize(){flight=new NativeRequestLifecycle();}
+     function receive(code,data){if(flight.consume()){delivered+=1;}}
++    function receiveResponse(kind,code,data){receive(code,data);}
+ }
+ (:typecheck(false)) function runGeneratedRequestOwners(firstSeed,seedCount){
+     var count=0;
+@@ -48,7 +49,7 @@ import Toybox.System;
+         var coverage={"start_applied"=>0,"start_no"=>0,"callback_applied"=>0,"callback_no"=>0,"reset_applied"=>0,"session_no"=>0,"finish_cancel"=>0,"finish_idle"=>0};
+         var prefix=[0,2,0,1,1,0,3,1,2,3,2,0,1,3];var events=prefix.size()+12+random.draw(37);
+         for(var i=0;i<events;i+=1){var event=0;if(i<prefix.size()){event=prefix[i];}else{event=random.draw(4);}var which=0;if(callbacks.size()>0&&i>=prefix.size()){which=random.draw(callbacks.size());}trace.add([event,which]);
+-            if(event==0){var id=owner.flight.begin();if(state==0){coverage["start_applied"]+=1;serial+=1;state=1;ids.add(serial);callbacks.add(new NativeRequestCallback(owner,id,owner.method(:receive)));}else{coverage["start_no"]+=1;ownerCheck(id==null,"request-start",seed,i,trace,"null",id);}}
++            if(event==0){var id=owner.flight.begin();if(state==0){coverage["start_applied"]+=1;serial+=1;state=1;ids.add(serial);callbacks.add(new NativeRequestCallback(owner,id,0));}else{coverage["start_no"]+=1;ownerCheck(id==null,"request-start",seed,i,trace,"null",id);}}
+             else if(event==1){if(callbacks.size()>0){if(state==1&&ids[which]==serial){coverage["callback_applied"]+=1;state=0;delivered+=1;}else{coverage["callback_no"]+=1;}callbacks[which].deliver(200,null);}}
+             else if(event==2){var allowed=state!=1;if(allowed){coverage["reset_applied"]+=1;serial+=1;state=0;}else{coverage["session_no"]+=1;}var action=owner.flight.startSession(false);var expectedAction=0;if(allowed){expectedAction=1;}ownerCheck(action==expectedAction,"request-session",seed,i,trace,expectedAction,action);}
+             else{var expectedCancel=state==1;if(expectedCancel){coverage["finish_cancel"]+=1;}else{coverage["finish_idle"]+=1;}state=2;serial+=1;var cancelled=owner.flight.finish();ownerCheck(cancelled==expectedCancel,"request-cancel",seed,i,trace,expectedCancel,cancelled);}
+@@ -67,18 +68,24 @@ import Toybox.System;
+  var count=0;
+  for(var seed=firstSeed;seed<firstSeed+seedCount;seed+=1){
+   var rng=new OwnerRandom(seed);var sut=new SceneLifecycle();var generation=0;var presentation=0;var job=-1;var jobSerial=0;var token=-1;var tokens=[];var trace=[];
+-  var coverage={"request_applied"=>0,"request_no"=>0,"begin_applied"=>0,"fail_applied"=>0,"cancel_applied"=>0,"complete_applied"=>0,"complete_no"=>0,"replace_applied"=>0,"ready_applied"=>0};
++  var coverage={"request_applied"=>0,"request_no"=>0,"begin_applied"=>0,"fail_applied"=>0,"cancel_applied"=>0,"complete_applied"=>0,"complete_no"=>0,"replace_applied"=>0,"ready_applied"=>0,"queued_failure"=>0,"building_failure"=>0,"failure_no"=>0};
+   // Request/begin/failure/retry/cancel/late/completion are causal witnesses;
+   // the following tail chooses arbitrary event order, payload and length.
+-  var prefix=[[0,1],[0,1],[1,0],[3,0],[0,1],[0,2],[1,0],[4,0],[2,0],[0,3],[1,0],[2,2],[5,0],[6,0]];
++  var prefix=[[0,1],[0,1],[1,0],[3,0],[0,1],[0,2],[1,0],[4,0],[2,0],[0,3],[1,0],[2,2],[5,0],[6,0],[0,4],[7,0],[7,0],[0,5],[1,0],[7,0],[4,0],[7,0]];
+   var events=prefix.size()+12+rng.draw(37);
+-  for(var i=0;i<events;i+=1){var e=0;var arg=0;if(i<prefix.size()){e=prefix[i][0];arg=prefix[i][1];}else{e=rng.draw(7);arg=rng.draw(4)+1;}trace.add([e,arg]);
++  for(var i=0;i<events;i+=1){var e=0;var arg=0;if(i<prefix.size()){e=prefix[i][0];arg=prefix[i][1];}else{e=rng.draw(8);arg=rng.draw(4)+1;}trace.add([e,arg]);
+    if(e==0){var accept=job<0||(job==2&&arg>jobSerial);if(accept){generation+=1;job=0;jobSerial=arg;token=generation;presentation=1;coverage["request_applied"]+=1;}else{coverage["request_no"]+=1;}ownerCheck(sut.request(arg)==accept,"scene-request",seed,i,trace,accept,sut.presentationState);}
+    else if(e==1){var expected=null;if(job==0){job=1;expected=token;tokens.add(token);coverage["begin_applied"]+=1;}var got=sut.begin();ownerCheck(got==expected,"scene-begin",seed,i,trace,expected,got);}
+    else if(e==2){var candidate=-1;if(tokens.size()>0){var ix=arg%tokens.size();candidate=tokens[ix];}var accepted=job==1&&candidate==token&&candidate==generation;if(accepted){job=-1;presentation=2;coverage["complete_applied"]+=1;}else{coverage["complete_no"]+=1;}ownerCheck(sut.complete(candidate)==accepted,"scene-complete",seed,i,trace,accepted,sut.presentationState);}
+    else if(e==3){var candidate=-1;if(tokens.size()>0){candidate=tokens[tokens.size()-1];}if(job==1&&candidate==token&&candidate==generation){job=2;presentation=0;coverage["fail_applied"]+=1;}sut.fail(candidate);}
+    else if(e==4){job=-1;generation+=1;presentation=0;coverage["cancel_applied"]+=1;sut.cancel();}
+    else if(e==5){job=-1;generation+=1;presentation=0;coverage["replace_applied"]+=1;sut.replace();}
++   else if(e==7){
++    if(job==0){coverage["queued_failure"]+=1;job=2;presentation=0;}
++    else if(job==1){coverage["building_failure"]+=1;job=2;presentation=0;}
++    else{coverage["failure_no"]+=1;}
++    sut.failPending();
++   }
+    else{job=-1;presentation=2;coverage["ready_applied"]+=1;sut.bindReady();}
+    var actualJob=-1;var actualSerial=0;var actualToken=-1;if(sut.job!=null){actualJob=sut.job.state;actualSerial=sut.job.batchSerial;actualToken=sut.job.token;}
+    ownerCheck(sut.generation==generation&&sut.presentationState==presentation&&actualJob==job&&(job<0||(actualSerial==jobSerial&&actualToken==token))&&sut.pending()==(presentation==1&&job>=0),"scene",seed,i,trace,[generation,presentation,job,jobSerial,token],[sut.generation,sut.presentationState,actualJob,actualSerial,actualToken]);count+=1;
+@@ -517,7 +524,7 @@ import Toybox.System;
+  for(var seed=firstSeed;seed<firstSeed+seedCount;seed+=1){var rng=new OwnerRandom(seed);var run=new ForegroundTrace();var prefix=[0,3,4,5,7,8,7,6,1,5,7,10,6,0,8,5,7,2,9,3,5,7];var events=prefix.size()+12+rng.draw(25);
+   for(var i=0;i<events;i+=1){var e=0;if(i<prefix.size()){e=prefix[i];}else{e=rng.draw(11);}run.step(e,seed,i);total+=1;}run.final(seed,events);
+   run.trace.add("stop");var stoppedView=run.app.view;run.app.onStop(null);run.shown=false;run.exists=false;run.hasCache=false;run.verify(seed,events);total+=1;
+-  if(stoppedView!=null){pbtCheckViewReleased(stoppedView,seed,events,run.trace);ownerCheck(!stoppedView.visible()&&stoppedView.pendingLoader==null&&stoppedView.cancelAdmission==null,"foreground-loader-release",seed,events,run.trace,true,!stoppedView.visible()&&stoppedView.pendingLoader==null&&stoppedView.cancelAdmission==null);}
++  if(stoppedView!=null){pbtCheckViewReleased(stoppedView,seed,events,run.trace);ownerCheck(!stoppedView.visible()&&stoppedView.pendingLoader==null,"foreground-loader-release",seed,events,run.trace,true,!stoppedView.visible()&&stoppedView.pendingLoader==null);}
+   skips+=run.skipped;PbtMetrics.skipped+=run.skipped;
+  }
+  return total;
+@@ -568,7 +575,8 @@ import Toybox.System;
+ }
+ (:typecheck(false)) function runGeneratedSelectedFields(firstSeed,seedCount){
+  var total=0;for(var seed=firstSeed;seed<firstSeed+seedCount;seed+=1){var rng=new OwnerRandom(seed);var run=new FieldTrace();var prefix=[[0,0],[2,0],[3,1],[4,2],[2,3],[5,0],[2,2],[6,2],[1,0],[5,0],[6,1],[0,0],[5,0]];var events=prefix.size()+12+rng.draw(37);
+-  for(var i=0;i<events;i+=1){var e=0;var arg=0;if(i<prefix.size()){e=prefix[i][0];arg=prefix[i][1];}else{e=rng.draw(7);arg=rng.draw(32);}run.step(e,arg,seed,i);total+=1;}run.final(seed,events);
++  for(var i=0;i<events;i+=1){var e=0;var arg=0;if(i<prefix.size()){e=prefix[i][0];arg=prefix[i][1];}else{e=rng.draw(7);arg=rng.draw(32);}run.step(e,arg,seed,i);total+=1;}run.step(1,0,seed,events);total+=1;run.final(seed,events+1);
++  ownerCheck(!run.fields.active()&&run.fields.changeCallback==null&&run.fields.subscribed.size()==0,"fields-terminal-release",seed,events+1,run.trace,true,false);
+  }
+  return total;
+ }
+@@ -627,7 +635,8 @@ import Toybox.System;
+ }
+ (:typecheck(false)) function runGeneratedFitnessOwners(firstSeed,seedCount){
+  var total=0;for(var seed=firstSeed;seed<firstSeed+seedCount;seed+=1){var rng=new OwnerRandom(seed);var run=new FitnessTrace();var prefix=[[0,0],[11,0],[2,27],[3,0],[4,35],[5,0],[9,0],[12,42],[9,0],[11,0],[12,1],[9,0],[11,0],[5,68],[9,0],[11,0],[7,0],[9,0],[11,0],[7,0],[6,0],[9,0],[11,0],[1,0],[9,0],[0,0],[3,72],[9,0],[11,0]];var events=prefix.size()+12+rng.draw(37);
+-  for(var i=0;i<events;i+=1){var e=0;var arg=0;if(i<prefix.size()){e=prefix[i][0];arg=prefix[i][1];}else{e=rng.draw(13);arg=rng.draw(101);}run.step(e,arg,seed,i);total+=1;}run.final(seed,events);
++  for(var i=0;i<events;i+=1){var e=0;var arg=0;if(i<prefix.size()){e=prefix[i][0];arg=prefix[i][1];}else{e=rng.draw(13);arg=rng.draw(101);}run.step(e,arg,seed,i);total+=1;}run.step(1,0,seed,events);total+=1;run.final(seed,events+1);
++  ownerCheck(!run.fields.active()&&run.fields.changeCallback==null&&run.fields.subscribed.size()==0,"fitness-terminal-release",seed,events+1,run.trace,true,false);
+  }
+  return total;
+ }
+@@ -639,15 +648,16 @@ import Toybox.System;
+  v[1]["selectionValidatedUtc"]=target-1000;return v;
+ }
+ (:test,:typecheck(false)) class PbtReminderServices {
+- var isEnabled=true;var quiet=false;var time=1794676650l;var enabledCalls=0;var timeCalls=0;var quietCalls=0;var posts=[];
++ var isEnabled=true;var quiet=false;var time=1794676650l;var enabledCalls=0;var timeCalls=0;var quietCalls=0;var posts=[];var postFails=false;var postCalls=0;
+  function enabled(){enabledCalls+=1;return isEnabled;}
+  function now(){timeCalls+=1;return time;}
+  function isQuiet(when){quietCalls+=1;return quiet;}
+- function post(slot,scene){posts.add([slot,scene["target"]]);}
++ function post(slot,scene){postCalls+=1;if(postFails){throw new Lang.InvalidValueException("injected notification failure");}posts.add([slot,scene["target"]]);}
+ }
+ (:test,:typecheck(false)) class ReminderTrace {
+  var store;var cache;var services;var now=1794676650l;var target=1794677550l;var rowSince=1794676650l;var publishedTarget=null;var generation=0;var sequence=0;var control=null;var controlSince=null;var controlWrites=0;var attemptWrites=0;var attempts={};var expectedPosts=[];var enabled=true;var quiet=false;var fail=false;var enabledCalls=0;var timeCalls=0;var quietCalls=0;var trace=[];
+- var coverage={"publish_applied"=>0,"wake_post"=>0,"wake_no"=>0,"quiet_consumed"=>0,"write_failure"=>0,"disabled_no"=>0,"reopen_applied"=>0};
++ var postFails=false;var postCalls=0;
++ var coverage={"publish_applied"=>0,"wake_post"=>0,"wake_no"=>0,"quiet_consumed"=>0,"write_failure"=>0,"disabled_no"=>0,"reopen_applied"=>0,"post_failure"=>0};
+  function initialize(){store=new PbtMemoryStore();cache=new NativeCache("https://pbt.invalid",store);services=new PbtReminderServices();}
+  function publish(){generation+=1;var value=pbtExactSnapshot(generation,target);var owner=new NativeTrustedStore(store,"https://pbt.invalid");Test.assert(owner.save(value));sequence+=1;var packet=new NativeTrustedPacket(value);Test.assert(cache.acceptDurable(packet));LaunchReminderForeground.publishQueue(cache,now,[packet.presentation]);if(publishedTarget==null||publishedTarget!=target){rowSince=now;}publishedTarget=target;coverage["publish_applied"]+=1;}
+  function wakeModel(){
+@@ -658,7 +668,7 @@ import Toybox.System;
+   for(var j=0;j<4;j+=1){var deadline=times[j];var end=deadline+90;if(j==3){end=deadline;}if(deadline>=since&&now>=deadline&&now<=end){slot=j;}}
+   var key=target.toString();if(slot<0||(attempts.hasKey(key)&&attempts[key]>=slot)){coverage["wake_no"]+=1;return;}
+   if(fail){coverage["write_failure"]+=1;return;}
+-  attempts[key]=slot;attemptWrites+=1;timeCalls+=1;quietCalls+=1;if(quiet){coverage["quiet_consumed"]+=1;}else{enabledCalls+=1;expectedPosts.add([slot,target]);coverage["wake_post"]+=1;}
++  attempts[key]=slot;attemptWrites+=1;timeCalls+=1;quietCalls+=1;if(quiet){coverage["quiet_consumed"]+=1;}else{enabledCalls+=1;postCalls+=1;if(postFails){coverage["post_failure"]+=1;}else{expectedPosts.add([slot,target]);coverage["wake_post"]+=1;}}
+  }
+  function step(e,arg,seed,i){trace.add([e,arg]);
+   if(e==0){publish();}
+@@ -666,12 +676,14 @@ import Toybox.System;
+   else if(e==2){enabled=!enabled;services.isEnabled=enabled;}
+   else if(e==3){quiet=!quiet;services.quiet=quiet;}
+   else if(e==4){fail=!fail;if(fail){store.fail=3;}else{store.fail=0;}}
+-  else if(e==5){wakeModel();LaunchReminder.wakeWithServices(cache,now,null,services.method(:post),services);}
++  else if(e==5){wakeModel();LaunchReminder.wakeWithServices(cache,now,null,services,services);}
+   else if(e==6){cache=new NativeCache("https://pbt.invalid",store);var value=new NativeTrustedStore(store,"https://pbt.invalid").load();if(value!=null){Test.assert(cache.acceptDurable(new NativeTrustedPacket(value)));}coverage["reopen_applied"]+=1;}
++  else if(e==8){postFails=!postFails;services.postFails=postFails;}
+   else{target=now+900;publish();}
+   verify(seed,i);
+  }
+  function verify(seed,i){
++  ownerCheck(services.postCalls==postCalls,"reminder-post-attempts",seed,i,trace,postCalls,services.postCalls);
+   ownerCheck(store.controls==controlWrites&&store.attempts==attemptWrites&&services.posts.size()==expectedPosts.size()&&services.enabledCalls==enabledCalls&&services.timeCalls==timeCalls&&services.quietCalls==quietCalls,"reminder-effects",seed,i,trace,[controlWrites,attemptWrites,expectedPosts,enabledCalls,timeCalls,quietCalls],[store.controls,store.attempts,services.posts,services.enabledCalls,services.timeCalls,services.quietCalls]);
+   for(var j=0;j<expectedPosts.size();j+=1){ownerCheck(services.posts[j][0]==expectedPosts[j][0]&&services.posts[j][1]==expectedPosts[j][1],"reminder-post",seed,i,trace,expectedPosts,services.posts);}
+   var saved=store.values["sf.reminder.attempt"];if(saved!=null){var rows=saved["rows"];for(var k=0;k<rows.size();k+=1){var key=rows[k]["target"].toString();ownerCheck(attempts.hasKey(key)&&attempts[key]==rows[k]["last"],"reminder-durable",seed,i,trace,attempts,rows);}}
+@@ -680,8 +692,8 @@ import Toybox.System;
+ }
+ (:typecheck(false)) function runGeneratedReminderOwners(firstSeed,seedCount){
+  var total=0;for(var seed=firstSeed;seed<firstSeed+seedCount;seed+=1){var rng=new OwnerRandom(seed);var run=new ReminderTrace();
+-  var prefix=[[0,0],[5,0],[5,0],[1,300],[3,0],[5,0],[3,0],[1,300],[4,0],[5,0],[4,0],[5,0],[2,0],[5,0],[2,0],[6,0],[1,300],[5,0]];var events=prefix.size()+12+rng.draw(25);
+-  for(var i=0;i<events;i+=1){var e=0;var arg=0;if(i<prefix.size()){e=prefix[i][0];arg=prefix[i][1];}else{e=rng.draw(8);arg=rng.draw(4)*90;}run.step(e,arg,seed,i);total+=1;}run.final(seed,events);
++  var prefix=[[0,0],[8,0],[5,0],[5,0],[1,300],[3,0],[5,0],[3,0],[1,300],[4,0],[5,0],[4,0],[5,0],[2,0],[5,0],[2,0],[6,0],[1,300],[8,0],[5,0]];var events=prefix.size()+12+rng.draw(25);
++  for(var i=0;i<events;i+=1){var e=0;var arg=0;if(i<prefix.size()){e=prefix[i][0];arg=prefix[i][1];}else{e=rng.draw(9);arg=rng.draw(4)*90;}run.step(e,arg,seed,i);total+=1;}run.final(seed,events);
+  }
+  return total;
+ }
+@@ -732,7 +744,7 @@ import Toybox.System;
+  var total=0;var skips=0;for(var seed=firstSeed;seed<firstSeed+seedCount;seed+=1){var rng=new OwnerRandom(seed);var run=new SourceTrace();var prefix=[[6,0],[0,1],[4,0],[7,0],[1,0],[0,0],[2,0],[3,0],[5,0],[4,0],[0,1],[5,0]];var events=prefix.size()+12+rng.draw(25);
+   for(var i=0;i<events;i+=1){var e=0;var arg=0;if(i<prefix.size()){e=prefix[i][0];arg=prefix[i][1];}else{e=rng.draw(8);arg=rng.draw(4);}run.step(e,arg,seed,i);total+=1;}run.final(seed,events);run.trace.add("stop");run.app.onStop(null);run.shown=false;total+=1;pbtCheckViewReleased(run.view,seed,events,run.trace);
+   ownerCheck(run.app.view==null&&run.app.feed==null&&!run.view.visible()&&!run.view.mapDecision.pointVisible(false),"source-stop",seed,events,run.trace,true,run.app.view==null&&run.app.feed==null&&!run.view.visible()&&!run.view.mapDecision.pointVisible(false));
+-  ownerCheck(run.view.pendingLoader==null&&run.view.cancelAdmission==null,"source-loader-release",seed,events,run.trace,true,run.view.pendingLoader==null&&run.view.cancelAdmission==null);skips+=run.skipped;PbtMetrics.skipped+=run.skipped;
++  ownerCheck(run.view.pendingLoader==null,"source-loader-release",seed,events,run.trace,true,run.view.pendingLoader==null);skips+=run.skipped;PbtMetrics.skipped+=run.skipped;
+  }
+  return total;
+ }

@@ -1,0 +1,18 @@
+{
+  "status": "failed",
+  "raw_exit_code": 1,
+  "expected_tests": [
+    "malformedPublisherStampDoesNotFreezeValidUpdates",
+    "foreignPointerCannotBlockCurrentSource",
+    "failedSubscriptionReleasesPossibleAcquisition",
+    "failedSubscriptionReleaseRetainsRetryOwnership"
+  ],
+  "observed_tests": {
+    "malformedPublisherStampDoesNotFreezeValidUpdates": "ERROR",
+    "foreignPointerCannotBlockCurrentSource": "ERROR",
+    "failedSubscriptionReleasesPossibleAcquisition": "ERROR",
+    "failedSubscriptionReleaseRetainsRetryOwnership": "ERROR"
+  },
+  "observed_count": 4,
+  "launcher_nonzero_framework_pass": false
+}

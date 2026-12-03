@@ -1,0 +1,1 @@
+Exact-source diagnostic results. Both individual raster write cases completed, three-object stores showed growing heap. One-pass string reconstruction reduced pressure but full closures still ended in OutOfMemory. No production patch accepted.

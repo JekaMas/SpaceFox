@@ -144,7 +144,7 @@ import Toybox.WatchUi;
 // storage adapter; it does not claim a physical sleep or phone observation.
 (:test,:typecheck(false)) function lowFirstDeliveryFrame(logger){
  var base="https://jekamas.github.io/SpaceFox";var store=new SequenceStore();var app=new SpaceFoxApp();var view=new SpaceFoxView(new WatchClock(),new ScheduleState(null,"empty"));
- app.view=view;app.feed=new NativeCache(base,store);view.bootstrapPending=true;view.pendingLoader=app.method(:reloadFeed);view.onShow();view.onEnterSleep();
+ app.view=view;app.feed=new NativeCache(base,store);view.bootstrapPending=true;view.pendingLoader=app;view.onShow();view.onEnterSleep();
  Test.assert(view.context==null);var owner=new NativeTrustedStore(store,base);Test.assert(owner.save(WatchUi.loadResource(Rez.JsonData.Coarse)["payload"]));app.onBackgroundData({});
  Test.assert(view.context!=null&&view.context.point!=null&&view.context.displayTarget==1795042200l);Test.assertEqual(view.displayMode(),0);
  var dc=Toybox.Graphics.createBufferedBitmap({:width=>390,:height=>390}).get().getDc();view.updateForDisplayMode(dc,Toybox.System.DISPLAY_MODE_LOW_POWER);

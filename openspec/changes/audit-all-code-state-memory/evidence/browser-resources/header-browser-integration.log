@@ -1,0 +1,31 @@
+### Result
+{"files":[{"file":"openspec/changes/audit-all-code-state-memory/evidence/browser-resources/header-browser-0.json","name":"spacefox-relay-header.json"},{"file":"openspec/changes/audit-all-code-state-memory/evidence/browser-resources/header-browser-1.json","name":"spacefox-relay-header.json"}],"status":"Готово: 28 новых наблюдений; 14 исходных контролей сохранены без повтора.","resources":{"created":30,"revoked":30,"active":0}}
+### Ran Playwright code
+```js
+await (async (page) => {
+  await page.evaluate(() => {
+    const create=URL.createObjectURL.bind(URL),revoke=URL.revokeObjectURL.bind(URL);
+    window.resourceAudit={created:0,revoked:0,active:new Set()};
+    URL.createObjectURL=blob=>{const url=create(blob);resourceAudit.created++;resourceAudit.active.add(url);return url;};
+    URL.revokeObjectURL=url=>{resourceAudit.revoked++;resourceAudit.active.delete(url);return revoke(url);};
+  });
+  await page.getByRole('button',{name:'Проверить',exact:true}).click();
+  await page.waitForFunction(()=>!document.querySelector('#download').disabled,{},{timeout:0});
+  const files=[];
+  for(let i=0;i<2;i++){
+    const pending=page.waitForEvent('download',{timeout:0});
+    await page.getByRole('button',{name:'Скачать измерения',exact:true}).click();
+    const download=await pending;
+    if(await download.failure())throw Error('Download failed');
+    const file='openspec/changes/audit-all-code-state-memory/evidence/browser-resources/header-browser-'+i+'.json';
+    await download.saveAs(file);files.push({file,name:download.suggestedFilename()});
+  }
+  await page.waitForTimeout(5100);
+  return {files,status:await page.locator('#status').textContent(),resources:await page.evaluate(()=>({...resourceAudit,active:resourceAudit.active.size}))};
+})(page);
+```
+### Events
+- Downloading file spacefox-relay-header.json ...
+- Downloaded file spacefox-relay-header.json to "openspec/changes/audit-all-code-state-memory/evidence/browser-resources/playwright/spacefox-relay-header.json"
+- Downloading file spacefox-relay-header.json ...
+- Downloaded file spacefox-relay-header.json to "openspec/changes/audit-all-code-state-memory/evidence/browser-resources/playwright/spacefox-relay-header-1.json"

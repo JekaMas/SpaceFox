@@ -1,0 +1,18 @@
+{
+  "status": "failed",
+  "raw_exit_code": 1,
+  "expected_tests": [
+    "freshTraceOnly",
+    "freshStorePuts",
+    "freshStoredCleared",
+    "freshParsedOwners"
+  ],
+  "observed_tests": {
+    "freshTraceOnly": "PASS",
+    "freshStorePuts": "PASS",
+    "freshStoredCleared": "ERROR",
+    "freshParsedOwners": "PASS"
+  },
+  "observed_count": 4,
+  "launcher_nonzero_framework_pass": false
+}

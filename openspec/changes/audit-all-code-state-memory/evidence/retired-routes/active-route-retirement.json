@@ -482,6 +482,24 @@
           "status": "CURRENT_GUARANTEE_MAPPING_RETAINED_GREENS_FINAL_RECONCILIATION_REQUIRED"
         }
       ]
+    },
+    {
+      "live_path": "tests/test_public_proof_portability.py",
+      "class": "PublicProofPortabilityTest",
+      "methods": [
+        "test_ordinary_full_scene_retained_source_binding"
+      ],
+      "historical_source": "openspec/changes/audit-all-code-state-memory/evidence/retired-routes/original/tests/test_public_proof_portability-before-native-bridge.py.txt",
+      "sha256": "02f5de4df8f113b5d5243a9c33031d4c6ec7f49321c54d19af3f6f718017b2ab",
+      "bytes": 14787,
+      "historical_boundary": "Original ordinary0.1.13source equality and removed decoderStreamProof lookup retained in full. Its exact old observed bytes and126784byte ordinary scene result remain historical. Current app resources and lifecycle use current normal SDK evidence and explicit current source archive.",
+      "current_guarantees": [
+        {
+          "entrypoint": "tests.test_public_proof_portability.PublicProofPortabilityTest.test_ordinary_full_scene_retained_source_binding",
+          "proof": "Authenticated original ordinary evidence plus current540-input/204selector/19owner proof reconciliation. Current observed resource, lifecycle and storage properties retain exact finite domains.",
+          "status": "CURRENT_SOURCE_BOUND_INSPECTION"
+        }
+      ]
     }
   ]
 }

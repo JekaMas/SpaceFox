@@ -1,0 +1,206 @@
+diff --git a/tools/run_runtime_regressions.py b/tools/run_runtime_regressions.py
+index 694779a62..e0e5c9185 100644
+--- a/tools/run_runtime_regressions.py
++++ b/tools/run_runtime_regressions.py
+@@ -2,7 +2,7 @@
+ """Run the checked-in production Monkey C incident and STM regression suite.
+ 
+ Requires the pinned SDK, external test key and a task-owned running simulator.
+-Each exact selector is a separate execution; no SDK or simulator is installed.
++Exact selectors run in a single SDK batch per profile; no SDK or simulator is installed.
+ """
+ from __future__ import annotations
+ import argparse
+@@ -12,13 +12,45 @@ import re
+ from pathlib import Path
+ import sys
+ 
+-from tools.build_watchface import ROOT, BuildBlocked, build, discover
++from tools.build_watchface import ROOT, BuildBlocked, build, discover, native_build_inputs, retained_compile_inputs
++from tools.native_test_cohort import validate_cohort
+ from tools.run_native_tests import observe_program, parse_output
+ 
+ SELECTORS = (
++    'generatedAssetBatch', 'assetBatchRejectsPrematureCompletion', 'assetIndexFuzzAndRecovery',
++    'assetTraceFixturesAreIsolated', 'assetStorageFaultsRecoverRepeatedly',
++    'assetBatchMalformedIndexStateRecovers', 'assetReferenceOracleRejectsPathAndSize',
++    'assetIndexRetainsActiveAndPendingClosures', 'assetIndexCompactsInstalledRowsAndRetriesWrite',
++    'assetReadbackRejectsSilentMutation',
++    'assetClosuresStayWithinWatchHeap', 'immutableChecksumFailureRecovers', 'immutableChecksumReleasedOnAppStop',
++    'nativePackedIndexStorageBudget',
++    'nativeReadAndBuildDisposeDropAllReferences', 'settingsEventFailuresAreContainedAndRetryable',
++    'realLowFontFailureReleasesAndRecovers',
++    'realFontAndColdLowFailuresRecover',
++    'realViewFieldCallbacksAndStop',
++    'realAssetBuildReadFaultsAndRecovery',
++    'realBitmapAllocationFailuresRecover',
++    'realAppResourceEntryAndRecovery',
++
+     'stopDuringAcquisition', 'timerStopFailureKeepsCleanup', 'staleTimerCannotAffectSuccessor',
+     'timerStartFailureRecovers', 'generatedLifecycleEffects',
++    'lifecycleEffectOracleRejectsMissingSchedule', 'rocketDrawFailureRestoresClip',
++    'callbackFailureTerminatesAndRecovers', 'callbackLeaseOwnershipAndReentrantCompletion',
++    'appStopDetachesAfterTeardownFailure',
++    'reminderPostFailureIsContained', 'generatedReminderOwners',
++    'timerCallbackFailureReleasesAndRecovers',
++    'timerFailureCannotCancelSuccessor', 'visualTimerFailureRetainsFactsAndWaitsForNewBatch',
++    'loaderFailureRetainsSceneAndAllowsRetry', 'lowLoaderFailureRetriesOnNextFrame',
++    'defaultLoaderFailureKeepsTheOwnedRetry',
++    'generatedCacheRetention', 'cacheRetentionOracleRejectsForgottenFloor',
++    'generatedFieldLease', 'fieldLeaseOracleRejectsForgottenRelease',
++    'malformedPublisherStampDoesNotFreezeValidUpdates', 'foreignPointerCannotBlockCurrentSource',
++    'failedSubscriptionReleasesPossibleAcquisition', 'failedSubscriptionReleaseRetainsRetryOwnership',
++    'releasedPacketRetainsAcceptedPublisherFloor', 'repairedPointerTokenStillAdmitsNewPublisher',
++    'initialHiddenViewDefersDisplayRead', 'viewEntryFaultsAreContained',
++    'appEntryModeFaultsAreContained', 'modeFailureQueuesVolatileUntilNextObservedFrame', 'terminalExitFaultDoesNotEscapeAndNextSessionRecovers',
+     'reentrantFitnessStop', 'notificationDoesNotTearDown', 'generatedSelectedFields',
++    'nativeInputFuzzBatch', 'parserDisposeReleasesOwnedBuffers', 'digestLexicalScanPreservesCanonicalIdentity', 'parserRestartDropsPartialToken',
+     'verifiedRocketDecode', 'incidentFreshHistory', 'incidentHistoryPolicy', 'incidentCustomDuplicateOrdering',
+     'incidentFreshCacheTransientFailure', 'incidentGeneratedHistory', 'incidentFirstPaintExpiry',
+     'physicalHealthRearmRegressionBatch', 'menuAffectedBatch', 'menuPeerControls', 'menuCadenceFrames',
+@@ -31,6 +63,30 @@ SELECTORS = (
+     'generatedTemporalService', 'generatedServiceFailure',
+ )
+ PROFILES = ('fr165', 'fr165m')
++DISPATCH_INPUT = 'compile-inputs/runtime-dispatch/RuntimeSelectors.mc'
++
++
++def runtime_aliases(selectors=None) -> tuple[str, ...]:
++    selected = SELECTORS if selectors is None else selectors
++    return tuple('sf' + format(SELECTORS.index(name), '03d') for name in selected)
++
++
++def runtime_dispatch_source() -> str:
++    lines = ['// Generated exact runtime selector aliases. Each remains a separate SDK test.',
++             'import Toybox.Test;']
++    for alias, name in zip(runtime_aliases(), SELECTORS):
++        lines.append('(:test,:typecheck(false)) function ' + alias + '(logger) {return ' + name + '(logger);}')
++    return '\n'.join(lines) + '\n'
++
++
++def parse_runtime_alias_output(raw: str, raw_exit: int, selectors: tuple[str, ...]) -> dict:
++    aliases = runtime_aliases(selectors)
++    parsed = parse_runtime_output(raw, raw_exit, aliases)
++    names = dict(zip(aliases, selectors))
++    return {**parsed, 'expected_tests': list(selectors),
++            'observed_tests': {names[alias]: result for alias, result in parsed['observed_tests'].items()
++                               if alias in names},
++            'native_aliases': names}
+ 
+ 
+ def parse_runtime_output(raw: str, raw_exit: int, selector: str | tuple[str, ...]) -> dict:
+@@ -51,53 +107,90 @@ def parse_runtime_output(raw: str, raw_exit: int, selector: str | tuple[str, ...
+     return parse_output(''.join(filtered), raw_exit, expected)
+ 
+ 
++def validate_runtime_build(root: Path, folder: Path, profile: str, receipt: dict) -> None:
++    if (receipt.get('status') != 'compiled' or receipt.get('product') != profile
++            or receipt.get('test_scope') != 'runtime'):
++        raise BuildBlocked('runtime build does not match the requested profile and test scope')
++    dispatch = folder / DISPATCH_INPUT
++    if not dispatch.is_file() or dispatch.read_text() != runtime_dispatch_source():
++        raise BuildBlocked('runtime selector alias mapping differs from the exact selected tests')
++    record = {'inputHashes': receipt.get('input_hashes'),
++              'generatedInputs': receipt.get('generated_inputs'),
++              'package': Path(receipt.get('package', '')).name,
++              'packageSha256': receipt.get('package_sha256')}
++    try:
++        validate_cohort(folder, record, native_build_inputs(root, tests=True, test_scope="runtime"), retained_compile_inputs(folder))
++    except RuntimeError as error:
++        raise BuildBlocked(str(error)) from error
++
++
+ def reusable_build(root: Path, folder: Path, profile: str) -> dict | None:
+     receipt_path = folder / 'build.json'
+     if not receipt_path.exists():
+         return None
+     receipt = json.loads(receipt_path.read_text())
+-    expected = receipt.get('source_sha256', {})
+-    current = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+-               for p in (root / 'watchface').rglob('*') if p.is_file()}
+-    program = Path(receipt.get('package', ''))
+-    if (receipt.get('status') != 'compiled' or receipt.get('product') != profile
+-        or receipt.get('test_scope') != 'runtime' or expected != current
+-        or receipt.get('build_tool_sha256') != hashlib.sha256((root / 'tools/build_watchface.py').read_bytes()).hexdigest()
+-        or not program.is_file() or receipt.get('package_sha256') != hashlib.sha256(program.read_bytes()).hexdigest()):
+-        raise BuildBlocked('existing runtime output is not bound to current compiled inputs; use a new output directory')
++    validate_runtime_build(root, folder, profile, receipt)
+     return receipt
+ 
+ 
++def retained_result(old: dict, receipt: dict, selector: str) -> dict | None:
++    if old.get('package_sha256') != receipt['package_sha256']:
++        return None
++    selectors = tuple(old.get('batch_selectors', ()))
++    log = Path(old.get('log', ''))
++    if selector not in selectors or not log.is_file() or 'raw_exit_code' not in old:
++        return None
++    verdict = (parse_runtime_alias_output(log.read_text(), old['raw_exit_code'], selectors)
++               if old.get('batch_aliases') else parse_runtime_output(log.read_text(), old['raw_exit_code'], selectors))
++    return old if verdict['status'] == 'passed' else None
++
++
+ def execute(root: Path, output: Path) -> None:
+     output.mkdir(parents=True, exist_ok=True)
+     context = discover(root)
+     results_path = output / 'results.json'
+     previous = json.loads(results_path.read_text()) if results_path.exists() else []
+-    by_selector = {(r['profile'], r['selector']): r for r in previous}
++    by_selector = {(row['profile'], row['selector']): row for row in previous}
+     results = []
+     for profile in PROFILES:
+         folder = output / profile
+-        receipt = reusable_build(root, folder, profile) or build(folder, root=root, tests=True, test_scope='runtime', profile=profile)
++        receipt = reusable_build(root, folder, profile) or build(
++            folder, root=root, tests=True, test_scope='runtime', profile=profile)
++        validate_runtime_build(root, folder, profile, receipt)
++        remaining = []
+         for selector in SELECTORS:
+-            dest = folder / selector
++            old = retained_result(by_selector.get((profile, selector), {}), receipt, selector)
++            if old is None:
++                remaining.append(selector)
++            else:
++                results.append(old)
++        if remaining:
++            batch = tuple(remaining)
++            number = 1
++            while (folder / ('runtime-batch-' + str(number))).exists():
++                number += 1
++            dest = folder / ('runtime-batch-' + str(number))
++            validate_runtime_build(root, folder, profile, receipt)
+             try:
+-                old = by_selector.get((profile, selector))
+-                log = dest / 'native-tests.log'
+-                if old is not None and log.is_file() and 'raw_exit_code' in old:
+-                    verdict = parse_runtime_output(log.read_text(), old['raw_exit_code'], selector)
+-                else:
+-                    actual = observe_program(receipt['package'], dest, context, selector, profile)
+-                    verdict = parse_runtime_output(actual['raw'], actual['raw_exit_code'], selector)
++                actual = observe_program(receipt['package'], dest, context, runtime_aliases(batch), profile)
++                verdict = parse_runtime_alias_output(actual['raw'], actual['raw_exit_code'], batch)
++                validate_runtime_build(root, folder, profile, receipt)
+             except Exception as error:
+                 dest.mkdir(parents=True, exist_ok=True)
+                 (dest / 'runner-error.txt').write_text(repr(error) + '\n')
+                 verdict = {'status': 'failed', 'error': str(error)}
+-            results.append({'profile': profile, 'selector': selector, **verdict})
+-            (output / 'results.json').write_text(json.dumps(results, indent=2) + '\n')
++            for selector in batch:
++                results.append({'profile': profile, 'selector': selector, **verdict,
++                                'batch_selectors': list(batch),
++                                'batch_aliases': list(runtime_aliases(batch)),
++                                'log': str(dest / 'native-tests.log'),
++                                'package_sha256': receipt['package_sha256']})
++            results_path.write_text(json.dumps(results, indent=2) + '\n')
+             if verdict['status'] != 'passed':
+-                raise BuildBlocked('runtime selector failed or was incomplete: '+profile+'/'+selector)
+-    (output / 'results.json').write_text(json.dumps(results, indent=2) + '\n')
+-    if len(results) != len(PROFILES) * len(SELECTORS) or any(x['status'] != 'passed' for x in results):
++                raise BuildBlocked('runtime batch failed or was incomplete: ' + profile)
++        validate_runtime_build(root, folder, profile, receipt)
++    results_path.write_text(json.dumps(results, indent=2) + '\n')
++    if len(results) != len(PROFILES) * len(SELECTORS) or any(row['status'] != 'passed' for row in results):
+         raise BuildBlocked('runtime regressions incomplete or failed; inspect raw result directory')
+ 
+ 

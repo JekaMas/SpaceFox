@@ -1,0 +1,23 @@
+------------------------------------------------------------------------------
+Executing test freshStoredCleared...
+DEBUG (09:23): STORED_CLEARED 0 used=334056
+DEBUG (09:23): STORED_CLEARED 2000 used=510736
+DEBUG (09:23): STORED_CLEARED 4000 used=735056
+DEBUG (09:23): STORED_CLEARED 6000 used=955808
+DEBUG (09:24): STORED_CLEARED 8000 used=1179376
+DEBUG (09:24): STORED_CLEARED 10000 used=1403232
+DEBUG (09:24): STORED_CLEARED 12000 used=1621360
+
+Error: Too Many Objects Error
+Details: Failed invoking <symbol>
+Stack: 
+  -  at 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                               Status:
+freshStoredCleared                  ERROR
+Ran 1 test
+
+FAILED (passed=0, failed=0, errors=1)

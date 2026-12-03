@@ -1,0 +1,36 @@
+{
+  "command": [
+    "/opt/homebrew/Cellar/openjdk@11/11.0.21/libexec/openjdk.jdk/Contents/Home/bin/java",
+    "-Dfile.encoding=UTF-8",
+    "-jar",
+    "/Users/jekamas/Library/Application Support/Garmin/ConnectIQ/Sdks/connectiq-sdk-mac-9.3.0-2026-10-20-95888f262/bin/monkeybrains.jar",
+    "-f",
+    "/Users/jekamas/.codex/tmp/spacefox-store31-checksum-repair-hyak4uzp/fr165m/test.jungle",
+    "-d",
+    "fr165m",
+    "-o",
+    "/Users/jekamas/.codex/tmp/spacefox-store31-checksum-repair-hyak4uzp/fr165m/tests.prg",
+    "-y",
+    "/Users/jekamas/.codex/tmp/spacefox-cleanup-native-20261117/test.der",
+    "-l",
+    "3",
+    "-O",
+    "2",
+    "-w",
+    "--unit-test"
+  ],
+  "selectors": [
+    "immutableChecksumFailureRecovers",
+    "immutableChecksumReleasedOnAppStop",
+    "assetClosuresStayWithinWatchHeap",
+    "generatedAssetBatch",
+    "assetIndexRetainsActiveAndPendingClosures",
+    "assetIndexCompactsInstalledRowsAndRetriesWrite",
+    "assetStorageFaultsRecoverRepeatedly",
+    "assetBatchMalformedIndexStateRecovers",
+    "assetReadbackRejectsSilentMutation",
+    "appStopDetachesAfterTeardownFailure",
+    "generatedForegroundDelivery"
+  ],
+  "profile": "fr165m"
+}

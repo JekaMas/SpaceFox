@@ -1,0 +1,126 @@
+test_committed_observation_reader_does_not_discover_sdk_or_run_tools (tests.test_current_language_admission.CurrentLanguageAdmission.test_committed_observation_reader_does_not_discover_sdk_or_run_tools) ... ERROR
+test_five_primary_and_reviewed_manifest_cannot_be_reduced_or_repinned (tests.test_current_language_admission.CurrentLanguageAdmission.test_five_primary_and_reviewed_manifest_cannot_be_reduced_or_repinned) ... ERROR
+test_generated_locale_mapping_and_transitive_font_page_refused (tests.test_current_language_admission.CurrentLanguageAdmission.test_generated_locale_mapping_and_transitive_font_page_refused) ... ERROR
+test_historical_view_and_exact_delta_are_required (tests.test_current_language_admission.CurrentLanguageAdmission.test_historical_view_and_exact_delta_are_required) ... ERROR
+test_missing_and_changed_current_inputs_are_refused (tests.test_current_language_admission.CurrentLanguageAdmission.test_missing_and_changed_current_inputs_are_refused) ... ERROR
+test_peer_fence_requires_current_identity_and_semantic_scope (tests.test_current_language_admission.CurrentLanguageAdmission.test_peer_fence_requires_current_identity_and_semantic_scope) ... ERROR
+test_profile_identity_is_not_masked_by_metadata_extensions (tests.test_current_language_admission.CurrentLanguageAdmission.test_profile_identity_is_not_masked_by_metadata_extensions) ... ERROR
+test_real_five_primary_observations_and_source_replay (tests.test_current_language_admission.CurrentLanguageAdmission.test_real_five_primary_observations_and_source_replay) ... ERROR
+test_retained_capture_and_current_native_source_tamper_refused (tests.test_current_language_admission.CurrentLanguageAdmission.test_retained_capture_and_current_native_source_tamper_refused) ... ERROR
+test_retained_semantic_deltas_require_original_and_exact_current_bytes (tests.test_current_language_admission.CurrentLanguageAdmission.test_retained_semantic_deltas_require_original_and_exact_current_bytes) ... ERROR
+test_source_fence_refuses_hidden_index_mutation (tests.test_current_language_admission.CurrentLanguageAdmission.test_source_fence_refuses_hidden_index_mutation) ... ERROR
+test_compile_mutation_preserves_log_and_refuses_receipt (tests.test_native_runtime_cohort.RuntimeCohortTest.test_compile_mutation_preserves_log_and_refuses_receipt) ... ok
+test_compiler_input_copy_and_extra_inventory (tests.test_native_runtime_cohort.RuntimeCohortTest.test_compiler_input_copy_and_extra_inventory) ... ok
+test_fresh_build_mutation_refused_before_launch (tests.test_native_runtime_cohort.RuntimeCohortTest.test_fresh_build_mutation_refused_before_launch) ... ok
+test_one_batch_per_profile_and_exact_reuse (tests.test_native_runtime_cohort.RuntimeCohortTest.test_one_batch_per_profile_and_exact_reuse) ... ok
+test_only_selected_compiler_source_directories_invalidate_build (tests.test_native_runtime_cohort.RuntimeCohortTest.test_only_selected_compiler_source_directories_invalidate_build) ... ok
+test_previous_program_and_bindings_are_preserved_before_compile (tests.test_native_runtime_cohort.RuntimeCohortTest.test_previous_program_and_bindings_are_preserved_before_compile) ... ok
+test_source_generated_and_program_changes_during_execution_fail (tests.test_native_runtime_cohort.RuntimeCohortTest.test_source_generated_and_program_changes_during_execution_fail) ... ok
+test_batch_parser_requires_every_requested_identity_and_complete_summary (tests.test_runtime_regression_inventory.RuntimeRegressionInventory.test_batch_parser_requires_every_requested_identity_and_complete_summary) ... ok
+test_exact_selectors_exist_once_in_compiled_runtime_sources (tests.test_runtime_regression_inventory.RuntimeRegressionInventory.test_exact_selectors_exist_once_in_compiled_runtime_sources) ... ok
+test_runner_rejects_missing_and_late_failure (tests.test_runtime_regression_inventory.RuntimeRegressionInventory.test_runner_rejects_missing_and_late_failure) ... ok
+test_sdk_batch_names_are_separate_arguments (tests.test_runtime_regression_inventory.RuntimeRegressionInventory.test_sdk_batch_names_are_separate_arguments) ... ok
+
+======================================================================
+ERROR: test_committed_observation_reader_does_not_discover_sdk_or_run_tools (tests.test_current_language_admission.CurrentLanguageAdmission.test_committed_observation_reader_does_not_discover_sdk_or_run_tools)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_current_language_admission.py", line 25, in setUp
+    names.update(ref['path'] for entry in proof['semanticDeltas'].values() for ref in entry.values())
+                                          ~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'semanticDeltas'
+
+======================================================================
+ERROR: test_five_primary_and_reviewed_manifest_cannot_be_reduced_or_repinned (tests.test_current_language_admission.CurrentLanguageAdmission.test_five_primary_and_reviewed_manifest_cannot_be_reduced_or_repinned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_current_language_admission.py", line 25, in setUp
+    names.update(ref['path'] for entry in proof['semanticDeltas'].values() for ref in entry.values())
+                                          ~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'semanticDeltas'
+
+======================================================================
+ERROR: test_generated_locale_mapping_and_transitive_font_page_refused (tests.test_current_language_admission.CurrentLanguageAdmission.test_generated_locale_mapping_and_transitive_font_page_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_current_language_admission.py", line 25, in setUp
+    names.update(ref['path'] for entry in proof['semanticDeltas'].values() for ref in entry.values())
+                                          ~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'semanticDeltas'
+
+======================================================================
+ERROR: test_historical_view_and_exact_delta_are_required (tests.test_current_language_admission.CurrentLanguageAdmission.test_historical_view_and_exact_delta_are_required)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_current_language_admission.py", line 25, in setUp
+    names.update(ref['path'] for entry in proof['semanticDeltas'].values() for ref in entry.values())
+                                          ~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'semanticDeltas'
+
+======================================================================
+ERROR: test_missing_and_changed_current_inputs_are_refused (tests.test_current_language_admission.CurrentLanguageAdmission.test_missing_and_changed_current_inputs_are_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_current_language_admission.py", line 25, in setUp
+    names.update(ref['path'] for entry in proof['semanticDeltas'].values() for ref in entry.values())
+                                          ~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'semanticDeltas'
+
+======================================================================
+ERROR: test_peer_fence_requires_current_identity_and_semantic_scope (tests.test_current_language_admission.CurrentLanguageAdmission.test_peer_fence_requires_current_identity_and_semantic_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_current_language_admission.py", line 25, in setUp
+    names.update(ref['path'] for entry in proof['semanticDeltas'].values() for ref in entry.values())
+                                          ~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'semanticDeltas'
+
+======================================================================
+ERROR: test_profile_identity_is_not_masked_by_metadata_extensions (tests.test_current_language_admission.CurrentLanguageAdmission.test_profile_identity_is_not_masked_by_metadata_extensions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_current_language_admission.py", line 25, in setUp
+    names.update(ref['path'] for entry in proof['semanticDeltas'].values() for ref in entry.values())
+                                          ~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'semanticDeltas'
+
+======================================================================
+ERROR: test_real_five_primary_observations_and_source_replay (tests.test_current_language_admission.CurrentLanguageAdmission.test_real_five_primary_observations_and_source_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_current_language_admission.py", line 25, in setUp
+    names.update(ref['path'] for entry in proof['semanticDeltas'].values() for ref in entry.values())
+                                          ~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'semanticDeltas'
+
+======================================================================
+ERROR: test_retained_capture_and_current_native_source_tamper_refused (tests.test_current_language_admission.CurrentLanguageAdmission.test_retained_capture_and_current_native_source_tamper_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_current_language_admission.py", line 25, in setUp
+    names.update(ref['path'] for entry in proof['semanticDeltas'].values() for ref in entry.values())
+                                          ~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'semanticDeltas'
+
+======================================================================
+ERROR: test_retained_semantic_deltas_require_original_and_exact_current_bytes (tests.test_current_language_admission.CurrentLanguageAdmission.test_retained_semantic_deltas_require_original_and_exact_current_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_current_language_admission.py", line 25, in setUp
+    names.update(ref['path'] for entry in proof['semanticDeltas'].values() for ref in entry.values())
+                                          ~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'semanticDeltas'
+
+======================================================================
+ERROR: test_source_fence_refuses_hidden_index_mutation (tests.test_current_language_admission.CurrentLanguageAdmission.test_source_fence_refuses_hidden_index_mutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_current_language_admission.py", line 25, in setUp
+    names.update(ref['path'] for entry in proof['semanticDeltas'].values() for ref in entry.values())
+                                          ~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'semanticDeltas'
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.293s
+
+FAILED (errors=11)

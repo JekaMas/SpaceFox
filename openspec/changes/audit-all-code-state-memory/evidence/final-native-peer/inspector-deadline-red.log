@@ -1,0 +1,28 @@
+test_productive_signature_inspector_has_no_deadline (tests.test_release_single_export.SingleExport.test_productive_signature_inspector_has_no_deadline) ... FAIL
+
+======================================================================
+FAIL: test_productive_signature_inspector_has_no_deadline (tests.test_release_single_export.SingleExport.test_productive_signature_inspector_has_no_deadline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_release_single_export.py", line 151, in test_productive_signature_inspector_has_no_deadline
+    result=release.inspect_iq(self.iq,self.prgs,public,context,app,self.base/'Inspector.java')
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/release.py", line 482, in inspect_iq
+    result = run([str(context['java']), '--class-path', str(context['compiler']), str(inspector),
+                  str(iq), str(public), *(str(p) for p in prgs.values()), *(str(p) for p in embedded_paths)], iq.parent)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1247, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_release_single_export.py", line 146, in inspect
+    self.assertIsNone(kwargs.get('timeout','DEFAULT'))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DEFAULT' is not None
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (failures=1)

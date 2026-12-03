@@ -1,0 +1,40 @@
+diff --git a/watchface/runtime-b1-tests/ClockFirst021.mc b/watchface/runtime-b1-tests/ClockFirst021.mc
+index d29f0bd09..988ee4bae 100644
+--- a/watchface/runtime-b1-tests/ClockFirst021.mc
++++ b/watchface/runtime-b1-tests/ClockFirst021.mc
+@@ -17,7 +17,7 @@ import Toybox.WatchUi;
+     function initialize(clock){SpaceFoxView.initialize(clock,new ScheduleState(null,"empty"));}
+     function prepareRenderer(){throw new Lang.InvalidValueException("optional renderer unavailable");}
+ }
+-(:test,:typecheck(false)) class B1Loader {var calls=0;function load(){calls+=1;}}
++(:test,:typecheck(false)) class B1Loader {var calls=0;function reloadFeed(){calls+=1;}}
+ (:test,:typecheck(false)) class B1BadLoader extends SpaceFoxApp {
+     function initialize(){SpaceFoxApp.initialize();}
+     function performReload(){throw new Lang.InvalidValueException("optional feed unavailable");}
+@@ -85,7 +85,7 @@ import Toybox.WatchUi;
+ }
+ (:test,:typecheck(false)) function b1ClockAfterLoaderFailure(logger) {
+     var clock=new B1Clock();var view=new SpaceFoxView(clock,new ScheduleState(null,"empty"));
+-    var loader=new B1BadLoader();loader.view=view;view.bootstrapPending=true;view.pendingLoader=loader.method(:reloadFeed);
++    var loader=new B1BadLoader();loader.view=view;view.bootstrapPending=true;view.pendingLoader=loader;
+     var dc=Graphics.createBufferedBitmap({:width=>390,:height=>390}).get().getDc();
+     view.onShow();view.onLayout(dc);view.updateForDisplayMode(dc,System.DISPLAY_MODE_HIGH_POWER);
+     view.stopResume();view.resumeAfterFrame();view.updateForDisplayMode(dc,System.DISPLAY_MODE_HIGH_POWER);
+@@ -94,7 +94,7 @@ import Toybox.WatchUi;
+ }
+ (:test,:typecheck(false)) function b1ClockBeforeLoader(logger) {
+     var clock=new B1Clock();var view=new SpaceFoxView(clock,new ScheduleState(null,"empty"));
+-    var loader=new B1Loader();view.bootstrapPending=true;view.pendingLoader=loader.method(:load);
++    var loader=new B1Loader();view.bootstrapPending=true;view.pendingLoader=loader;
+     var dc=Graphics.createBufferedBitmap({:width=>390,:height=>390}).get().getDc();
+     view.onShow();view.onLayout(dc);view.updateForDisplayMode(dc,System.DISPLAY_MODE_HIGH_POWER);
+     Test.assert(clock.reads>0&&clock.dates>0&&loader.calls==0&&view.renderer==null);
+@@ -103,7 +103,7 @@ import Toybox.WatchUi;
+ }
+ (:test,:typecheck(false)) function b1LowBeforeLoader(logger) {
+     var clock=new B1Clock();var view=new SpaceFoxView(clock,new ScheduleState(null,"empty"));
+-    var loader=new B1Loader();view.bootstrapPending=true;view.pendingLoader=loader.method(:load);
++    var loader=new B1Loader();view.bootstrapPending=true;view.pendingLoader=loader;
+     var dc=Graphics.createBufferedBitmap({:width=>390,:height=>390}).get().getDc();
+     view.onShow();view.onLayout(dc);view.updateForDisplayMode(dc,System.DISPLAY_MODE_LOW_POWER);
+     Test.assert(clock.reads>0&&clock.dates>0&&loader.calls==0&&view.bootstrapPending);

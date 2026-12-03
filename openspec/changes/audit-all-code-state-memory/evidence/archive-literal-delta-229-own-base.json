@@ -1,0 +1,409 @@
+{
+  "group": 229,
+  "baseLiteralsRead": [
+    0,
+    4,
+    5,
+    6
+  ],
+  "allOtherLiterals": [
+    {
+      "literal": 1,
+      "parent": 0,
+      "changes": []
+    },
+    {
+      "literal": 2,
+      "parent": 0,
+      "changes": [
+        {
+          "path": "/launch/source_validated_utc",
+          "old": 1794551192,
+          "new": 1794554792
+        },
+        {
+          "path": "/publisher/generation",
+          "old": 1,
+          "new": 2
+        },
+        {
+          "path": "/publisher/selectionValidatedUtc",
+          "old": 1794551192,
+          "new": 1794554792
+        }
+      ]
+    },
+    {
+      "literal": 3,
+      "parent": 0,
+      "changes": [
+        {
+          "path": "/launch/source_validated_utc",
+          "old": 1794551192,
+          "new": 1794554792
+        },
+        {
+          "path": "/publisher/generation",
+          "old": 1,
+          "new": 3
+        },
+        {
+          "path": "/publisher/selectionValidatedUtc",
+          "old": 1794551192,
+          "new": 1794554792
+        }
+      ]
+    },
+    {
+      "literal": 7,
+      "parent": 0,
+      "changes": [
+        {
+          "path": "/schemaVersion",
+          "old": 3,
+          "new": 1
+        }
+      ]
+    },
+    {
+      "literal": 8,
+      "parent": 0,
+      "changes": [
+        {
+          "path": "/schemaVersion",
+          "old": 3,
+          "new": 2
+        }
+      ]
+    },
+    {
+      "literal": 9,
+      "parent": 0,
+      "changes": [
+        {
+          "path": "/schemaVersion",
+          "old": 3,
+          "new": 4
+        }
+      ]
+    },
+    {
+      "literal": 10,
+      "parent": 0,
+      "changes": [
+        {
+          "path": "/rendererProfile",
+          "old": "SFR1M",
+          "new": "SFR1"
+        }
+      ]
+    },
+    {
+      "literal": 11,
+      "parent": 0,
+      "changes": [
+        {
+          "path": "/rendererProfile",
+          "old": "SFR1M",
+          "new": "SFV1"
+        }
+      ]
+    },
+    {
+      "literal": 12,
+      "parent": 0,
+      "changes": [
+        {
+          "path": "/compatibility",
+          "added": {}
+        }
+      ]
+    },
+    {
+      "literal": 13,
+      "parent": 0,
+      "changes": [
+        {
+          "path": "/zzzLateRoot",
+          "added": true
+        }
+      ]
+    },
+    {
+      "literal": 14,
+      "parent": 0,
+      "changes": [
+        {
+          "path": "/globeSelection",
+          "added": {
+            "decodedBytes": 3106,
+            "path": "descriptors/7f6b599d4479565aaf3b6cadfb4b71e74e6247644f9df8df4091acfcf3f42621.json",
+            "sha256": "7f6b599d4479565aaf3b6cadfb4b71e74e6247644f9df8df4091acfcf3f42621"
+          }
+        }
+      ]
+    },
+    {
+      "literal": 15,
+      "parent": 0,
+      "changes": [
+        {
+          "path": "/globeTransfer",
+          "added": {
+            "decodedBytes": 1642,
+            "path": "descriptors/989ffafe7b4b2728f475b2a848c90ce3e3870e5016524424ad5482d47d75b5a3.json",
+            "sha256": "989ffafe7b4b2728f475b2a848c90ce3e3870e5016524424ad5482d47d75b5a3"
+          }
+        }
+      ]
+    },
+    {
+      "literal": 16,
+      "parent": 5,
+      "changes": [
+        {
+          "path": "/schemaVersion",
+          "old": 3,
+          "new": 2
+        }
+      ]
+    },
+    {
+      "literal": 17,
+      "parent": 5,
+      "changes": [
+        {
+          "path": "/rendererProfile",
+          "old": "SFR1M",
+          "new": "SFR1"
+        }
+      ]
+    },
+    {
+      "literal": 18,
+      "parent": 5,
+      "changes": [
+        {
+          "path": "/layoutRevision",
+          "old": "native-04-motion-v1",
+          "new": "native-04-v1"
+        }
+      ]
+    },
+    {
+      "literal": 19,
+      "parent": 5,
+      "changes": [
+        {
+          "path": "/layoutRevision",
+          "old": "native-04-motion-v1",
+          "new": "native-04-globe-motion-v1"
+        }
+      ]
+    },
+    {
+      "literal": 20,
+      "parent": 5,
+      "changes": [
+        {
+          "path": "/zzzLateRoot",
+          "added": {}
+        }
+      ]
+    },
+    {
+      "literal": 21,
+      "parent": 5,
+      "changes": [
+        {
+          "path": "/origins/model/ownerId",
+          "old": "ll2:configuration:522",
+          "new": "ll2:organization:121"
+        }
+      ]
+    },
+    {
+      "literal": 22,
+      "parent": 6,
+      "changes": [
+        {
+          "path": "/sourceCanvas/0",
+          "old": 64,
+          "new": 0
+        },
+        {
+          "path": "/sourceCanvas/1",
+          "old": 128,
+          "new": 256
+        }
+      ]
+    },
+    {
+      "literal": 23,
+      "parent": 5,
+      "changes": [
+        {
+          "path": "/roles/rocket/descriptor/decodedBytes",
+          "old": 908,
+          "new": 907
+        },
+        {
+          "path": "/roles/rocket/descriptor/path",
+          "old": "descriptors/a26f4a6f2917bfce1641d00024ee8168a84f4aed3ffd01dcc013c657a5f7949f.json",
+          "new": "descriptors/a1996764a4262650ec6aa0857792014ca114dee4deb4112d369456b789462100.json"
+        },
+        {
+          "path": "/roles/rocket/descriptor/sha256",
+          "old": "a26f4a6f2917bfce1641d00024ee8168a84f4aed3ffd01dcc013c657a5f7949f",
+          "new": "a1996764a4262650ec6aa0857792014ca114dee4deb4112d369456b789462100"
+        }
+      ]
+    },
+    {
+      "literal": 24,
+      "parent": 6,
+      "changes": [
+        {
+          "path": "/motionSource",
+          "old": {
+            "decodedBytes": 5568,
+            "path": "sources/e77727f59fed691f6bbf68e4aa00082aaf35fb9fed3c84de2d60728c9cba594e.json",
+            "sha256": "e77727f59fed691f6bbf68e4aa00082aaf35fb9fed3c84de2d60728c9cba594e"
+          },
+          "new": null
+        }
+      ]
+    },
+    {
+      "literal": 25,
+      "parent": 5,
+      "changes": [
+        {
+          "path": "/roles/rocket/descriptor/decodedBytes",
+          "old": 908,
+          "new": 728
+        },
+        {
+          "path": "/roles/rocket/descriptor/path",
+          "old": "descriptors/a26f4a6f2917bfce1641d00024ee8168a84f4aed3ffd01dcc013c657a5f7949f.json",
+          "new": "descriptors/d00644ce22e8657ba89829347fa24f64dfeec78d76c642ba65cfd3aae04fe650.json"
+        },
+        {
+          "path": "/roles/rocket/descriptor/sha256",
+          "old": "a26f4a6f2917bfce1641d00024ee8168a84f4aed3ffd01dcc013c657a5f7949f",
+          "new": "d00644ce22e8657ba89829347fa24f64dfeec78d76c642ba65cfd3aae04fe650"
+        }
+      ]
+    },
+    {
+      "literal": 26,
+      "parent": 6,
+      "changes": [
+        {
+          "path": "/rendererProfile",
+          "old": "SFR1M",
+          "new": "SFR1"
+        }
+      ]
+    },
+    {
+      "literal": 27,
+      "parent": 5,
+      "changes": [
+        {
+          "path": "/roles/rocket/descriptor/decodedBytes",
+          "old": 908,
+          "new": 907
+        },
+        {
+          "path": "/roles/rocket/descriptor/path",
+          "old": "descriptors/a26f4a6f2917bfce1641d00024ee8168a84f4aed3ffd01dcc013c657a5f7949f.json",
+          "new": "descriptors/c27c18026ee9e447443969d45f4f2bf9a57692e57c5f4029456e0ffc6ec15afc.json"
+        },
+        {
+          "path": "/roles/rocket/descriptor/sha256",
+          "old": "a26f4a6f2917bfce1641d00024ee8168a84f4aed3ffd01dcc013c657a5f7949f",
+          "new": "c27c18026ee9e447443969d45f4f2bf9a57692e57c5f4029456e0ffc6ec15afc"
+        }
+      ]
+    },
+    {
+      "literal": 28,
+      "parent": 6,
+      "changes": [
+        {
+          "path": "/schemaVersion",
+          "old": 2,
+          "new": 1
+        }
+      ]
+    },
+    {
+      "literal": 29,
+      "parent": 5,
+      "changes": [
+        {
+          "path": "/roles/rocket/descriptor/path",
+          "old": "descriptors/a26f4a6f2917bfce1641d00024ee8168a84f4aed3ffd01dcc013c657a5f7949f.json",
+          "new": "descriptors/e5525aecec6f556761470a03f0541a6f1d844770fa0a2c56ca981587fa03dae8.json"
+        },
+        {
+          "path": "/roles/rocket/descriptor/sha256",
+          "old": "a26f4a6f2917bfce1641d00024ee8168a84f4aed3ffd01dcc013c657a5f7949f",
+          "new": "e5525aecec6f556761470a03f0541a6f1d844770fa0a2c56ca981587fa03dae8"
+        }
+      ]
+    },
+    {
+      "literal": 30,
+      "parent": 6,
+      "changes": [
+        {
+          "path": "/animation/0",
+          "old": 0,
+          "new": 2000
+        },
+        {
+          "path": "/animation/1",
+          "old": [],
+          "new": [
+            [
+              0,
+              0,
+              0,
+              256
+            ],
+            [
+              1000,
+              0,
+              0,
+              256
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "literal": 31,
+      "parent": 5,
+      "changes": [
+        {
+          "path": "/roles/rocket/descriptor/decodedBytes",
+          "old": 908,
+          "new": 937
+        },
+        {
+          "path": "/roles/rocket/descriptor/path",
+          "old": "descriptors/a26f4a6f2917bfce1641d00024ee8168a84f4aed3ffd01dcc013c657a5f7949f.json",
+          "new": "descriptors/80ebdd5f3aa195de7113dc597b8aed6736d1edbbe0200e80662d5542b2cd6033.json"
+        },
+        {
+          "path": "/roles/rocket/descriptor/sha256",
+          "old": "a26f4a6f2917bfce1641d00024ee8168a84f4aed3ffd01dcc013c657a5f7949f",
+          "new": "80ebdd5f3aa195de7113dc597b8aed6736d1edbbe0200e80662d5542b2cd6033"
+        }
+      ]
+    }
+  ],
+  "priorFailedOutput": "CrossversionstringSequenceMatcherexpandedto66592tokens,lost64253tokens. Originaldelta preserved, notcompletedread. Thisownbasecomparison fullyaccounts remainingvalues."
+}

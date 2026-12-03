@@ -1,0 +1,402 @@
+{
+  "variants": [
+    {
+      "paths": [
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/both-resident/source-copy/NativeImmutable.mc"
+      ],
+      "sha256": "1f8f1597632a35f201311f661b923bb3f70f811384b1b4e90d125497ba74e4a1",
+      "base": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/source-before/watchface/source/NativeImmutable.mc",
+      "base_sha256": "6025ab1699fec09c77eef387920f6e74e7179e37870808efd7565260e2f6ad5f",
+      "delta_start": 1,
+      "delta_end": 69,
+      "hunks": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "paths": [
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/both-resident/source-copy/SpaceFoxApp.mc",
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/bounded-checksum/chararray-only/source-copy/SpaceFoxApp.mc",
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/bounded-checksum/module-pool/source-copy/SpaceFoxApp.mc",
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/bounded-checksum/pool-chararray/source-copy/SpaceFoxApp.mc",
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/checksum-port-controls/both-ports/source-copy/SpaceFoxApp.mc",
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/checksum-port-controls/read-port/source-copy/SpaceFoxApp.mc",
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/checksum-port-controls/write-port/source-copy/SpaceFoxApp.mc",
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/hash-composition/owner-hash-reuse/source-copy/SpaceFoxApp.mc",
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/independent-assets/pooled-owner/source-copy/SpaceFoxApp.mc",
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/index-representation/binary-index/source-copy/SpaceFoxApp.mc",
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/index-representation/no-index-control/source-copy/SpaceFoxApp.mc",
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/loop-local-release/source-copy/SpaceFoxApp.mc",
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/prefix-index/single-index-pass/source-copy/SpaceFoxApp.mc",
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/production-source-before-prefix/SpaceFoxApp.mc"
+      ],
+      "sha256": "c4771c1d9b600987ce149f526b7324128c9672bc399eb9e1aea10b78ee784f72",
+      "base": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/source-before/watchface/source/SpaceFoxApp.mc",
+      "base_sha256": "bd001effaf67b2272aa6fee3c5ab137bc956a3f71c2a9e7644f05a0fbb430ad5",
+      "delta_start": 70,
+      "delta_end": 79,
+      "hunks": [
+        4
+      ]
+    },
+    {
+      "paths": [
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/bounded-checksum/chararray-only/source-copy/NativeImmutable.mc",
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/production-source-before-prefix/NativeImmutable.mc"
+      ],
+      "sha256": "4e3c967a1f652c7df16540dfbddf24cb8aa381e18bff35a5b721afe397ed8a44",
+      "base": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/source-before/watchface/source/NativeImmutable.mc",
+      "base_sha256": "6025ab1699fec09c77eef387920f6e74e7179e37870808efd7565260e2f6ad5f",
+      "delta_start": 80,
+      "delta_end": 134,
+      "hunks": [
+        5,
+        1,
+        2
+      ]
+    },
+    {
+      "paths": [
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/bounded-checksum/chararray-only/source-copy/NativeJson.mc",
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/bounded-checksum/pool-chararray/source-copy/NativeJson.mc"
+      ],
+      "sha256": "f9586aa40bcf2c59aa8e3cec297a890094e0b994b06487a61fb234512afc09f2",
+      "base": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/source-before/watchface/source/NativeJson.mc",
+      "base_sha256": "2fdc4e4103ce4fab43c997db59b41df37d17139c85aac20317275e9e63428221",
+      "delta_start": 135,
+      "delta_end": 150,
+      "hunks": [
+        6
+      ]
+    },
+    {
+      "paths": [
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/bounded-checksum/module-pool/source-copy/NativeImmutable.mc",
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/bounded-checksum/pool-chararray/source-copy/NativeImmutable.mc",
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/independent-assets/pooled-owner/source-copy/NativeImmutable.mc"
+      ],
+      "sha256": "68d9990ecfb7bf6ad3676121055090b6c4a93aad2e757de528ec0ad14c0bbb25",
+      "base": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/source-before/watchface/source/NativeImmutable.mc",
+      "base_sha256": "6025ab1699fec09c77eef387920f6e74e7179e37870808efd7565260e2f6ad5f",
+      "delta_start": 151,
+      "delta_end": 200,
+      "hunks": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "paths": [
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/checksum-port-controls/both-ports/source-copy/NativeImmutable.mc"
+      ],
+      "sha256": "ef3e21533bbe3148ce866882f739f5f517ddeba5d5511a5761676194864c53ca",
+      "base": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/source-before/watchface/source/NativeImmutable.mc",
+      "base_sha256": "6025ab1699fec09c77eef387920f6e74e7179e37870808efd7565260e2f6ad5f",
+      "delta_start": 201,
+      "delta_end": 254,
+      "hunks": [
+        5,
+        10,
+        11
+      ]
+    },
+    {
+      "paths": [
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/checksum-port-controls/read-port/source-copy/NativeImmutable.mc"
+      ],
+      "sha256": "76aa92a7bb339cafa5656b5de6b973324b7360f381b70728edcaa4b872cf1147",
+      "base": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/source-before/watchface/source/NativeImmutable.mc",
+      "base_sha256": "6025ab1699fec09c77eef387920f6e74e7179e37870808efd7565260e2f6ad5f",
+      "delta_start": 255,
+      "delta_end": 309,
+      "hunks": [
+        5,
+        10,
+        2
+      ]
+    },
+    {
+      "paths": [
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/checksum-port-controls/write-port/source-copy/NativeImmutable.mc"
+      ],
+      "sha256": "f023e0521c2e5fc9ed2910f772389da935b90a434aa7269ddeec7d05d2da080c",
+      "base": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/source-before/watchface/source/NativeImmutable.mc",
+      "base_sha256": "6025ab1699fec09c77eef387920f6e74e7179e37870808efd7565260e2f6ad5f",
+      "delta_start": 310,
+      "delta_end": 363,
+      "hunks": [
+        5,
+        1,
+        11
+      ]
+    },
+    {
+      "paths": [
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/checksum-repair/allocation-mutant/source-copy/NativeImmutable.mc"
+      ],
+      "sha256": "fcfe1a4e1aae255d5b45ed250f8c6fb382142c9b33a0d042662a29417f983f24",
+      "base": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/source-before/watchface/source/NativeImmutable.mc",
+      "base_sha256": "6025ab1699fec09c77eef387920f6e74e7179e37870808efd7565260e2f6ad5f",
+      "delta_start": 364,
+      "delta_end": 374,
+      "hunks": [
+        12
+      ]
+    },
+    {
+      "paths": [
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/hash-composition/owner-hash-reuse/source-copy/NativeImmutable.mc"
+      ],
+      "sha256": "acdbf431e2161c74080fbcbd76b14dfc9afaa184ed010757349f769e2bbfde84",
+      "base": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/source-before/watchface/source/NativeImmutable.mc",
+      "base_sha256": "6025ab1699fec09c77eef387920f6e74e7179e37870808efd7565260e2f6ad5f",
+      "delta_start": 375,
+      "delta_end": 444,
+      "hunks": [
+        5,
+        13,
+        14
+      ]
+    },
+    {
+      "paths": [
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/independent-assets/current-owner/stm-copy/AssetBatchPbt.mc",
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/independent-assets/pooled-owner/stm-copy/AssetBatchPbt.mc"
+      ],
+      "sha256": "62115379d7a8794397395c03050c0380f4ea96de4c2f82e8e78099ed3139c30d",
+      "base": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/source-before/watchface/stm-property-tests/AssetBatchPbt.mc",
+      "base_sha256": "0ffa6d988ddc40236ce0ded1fd3c5ae16275cdb872dab48e88db70b9c3d27278",
+      "delta_start": 445,
+      "delta_end": 514,
+      "hunks": [
+        15,
+        16
+      ]
+    },
+    {
+      "paths": [
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/index-representation/binary-index/source-copy/NativeImmutable.mc"
+      ],
+      "sha256": "d058c6950799d1da731d652378ce49b7eb7660585c35f9f278000d91a1a7ab7a",
+      "base": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/source-before/watchface/source/NativeImmutable.mc",
+      "base_sha256": "6025ab1699fec09c77eef387920f6e74e7179e37870808efd7565260e2f6ad5f",
+      "delta_start": 515,
+      "delta_end": 651,
+      "hunks": [
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "paths": [
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/index-representation/binary-index/stm-copy/AssetBatchPbt.mc"
+      ],
+      "sha256": "818787c5521ba3a07948c969351fe8b9f428e67886a316bad1f7885a84eefd8d",
+      "base": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/source-before/watchface/stm-property-tests/AssetBatchPbt.mc",
+      "base_sha256": "0ffa6d988ddc40236ce0ded1fd3c5ae16275cdb872dab48e88db70b9c3d27278",
+      "delta_start": 652,
+      "delta_end": 753,
+      "hunks": [
+        21,
+        22,
+        23,
+        16
+      ]
+    },
+    {
+      "paths": [
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/index-representation/no-index-control/source-copy/NativeImmutable.mc"
+      ],
+      "sha256": "206842a17e851ae55fdb43a8076ba38a8be4cc0125a17208ca3ffb4e01cb4830",
+      "base": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/source-before/watchface/source/NativeImmutable.mc",
+      "base_sha256": "6025ab1699fec09c77eef387920f6e74e7179e37870808efd7565260e2f6ad5f",
+      "delta_start": 754,
+      "delta_end": 829,
+      "hunks": [
+        5,
+        1,
+        24
+      ]
+    },
+    {
+      "paths": [
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/loop-local-release/source-copy/NativeImmutable.mc"
+      ],
+      "sha256": "f56b7ade198bcd844834992045ae06f76c7c15f0e58245764032e3fc71d491e1",
+      "base": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/source-before/watchface/source/NativeImmutable.mc",
+      "base_sha256": "6025ab1699fec09c77eef387920f6e74e7179e37870808efd7565260e2f6ad5f",
+      "delta_start": 830,
+      "delta_end": 914,
+      "hunks": [
+        5,
+        1,
+        25,
+        26
+      ]
+    },
+    {
+      "paths": [
+        "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/prefix-index/single-index-pass/source-copy/NativeImmutable.mc"
+      ],
+      "sha256": "aaecefd5f4effe3693bdd8591dfe7be8e4e563b469dca90ae386e56fb9e8a359",
+      "base": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/source-before/watchface/source/NativeImmutable.mc",
+      "base_sha256": "6025ab1699fec09c77eef387920f6e74e7179e37870808efd7565260e2f6ad5f",
+      "delta_start": 915,
+      "delta_end": 984,
+      "hunks": [
+        5,
+        1,
+        2,
+        27
+      ]
+    }
+  ],
+  "hunks": [
+    {
+      "sha256": "b3dddcf2d5a8dd2e2c57a18b3a7dab8d9d9727025bb3ba25a97176b8f4b6df28",
+      "start": 2,
+      "end": 29
+    },
+    {
+      "sha256": "dcb8dc2803aedda62dbb41bbb447a3f31ca1209fe9c094e6c4f4c879ffc64f02",
+      "start": 31,
+      "end": 44
+    },
+    {
+      "sha256": "5c5ef049565cbea36ea402c5e4741352dc9e73fcd26928aa75bdbe96d15944a5",
+      "start": 46,
+      "end": 58
+    },
+    {
+      "sha256": "8da22a12e8758a311206609a1527cc990d7facccb652abd799d888a81e736e16",
+      "start": 60,
+      "end": 67
+    },
+    {
+      "sha256": "1524376708cd3c322f5769ec85897d250450e7c0e16b1da5545da235049aa8f8",
+      "start": 69,
+      "end": 75
+    },
+    {
+      "sha256": "7233d20ed9663788d82c198fa7884edcb8c4a3d46b1ec5b3eec27a7a0081cdf7",
+      "start": 77,
+      "end": 99
+    },
+    {
+      "sha256": "782360fefc36be532bd9761aeb7b23f45d711a2957f212b00efbaff26f748ff9",
+      "start": 101,
+      "end": 113
+    },
+    {
+      "sha256": "8bdb904f888af1bbe7a183eefb6118594d27b1d7fa8ef62fa7f2281941317e28",
+      "start": 115,
+      "end": 136
+    },
+    {
+      "sha256": "7cb131d7deea7644c6753c199b8f6861e956147dddc9b582a9b35636384e40e5",
+      "start": 138,
+      "end": 151
+    },
+    {
+      "sha256": "679cabd30075ab9a75d90282b8791bf030fac2a6aff98ab42f9742fb1e2529e0",
+      "start": 153,
+      "end": 161
+    },
+    {
+      "sha256": "372c010fb56db6bb108c3a38404575c22d7be4fa6d00ed3c866d8c09e7bae12a",
+      "start": 163,
+      "end": 176
+    },
+    {
+      "sha256": "6060c030cdd6f8c8c3edaf97527eb01a341e947564c7917b08ecd396db3d2151",
+      "start": 178,
+      "end": 189
+    },
+    {
+      "sha256": "b4828af5bc36b5895d775a60ef0193a100ac3994fa1271b53ea4480fc6599d77",
+      "start": 191,
+      "end": 198
+    },
+    {
+      "sha256": "cd9b312b588f60fdc4f30898f5917fb295bceb0116366fbbfbb03304e6cd8bd9",
+      "start": 200,
+      "end": 224
+    },
+    {
+      "sha256": "a949f648b8fb89ada49c1eda832beb9baf860aa61e0d528cab1962f344fc84b5",
+      "start": 226,
+      "end": 242
+    },
+    {
+      "sha256": "6b974d9456172d94693648ce983d9f0979fdf7020066059682508167544b2165",
+      "start": 244,
+      "end": 251
+    },
+    {
+      "sha256": "8d4876e9d766426f96f1edd7ffdfcaf8d6a108f40baf27773915b7a85ad51d67",
+      "start": 253,
+      "end": 310
+    },
+    {
+      "sha256": "f6f493acec87a9d04943b72957bf613dba87fc0765809e4dc2b3e82ad53f182e",
+      "start": 312,
+      "end": 335
+    },
+    {
+      "sha256": "cbbf7de6025a9d9001a6deade46b3cc54e1b2c77ad54b35708457a848b3af745",
+      "start": 337,
+      "end": 356
+    },
+    {
+      "sha256": "f322dde4d802071656fc044f0054156f8f53183d9368eed6d3eaadf275f5b14e",
+      "start": 358,
+      "end": 399
+    },
+    {
+      "sha256": "3a6520e4ea844396a26987326aac883b0089ed94c11676d8aee21098ae288fd5",
+      "start": 401,
+      "end": 445
+    },
+    {
+      "sha256": "bdbecb1ed7ff231129ae1094d9bcae2bf3ceea5fd5999fb04f179c5f005e8c20",
+      "start": 447,
+      "end": 466
+    },
+    {
+      "sha256": "ed5722303cb7e6e4679416d33153d5e1c69bf6424a8c33ef7a847ed9c59f8165",
+      "start": 468,
+      "end": 477
+    },
+    {
+      "sha256": "121ec326cb8cca8833b41bf9bf39f8802157da3c624784aab0e33f44fcc458df",
+      "start": 479,
+      "end": 486
+    },
+    {
+      "sha256": "c00b1c2dffeee2cd0593f1791c7f1e5d14eeb2ba7bc51ddccf783b5e16b65067",
+      "start": 488,
+      "end": 521
+    },
+    {
+      "sha256": "f9f002289f6450b16c6d9fe6c7263e5c6980a2fb346ca6c65864ba1b1ed3796b",
+      "start": 523,
+      "end": 549
+    },
+    {
+      "sha256": "af2ac3c58bced1e31b8ed948d2dc36b8f1f441bb7c6334089816b696d5ccec07",
+      "start": 551,
+      "end": 565
+    },
+    {
+      "sha256": "334d5554502bb57a020098b5c004da32bccd4fb538f2f092c49e8c28606cbf08",
+      "start": 567,
+      "end": 580
+    }
+  ]
+}

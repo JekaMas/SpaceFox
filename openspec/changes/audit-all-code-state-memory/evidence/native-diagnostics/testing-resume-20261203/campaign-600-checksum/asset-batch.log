@@ -1,0 +1,24 @@
+------------------------------------------------------------------------------
+Executing test campaignPilot...
+DEBUG (06:22): PBT_CAMPAIGN_BEGIN worker=0 owner=18 first=1 version=0.2.22 native_id=21a95ff7 budget_ms=606000
+DEBUG (06:23): PBT_CAMPAIGN_PROGRESS owner=18 next=777 events=41131 productive_ms=60593
+DEBUG (06:24): PBT_CAMPAIGN_PROGRESS owner=18 next=1553 events=82248 productive_ms=120001
+DEBUG (06:25): PBT_CAMPAIGN_PROGRESS owner=18 next=2329 events=123384 productive_ms=180405
+DEBUG (06:26): PBT_CAMPAIGN_PROGRESS owner=18 next=3105 events=164506 productive_ms=240574
+DEBUG (06:27): PBT_CAMPAIGN_PROGRESS owner=18 next=3897 events=206482 productive_ms=300174
+DEBUG (06:28): PBT_CAMPAIGN_PROGRESS owner=18 next=4689 events=248458 productive_ms=360362
+DEBUG (06:29): PBT_CAMPAIGN_PROGRESS owner=18 next=5441 events=288312 productive_ms=420509
+DEBUG (06:30): PBT_CAMPAIGN_PROGRESS owner=18 next=6137 events=325188 productive_ms=480548
+DEBUG (06:31): PBT_CAMPAIGN_PROGRESS owner=18 next=6857 events=363363 productive_ms=540067
+DEBUG (06:32): PBT_CAMPAIGN_PROGRESS owner=18 next=7633 events=404487 productive_ms=600169
+DEBUG (06:32): PBT_CAMPAIGN_COVERAGE {request=>73318, invalid_put=>34938, recovery=>42871, complete=>27812, terminal_cleanup=>7704, restart=>34942, valid_put=>88848, select=>35162, write_fault=>18290, corrupt=>35282, read_fault=>35127, write_noop=>24599} assertions=1297738 skipped=0
+DEBUG (06:32): PBT_CAMPAIGN_END worker=0 owner=18 first=1 next=7705 batches=963 events=408318 productive_ms=606211 wall_ms=606234
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+campaignPilot                       PASS
+Ran 1 test
+
+PASSED (passed=1, failed=0, errors=0)

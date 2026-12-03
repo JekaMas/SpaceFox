@@ -1,0 +1,55 @@
+{
+  "status": "RED",
+  "source_revision": "891f180eb93965b7260d39dabf3027584e5af639",
+  "version": "0.2.22",
+  "native_id": "21a95ff7",
+  "required_seconds": 600,
+  "workers_per_batch": 1,
+  "compile_concurrency_limit": 2,
+  "full_duration": true,
+  "overlap_seconds": [],
+  "results": [
+    {
+      "owner": "asset-batch",
+      "worker": 0,
+      "status": "RED",
+      "configured_budget_ms": 606000,
+      "requested_seconds": 600,
+      "thread_id": 6184267776,
+      "container": "spacefox-stm-8f28090b6865-0",
+      "cleanup_ok": true,
+      "program": "/Users/jekamas/.codex/tmp/spacefox-store31-campaign-600-assets-state-packed/workers/0/campaign-18.prg",
+      "program_sha256": "b275b62e493c25bab8ec2bf8bd08b8c9791b4ec671ba3e4c26b61e13fd8e5fe5",
+      "test_uuid": "c0d8e48b8f1445a3b9b93b9f700cf505",
+      "entry": "PbtApp",
+      "version": "0.2.22",
+      "native_id": "21a95ff7",
+      "raw_exit": 1,
+      "launcher": {
+        "status": "failed",
+        "raw_exit_code": 1,
+        "expected_tests": [
+          "campaignPilot"
+        ],
+        "observed_tests": {
+          "campaignPilot": "ERROR"
+        },
+        "observed_count": 1,
+        "launcher_nonzero_framework_pass": false
+      },
+      "host_start": 1181164.950597041,
+      "productive_begin": 1181178.896853958,
+      "productive_end": null,
+      "coverage": null,
+      "assertions": null,
+      "skipped": null,
+      "first_seed": null,
+      "next_seed": null,
+      "traces": null,
+      "events": null,
+      "productive_ms": null,
+      "native_wall_ms": null,
+      "observed_wall_seconds": null
+    }
+  ]
+}

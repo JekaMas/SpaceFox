@@ -6,6 +6,14 @@ Investigate the newly reported physical-watch error and complete a file-by-file 
 
 The baseline is `341656ee6658d5e363b7521ada3fe74bd6263ae2`. Work lives in the isolated worktree `fr165m-store31-complete-audit-20261202`, branch `fix/fr165m-store31-complete-audit`.
 
+## Current execution focus on 2026-12-03
+
+The continuation is confined to SpaceFox reliability testing. The same retained independent peer owns final native and whole-audit source/content/provenance/DAG reconciliation. Root judges the stable result and owns commit, merge, actual signed export and GitHub/Garmin delivery. Cybersecurity observations remain journal-only in CYBERSECURITY-JOURNAL.md.
+
+Native version0.2.23/60ab14d1 has the exact102selector set per FR165 profile reconciled through204source-bound observations. Actual font/bitmap/resource, stored-value and animation-descriptor failures and healthy recovery complement the nineteen retained owner campaigns. Original failures and every historical proof epoch remain visible. No unchanged long campaign or SDK batch is replayed for metadata closure.
+
+The final checker validates the baseline/added-path union, per-path source/content/provenance dispositions, current source identities and actual case/evidence mappings. Source-only, historical, opaque and external observations retain distinct statuses. The signed release uses one SDK IQ export and derives standalone programs only after every variant of each pinned profile matches by bytes. Actual release/export/publication and physical corrected-watch observations remain external work.
+
 ## Full inventory
 
 The initial Git inventory contains 23,082 files. The preliminary file-type split is 1,741 source files, 441 captured-source files, 3 automation files, 6,734 configuration/data files and 14,163 resource/document files. These are discovery categories. Every file starts PENDING. Classification alone establishes no review or validation. New and modified audit tools, test files and generated source are added to the ledger as the iteration progresses.

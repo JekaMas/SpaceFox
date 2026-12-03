@@ -11,6 +11,51 @@ def node(script):
     return json.loads(subprocess.check_output(['node','-e',script],cwd=ROOT,text=True))
 
 class CompositionTest(unittest.TestCase):
+    def test_numeric_policy_rejects_nonfinite_and_non_numeric_metrics(self):
+        result=node("""
+const C=require('./prototype/composition/core'),p=require('./prototype/composition/policy.json');
+const base={coordinate:true,map:{usableFraction:.2,meanLuminance:.15,landWaterContrast:3,landFraction:.3,panelRetention:1,largestComponent:1,energy:.03},marker:{gap:8,inside:true,identity:true},text:[{role:'time',contrast:4,axisResidual:0}]};
+const values=[NaN,Infinity,-Infinity,undefined,null,'8',{},[]];
+const results=[];
+for(const key of ['axisResidual','markerGap','energy','baselineEnergy'])for(const value of values){
+ const o=structuredClone(base),baseline={map:{energy:.01}};
+ if(key==='axisResidual')o.text[0].axisResidual=value;
+ if(key==='markerGap')o.marker.gap=value;
+ if(key==='energy')o.map.energy=value;
+ if(key==='baselineEnergy')baseline.map.energy=value;
+ try{results.push(C.evaluate(o,p,baseline).passed);}catch{results.push('threw');}
+}
+for(const value of [0,-1]){const baseline={map:{energy:value}};results.push(C.evaluate(base,p,baseline).passed);}
+const overflow=structuredClone(base);overflow.map.energy=Number.MAX_VALUE;
+results.push(C.evaluate(overflow,p,{map:{energy:Number.MIN_VALUE}}).passed);
+process.stdout.write(JSON.stringify(results));
+""")
+        self.assertEqual(result,[False]*35)
+
+    def test_final_recomputes_metrics_instead_of_trusting_saved_pass(self):
+        ids=[c['id'] for c in read(ROOT/'prototype/composition/final.json')]
+        for field in ['usableFraction','meanLuminance','energy']:
+            data=read(EVIDENCE/'final-browser.json')
+            data['observations'][0]['map'][field]=-100
+            with self.subTest(field=field):
+                self.assertTrue(final_errors(data,ids))
+        data=read(EVIDENCE/'final-browser.json')
+        data['observations'][0]['marker']={'gap':-100,'inside':False,'identity':False}
+        self.assertTrue(final_errors(data,ids))
+
+    def test_final_rejects_broken_scene_candidate_and_baseline_joins(self):
+        ids=[c['id'] for c in read(ROOT/'prototype/composition/final.json')]
+        changes=[lambda d:d['observations'][0].update(scene='unknown'),
+                 lambda d:d['observations'][0].update(coordinate=False),
+                 lambda d:d['candidates'][0].update(reference='unknown'),
+                 lambda d:d.update(baselineObservations=[]),
+                 lambda d:d['baselineObservations'].append(copy.deepcopy(d['baselineObservations'][0])),
+                 lambda d:d['policy'].update(energyGainMin=-1)]
+        for mutate in changes:
+            data=read(EVIDENCE/'final-browser.json');mutate(data)
+            with self.subTest(mutation=changes.index(mutate)):
+                self.assertTrue(final_errors(data,ids))
+
     def test_metrics_positive(self):
         result=node("const C=require('./prototype/composition/core'),p=require('./prototype/composition/policy.json');const o={coordinate:true,map:{usableFraction:.2,meanLuminance:.15,landWaterContrast:3,landFraction:.3,panelRetention:1,largestComponent:1,energy:.03},marker:{gap:8,inside:true,identity:true},text:[{role:'time',contrast:4,axisResidual:0}]};process.stdout.write(JSON.stringify(C.evaluate(o,p,{map:{energy:.01}})));")
         self.assertTrue(result['passed'])
@@ -50,6 +95,12 @@ class CompositionTest(unittest.TestCase):
     def test_generations_positive(self):
         self.assertEqual(generation_errors([read(ROOT/f'prototype/composition/G{i}.json') for i in [1,2,3]]),[])
 
+    def test_generations_reject_missing_and_extra_banks(self):
+        banks = [read(ROOT/f'prototype/composition/G{i}.json') for i in [1,2,3]]
+        for candidate in ([], banks[:1], banks[:2], banks + [[]]):
+            with self.subTest(bank_count=len(candidate)):
+                self.assertIn('bank-count', generation_errors(candidate))
+
     def test_generations_negative(self):
         banks=[read(ROOT/f'prototype/composition/G{i}.json') for i in [1,2,3]]
         banks[1][0]['parents']=['nonexistent'];self.assertIn('ancestry',generation_errors(banks))
@@ -67,12 +118,44 @@ class CompositionTest(unittest.TestCase):
         data=read(EVIDENCE/'final-browser.json');data['observations'][0]['geometryErrors']=['gap:operator/rocket-art']
         self.assertTrue(final_errors(data,ids))
 
-    def test_boundary_positive(self):
+    def test_historical_boundary_reports_current_source_drift(self):
         freeze=read(ROOT/'openspec/changes/make-launch-site-obvious/evidence/final-freeze.json')
-        for name,expected in freeze['sourceSHA256'].items():self.assertEqual(hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),expected,name)
+        drift={name for name,expected in freeze['sourceSHA256'].items()
+               if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=expected}
+        # These retained observations keep their original font/source epoch.
+        wiring=read(ROOT/'openspec/changes/audit-all-code-state-memory/evidence/browser-resources/fonts-wiring.json')
+        font_changes=set(wiring['controllers'])|set(wiring['html'])
+        expected={'prototype/features/lab.js','prototype/marker/lab.js','prototype/layout-data.js'}|set(freeze['sourceSHA256']).intersection(font_changes)
+        self.assertEqual(drift,expected)
+        font_snapshots=ROOT/wiring['beforeDirectory']
+        for name in set(freeze['sourceSHA256']).intersection(font_changes)-{'prototype/features/lab.js','prototype/marker/lab.js'}:
+            self.assertEqual(hashlib.sha256((font_snapshots/name).read_bytes()).hexdigest(),freeze['sourceSHA256'][name])
+        snapshots=ROOT/'openspec/changes/audit-all-code-state-memory/evidence/browser-resources/before'
+        for name in ['prototype/features/lab.js','prototype/marker/lab.js']:
+            self.assertEqual(hashlib.sha256((snapshots/name).read_bytes()).hexdigest(),freeze['sourceSHA256'][name])
         self.assertTrue((EVIDENCE/'final-freeze.json').is_file())
         self.assertTrue((EVIDENCE/'visual-review.md').is_file())
         self.assertEqual(read(EVIDENCE/'final-freeze.json')['candidates'],read(ROOT/'prototype/composition/final.json'))
+
+    def test_retained_relay_controls_qualify_export_and_font_acquisition_deltas(self):
+        manifest=read(ROOT/'prototype/relay/control-source-compatibility.json')
+        controls=read(EVIDENCE/'relay-refinement/browser.json')
+        self.assertEqual(set(manifest['sources']),{'prototype/relay/review.js','prototype/relay/index.html'})
+        for name,entry in manifest['sources'].items():
+            original=(ROOT/entry['originalSource']).read_text()
+            current=(ROOT/name).read_text()
+            self.assertEqual(hashlib.sha256(original.encode()).hexdigest(),controls['sourceSHA256'][name])
+            self.assertEqual(entry['originalSHA256'],controls['sourceSHA256'][name])
+            self.assertEqual(hashlib.sha256(current.encode()).hexdigest(),entry['currentSHA256'])
+            if name.endswith('.js'):
+                def measurement_body(source):
+                    body=source[source.index('const $='):source.index("$('#download').onclick=")]
+                    font_binding="\n  const fontBytes=await(await fetch('../fonts/required.js',{cache:'no-store'})).arrayBuffer();\n  sourceSHA256['prototype/fonts/required.js']=[...new Uint8Array(await crypto.subtle.digest('SHA-256',fontBytes))].map(value=>value.toString(16).padStart(2,'0')).join('');\n  "
+                    return body.replace(font_binding,'')
+                self.assertEqual(measurement_body(original),measurement_body(current))
+                self.assertIn('await window.SpaceFoxFonts.require(',current)
+            else:
+                self.assertEqual(current.replace('<script src="../fonts/required.js"></script>',''),original)
 
     def test_boundary_negative(self):
         data=read(EVIDENCE/'final-browser.json');o=copy.deepcopy(data['observations'][0]);o['verdict']['passed']=False

@@ -1,0 +1,36 @@
+------------------------------------------------------------------------------
+Executing test assetReadbackRejectsSilentMutation...
+PASS
+------------------------------------------------------------------------------
+Executing test assetIndexRetainsActiveAndPendingClosures...
+DEBUG (09:34): ASSET_INDEX entries=84 packedChars=5712 observedUsedPeak=363784
+PASS
+------------------------------------------------------------------------------
+Executing test assetIndexCompactsInstalledRowsAndRetriesWrite...
+PASS
+------------------------------------------------------------------------------
+Executing test freshStoredCleared...
+DEBUG (09:34): STORED_CLEARED 0 used=305112
+DEBUG (09:34): STORED_CLEARED 2000 used=456928
+DEBUG (09:34): STORED_CLEARED 4000 used=661376
+DEBUG (09:35): STORED_CLEARED 6000 used=871904
+DEBUG (09:35): STORED_CLEARED 8000 used=1077552
+DEBUG (09:35): STORED_CLEARED 10000 used=1288256
+DEBUG (09:35): STORED_CLEARED 12000 used=1497056
+
+Error: Out Of Memory Error
+Details: Failed invoking <symbol>
+Stack: 
+  -  at 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                                          Status:
+assetReadbackRejectsSilentMutation             PASS
+assetIndexRetainsActiveAndPendingClosures      PASS
+assetIndexCompactsInstalledRowsAndRetriesWrite PASS
+freshStoredCleared                             ERROR
+Ran 4 tests
+
+FAILED (passed=3, failed=0, errors=1)

@@ -1,0 +1,45 @@
+F
+======================================================================
+FAIL: test_qualification_positive (tests.test_feature_research.FeatureTest.test_qualification_positive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_feature_research.py", line 40, in test_qualification_positive
+    self.js("""const o=healthy(),r={...F.evaluate(o,s),candidate:'C',observation:o};assert.deepEqual(F.qualify('C',[s],[r],F.anchor()),{passed:true,errors:[]});const fs=require('node:fs'),zlib=require('node:zlib'),path='openspec/changes/expand-feature-research/evidence/',campaign=JSON.parse(zlib.gunzipSync(fs.readFileSync(path+'campaign.json.gz'))),selection=JSON.parse(fs.readFileSync(path+'final-selection.json')),freeze=JSON.parse(fs.readFileSync(path+'confirm3-freeze.json')),fresh=campaign.controls.find(x=>x.kind==='confirm3'),reg=campaign.controls.find(x=>x.kind==='regression128');assert.ok(fresh,'actual unopened second confirmation required');assert.equal(fresh.scenes.length,24);const crypto=require('node:crypto'),hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');const correction=JSON.parse(fs.readFileSync(path+'selection-reporting-correction.json')),before=JSON.parse(fs.readFileSync(correction.frozenSnapshotPath));assert.equal(correction.changedField,'candidateIds');assert.deepEqual(selection,{...before,candidateIds:selection.candidateIds});assert.deepEqual(selection.candidateIds,selection.candidates.map(c=>c.id));assert.deepEqual(selection.candidateIds.slice().sort(),Object.keys(selection.names).sort());for(const [file,sha]of Object.entries(freeze.sourceSha256)){if(file===path+'final-selection.json'){assert.equal(hash(correction.frozenSnapshotPath),sha);assert.equal(hash(file),correction.currentSha256);}else assert.equal(hash(file),sha,'Frozen source drift '+file);}const input=JSON.parse(fs.readFileSync(path+'confirm3_24/inputs.json')),seal=JSON.parse(fs.readFileSync(path+'confirm3_24/SEAL.json'));assert.deepEqual(fresh.scenes,input.scenes);for(const [file,entry]of Object.entries(seal.files))assert.equal(hash(path+'confirm3_24/'+file),entry.sha256,'Releasedpacket drift '+file);const release=JSON.parse(fs.readFileSync(path+'confirm3-release.json'));assert.equal(hash(path+'confirm3-freeze.json'),release.freezeSha256);assert.equal(hash(path+'confirm3_24/SEAL.json'),release.packetSealSha256);assert.deepEqual(fresh.candidateIds,freeze.candidateIds);assert.deepEqual(campaign.topFive,freeze.candidateIds);assert.equal(campaign.generations.flatMap(g=>g.candidates).length,280);assert.equal(campaign.currentAudit.records.length,8960);assert.equal(fresh.records.length,120);for(const candidate of selection.candidates){assert.equal(F.signature(candidate),F.signature(freeze.candidates.find(c=>c.id===candidate.id)));for(const set of [reg,fresh])assert.equal(F.qualify(candidate.id,set.scenes,set.records.filter(r=>r.candidate===candidate.id),candidate).passed,true);}assert.equal(new Set(selection.candidates.map(c=>c.settings.architecture)).size,5);const shared=campaign.training[0].id,obs=id=>campaign.currentAudit.records.find(r=>r.candidate===id&&r.scene===shared).observation,role=(o,r)=>o.text.find(t=>t.role===r);const base=obs('R4-01'),ticket=obs('R4-03'),relay=obs('R4-05');assert.ok(role(base,'time').y<60);assert.ok(role(ticket,'time').y>=180&&role(ticket,'rocket').y<50&&role(ticket,'purpose').y<role(ticket,'time').y);assert.ok(role(relay,'time').y>=100&&role(relay,'time').y<140&&role(relay,'rocket').y<50&&role(relay,'purpose').y>role(relay,'time').y);assert.ok(campaign.controls.find(c=>c.kind==='reconfirm').results.some(r=>r.failures>0));assert.ok(campaign.controls.find(c=>c.kind==='stress').results.some(r=>r.failures>0));const known=new Set(reg.scenes.map(s=>s.id));assert.ok(fresh.scenes.every(s=>!known.has(s.id)));assert.ok(campaign.controls.find(c=>c.kind==='confirm').results.some(r=>r.failures>0),'retain actual original failure');""")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_feature_research.py", line 19, in js
+    self.assertEqual(p.returncode, 0, p.stderr or p.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : node:assert:150
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Frozen source drift prototype/features/bounds-probe.html
++ actual - expected
+
++ 'cb63e4bea73acc4a3cd464cf6f2877638dc765280cc98f676cbe4b6a49eb802a'
+- '94669e1c2c68f382879fa4c9eee79fe3fe8ef45d745066875d93fa4099eb5a62'
+
+    at [eval]:10:1458
+    at [eval]:10:3607
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:279:30)
+    at evalTypeScript (node:internal/process/execution:291:3)
+    at node:internal/main/eval_string:74:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'cb63e4bea73acc4a3cd464cf6f2877638dc765280cc98f676cbe4b6a49eb802a',
+  expected: '94669e1c2c68f382879fa4c9eee79fe3fe8ef45d745066875d93fa4099eb5a62',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.0
+
+
+----------------------------------------------------------------------
+Ran 1 test in 1.828s
+
+FAILED (failures=1)

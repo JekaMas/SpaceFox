@@ -1,0 +1,24 @@
+------------------------------------------------------------------------------
+Executing test campaignPilot...
+DEBUG (20:39): PBT_CAMPAIGN_BEGIN worker=1 owner=13 first=400001 version=0.2.22 native_id=21a95ff7 budget_ms=606000
+DEBUG (20:40): PBT_CAMPAIGN_PROGRESS owner=13 next=407833 events=313279 productive_ms=60043
+DEBUG (20:41): PBT_CAMPAIGN_PROGRESS owner=13 next=415281 events=611193 productive_ms=120054
+DEBUG (20:42): PBT_CAMPAIGN_PROGRESS owner=13 next=422409 events=896305 productive_ms=180048
+DEBUG (20:43): PBT_CAMPAIGN_PROGRESS owner=13 next=429673 events=1186862 productive_ms=240062
+DEBUG (20:44): PBT_CAMPAIGN_PROGRESS owner=13 next=436881 events=1475195 productive_ms=300046
+DEBUG (20:45): PBT_CAMPAIGN_PROGRESS owner=13 next=444633 events=1785256 productive_ms=360055
+DEBUG (20:46): PBT_CAMPAIGN_PROGRESS owner=13 next=452545 events=2101741 productive_ms=420030
+DEBUG (20:47): PBT_CAMPAIGN_PROGRESS owner=13 next=460425 events=2416940 productive_ms=480038
+DEBUG (20:48): PBT_CAMPAIGN_PROGRESS owner=13 next=468297 events=2731827 productive_ms=540011
+DEBUG (20:49): PBT_CAMPAIGN_PROGRESS owner=13 next=475129 events=3005099 productive_ms=600044
+DEBUG (20:49): PBT_CAMPAIGN_COVERAGE {arm=>635475, registration_failure=>130551, reminder=>196553, healthy=>185191, pending=>336549, offline=>147811, kept=>217926, floor=>140348, register=>286998} assertions=3706337 skipped=0
+DEBUG (20:49): PBT_CAMPAIGN_END worker=1 owner=13 first=400001 next=475641 batches=9455 events=3025577 productive_ms=606047 wall_ms=606150
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+campaignPilot                       PASS
+Ran 1 test
+
+PASSED (passed=1, failed=0, errors=0)

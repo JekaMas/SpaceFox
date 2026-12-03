@@ -1,0 +1,49 @@
+FFEF
+======================================================================
+ERROR: test_wide_map_exposure_releases_urls_on_each_raster_exit (tests.test_browser_resources.BrowserResourceTest.test_wide_map_exposure_releases_urls_on_each_raster_exit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 236, in test_wide_map_exposure_releases_urls_on_each_raster_exit
+    normal = result[0]['value']
+             ~~~~~~~~~^^^^^^^^^
+KeyError: 'value'
+
+======================================================================
+FAIL: test_wide_map_exposure_releases_urls_on_each_raster_exit (tests.test_browser_resources.BrowserResourceTest.test_wide_map_exposure_releases_urls_on_each_raster_exit) (failure=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 235, in test_wide_map_exposure_releases_urls_on_each_raster_exit
+    self.assertEqual('error' in case, case['failure'] is not None)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_wide_map_exposure_releases_urls_on_each_raster_exit (tests.test_browser_resources.BrowserResourceTest.test_wide_map_exposure_releases_urls_on_each_raster_exit) (failure='construct')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 234, in test_wide_map_exposure_releases_urls_on_each_raster_exit
+    self.assertEqual((case['live'], case['created'], case['revoked']), (0, 1, 1))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 1, 0) != (0, 1, 1)
+
+First differing element 0:
+1
+0
+
+- (1, 1, 0)
++ (0, 1, 1)
+
+======================================================================
+FAIL: test_wide_map_exposure_preserves_the_measurement_arithmetic (tests.test_browser_resources.BrowserResourceTest.test_wide_map_exposure_preserves_the_measurement_arithmetic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 248, in test_wide_map_exposure_preserves_the_measurement_arithmetic
+    self.assertEqual((ROOT / 'prototype/wide-map/exposure.js').read_text(), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '/* S[1600 chars]\'})),im=new Image();let bytes;\n try{await ne[2030 chars]);\n' != '/* S[1600 chars]\'}));let bytes;\n try{const im=new Image();aw[2036 chars]);\n'
+Diff is 4704 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.260s
+
+FAILED (failures=3, errors=1)

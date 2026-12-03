@@ -1,0 +1,29 @@
+diff --git a/watchface/source/NativeAssetHelpers.mc b/watchface/source/NativeAssetHelpers.mc
+index 3f88901ac..5fca65ad0 100644
+--- a/watchface/source/NativeAssetHelpers.mc
++++ b/watchface/source/NativeAssetHelpers.mc
+@@ -11,16 +11,16 @@ function nativeSame(a,b){
+ }
+ 
+ (:extendedCode, :typecheck(false))
+-class NativeFeedHashJob {
+-    var text;var spans;var wire;var cursor=0;var limit;var spanIndex=0;var result=null;var byteCount=0;
+-    function initialize(value,ignored){text=value;spans=ignored;limit=value.length();wire=new NativeWireHash();}
+-    function setRange(start,end){cursor=start;limit=end;}
++class NativeDescriptorHashJob {
++    var text;var wire;var cursor=0;var limit;var result=null;var byteCount=0;
++    function initialize(value){text=value;limit=value.length();wire=new NativeWireHash();}
+     function step(){
+         var work=0;
+-        while(work<4){work+=1;var target=spanIndex<spans.size()?spans[spanIndex][0]:limit;
+-            if(cursor<target){var end=cursor+128;if(end>target){end=target;}wire.put(text.substring(cursor,end));cursor=end;continue;}
+-            if(spanIndex<spans.size()){wire.put(spans[spanIndex].size()>2?spans[spanIndex][2]:"null");cursor=spans[spanIndex][1];spanIndex+=1;continue;}
++        while(work<4){
++            work+=1;
++            if(cursor<limit){var end=cursor+128;if(end>limit){end=limit;}wire.put(text.substring(cursor,end));cursor=end;continue;}
+             result=wire.digest();byteCount=wire.count;text=null;wire=null;return true;
+-        }return false;
++        }
++        return false;
+     }
+ }

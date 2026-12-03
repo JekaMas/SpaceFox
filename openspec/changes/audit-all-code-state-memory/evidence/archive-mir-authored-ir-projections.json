@@ -1,0 +1,6631 @@
+{
+  "14": {
+    "path": "openspec/changes/spacefox-watchface/evidence/fields018/peer-display-256680ec/mir/BoundaryFitness.mir",
+    "labelAlphaMap": {
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_10_50_10_131_start": "L0",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_10_58_10_129_begin": "L1",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_10_81_10_129_end": "L2",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_10_81_10_129_false": "L3",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_10_50_10_131_stop": "L4",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_12_90_16_4_start": "L5",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_13_8_13_133_if_stmt": "L6",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_13_14_13_111_begin": "L7",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_13_14_13_84_begin": "L8",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_13_14_13_58_begin": "L9",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_13_41_13_58_end": "L10",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_13_41_13_58_false": "L11",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_13_67_13_84_end": "L12",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_13_67_13_84_false": "L13",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_13_94_13_111_end": "L14",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_13_94_13_111_false": "L15",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_13_8_13_133_if_end": "L16",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_13_8_13_133_if_true": "L17",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_13_118_13_133_start": "L18",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_13_118_13_133_stop": "L19",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_14_8_14_112_if_stmt": "L20",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_14_12_14_94_begin": "L21",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_14_12_14_50_begin": "L22",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_14_8_14_112_if_true": "L23",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_14_29_14_50_false": "L24",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_14_29_14_50_end": "L25",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_14_55_14_94_false": "L26",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_14_56_14_93_begin": "L27",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_14_8_14_112_if_end": "L28",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_14_75_14_93_true": "L29",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_14_75_14_93_end": "L30",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_14_55_14_94_end": "L31",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_14_97_14_112_start": "L32",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_14_97_14_112_stop": "L33",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_12_90_16_4_stop": "L34",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_17_168_24_4_start": "L35",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_18_8_18_41_if_stmt": "L36",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_18_8_18_41_if_end": "L37",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_18_8_18_41_if_true": "L38",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_18_26_18_41_start": "L39",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_18_26_18_41_stop": "L40",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_17_168_24_4_stop": "L41",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_20_8_20_49_if_stmt": "L42",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_20_12_20_29_begin": "L43",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_20_8_20_49_if_true": "L44",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_20_23_20_29_false": "L45",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_20_23_20_29_end": "L46",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_20_8_20_49_if_end": "L47",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_20_34_20_49_start": "L48",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_20_34_20_49_stop": "L49",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_22_8_22_51_if_stmt": "L50",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_22_12_22_33_begin": "L51",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_22_8_22_51_if_end": "L52",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_22_21_22_33_true": "L53",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_22_21_22_33_end": "L54",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_22_8_22_51_if_true": "L55",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_22_36_22_51_start": "L56",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_22_36_22_51_stop": "L57",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_25_130_28_4_start": "L58",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_26_8_26_58_if_stmt": "L59",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_26_11_26_40_begin": "L60",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_26_8_26_58_if_true": "L61",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_26_27_26_40_false": "L62",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_26_27_26_40_end": "L63",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_26_8_26_58_if_end": "L64",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_26_45_26_58_start": "L65",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_26_45_26_58_stop": "L66",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_25_130_28_4_stop": "L67",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_29_81_50_4_start": "L68",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_29_81_50_4_stop": "L69",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_31_8_39_21_beginTry": "L70",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_31_8_39_21_endTry": "L71",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_31_8_39_21_catch": "L72",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_31_8_39_21_finally": "L73",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_31_12_39_8_start": "L74",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_32_12_38_12_if_stmt": "L75",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_32_16_32_131_begin": "L76",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_32_16_32_88_begin": "L77",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_32_17_32_59_begin": "L78",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_32_65_32_88_true": "L79",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_32_39_32_59_false": "L80",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_32_39_32_59_end": "L81",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_32_12_38_12_if_end": "L82",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_32_65_32_88_end": "L83",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_32_107_32_131_true": "L84",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_32_107_32_131_end": "L85",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_32_12_38_12_if_true": "L86",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_32_140_38_12_start": "L87",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_32_140_38_12_stop": "L88",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_34_16_37_16_if_stmt": "L89",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_34_16_37_16_if_end": "L90",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_34_16_37_16_if_true": "L91",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_34_34_37_16_start": "L92",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_35_20_35_87_if_stmt": "L93",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_35_20_35_87_if_end": "L94",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_35_20_35_87_if_true": "L95",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_35_41_35_87_start": "L96",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_35_41_35_87_stop": "L97",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_36_20_36_96_if_stmt": "L98",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_36_20_36_96_if_end": "L99",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_36_20_36_96_if_true": "L100",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_36_44_36_96_start": "L101",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_36_44_36_96_stop": "L102",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_34_34_37_16_stop": "L103",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_31_12_39_8_stop": "L104",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_31_8_39_21_end": "L105",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_39_10_39_21_end": "L106",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_40_8_40_129_beginTry": "L107",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_40_8_40_129_endTry": "L108",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_40_8_40_129_catch": "L109",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_40_8_40_129_finally": "L110",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_40_12_40_116_start": "L111",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_40_14_40_114_if_stmt": "L112",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_40_14_40_114_if_end": "L113",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_40_14_40_114_if_true": "L114",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_40_38_40_114_start": "L115",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_40_38_40_114_stop": "L116",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_40_12_40_116_stop": "L117",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_40_8_40_129_end": "L118",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_40_118_40_129_end": "L119",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_41_8_41_68_if_stmt": "L120",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_41_8_41_68_if_end": "L121",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_41_8_41_68_if_true": "L122",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_41_31_41_68_start": "L123",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_41_31_41_68_stop": "L124",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_44_8_48_8_if_stmt": "L125",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_44_8_48_8_if_end": "L126",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_44_8_48_8_if_true": "L127",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_44_50_48_8_start": "L128",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_44_50_48_8_stop": "L129",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_46_12_46_202_beginTry": "L130",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_46_12_46_202_endTry": "L131",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_46_12_46_202_catch": "L132",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_46_12_46_202_finally": "L133",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_46_16_46_189_start": "L134",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_46_18_46_187_if_stmt": "L135",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_46_22_46_67_begin": "L136",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_46_18_46_187_if_end": "L137",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_46_44_46_67_true": "L138",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_46_44_46_67_end": "L139",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_46_18_46_187_if_true": "L140",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_46_88_46_187_start": "L141",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_46_88_46_187_stop": "L142",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_46_16_46_189_stop": "L143",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_46_12_46_202_end": "L144",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_46_191_46_202_end": "L145",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_47_12_47_199_beginTry": "L146",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_47_12_47_199_endTry": "L147",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_47_12_47_199_catch": "L148",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_47_12_47_199_finally": "L149",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_47_16_47_186_start": "L150",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_47_18_47_184_if_stmt": "L151",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_47_22_47_68_begin": "L152",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_47_18_47_184_if_end": "L153",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_47_45_47_68_true": "L154",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_47_45_47_68_end": "L155",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_47_18_47_184_if_true": "L156",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_47_86_47_184_start": "L157",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_47_86_47_184_stop": "L158",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_47_16_47_186_stop": "L159",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_47_12_47_199_end": "L160",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_47_188_47_199_end": "L161",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_51_59_51_139_start": "L162",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_51_67_51_137_begin": "L163",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_51_67_51_137_else_false": "L164",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_51_67_51_137_true": "L165",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_51_67_51_137_end": "L166",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_51_59_51_139_stop": "L167",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_52_50_52_129_start": "L168",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_52_58_52_127_begin": "L169",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_52_58_52_127_else_false": "L170",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_52_58_52_127_true": "L171",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_52_58_52_127_end": "L172",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_52_50_52_129_stop": "L173",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_53_93_59_4_start": "L174",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_54_8_54_115_if_stmt": "L175",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_54_11_54_53_begin": "L176",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_54_8_54_115_if_end": "L177",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_54_37_54_53_true": "L178",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_54_37_54_53_end": "L179",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_54_8_54_115_if_true": "L180",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_54_58_54_115_start": "L181",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_54_58_54_115_stop": "L182",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_53_93_59_4_stop": "L183",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_56_8_56_41_if_stmt": "L184",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_56_8_56_41_if_end": "L185",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_56_8_56_41_if_true": "L186",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_56_27_56_41_start": "L187",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_56_27_56_41_stop": "L188",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_58_15_58_53_begin": "L189",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_58_15_58_53_else_false": "L190",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_58_15_58_53_true": "L191",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_BoundaryFitness_mc_58_15_58_53_end": "L192"
+    },
+    "completeLineMap": [
+      [
+        2,
+        "import Toybox.Lang;"
+      ],
+      [
+        4,
+        "import Toybox.Time;"
+      ],
+      [
+        6,
+        "class BoundaryFitness {"
+      ],
+      [
+        8,
+        "    <init> {"
+      ],
+      [
+        9,
+        "    }"
+      ],
+      [
+        11,
+        "    static"
+      ],
+      [
+        12,
+        "    <init> {"
+      ],
+      [
+        13,
+        "    }"
+      ],
+      [
+        15,
+        "    var selectedRoles as Array<String> or Null = null;"
+      ],
+      [
+        17,
+        "    var currentBodyBattery as Number or Null = null;"
+      ],
+      [
+        19,
+        "    var selectedFields as SelectedFields or Null = null;"
+      ],
+      [
+        21,
+        "    function initialize() as Void {"
+      ],
+      [
+        22,
+        "    }"
+      ],
+      [
+        24,
+        "    function requested(role as String) as Boolean {"
+      ],
+      [
+        25,
+        "L0:"
+      ],
+      [
+        27,
+        "L1:"
+      ],
+      [
+        29,
+        "        %tmp.2 = getv ? :selectedRoles;"
+      ],
+      [
+        30,
+        "        %tmp.3 = null;"
+      ],
+      [
+        31,
+        "        %tmp.4 = eq %tmp.2 %tmp.3;"
+      ],
+      [
+        32,
+        "        %tmp.5 = dup %tmp.4;"
+      ],
+      [
+        33,
+        "        bt %tmp.5 @L2;"
+      ],
+      [
+        34,
+        "L3:"
+      ],
+      [
+        36,
+        "        %tmp.7 = getv ? :selectedRoles;"
+      ],
+      [
+        37,
+        "        %tmp.8 = as %tmp.7 { (!Null) };"
+      ],
+      [
+        38,
+        "        %tmp.9 = as %tmp.8 Array<String>;"
+      ],
+      [
+        42,
+        "        %tmp.10 = getv function %tmp.9 :indexOf;"
+      ],
+      [
+        43,
+        "        %tmp.11 = lgetv %role;"
+      ],
+      [
+        45,
+        "        %tmp.12 = invoke %tmp.9 %tmp.10(%tmp.11);"
+      ],
+      [
+        46,
+        "        %tmp.13 = 0;"
+      ],
+      [
+        47,
+        "        %tmp.14 = gte %tmp.12 %tmp.13;"
+      ],
+      [
+        48,
+        "        %tmp.15 = or %tmp.4 %tmp.14;"
+      ],
+      [
+        49,
+        "        push %tmp.15;"
+      ],
+      [
+        50,
+        "L2:"
+      ],
+      [
+        51,
+        "        %tmp.16 = phi [%tmp.5 @L1] [%tmp.15 @L3] [%tmp.16 @L2];"
+      ],
+      [
+        52,
+        "        ret %tmp.16;"
+      ],
+      [
+        53,
+        "L4:"
+      ],
+      [
+        54,
+        "    }"
+      ],
+      [
+        56,
+        "    function number(value as Object or Null, maximum as Number or Null) as Number or Null {"
+      ],
+      [
+        57,
+        "L5:"
+      ],
+      [
+        59,
+        "L6:"
+      ],
+      [
+        60,
+        "L7:"
+      ],
+      [
+        61,
+        "L8:"
+      ],
+      [
+        62,
+        "L9:"
+      ],
+      [
+        63,
+        "        %tmp.1 = lgetv %value;"
+      ],
+      [
+        66,
+        "        %tmp.3 = getv ? :Number;"
+      ],
+      [
+        67,
+        "        %tmp.4 = isa %tmp.1 %tmp.3;"
+      ],
+      [
+        68,
+        "        %tmp.5 = dup %tmp.4;"
+      ],
+      [
+        69,
+        "        bt %tmp.5 @L10;"
+      ],
+      [
+        70,
+        "L11:"
+      ],
+      [
+        71,
+        "        %tmp.6 = lgetv %value;"
+      ],
+      [
+        73,
+        "        %tmp.7 = as %tmp.6 { (!Number) };"
+      ],
+      [
+        75,
+        "        %tmp.9 = getv ? :Float;"
+      ],
+      [
+        76,
+        "        %tmp.10 = isa %tmp.7 %tmp.9;"
+      ],
+      [
+        77,
+        "        %tmp.11 = or %tmp.4 %tmp.10;"
+      ],
+      [
+        78,
+        "        push %tmp.11;"
+      ],
+      [
+        79,
+        "L10:"
+      ],
+      [
+        80,
+        "        %tmp.12 = phi [%tmp.5 @L9] [%tmp.11 @L11] [%tmp.12 @L10];"
+      ],
+      [
+        81,
+        "        %tmp.13 = dup %tmp.12;"
+      ],
+      [
+        82,
+        "        bt %tmp.13 @L12;"
+      ],
+      [
+        83,
+        "L13:"
+      ],
+      [
+        84,
+        "        %tmp.14 = lgetv %value;"
+      ],
+      [
+        86,
+        "        %tmp.15 = as %tmp.14 { (!Number) && (!Float) };"
+      ],
+      [
+        88,
+        "        %tmp.17 = getv ? :Double;"
+      ],
+      [
+        89,
+        "        %tmp.18 = isa %tmp.15 %tmp.17;"
+      ],
+      [
+        90,
+        "        %tmp.19 = or %tmp.12 %tmp.18;"
+      ],
+      [
+        91,
+        "        push %tmp.19;"
+      ],
+      [
+        92,
+        "L12:"
+      ],
+      [
+        93,
+        "        %tmp.20 = phi [%tmp.13 @L8] [%tmp.19 @L13] [%tmp.20 @L12];"
+      ],
+      [
+        94,
+        "        %tmp.21 = dup %tmp.20;"
+      ],
+      [
+        95,
+        "        bt %tmp.21 @L14;"
+      ],
+      [
+        96,
+        "L15:"
+      ],
+      [
+        97,
+        "        %tmp.22 = lgetv %value;"
+      ],
+      [
+        99,
+        "        %tmp.23 = as %tmp.22 { (!Number) && (!Float) && (!Double) };"
+      ],
+      [
+        101,
+        "        %tmp.25 = getv ? :Long;"
+      ],
+      [
+        102,
+        "        %tmp.26 = isa %tmp.23 %tmp.25;"
+      ],
+      [
+        103,
+        "        %tmp.27 = or %tmp.20 %tmp.26;"
+      ],
+      [
+        104,
+        "        push %tmp.27;"
+      ],
+      [
+        105,
+        "L14:"
+      ],
+      [
+        106,
+        "        %tmp.28 = phi [%tmp.21 @L7] [%tmp.27 @L15] [%tmp.28 @L14];"
+      ],
+      [
+        107,
+        "        %tmp.29 = not %tmp.28;"
+      ],
+      [
+        108,
+        "        bf %tmp.29 @L16;"
+      ],
+      [
+        109,
+        "L17:"
+      ],
+      [
+        110,
+        "L18:"
+      ],
+      [
+        112,
+        "        %tmp.30 = null;"
+      ],
+      [
+        113,
+        "        ret %tmp.30;"
+      ],
+      [
+        114,
+        "L19:"
+      ],
+      [
+        115,
+        "        goto @L16;"
+      ],
+      [
+        116,
+        "L16:"
+      ],
+      [
+        118,
+        "L20:"
+      ],
+      [
+        119,
+        "L21:"
+      ],
+      [
+        120,
+        "L22:"
+      ],
+      [
+        121,
+        "        %tmp.31 = lgetv %value;"
+      ],
+      [
+        123,
+        "        %tmp.32 = 0;"
+      ],
+      [
+        124,
+        "        %tmp.33 = gte %tmp.31 %tmp.32;"
+      ],
+      [
+        125,
+        "        %tmp.34 = not %tmp.33;"
+      ],
+      [
+        126,
+        "        bt %tmp.34 @L23;"
+      ],
+      [
+        127,
+        "L24:"
+      ],
+      [
+        128,
+        "        %tmp.35 = lgetv %value;"
+      ],
+      [
+        130,
+        "        %tmp.36 = 2147483647;"
+      ],
+      [
+        131,
+        "        %tmp.37 = lte %tmp.35 %tmp.36;"
+      ],
+      [
+        132,
+        "        %tmp.38 = not %tmp.37;"
+      ],
+      [
+        133,
+        "        push %tmp.38;"
+      ],
+      [
+        134,
+        "L25:"
+      ],
+      [
+        135,
+        "        %tmp.39 = phi [%tmp.34 @L22] [%tmp.38 @L24] [%tmp.39 @L25];"
+      ],
+      [
+        136,
+        "        bt %tmp.39 @L23;"
+      ],
+      [
+        137,
+        "L26:"
+      ],
+      [
+        138,
+        "L27:"
+      ],
+      [
+        139,
+        "        %tmp.40 = lgetv %maximum;"
+      ],
+      [
+        141,
+        "        %tmp.41 = null;"
+      ],
+      [
+        142,
+        "        %tmp.42 = ne %tmp.40 %tmp.41;"
+      ],
+      [
+        143,
+        "        bf %tmp.42 @L28;"
+      ],
+      [
+        144,
+        "L29:"
+      ],
+      [
+        145,
+        "        %tmp.43 = lgetv %value;"
+      ],
+      [
+        147,
+        "        %tmp.44 = lgetv %maximum;"
+      ],
+      [
+        149,
+        "        %tmp.45 = as %tmp.44 { (!Null) };"
+      ],
+      [
+        150,
+        "        %tmp.46 = lte %tmp.43 %tmp.45;"
+      ],
+      [
+        151,
+        "        %tmp.47 = not %tmp.46;"
+      ],
+      [
+        152,
+        "        push %tmp.47;"
+      ],
+      [
+        153,
+        "L30:"
+      ],
+      [
+        154,
+        "        %tmp.48 = phi [%tmp.42 @L27] [%tmp.47 @L29] [%tmp.48 @L30];"
+      ],
+      [
+        155,
+        "        push %tmp.48;"
+      ],
+      [
+        156,
+        "L31:"
+      ],
+      [
+        157,
+        "        %tmp.49 = phi [%tmp.39 @L21] [%tmp.48 @L26] [%tmp.49 @L31];"
+      ],
+      [
+        158,
+        "        bf %tmp.49 @L28;"
+      ],
+      [
+        159,
+        "L23:"
+      ],
+      [
+        160,
+        "L32:"
+      ],
+      [
+        162,
+        "        %tmp.50 = null;"
+      ],
+      [
+        163,
+        "        ret %tmp.50;"
+      ],
+      [
+        164,
+        "L33:"
+      ],
+      [
+        165,
+        "        goto @L28;"
+      ],
+      [
+        166,
+        "L28:"
+      ],
+      [
+        168,
+        "        %tmp.51 = lgetv %value;"
+      ],
+      [
+        171,
+        "        %tmp.52 = getv function %tmp.51 :toNumber;"
+      ],
+      [
+        172,
+        "        %tmp.53 = invoke %tmp.51 %tmp.52();"
+      ],
+      [
+        173,
+        "        ret %tmp.53;"
+      ],
+      [
+        174,
+        "L34:"
+      ],
+      [
+        175,
+        "    }"
+      ],
+      [
+        177,
+        "    function recentValue(value as Object or Null, when as Number or Long or Null, now as Number or Long, maximum as Number or Null, heart as Boolean) as Number or Null {"
+      ],
+      [
+        178,
+        "L35:"
+      ],
+      [
+        180,
+        "L36:"
+      ],
+      [
+        181,
+        "        %tmp.1 = lgetv %when;"
+      ],
+      [
+        183,
+        "        %tmp.2 = null;"
+      ],
+      [
+        184,
+        "        %tmp.3 = eq %tmp.1 %tmp.2;"
+      ],
+      [
+        185,
+        "        bf %tmp.3 @L37;"
+      ],
+      [
+        186,
+        "L38:"
+      ],
+      [
+        187,
+        "L39:"
+      ],
+      [
+        189,
+        "        %tmp.4 = null;"
+      ],
+      [
+        190,
+        "        ret %tmp.4;"
+      ],
+      [
+        191,
+        "L40:"
+      ],
+      [
+        192,
+        "        goto @L37;"
+      ],
+      [
+        193,
+        "L37:"
+      ],
+      [
+        195,
+        "        [ \"L35\" \"L41\" ]"
+      ],
+      [
+        196,
+        "        %age.1 = local;"
+      ],
+      [
+        198,
+        "        %tmp.5 = lgetv %now;"
+      ],
+      [
+        201,
+        "        %tmp.6 = getv function %tmp.5 :toLong;"
+      ],
+      [
+        202,
+        "        %tmp.7 = invoke %tmp.5 %tmp.6();"
+      ],
+      [
+        203,
+        "        %tmp.8 = lgetv %when;"
+      ],
+      [
+        206,
+        "        %tmp.9 = getv function %tmp.8 :toLong;"
+      ],
+      [
+        207,
+        "        %tmp.10 = invoke %tmp.8 %tmp.9();"
+      ],
+      [
+        208,
+        "        %tmp.11 = sub %tmp.7 %tmp.10;"
+      ],
+      [
+        209,
+        "        lputv %age.1 %tmp.11;"
+      ],
+      [
+        212,
+        "L42:"
+      ],
+      [
+        213,
+        "L43:"
+      ],
+      [
+        214,
+        "        %tmp.12 = lgetv %age.1;"
+      ],
+      [
+        216,
+        "        %tmp.13 = 0;"
+      ],
+      [
+        217,
+        "        %tmp.14 = lt %tmp.12 %tmp.13;"
+      ],
+      [
+        218,
+        "        bt %tmp.14 @L44;"
+      ],
+      [
+        219,
+        "L45:"
+      ],
+      [
+        220,
+        "        %tmp.15 = lgetv %age.1;"
+      ],
+      [
+        222,
+        "        %tmp.16 = 300;"
+      ],
+      [
+        223,
+        "        %tmp.17 = gt %tmp.15 %tmp.16;"
+      ],
+      [
+        224,
+        "        push %tmp.17;"
+      ],
+      [
+        225,
+        "L46:"
+      ],
+      [
+        226,
+        "        %tmp.18 = phi [%tmp.14 @L43] [%tmp.17 @L45] [%tmp.18 @L46];"
+      ],
+      [
+        227,
+        "        bf %tmp.18 @L47;"
+      ],
+      [
+        228,
+        "L44:"
+      ],
+      [
+        229,
+        "L48:"
+      ],
+      [
+        231,
+        "        %tmp.19 = null;"
+      ],
+      [
+        232,
+        "        ret %tmp.19;"
+      ],
+      [
+        233,
+        "L49:"
+      ],
+      [
+        234,
+        "        goto @L47;"
+      ],
+      [
+        235,
+        "L47:"
+      ],
+      [
+        237,
+        "        [ \"L35\" \"L41\" ]"
+      ],
+      [
+        238,
+        "        %accepted.2 = local;"
+      ],
+      [
+        240,
+        "        %tmp.20 = self;"
+      ],
+      [
+        242,
+        "        %tmp.21 = getv function %tmp.20 :number;"
+      ],
+      [
+        243,
+        "        %tmp.22 = lgetv %value;"
+      ],
+      [
+        245,
+        "        %tmp.23 = lgetv %maximum;"
+      ],
+      [
+        247,
+        "        %tmp.24 = invoke %tmp.20 %tmp.21(%tmp.22, %tmp.23);"
+      ],
+      [
+        248,
+        "        lputv %accepted.2 %tmp.24;"
+      ],
+      [
+        251,
+        "L50:"
+      ],
+      [
+        252,
+        "L51:"
+      ],
+      [
+        253,
+        "        %tmp.25 = lgetv %heart;"
+      ],
+      [
+        255,
+        "        bf %tmp.25 @L52;"
+      ],
+      [
+        256,
+        "L53:"
+      ],
+      [
+        257,
+        "        %tmp.26 = lgetv %accepted.2;"
+      ],
+      [
+        259,
+        "        %tmp.27 = 0;"
+      ],
+      [
+        260,
+        "        %tmp.28 = eq %tmp.26 %tmp.27;"
+      ],
+      [
+        261,
+        "        push %tmp.28;"
+      ],
+      [
+        262,
+        "L54:"
+      ],
+      [
+        263,
+        "        %tmp.29 = phi [%tmp.25 @L51] [%tmp.28 @L53] [%tmp.29 @L54];"
+      ],
+      [
+        264,
+        "        bf %tmp.29 @L52;"
+      ],
+      [
+        265,
+        "L55:"
+      ],
+      [
+        266,
+        "L56:"
+      ],
+      [
+        268,
+        "        %tmp.30 = null;"
+      ],
+      [
+        269,
+        "        ret %tmp.30;"
+      ],
+      [
+        270,
+        "L57:"
+      ],
+      [
+        271,
+        "        goto @L52;"
+      ],
+      [
+        272,
+        "L52:"
+      ],
+      [
+        274,
+        "        %tmp.31 = lgetv %accepted.2;"
+      ],
+      [
+        276,
+        "        ret %tmp.31;"
+      ],
+      [
+        277,
+        "L41:"
+      ],
+      [
+        278,
+        "    }"
+      ],
+      [
+        280,
+        "    function recent(sample as MetricSample or Null, now as Number or Long, maximum as Number, heart as Boolean) as Number or Null {"
+      ],
+      [
+        281,
+        "L58:"
+      ],
+      [
+        283,
+        "L59:"
+      ],
+      [
+        284,
+        "L60:"
+      ],
+      [
+        285,
+        "        %tmp.1 = lgetv %sample;"
+      ],
+      [
+        287,
+        "        %tmp.2 = null;"
+      ],
+      [
+        288,
+        "        %tmp.3 = eq %tmp.1 %tmp.2;"
+      ],
+      [
+        289,
+        "        bt %tmp.3 @L61;"
+      ],
+      [
+        290,
+        "L62:"
+      ],
+      [
+        291,
+        "        %tmp.4 = lgetv %sample;"
+      ],
+      [
+        293,
+        "        %tmp.5 = as %tmp.4 { (!Null) };"
+      ],
+      [
+        295,
+        "        %tmp.6 = getv %tmp.5 :when;"
+      ],
+      [
+        296,
+        "        %tmp.7 = null;"
+      ],
+      [
+        297,
+        "        %tmp.8 = eq %tmp.6 %tmp.7;"
+      ],
+      [
+        298,
+        "        push %tmp.8;"
+      ],
+      [
+        299,
+        "L63:"
+      ],
+      [
+        300,
+        "        %tmp.9 = phi [%tmp.3 @L60] [%tmp.8 @L62] [%tmp.9 @L63];"
+      ],
+      [
+        301,
+        "        bf %tmp.9 @L64;"
+      ],
+      [
+        302,
+        "L61:"
+      ],
+      [
+        303,
+        "L65:"
+      ],
+      [
+        305,
+        "        %tmp.10 = null;"
+      ],
+      [
+        306,
+        "        ret %tmp.10;"
+      ],
+      [
+        307,
+        "L66:"
+      ],
+      [
+        308,
+        "        goto @L64;"
+      ],
+      [
+        309,
+        "L64:"
+      ],
+      [
+        311,
+        "        %tmp.11 = self;"
+      ],
+      [
+        313,
+        "        %tmp.12 = getv function %tmp.11 :recentValue;"
+      ],
+      [
+        314,
+        "        %tmp.13 = lgetv %sample;"
+      ],
+      [
+        317,
+        "        %tmp.14 = getv %tmp.13 :data;"
+      ],
+      [
+        318,
+        "        %tmp.15 = lgetv %sample;"
+      ],
+      [
+        321,
+        "        %tmp.16 = getv %tmp.15 :when;"
+      ],
+      [
+        323,
+        "        %tmp.17 = getv function %tmp.16 :value;"
+      ],
+      [
+        324,
+        "        %tmp.18 = invoke %tmp.16 %tmp.17();"
+      ],
+      [
+        325,
+        "        %tmp.19 = lgetv %now;"
+      ],
+      [
+        327,
+        "        %tmp.20 = lgetv %maximum;"
+      ],
+      [
+        329,
+        "        %tmp.21 = lgetv %heart;"
+      ],
+      [
+        331,
+        "        %tmp.22 = invoke %tmp.11 %tmp.12(%tmp.14, %tmp.18, %tmp.19, %tmp.20, %tmp.21);"
+      ],
+      [
+        332,
+        "        ret %tmp.22;"
+      ],
+      [
+        333,
+        "L67:"
+      ],
+      [
+        334,
+        "    }"
+      ],
+      [
+        336,
+        "    function sample(now as Number or Long) as Dictionary<String, Number or Null> {"
+      ],
+      [
+        337,
+        "L68:"
+      ],
+      [
+        339,
+        "        [ \"L68\" \"L69\" ]"
+      ],
+      [
+        340,
+        "        %values.1 = local;"
+      ],
+      [
+        342,
+        "        %tmp.1 = newd 6;"
+      ],
+      [
+        343,
+        "        %tmp.2 = \"steps\";"
+      ],
+      [
+        344,
+        "        %tmp.3 = null;"
+      ],
+      [
+        345,
+        "        %tmp.4 = dup %tmp.1;"
+      ],
+      [
+        346,
+        "        %tmp.5 = aputv %tmp.4 %tmp.2 %tmp.3;"
+      ],
+      [
+        347,
+        "        %tmp.6 = \"calories\";"
+      ],
+      [
+        348,
+        "        %tmp.7 = null;"
+      ],
+      [
+        349,
+        "        %tmp.8 = dup %tmp.5;"
+      ],
+      [
+        350,
+        "        %tmp.9 = aputv %tmp.8 %tmp.6 %tmp.7;"
+      ],
+      [
+        351,
+        "        %tmp.10 = \"battery\";"
+      ],
+      [
+        352,
+        "        %tmp.11 = null;"
+      ],
+      [
+        353,
+        "        %tmp.12 = dup %tmp.9;"
+      ],
+      [
+        354,
+        "        %tmp.13 = aputv %tmp.12 %tmp.10 %tmp.11;"
+      ],
+      [
+        355,
+        "        %tmp.14 = \"heart\";"
+      ],
+      [
+        356,
+        "        %tmp.15 = null;"
+      ],
+      [
+        357,
+        "        %tmp.16 = dup %tmp.13;"
+      ],
+      [
+        358,
+        "        %tmp.17 = aputv %tmp.16 %tmp.14 %tmp.15;"
+      ],
+      [
+        359,
+        "        %tmp.18 = \"energy\";"
+      ],
+      [
+        360,
+        "        %tmp.19 = null;"
+      ],
+      [
+        361,
+        "        %tmp.20 = dup %tmp.17;"
+      ],
+      [
+        362,
+        "        %tmp.21 = aputv %tmp.20 %tmp.18 %tmp.19;"
+      ],
+      [
+        363,
+        "        %tmp.22 = \"stress\";"
+      ],
+      [
+        364,
+        "        %tmp.23 = null;"
+      ],
+      [
+        365,
+        "        %tmp.24 = dup %tmp.21;"
+      ],
+      [
+        366,
+        "        %tmp.25 = aputv %tmp.24 %tmp.22 %tmp.23;"
+      ],
+      [
+        367,
+        "        lputv %values.1 %tmp.25;"
+      ],
+      [
+        370,
+        "        try @L70 @L71 @L72 @L73;"
+      ],
+      [
+        371,
+        "L70:"
+      ],
+      [
+        372,
+        "L74:"
+      ],
+      [
+        374,
+        "L75:"
+      ],
+      [
+        375,
+        "L76:"
+      ],
+      [
+        376,
+        "L77:"
+      ],
+      [
+        377,
+        "L78:"
+      ],
+      [
+        378,
+        "        %tmp.26 = self;"
+      ],
+      [
+        380,
+        "        %tmp.27 = getv function %tmp.26 :requested;"
+      ],
+      [
+        381,
+        "        %tmp.28 = \"steps\";"
+      ],
+      [
+        382,
+        "        %tmp.29 = invoke %tmp.26 %tmp.27(%tmp.28);"
+      ],
+      [
+        383,
+        "        bt %tmp.29 @L79;"
+      ],
+      [
+        384,
+        "L80:"
+      ],
+      [
+        385,
+        "        %tmp.30 = self;"
+      ],
+      [
+        387,
+        "        %tmp.31 = getv function %tmp.30 :requested;"
+      ],
+      [
+        388,
+        "        %tmp.32 = \"calories\";"
+      ],
+      [
+        389,
+        "        %tmp.33 = invoke %tmp.30 %tmp.31(%tmp.32);"
+      ],
+      [
+        390,
+        "        push %tmp.33;"
+      ],
+      [
+        391,
+        "L81:"
+      ],
+      [
+        392,
+        "        %tmp.34 = phi [%tmp.29 @L78] [%tmp.33 @L80] [%tmp.34 @L81];"
+      ],
+      [
+        393,
+        "        bf %tmp.34 @L82;"
+      ],
+      [
+        394,
+        "L79:"
+      ],
+      [
+        396,
+        "        %tmp.36 = getv ? :AvailableFeatures;"
+      ],
+      [
+        397,
+        "        %tmp.38 = const :ActivityMonitor;"
+      ],
+      [
+        399,
+        "        %tmp.39 = canhazplz %tmp.36 %tmp.38;"
+      ],
+      [
+        400,
+        "        push %tmp.39;"
+      ],
+      [
+        401,
+        "L83:"
+      ],
+      [
+        402,
+        "        %tmp.40 = phi [%tmp.34 @L77] [%tmp.39 @L79] [%tmp.40 @L83];"
+      ],
+      [
+        403,
+        "        bf %tmp.40 @L82;"
+      ],
+      [
+        404,
+        "L84:"
+      ],
+      [
+        406,
+        "        %tmp.42 = getv ? :MetricSDK;"
+      ],
+      [
+        408,
+        "        %tmp.43 = getv %tmp.42 :activity;"
+      ],
+      [
+        409,
+        "        %tmp.45 = const :getInfo;"
+      ],
+      [
+        411,
+        "        %tmp.46 = canhazplz %tmp.43 %tmp.45;"
+      ],
+      [
+        412,
+        "        push %tmp.46;"
+      ],
+      [
+        413,
+        "L85:"
+      ],
+      [
+        414,
+        "        %tmp.47 = phi [%tmp.40 @L76] [%tmp.46 @L84] [%tmp.47 @L85];"
+      ],
+      [
+        415,
+        "        bf %tmp.47 @L82;"
+      ],
+      [
+        416,
+        "L86:"
+      ],
+      [
+        417,
+        "L87:"
+      ],
+      [
+        419,
+        "        [ \"L87\" \"L88\" ]"
+      ],
+      [
+        420,
+        "        %info.2 = local;"
+      ],
+      [
+        423,
+        "        %tmp.49 = getv ? :MetricSDK;"
+      ],
+      [
+        425,
+        "        %tmp.50 = getv %tmp.49 :activity;"
+      ],
+      [
+        427,
+        "        %tmp.51 = getv function %tmp.50 :getInfo;"
+      ],
+      [
+        428,
+        "        %tmp.52 = invoke %tmp.50 %tmp.51();"
+      ],
+      [
+        429,
+        "        lputv %info.2 %tmp.52;"
+      ],
+      [
+        432,
+        "L89:"
+      ],
+      [
+        433,
+        "        %tmp.53 = lgetv %info.2;"
+      ],
+      [
+        435,
+        "        %tmp.54 = null;"
+      ],
+      [
+        436,
+        "        %tmp.55 = ne %tmp.53 %tmp.54;"
+      ],
+      [
+        437,
+        "        bf %tmp.55 @L90;"
+      ],
+      [
+        438,
+        "L91:"
+      ],
+      [
+        439,
+        "L92:"
+      ],
+      [
+        441,
+        "L93:"
+      ],
+      [
+        442,
+        "        %tmp.56 = lgetv %info.2;"
+      ],
+      [
+        444,
+        "        %tmp.57 = as %tmp.56 { (!Null) };"
+      ],
+      [
+        445,
+        "        %tmp.59 = const :steps;"
+      ],
+      [
+        447,
+        "        %tmp.60 = canhazplz %tmp.57 %tmp.59;"
+      ],
+      [
+        448,
+        "        bf %tmp.60 @L94;"
+      ],
+      [
+        449,
+        "L95:"
+      ],
+      [
+        450,
+        "L96:"
+      ],
+      [
+        452,
+        "        %tmp.61 = lgetv %values.1;"
+      ],
+      [
+        454,
+        "        %tmp.62 = self;"
+      ],
+      [
+        456,
+        "        %tmp.63 = getv function %tmp.62 :number;"
+      ],
+      [
+        457,
+        "        %tmp.64 = lgetv %info.2;"
+      ],
+      [
+        459,
+        "        %tmp.65 = as %tmp.64 { (interface { var steps; }) && (!Null) };"
+      ],
+      [
+        461,
+        "        %tmp.66 = getv %tmp.65 :steps;"
+      ],
+      [
+        462,
+        "        %tmp.67 = null;"
+      ],
+      [
+        463,
+        "        %tmp.68 = invoke %tmp.62 %tmp.63(%tmp.66, %tmp.67);"
+      ],
+      [
+        464,
+        "        %tmp.69 = \"steps\";"
+      ],
+      [
+        465,
+        "        aputv %tmp.61 %tmp.69 %tmp.68;"
+      ],
+      [
+        466,
+        "L97:"
+      ],
+      [
+        467,
+        "        goto @L94;"
+      ],
+      [
+        468,
+        "L94:"
+      ],
+      [
+        470,
+        "L98:"
+      ],
+      [
+        471,
+        "        %tmp.70 = lgetv %info.2;"
+      ],
+      [
+        473,
+        "        %tmp.71 = as %tmp.70 { (!Null) };"
+      ],
+      [
+        474,
+        "        %tmp.73 = const :calories;"
+      ],
+      [
+        476,
+        "        %tmp.74 = canhazplz %tmp.71 %tmp.73;"
+      ],
+      [
+        477,
+        "        bf %tmp.74 @L99;"
+      ],
+      [
+        478,
+        "L100:"
+      ],
+      [
+        479,
+        "L101:"
+      ],
+      [
+        481,
+        "        %tmp.75 = lgetv %values.1;"
+      ],
+      [
+        483,
+        "        %tmp.76 = self;"
+      ],
+      [
+        485,
+        "        %tmp.77 = getv function %tmp.76 :number;"
+      ],
+      [
+        486,
+        "        %tmp.78 = lgetv %info.2;"
+      ],
+      [
+        488,
+        "        %tmp.79 = as %tmp.78 { (interface { var calories; }) && (!Null) };"
+      ],
+      [
+        490,
+        "        %tmp.80 = getv %tmp.79 :calories;"
+      ],
+      [
+        491,
+        "        %tmp.81 = null;"
+      ],
+      [
+        492,
+        "        %tmp.82 = invoke %tmp.76 %tmp.77(%tmp.80, %tmp.81);"
+      ],
+      [
+        493,
+        "        %tmp.83 = \"calories\";"
+      ],
+      [
+        494,
+        "        aputv %tmp.75 %tmp.83 %tmp.82;"
+      ],
+      [
+        495,
+        "L102:"
+      ],
+      [
+        496,
+        "        goto @L99;"
+      ],
+      [
+        497,
+        "L99:"
+      ],
+      [
+        498,
+        "L103:"
+      ],
+      [
+        499,
+        "        goto @L90;"
+      ],
+      [
+        500,
+        "L90:"
+      ],
+      [
+        501,
+        "L88:"
+      ],
+      [
+        502,
+        "        goto @L82;"
+      ],
+      [
+        503,
+        "L82:"
+      ],
+      [
+        504,
+        "L104:"
+      ],
+      [
+        505,
+        "L71:"
+      ],
+      [
+        506,
+        "        jsr @L73;"
+      ],
+      [
+        507,
+        "        goto @L105;"
+      ],
+      [
+        508,
+        "L72:"
+      ],
+      [
+        509,
+        "        %tmp.84 = exception;"
+      ],
+      [
+        510,
+        "        push %tmp.84;"
+      ],
+      [
+        512,
+        "        [ \"L72\" \"L106\" ]"
+      ],
+      [
+        513,
+        "        %e.3 = local;"
+      ],
+      [
+        515,
+        "        %tmp.85 = dup %tmp.84;"
+      ],
+      [
+        516,
+        "        lputv %e.3 %tmp.85;"
+      ],
+      [
+        518,
+        "        jsr @L73;"
+      ],
+      [
+        519,
+        "        pop;"
+      ],
+      [
+        520,
+        "        goto @L105;"
+      ],
+      [
+        521,
+        "L106:"
+      ],
+      [
+        522,
+        "        try @L72 @L106 @L106 @L73;"
+      ],
+      [
+        523,
+        "        jsr @L73;"
+      ],
+      [
+        524,
+        "        throw %tmp.84;"
+      ],
+      [
+        525,
+        "L73:"
+      ],
+      [
+        526,
+        "        jsrret;"
+      ],
+      [
+        527,
+        "L105:"
+      ],
+      [
+        529,
+        "        try @L107 @L108 @L109 @L110;"
+      ],
+      [
+        530,
+        "L107:"
+      ],
+      [
+        531,
+        "L111:"
+      ],
+      [
+        533,
+        "L112:"
+      ],
+      [
+        534,
+        "        %tmp.86 = self;"
+      ],
+      [
+        536,
+        "        %tmp.87 = getv function %tmp.86 :requested;"
+      ],
+      [
+        537,
+        "        %tmp.88 = \"battery\";"
+      ],
+      [
+        538,
+        "        %tmp.89 = invoke %tmp.86 %tmp.87(%tmp.88);"
+      ],
+      [
+        539,
+        "        bf %tmp.89 @L113;"
+      ],
+      [
+        540,
+        "L114:"
+      ],
+      [
+        541,
+        "L115:"
+      ],
+      [
+        543,
+        "        %tmp.90 = lgetv %values.1;"
+      ],
+      [
+        545,
+        "        %tmp.91 = self;"
+      ],
+      [
+        547,
+        "        %tmp.92 = getv function %tmp.91 :number;"
+      ],
+      [
+        549,
+        "        %tmp.94 = getv ? :MetricSDK;"
+      ],
+      [
+        551,
+        "        %tmp.95 = getv %tmp.94 :system;"
+      ],
+      [
+        553,
+        "        %tmp.96 = getv function %tmp.95 :getSystemStats;"
+      ],
+      [
+        554,
+        "        %tmp.97 = invoke %tmp.95 %tmp.96();"
+      ],
+      [
+        556,
+        "        %tmp.98 = getv %tmp.97 :battery;"
+      ],
+      [
+        557,
+        "        %tmp.99 = 100;"
+      ],
+      [
+        558,
+        "        %tmp.100 = invoke %tmp.91 %tmp.92(%tmp.98, %tmp.99);"
+      ],
+      [
+        559,
+        "        %tmp.101 = \"battery\";"
+      ],
+      [
+        560,
+        "        aputv %tmp.90 %tmp.101 %tmp.100;"
+      ],
+      [
+        561,
+        "L116:"
+      ],
+      [
+        562,
+        "        goto @L113;"
+      ],
+      [
+        563,
+        "L113:"
+      ],
+      [
+        564,
+        "L117:"
+      ],
+      [
+        565,
+        "L108:"
+      ],
+      [
+        566,
+        "        jsr @L110;"
+      ],
+      [
+        567,
+        "        goto @L118;"
+      ],
+      [
+        568,
+        "L109:"
+      ],
+      [
+        569,
+        "        %tmp.102 = exception;"
+      ],
+      [
+        570,
+        "        push %tmp.102;"
+      ],
+      [
+        572,
+        "        [ \"L109\" \"L119\" ]"
+      ],
+      [
+        573,
+        "        %e.4 = local;"
+      ],
+      [
+        575,
+        "        %tmp.103 = dup %tmp.102;"
+      ],
+      [
+        576,
+        "        lputv %e.4 %tmp.103;"
+      ],
+      [
+        578,
+        "        jsr @L110;"
+      ],
+      [
+        579,
+        "        pop;"
+      ],
+      [
+        580,
+        "        goto @L118;"
+      ],
+      [
+        581,
+        "L119:"
+      ],
+      [
+        582,
+        "        try @L109 @L119 @L119 @L110;"
+      ],
+      [
+        583,
+        "        jsr @L110;"
+      ],
+      [
+        584,
+        "        throw %tmp.102;"
+      ],
+      [
+        585,
+        "L110:"
+      ],
+      [
+        586,
+        "        jsrret;"
+      ],
+      [
+        587,
+        "L118:"
+      ],
+      [
+        589,
+        "L120:"
+      ],
+      [
+        590,
+        "        %tmp.104 = self;"
+      ],
+      [
+        592,
+        "        %tmp.105 = getv function %tmp.104 :requested;"
+      ],
+      [
+        593,
+        "        %tmp.106 = \"energy\";"
+      ],
+      [
+        594,
+        "        %tmp.107 = invoke %tmp.104 %tmp.105(%tmp.106);"
+      ],
+      [
+        595,
+        "        bf %tmp.107 @L121;"
+      ],
+      [
+        596,
+        "L122:"
+      ],
+      [
+        597,
+        "L123:"
+      ],
+      [
+        599,
+        "        %tmp.108 = lgetv %values.1;"
+      ],
+      [
+        602,
+        "        %tmp.110 = getv ? :currentBodyBattery;"
+      ],
+      [
+        603,
+        "        %tmp.111 = \"energy\";"
+      ],
+      [
+        604,
+        "        aputv %tmp.108 %tmp.111 %tmp.110;"
+      ],
+      [
+        605,
+        "L124:"
+      ],
+      [
+        606,
+        "        goto @L121;"
+      ],
+      [
+        607,
+        "L121:"
+      ],
+      [
+        609,
+        "L125:"
+      ],
+      [
+        611,
+        "        %tmp.113 = getv ? :AvailableFeatures;"
+      ],
+      [
+        612,
+        "        %tmp.115 = const :SensorHistory;"
+      ],
+      [
+        614,
+        "        %tmp.116 = canhazplz %tmp.113 %tmp.115;"
+      ],
+      [
+        615,
+        "        bf %tmp.116 @L126;"
+      ],
+      [
+        616,
+        "L127:"
+      ],
+      [
+        617,
+        "L128:"
+      ],
+      [
+        619,
+        "        [ \"L128\" \"L129\" ]"
+      ],
+      [
+        620,
+        "        %options.5 = local;"
+      ],
+      [
+        622,
+        "        %tmp.117 = newd 2;"
+      ],
+      [
+        623,
+        "        %tmp.119 = const :period;"
+      ],
+      [
+        625,
+        "        %tmp.120 = 1;"
+      ],
+      [
+        626,
+        "        %tmp.121 = dup %tmp.117;"
+      ],
+      [
+        627,
+        "        %tmp.122 = aputv %tmp.121 %tmp.119 %tmp.120;"
+      ],
+      [
+        628,
+        "        %tmp.124 = const :order;"
+      ],
+      [
+        631,
+        "        %tmp.126 = getv ? :MetricSDK;"
+      ],
+      [
+        633,
+        "        %tmp.127 = getv %tmp.126 :history;"
+      ],
+      [
+        635,
+        "        %tmp.128 = getv %tmp.127 :ORDER_NEWEST_FIRST;"
+      ],
+      [
+        636,
+        "        %tmp.129 = dup %tmp.122;"
+      ],
+      [
+        637,
+        "        %tmp.130 = aputv %tmp.129 %tmp.124 %tmp.128;"
+      ],
+      [
+        638,
+        "        lputv %options.5 %tmp.130;"
+      ],
+      [
+        641,
+        "        try @L130 @L131 @L132 @L133;"
+      ],
+      [
+        642,
+        "L130:"
+      ],
+      [
+        643,
+        "L134:"
+      ],
+      [
+        645,
+        "L135:"
+      ],
+      [
+        646,
+        "L136:"
+      ],
+      [
+        647,
+        "        %tmp.131 = self;"
+      ],
+      [
+        649,
+        "        %tmp.132 = getv function %tmp.131 :requested;"
+      ],
+      [
+        650,
+        "        %tmp.133 = \"heart\";"
+      ],
+      [
+        651,
+        "        %tmp.134 = invoke %tmp.131 %tmp.132(%tmp.133);"
+      ],
+      [
+        652,
+        "        bf %tmp.134 @L137;"
+      ],
+      [
+        653,
+        "L138:"
+      ],
+      [
+        655,
+        "        %tmp.136 = getv ? :MetricSDK;"
+      ],
+      [
+        657,
+        "        %tmp.137 = getv %tmp.136 :history;"
+      ],
+      [
+        658,
+        "        %tmp.139 = const :getHeartRateHistory;"
+      ],
+      [
+        660,
+        "        %tmp.140 = canhazplz %tmp.137 %tmp.139;"
+      ],
+      [
+        661,
+        "        push %tmp.140;"
+      ],
+      [
+        662,
+        "L139:"
+      ],
+      [
+        663,
+        "        %tmp.141 = phi [%tmp.134 @L136] [%tmp.140 @L138] [%tmp.141 @L139];"
+      ],
+      [
+        664,
+        "        bf %tmp.141 @L137;"
+      ],
+      [
+        665,
+        "L140:"
+      ],
+      [
+        666,
+        "L141:"
+      ],
+      [
+        668,
+        "        %tmp.142 = lgetv %values.1;"
+      ],
+      [
+        670,
+        "        %tmp.143 = self;"
+      ],
+      [
+        672,
+        "        %tmp.144 = getv function %tmp.143 :recent;"
+      ],
+      [
+        674,
+        "        %tmp.146 = getv ? :MetricSDK;"
+      ],
+      [
+        676,
+        "        %tmp.147 = getv %tmp.146 :history;"
+      ],
+      [
+        678,
+        "        %tmp.148 = getv function %tmp.147 :getHeartRateHistory;"
+      ],
+      [
+        679,
+        "        %tmp.149 = lgetv %options.5;"
+      ],
+      [
+        681,
+        "        %tmp.150 = invoke %tmp.147 %tmp.148(%tmp.149);"
+      ],
+      [
+        683,
+        "        %tmp.151 = getv function %tmp.150 :next;"
+      ],
+      [
+        684,
+        "        %tmp.152 = invoke %tmp.150 %tmp.151();"
+      ],
+      [
+        685,
+        "        %tmp.153 = lgetv %now;"
+      ],
+      [
+        687,
+        "        %tmp.154 = 300;"
+      ],
+      [
+        688,
+        "        %tmp.155 = true;"
+      ],
+      [
+        689,
+        "        %tmp.156 = invoke %tmp.143 %tmp.144(%tmp.152, %tmp.153, %tmp.154, %tmp.155);"
+      ],
+      [
+        690,
+        "        %tmp.157 = \"heart\";"
+      ],
+      [
+        691,
+        "        aputv %tmp.142 %tmp.157 %tmp.156;"
+      ],
+      [
+        692,
+        "L142:"
+      ],
+      [
+        693,
+        "        goto @L137;"
+      ],
+      [
+        694,
+        "L137:"
+      ],
+      [
+        695,
+        "L143:"
+      ],
+      [
+        696,
+        "L131:"
+      ],
+      [
+        697,
+        "        jsr @L133;"
+      ],
+      [
+        698,
+        "        goto @L144;"
+      ],
+      [
+        699,
+        "L132:"
+      ],
+      [
+        700,
+        "        %tmp.158 = exception;"
+      ],
+      [
+        701,
+        "        push %tmp.158;"
+      ],
+      [
+        703,
+        "        [ \"L132\" \"L145\" ]"
+      ],
+      [
+        704,
+        "        %e.6 = local;"
+      ],
+      [
+        706,
+        "        %tmp.159 = dup %tmp.158;"
+      ],
+      [
+        707,
+        "        lputv %e.6 %tmp.159;"
+      ],
+      [
+        709,
+        "        jsr @L133;"
+      ],
+      [
+        710,
+        "        pop;"
+      ],
+      [
+        711,
+        "        goto @L144;"
+      ],
+      [
+        712,
+        "L145:"
+      ],
+      [
+        713,
+        "        try @L132 @L145 @L145 @L133;"
+      ],
+      [
+        714,
+        "        jsr @L133;"
+      ],
+      [
+        715,
+        "        throw %tmp.158;"
+      ],
+      [
+        716,
+        "L133:"
+      ],
+      [
+        717,
+        "        jsrret;"
+      ],
+      [
+        718,
+        "L144:"
+      ],
+      [
+        720,
+        "        try @L146 @L147 @L148 @L149;"
+      ],
+      [
+        721,
+        "L146:"
+      ],
+      [
+        722,
+        "L150:"
+      ],
+      [
+        724,
+        "L151:"
+      ],
+      [
+        725,
+        "L152:"
+      ],
+      [
+        726,
+        "        %tmp.160 = self;"
+      ],
+      [
+        728,
+        "        %tmp.161 = getv function %tmp.160 :requested;"
+      ],
+      [
+        729,
+        "        %tmp.162 = \"stress\";"
+      ],
+      [
+        730,
+        "        %tmp.163 = invoke %tmp.160 %tmp.161(%tmp.162);"
+      ],
+      [
+        731,
+        "        bf %tmp.163 @L153;"
+      ],
+      [
+        732,
+        "L154:"
+      ],
+      [
+        734,
+        "        %tmp.165 = getv ? :MetricSDK;"
+      ],
+      [
+        736,
+        "        %tmp.166 = getv %tmp.165 :history;"
+      ],
+      [
+        737,
+        "        %tmp.168 = const :getStressHistory;"
+      ],
+      [
+        739,
+        "        %tmp.169 = canhazplz %tmp.166 %tmp.168;"
+      ],
+      [
+        740,
+        "        push %tmp.169;"
+      ],
+      [
+        741,
+        "L155:"
+      ],
+      [
+        742,
+        "        %tmp.170 = phi [%tmp.163 @L152] [%tmp.169 @L154] [%tmp.170 @L155];"
+      ],
+      [
+        743,
+        "        bf %tmp.170 @L153;"
+      ],
+      [
+        744,
+        "L156:"
+      ],
+      [
+        745,
+        "L157:"
+      ],
+      [
+        747,
+        "        %tmp.171 = lgetv %values.1;"
+      ],
+      [
+        749,
+        "        %tmp.172 = self;"
+      ],
+      [
+        751,
+        "        %tmp.173 = getv function %tmp.172 :recent;"
+      ],
+      [
+        753,
+        "        %tmp.175 = getv ? :MetricSDK;"
+      ],
+      [
+        755,
+        "        %tmp.176 = getv %tmp.175 :history;"
+      ],
+      [
+        757,
+        "        %tmp.177 = getv function %tmp.176 :getStressHistory;"
+      ],
+      [
+        758,
+        "        %tmp.178 = lgetv %options.5;"
+      ],
+      [
+        760,
+        "        %tmp.179 = invoke %tmp.176 %tmp.177(%tmp.178);"
+      ],
+      [
+        762,
+        "        %tmp.180 = getv function %tmp.179 :next;"
+      ],
+      [
+        763,
+        "        %tmp.181 = invoke %tmp.179 %tmp.180();"
+      ],
+      [
+        764,
+        "        %tmp.182 = lgetv %now;"
+      ],
+      [
+        766,
+        "        %tmp.183 = 100;"
+      ],
+      [
+        767,
+        "        %tmp.184 = false;"
+      ],
+      [
+        768,
+        "        %tmp.185 = invoke %tmp.172 %tmp.173(%tmp.181, %tmp.182, %tmp.183, %tmp.184);"
+      ],
+      [
+        769,
+        "        %tmp.186 = \"stress\";"
+      ],
+      [
+        770,
+        "        aputv %tmp.171 %tmp.186 %tmp.185;"
+      ],
+      [
+        771,
+        "L158:"
+      ],
+      [
+        772,
+        "        goto @L153;"
+      ],
+      [
+        773,
+        "L153:"
+      ],
+      [
+        774,
+        "L159:"
+      ],
+      [
+        775,
+        "L147:"
+      ],
+      [
+        776,
+        "        jsr @L149;"
+      ],
+      [
+        777,
+        "        goto @L160;"
+      ],
+      [
+        778,
+        "L148:"
+      ],
+      [
+        779,
+        "        %tmp.187 = exception;"
+      ],
+      [
+        780,
+        "        push %tmp.187;"
+      ],
+      [
+        782,
+        "        [ \"L148\" \"L161\" ]"
+      ],
+      [
+        783,
+        "        %e.7 = local;"
+      ],
+      [
+        785,
+        "        %tmp.188 = dup %tmp.187;"
+      ],
+      [
+        786,
+        "        lputv %e.7 %tmp.188;"
+      ],
+      [
+        788,
+        "        jsr @L149;"
+      ],
+      [
+        789,
+        "        pop;"
+      ],
+      [
+        790,
+        "        goto @L160;"
+      ],
+      [
+        791,
+        "L161:"
+      ],
+      [
+        792,
+        "        try @L148 @L161 @L161 @L149;"
+      ],
+      [
+        793,
+        "        jsr @L149;"
+      ],
+      [
+        794,
+        "        throw %tmp.187;"
+      ],
+      [
+        795,
+        "L149:"
+      ],
+      [
+        796,
+        "        jsrret;"
+      ],
+      [
+        797,
+        "L160:"
+      ],
+      [
+        798,
+        "L129:"
+      ],
+      [
+        799,
+        "        goto @L126;"
+      ],
+      [
+        800,
+        "L126:"
+      ],
+      [
+        802,
+        "        %tmp.189 = lgetv %values.1;"
+      ],
+      [
+        804,
+        "        ret %tmp.189;"
+      ],
+      [
+        805,
+        "L69:"
+      ],
+      [
+        806,
+        "    }"
+      ],
+      [
+        808,
+        "    function fieldIcon(role as String) {"
+      ],
+      [
+        809,
+        "L162:"
+      ],
+      [
+        811,
+        "L163:"
+      ],
+      [
+        813,
+        "        %tmp.2 = getv ? :selectedFields;"
+      ],
+      [
+        814,
+        "        %tmp.3 = null;"
+      ],
+      [
+        815,
+        "        %tmp.4 = eq %tmp.2 %tmp.3;"
+      ],
+      [
+        816,
+        "        bf %tmp.4 @L164;"
+      ],
+      [
+        817,
+        "L165:"
+      ],
+      [
+        818,
+        "        %tmp.5 = null;"
+      ],
+      [
+        819,
+        "        push %tmp.5;"
+      ],
+      [
+        820,
+        "        goto @L166;"
+      ],
+      [
+        821,
+        "L164:"
+      ],
+      [
+        823,
+        "        %tmp.7 = getv ? :selectedFields;"
+      ],
+      [
+        824,
+        "        %tmp.8 = as %tmp.7 { (!Null) };"
+      ],
+      [
+        825,
+        "        %tmp.9 = as %tmp.8 SelectedFields;"
+      ],
+      [
+        828,
+        "        %tmp.10 = getv function %tmp.9 :icon;"
+      ],
+      [
+        829,
+        "        %tmp.11 = lgetv %role;"
+      ],
+      [
+        831,
+        "        %tmp.12 = invoke %tmp.9 %tmp.10(%tmp.11);"
+      ],
+      [
+        832,
+        "        push %tmp.12;"
+      ],
+      [
+        833,
+        "L166:"
+      ],
+      [
+        834,
+        "        %tmp.13 = phi [%tmp.4 @L163] [%tmp.5 @L165] [%tmp.12 @L164] [%tmp.13 @L166];"
+      ],
+      [
+        835,
+        "        ret %tmp.13;"
+      ],
+      [
+        836,
+        "L167:"
+      ],
+      [
+        837,
+        "    }"
+      ],
+      [
+        839,
+        "    function fieldLabel(role as String) as String {"
+      ],
+      [
+        840,
+        "L168:"
+      ],
+      [
+        842,
+        "L169:"
+      ],
+      [
+        844,
+        "        %tmp.2 = getv ? :selectedFields;"
+      ],
+      [
+        845,
+        "        %tmp.3 = null;"
+      ],
+      [
+        846,
+        "        %tmp.4 = eq %tmp.2 %tmp.3;"
+      ],
+      [
+        847,
+        "        bf %tmp.4 @L170;"
+      ],
+      [
+        848,
+        "L171:"
+      ],
+      [
+        849,
+        "        %tmp.5 = \"\";"
+      ],
+      [
+        850,
+        "        push %tmp.5;"
+      ],
+      [
+        851,
+        "        goto @L172;"
+      ],
+      [
+        852,
+        "L170:"
+      ],
+      [
+        854,
+        "        %tmp.7 = getv ? :selectedFields;"
+      ],
+      [
+        855,
+        "        %tmp.8 = as %tmp.7 { (!Null) };"
+      ],
+      [
+        856,
+        "        %tmp.9 = as %tmp.8 SelectedFields;"
+      ],
+      [
+        859,
+        "        %tmp.10 = getv function %tmp.9 :label;"
+      ],
+      [
+        860,
+        "        %tmp.11 = lgetv %role;"
+      ],
+      [
+        862,
+        "        %tmp.12 = invoke %tmp.9 %tmp.10(%tmp.11);"
+      ],
+      [
+        863,
+        "        push %tmp.12;"
+      ],
+      [
+        864,
+        "L172:"
+      ],
+      [
+        865,
+        "        %tmp.13 = phi [%tmp.4 @L169] [%tmp.5 @L171] [%tmp.12 @L170] [%tmp.13 @L172];"
+      ],
+      [
+        866,
+        "        ret %tmp.13;"
+      ],
+      [
+        867,
+        "L173:"
+      ],
+      [
+        868,
+        "    }"
+      ],
+      [
+        870,
+        "    function display(values as Dictionary<String, Number or Null>, role as String) as String {"
+      ],
+      [
+        871,
+        "L174:"
+      ],
+      [
+        873,
+        "L175:"
+      ],
+      [
+        874,
+        "L176:"
+      ],
+      [
+        875,
+        "        %tmp.1 = lgetv %role;"
+      ],
+      [
+        878,
+        "        %tmp.2 = getv function %tmp.1 :find;"
+      ],
+      [
+        879,
+        "        %tmp.3 = \"custom\";"
+      ],
+      [
+        880,
+        "        %tmp.4 = invoke %tmp.1 %tmp.2(%tmp.3);"
+      ],
+      [
+        881,
+        "        %tmp.5 = 0;"
+      ],
+      [
+        882,
+        "        %tmp.6 = eq %tmp.4 %tmp.5;"
+      ],
+      [
+        883,
+        "        bf %tmp.6 @L177;"
+      ],
+      [
+        884,
+        "L178:"
+      ],
+      [
+        886,
+        "        %tmp.8 = getv ? :selectedFields;"
+      ],
+      [
+        887,
+        "        %tmp.9 = null;"
+      ],
+      [
+        888,
+        "        %tmp.10 = ne %tmp.8 %tmp.9;"
+      ],
+      [
+        889,
+        "        push %tmp.10;"
+      ],
+      [
+        890,
+        "L179:"
+      ],
+      [
+        891,
+        "        %tmp.11 = phi [%tmp.6 @L176] [%tmp.10 @L178] [%tmp.11 @L179];"
+      ],
+      [
+        892,
+        "        bf %tmp.11 @L177;"
+      ],
+      [
+        893,
+        "L180:"
+      ],
+      [
+        894,
+        "L181:"
+      ],
+      [
+        897,
+        "        %tmp.13 = getv ? :selectedFields;"
+      ],
+      [
+        898,
+        "        %tmp.14 = as %tmp.13 { (!Null) };"
+      ],
+      [
+        899,
+        "        %tmp.15 = as %tmp.14 SelectedFields;"
+      ],
+      [
+        902,
+        "        %tmp.16 = getv function %tmp.15 :display;"
+      ],
+      [
+        903,
+        "        %tmp.17 = lgetv %role;"
+      ],
+      [
+        905,
+        "        %tmp.18 = invoke %tmp.15 %tmp.16(%tmp.17);"
+      ],
+      [
+        906,
+        "        ret %tmp.18;"
+      ],
+      [
+        907,
+        "L182:"
+      ],
+      [
+        908,
+        "        goto @L177;"
+      ],
+      [
+        909,
+        "L177:"
+      ],
+      [
+        911,
+        "        [ \"L174\" \"L183\" ]"
+      ],
+      [
+        912,
+        "        %value.1 = local;"
+      ],
+      [
+        914,
+        "        %tmp.19 = lgetv %values;"
+      ],
+      [
+        916,
+        "        %tmp.20 = lgetv %role;"
+      ],
+      [
+        918,
+        "        %tmp.21 = agetv %tmp.19 %tmp.20;"
+      ],
+      [
+        919,
+        "        lputv %value.1 %tmp.21;"
+      ],
+      [
+        922,
+        "L184:"
+      ],
+      [
+        923,
+        "        %tmp.22 = lgetv %value.1;"
+      ],
+      [
+        925,
+        "        %tmp.23 = null;"
+      ],
+      [
+        926,
+        "        %tmp.24 = eq %tmp.22 %tmp.23;"
+      ],
+      [
+        927,
+        "        bf %tmp.24 @L185;"
+      ],
+      [
+        928,
+        "L186:"
+      ],
+      [
+        929,
+        "L187:"
+      ],
+      [
+        931,
+        "        %tmp.25 = \"\u2014\";"
+      ],
+      [
+        932,
+        "        ret %tmp.25;"
+      ],
+      [
+        933,
+        "L188:"
+      ],
+      [
+        934,
+        "        goto @L185;"
+      ],
+      [
+        935,
+        "L185:"
+      ],
+      [
+        937,
+        "        [ \"L174\" \"L183\" ]"
+      ],
+      [
+        938,
+        "        %text.2 = local;"
+      ],
+      [
+        940,
+        "        %tmp.26 = lgetv %value.1;"
+      ],
+      [
+        943,
+        "        %tmp.27 = getv function %tmp.26 :toString;"
+      ],
+      [
+        944,
+        "        %tmp.28 = invoke %tmp.26 %tmp.27();"
+      ],
+      [
+        945,
+        "        lputv %text.2 %tmp.28;"
+      ],
+      [
+        948,
+        "L189:"
+      ],
+      [
+        949,
+        "        %tmp.29 = lgetv %role;"
+      ],
+      [
+        952,
+        "        %tmp.30 = getv function %tmp.29 :equals;"
+      ],
+      [
+        953,
+        "        %tmp.31 = \"battery\";"
+      ],
+      [
+        954,
+        "        %tmp.32 = invoke %tmp.29 %tmp.30(%tmp.31);"
+      ],
+      [
+        955,
+        "        bf %tmp.32 @L190;"
+      ],
+      [
+        956,
+        "L191:"
+      ],
+      [
+        957,
+        "        %tmp.33 = lgetv %text.2;"
+      ],
+      [
+        959,
+        "        %tmp.34 = \"%\";"
+      ],
+      [
+        960,
+        "        %tmp.35 = add %tmp.33 %tmp.34;"
+      ],
+      [
+        961,
+        "        push %tmp.35;"
+      ],
+      [
+        962,
+        "        goto @L192;"
+      ],
+      [
+        963,
+        "L190:"
+      ],
+      [
+        964,
+        "        %tmp.36 = lgetv %text.2;"
+      ],
+      [
+        966,
+        "        push %tmp.36;"
+      ],
+      [
+        967,
+        "L192:"
+      ],
+      [
+        968,
+        "        %tmp.37 = phi [%tmp.32 @L189] [%tmp.35 @L191] [%tmp.36 @L190] [%tmp.37 @L192];"
+      ],
+      [
+        969,
+        "        ret %tmp.37;"
+      ],
+      [
+        970,
+        "L183:"
+      ],
+      [
+        971,
+        "    }"
+      ],
+      [
+        972,
+        "}"
+      ],
+      [
+        974,
+        "<init> {"
+      ],
+      [
+        975,
+        "}"
+      ]
+    ],
+    "omitted": "Only source/positional annotations and symbol metadata, retained original separately",
+    "projection": "/Users/jekamas/.codex/tmp/archive-mir-14-alpha.txt"
+  },
+  "15": {
+    "path": "openspec/changes/spacefox-watchface/evidence/fields018/peer-display-256680ec/mir/GeneratedMapTest.mir",
+    "labelAlphaMap": {
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_63_2_1760_start": "L0",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_64_2_216_if_stmt": "L1",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_64_2_216_if_end": "L2",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_64_2_216_if_true": "L3",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_153_2_216_start": "L4",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_153_2_216_stop": "L5",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_217_2_369_if_stmt": "L6",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_217_2_369_if_end": "L7",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_217_2_369_if_true": "L8",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_306_2_369_start": "L9",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_306_2_369_stop": "L10",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_370_2_522_if_stmt": "L11",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_370_2_522_if_end": "L12",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_370_2_522_if_true": "L13",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_459_2_522_start": "L14",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_459_2_522_stop": "L15",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_523_2_675_if_stmt": "L16",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_523_2_675_if_end": "L17",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_523_2_675_if_true": "L18",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_612_2_675_start": "L19",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_612_2_675_stop": "L20",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_676_2_828_if_stmt": "L21",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_676_2_828_if_end": "L22",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_676_2_828_if_true": "L23",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_765_2_828_start": "L24",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_765_2_828_stop": "L25",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_829_2_981_if_stmt": "L26",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_829_2_981_if_end": "L27",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_829_2_981_if_true": "L28",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_918_2_981_start": "L29",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_918_2_981_stop": "L30",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_982_2_1134_if_stmt": "L31",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_982_2_1134_if_end": "L32",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_982_2_1134_if_true": "L33",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_1071_2_1134_start": "L34",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_1071_2_1134_stop": "L35",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_1135_2_1287_if_stmt": "L36",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_1135_2_1287_if_end": "L37",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_1135_2_1287_if_true": "L38",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_1224_2_1287_start": "L39",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_1224_2_1287_stop": "L40",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_1288_2_1440_if_stmt": "L41",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_1288_2_1440_if_end": "L42",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_1288_2_1440_if_true": "L43",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_1377_2_1440_start": "L44",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_1377_2_1440_stop": "L45",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_1441_2_1593_if_stmt": "L46",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_1441_2_1593_if_end": "L47",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_1441_2_1593_if_true": "L48",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_1530_2_1593_start": "L49",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_1530_2_1593_stop": "L50",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_1594_2_1747_if_stmt": "L51",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_1594_2_1747_if_end": "L52",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_1594_2_1747_if_true": "L53",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_1683_2_1747_start": "L54",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_1683_2_1747_stop": "L55",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_2_63_2_1760_stop": "L56",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_3_65_3_558_start": "L57",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_3_65_3_558_stop": "L58",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_3_218_3_274_while_test": "L59",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_3_218_3_274_while_end": "L60",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_3_218_3_274_while_begin": "L61",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_3_240_3_274_start": "L62",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_3_240_3_274_stop": "L63",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_3_287_3_346_begin": "L64",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_3_287_3_317_begin": "L65",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_3_301_3_317_end": "L66",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_3_301_3_317_true": "L67",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_3_323_3_346_end": "L68",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_GeneratedMapTest_mc_3_323_3_346_true": "L69"
+    },
+    "completeLineMap": [
+      [
+        2,
+        "import Toybox.Lang;"
+      ],
+      [
+        4,
+        "import Toybox.System;"
+      ],
+      [
+        6,
+        "import Toybox.Test;"
+      ],
+      [
+        8,
+        "import Toybox.WatchUi;"
+      ],
+      [
+        10,
+        "class D03MapStore {"
+      ],
+      [
+        12,
+        "    <init> {"
+      ],
+      [
+        13,
+        "    }"
+      ],
+      [
+        15,
+        "    static"
+      ],
+      [
+        16,
+        "    <init> {"
+      ],
+      [
+        17,
+        "    }"
+      ],
+      [
+        19,
+        "    function read(key) {"
+      ],
+      [
+        20,
+        "L0:"
+      ],
+      [
+        22,
+        "L1:"
+      ],
+      [
+        23,
+        "        %tmp.1 = lgetv %key;"
+      ],
+      [
+        26,
+        "        %tmp.2 = getv function %tmp.1 :equals;"
+      ],
+      [
+        27,
+        "        %tmp.3 = \"sf.obj.2a09c8ea59ca32d5ee8ea4e5520682de56a7539b86e434b804f96ffeca0cecd6\";"
+      ],
+      [
+        28,
+        "        %tmp.4 = invoke %tmp.1 %tmp.2(%tmp.3);"
+      ],
+      [
+        29,
+        "        bf %tmp.4 @L2;"
+      ],
+      [
+        30,
+        "L3:"
+      ],
+      [
+        31,
+        "L4:"
+      ],
+      [
+        34,
+        "        %tmp.5 = getm $.Toybox.WatchUi;"
+      ],
+      [
+        36,
+        "        %tmp.6 = getv function %tmp.5 :loadResource;"
+      ],
+      [
+        38,
+        "        %tmp.8 = getv ? :Rez;"
+      ],
+      [
+        40,
+        "        %tmp.9 = getv %tmp.8 :JsonData;"
+      ],
+      [
+        42,
+        "        %tmp.10 = getv %tmp.9 :D03MapShard0;"
+      ],
+      [
+        43,
+        "        %tmp.11 = invoke %tmp.5 %tmp.6(%tmp.10);"
+      ],
+      [
+        44,
+        "        %tmp.12 = \"raw\";"
+      ],
+      [
+        45,
+        "        %tmp.13 = agetv %tmp.11 %tmp.12;"
+      ],
+      [
+        46,
+        "        ret %tmp.13;"
+      ],
+      [
+        47,
+        "L5:"
+      ],
+      [
+        48,
+        "        goto @L2;"
+      ],
+      [
+        49,
+        "L2:"
+      ],
+      [
+        51,
+        "L6:"
+      ],
+      [
+        52,
+        "        %tmp.14 = lgetv %key;"
+      ],
+      [
+        55,
+        "        %tmp.15 = getv function %tmp.14 :equals;"
+      ],
+      [
+        56,
+        "        %tmp.16 = \"sf.obj.4d28962616ea3056f6ce6fde40f6904f9d9dee2e657f67f988b4eaa4d31e8e92\";"
+      ],
+      [
+        57,
+        "        %tmp.17 = invoke %tmp.14 %tmp.15(%tmp.16);"
+      ],
+      [
+        58,
+        "        bf %tmp.17 @L7;"
+      ],
+      [
+        59,
+        "L8:"
+      ],
+      [
+        60,
+        "L9:"
+      ],
+      [
+        63,
+        "        %tmp.18 = getm $.Toybox.WatchUi;"
+      ],
+      [
+        65,
+        "        %tmp.19 = getv function %tmp.18 :loadResource;"
+      ],
+      [
+        67,
+        "        %tmp.21 = getv ? :Rez;"
+      ],
+      [
+        69,
+        "        %tmp.22 = getv %tmp.21 :JsonData;"
+      ],
+      [
+        71,
+        "        %tmp.23 = getv %tmp.22 :D03MapShard1;"
+      ],
+      [
+        72,
+        "        %tmp.24 = invoke %tmp.18 %tmp.19(%tmp.23);"
+      ],
+      [
+        73,
+        "        %tmp.25 = \"raw\";"
+      ],
+      [
+        74,
+        "        %tmp.26 = agetv %tmp.24 %tmp.25;"
+      ],
+      [
+        75,
+        "        ret %tmp.26;"
+      ],
+      [
+        76,
+        "L10:"
+      ],
+      [
+        77,
+        "        goto @L7;"
+      ],
+      [
+        78,
+        "L7:"
+      ],
+      [
+        80,
+        "L11:"
+      ],
+      [
+        81,
+        "        %tmp.27 = lgetv %key;"
+      ],
+      [
+        84,
+        "        %tmp.28 = getv function %tmp.27 :equals;"
+      ],
+      [
+        85,
+        "        %tmp.29 = \"sf.obj.671a4b8da3f5c272f41a709b7b72285ee96247eed72d4b3c521bc13884bb6153\";"
+      ],
+      [
+        86,
+        "        %tmp.30 = invoke %tmp.27 %tmp.28(%tmp.29);"
+      ],
+      [
+        87,
+        "        bf %tmp.30 @L12;"
+      ],
+      [
+        88,
+        "L13:"
+      ],
+      [
+        89,
+        "L14:"
+      ],
+      [
+        92,
+        "        %tmp.31 = getm $.Toybox.WatchUi;"
+      ],
+      [
+        94,
+        "        %tmp.32 = getv function %tmp.31 :loadResource;"
+      ],
+      [
+        96,
+        "        %tmp.34 = getv ? :Rez;"
+      ],
+      [
+        98,
+        "        %tmp.35 = getv %tmp.34 :JsonData;"
+      ],
+      [
+        100,
+        "        %tmp.36 = getv %tmp.35 :D03MapShard2;"
+      ],
+      [
+        101,
+        "        %tmp.37 = invoke %tmp.31 %tmp.32(%tmp.36);"
+      ],
+      [
+        102,
+        "        %tmp.38 = \"raw\";"
+      ],
+      [
+        103,
+        "        %tmp.39 = agetv %tmp.37 %tmp.38;"
+      ],
+      [
+        104,
+        "        ret %tmp.39;"
+      ],
+      [
+        105,
+        "L15:"
+      ],
+      [
+        106,
+        "        goto @L12;"
+      ],
+      [
+        107,
+        "L12:"
+      ],
+      [
+        109,
+        "L16:"
+      ],
+      [
+        110,
+        "        %tmp.40 = lgetv %key;"
+      ],
+      [
+        113,
+        "        %tmp.41 = getv function %tmp.40 :equals;"
+      ],
+      [
+        114,
+        "        %tmp.42 = \"sf.obj.eeaefa0a3910f493ba1409eca38c0473fa68b6b99da810696788b8338b01fddd\";"
+      ],
+      [
+        115,
+        "        %tmp.43 = invoke %tmp.40 %tmp.41(%tmp.42);"
+      ],
+      [
+        116,
+        "        bf %tmp.43 @L17;"
+      ],
+      [
+        117,
+        "L18:"
+      ],
+      [
+        118,
+        "L19:"
+      ],
+      [
+        121,
+        "        %tmp.44 = getm $.Toybox.WatchUi;"
+      ],
+      [
+        123,
+        "        %tmp.45 = getv function %tmp.44 :loadResource;"
+      ],
+      [
+        125,
+        "        %tmp.47 = getv ? :Rez;"
+      ],
+      [
+        127,
+        "        %tmp.48 = getv %tmp.47 :JsonData;"
+      ],
+      [
+        129,
+        "        %tmp.49 = getv %tmp.48 :D03MapShard3;"
+      ],
+      [
+        130,
+        "        %tmp.50 = invoke %tmp.44 %tmp.45(%tmp.49);"
+      ],
+      [
+        131,
+        "        %tmp.51 = \"raw\";"
+      ],
+      [
+        132,
+        "        %tmp.52 = agetv %tmp.50 %tmp.51;"
+      ],
+      [
+        133,
+        "        ret %tmp.52;"
+      ],
+      [
+        134,
+        "L20:"
+      ],
+      [
+        135,
+        "        goto @L17;"
+      ],
+      [
+        136,
+        "L17:"
+      ],
+      [
+        138,
+        "L21:"
+      ],
+      [
+        139,
+        "        %tmp.53 = lgetv %key;"
+      ],
+      [
+        142,
+        "        %tmp.54 = getv function %tmp.53 :equals;"
+      ],
+      [
+        143,
+        "        %tmp.55 = \"sf.obj.180d4d090c41fddf2fd1d79dd46405bbf9d13569ec151440658ec50208b5eb5b\";"
+      ],
+      [
+        144,
+        "        %tmp.56 = invoke %tmp.53 %tmp.54(%tmp.55);"
+      ],
+      [
+        145,
+        "        bf %tmp.56 @L22;"
+      ],
+      [
+        146,
+        "L23:"
+      ],
+      [
+        147,
+        "L24:"
+      ],
+      [
+        150,
+        "        %tmp.57 = getm $.Toybox.WatchUi;"
+      ],
+      [
+        152,
+        "        %tmp.58 = getv function %tmp.57 :loadResource;"
+      ],
+      [
+        154,
+        "        %tmp.60 = getv ? :Rez;"
+      ],
+      [
+        156,
+        "        %tmp.61 = getv %tmp.60 :JsonData;"
+      ],
+      [
+        158,
+        "        %tmp.62 = getv %tmp.61 :D03MapShard4;"
+      ],
+      [
+        159,
+        "        %tmp.63 = invoke %tmp.57 %tmp.58(%tmp.62);"
+      ],
+      [
+        160,
+        "        %tmp.64 = \"raw\";"
+      ],
+      [
+        161,
+        "        %tmp.65 = agetv %tmp.63 %tmp.64;"
+      ],
+      [
+        162,
+        "        ret %tmp.65;"
+      ],
+      [
+        163,
+        "L25:"
+      ],
+      [
+        164,
+        "        goto @L22;"
+      ],
+      [
+        165,
+        "L22:"
+      ],
+      [
+        167,
+        "L26:"
+      ],
+      [
+        168,
+        "        %tmp.66 = lgetv %key;"
+      ],
+      [
+        171,
+        "        %tmp.67 = getv function %tmp.66 :equals;"
+      ],
+      [
+        172,
+        "        %tmp.68 = \"sf.obj.0936caabf3d961df403c05a1a35a5436d5842c45de0077cfd7053118a6e7ca29\";"
+      ],
+      [
+        173,
+        "        %tmp.69 = invoke %tmp.66 %tmp.67(%tmp.68);"
+      ],
+      [
+        174,
+        "        bf %tmp.69 @L27;"
+      ],
+      [
+        175,
+        "L28:"
+      ],
+      [
+        176,
+        "L29:"
+      ],
+      [
+        179,
+        "        %tmp.70 = getm $.Toybox.WatchUi;"
+      ],
+      [
+        181,
+        "        %tmp.71 = getv function %tmp.70 :loadResource;"
+      ],
+      [
+        183,
+        "        %tmp.73 = getv ? :Rez;"
+      ],
+      [
+        185,
+        "        %tmp.74 = getv %tmp.73 :JsonData;"
+      ],
+      [
+        187,
+        "        %tmp.75 = getv %tmp.74 :D03MapShard5;"
+      ],
+      [
+        188,
+        "        %tmp.76 = invoke %tmp.70 %tmp.71(%tmp.75);"
+      ],
+      [
+        189,
+        "        %tmp.77 = \"raw\";"
+      ],
+      [
+        190,
+        "        %tmp.78 = agetv %tmp.76 %tmp.77;"
+      ],
+      [
+        191,
+        "        ret %tmp.78;"
+      ],
+      [
+        192,
+        "L30:"
+      ],
+      [
+        193,
+        "        goto @L27;"
+      ],
+      [
+        194,
+        "L27:"
+      ],
+      [
+        196,
+        "L31:"
+      ],
+      [
+        197,
+        "        %tmp.79 = lgetv %key;"
+      ],
+      [
+        200,
+        "        %tmp.80 = getv function %tmp.79 :equals;"
+      ],
+      [
+        201,
+        "        %tmp.81 = \"sf.obj.db31d9ab634adaa54e03c7c96a2eee50064466b0565444a8bda1145a520ac301\";"
+      ],
+      [
+        202,
+        "        %tmp.82 = invoke %tmp.79 %tmp.80(%tmp.81);"
+      ],
+      [
+        203,
+        "        bf %tmp.82 @L32;"
+      ],
+      [
+        204,
+        "L33:"
+      ],
+      [
+        205,
+        "L34:"
+      ],
+      [
+        208,
+        "        %tmp.83 = getm $.Toybox.WatchUi;"
+      ],
+      [
+        210,
+        "        %tmp.84 = getv function %tmp.83 :loadResource;"
+      ],
+      [
+        212,
+        "        %tmp.86 = getv ? :Rez;"
+      ],
+      [
+        214,
+        "        %tmp.87 = getv %tmp.86 :JsonData;"
+      ],
+      [
+        216,
+        "        %tmp.88 = getv %tmp.87 :D03MapShard6;"
+      ],
+      [
+        217,
+        "        %tmp.89 = invoke %tmp.83 %tmp.84(%tmp.88);"
+      ],
+      [
+        218,
+        "        %tmp.90 = \"raw\";"
+      ],
+      [
+        219,
+        "        %tmp.91 = agetv %tmp.89 %tmp.90;"
+      ],
+      [
+        220,
+        "        ret %tmp.91;"
+      ],
+      [
+        221,
+        "L35:"
+      ],
+      [
+        222,
+        "        goto @L32;"
+      ],
+      [
+        223,
+        "L32:"
+      ],
+      [
+        225,
+        "L36:"
+      ],
+      [
+        226,
+        "        %tmp.92 = lgetv %key;"
+      ],
+      [
+        229,
+        "        %tmp.93 = getv function %tmp.92 :equals;"
+      ],
+      [
+        230,
+        "        %tmp.94 = \"sf.obj.653939e2711ce529f39617eb84040f245960720925e27e70d270247940553e3a\";"
+      ],
+      [
+        231,
+        "        %tmp.95 = invoke %tmp.92 %tmp.93(%tmp.94);"
+      ],
+      [
+        232,
+        "        bf %tmp.95 @L37;"
+      ],
+      [
+        233,
+        "L38:"
+      ],
+      [
+        234,
+        "L39:"
+      ],
+      [
+        237,
+        "        %tmp.96 = getm $.Toybox.WatchUi;"
+      ],
+      [
+        239,
+        "        %tmp.97 = getv function %tmp.96 :loadResource;"
+      ],
+      [
+        241,
+        "        %tmp.99 = getv ? :Rez;"
+      ],
+      [
+        243,
+        "        %tmp.100 = getv %tmp.99 :JsonData;"
+      ],
+      [
+        245,
+        "        %tmp.101 = getv %tmp.100 :D03MapShard7;"
+      ],
+      [
+        246,
+        "        %tmp.102 = invoke %tmp.96 %tmp.97(%tmp.101);"
+      ],
+      [
+        247,
+        "        %tmp.103 = \"raw\";"
+      ],
+      [
+        248,
+        "        %tmp.104 = agetv %tmp.102 %tmp.103;"
+      ],
+      [
+        249,
+        "        ret %tmp.104;"
+      ],
+      [
+        250,
+        "L40:"
+      ],
+      [
+        251,
+        "        goto @L37;"
+      ],
+      [
+        252,
+        "L37:"
+      ],
+      [
+        254,
+        "L41:"
+      ],
+      [
+        255,
+        "        %tmp.105 = lgetv %key;"
+      ],
+      [
+        258,
+        "        %tmp.106 = getv function %tmp.105 :equals;"
+      ],
+      [
+        259,
+        "        %tmp.107 = \"sf.obj.07924fc156dcfcd1725e9dce51567b9d04b13933fe56f89a0255b3ffcc914580\";"
+      ],
+      [
+        260,
+        "        %tmp.108 = invoke %tmp.105 %tmp.106(%tmp.107);"
+      ],
+      [
+        261,
+        "        bf %tmp.108 @L42;"
+      ],
+      [
+        262,
+        "L43:"
+      ],
+      [
+        263,
+        "L44:"
+      ],
+      [
+        266,
+        "        %tmp.109 = getm $.Toybox.WatchUi;"
+      ],
+      [
+        268,
+        "        %tmp.110 = getv function %tmp.109 :loadResource;"
+      ],
+      [
+        270,
+        "        %tmp.112 = getv ? :Rez;"
+      ],
+      [
+        272,
+        "        %tmp.113 = getv %tmp.112 :JsonData;"
+      ],
+      [
+        274,
+        "        %tmp.114 = getv %tmp.113 :D03MapShard8;"
+      ],
+      [
+        275,
+        "        %tmp.115 = invoke %tmp.109 %tmp.110(%tmp.114);"
+      ],
+      [
+        276,
+        "        %tmp.116 = \"raw\";"
+      ],
+      [
+        277,
+        "        %tmp.117 = agetv %tmp.115 %tmp.116;"
+      ],
+      [
+        278,
+        "        ret %tmp.117;"
+      ],
+      [
+        279,
+        "L45:"
+      ],
+      [
+        280,
+        "        goto @L42;"
+      ],
+      [
+        281,
+        "L42:"
+      ],
+      [
+        283,
+        "L46:"
+      ],
+      [
+        284,
+        "        %tmp.118 = lgetv %key;"
+      ],
+      [
+        287,
+        "        %tmp.119 = getv function %tmp.118 :equals;"
+      ],
+      [
+        288,
+        "        %tmp.120 = \"sf.obj.697b580f41521ace59315e84264ddbfb4dee9d77b50f3d2e256ad10b7a6a56cf\";"
+      ],
+      [
+        289,
+        "        %tmp.121 = invoke %tmp.118 %tmp.119(%tmp.120);"
+      ],
+      [
+        290,
+        "        bf %tmp.121 @L47;"
+      ],
+      [
+        291,
+        "L48:"
+      ],
+      [
+        292,
+        "L49:"
+      ],
+      [
+        295,
+        "        %tmp.122 = getm $.Toybox.WatchUi;"
+      ],
+      [
+        297,
+        "        %tmp.123 = getv function %tmp.122 :loadResource;"
+      ],
+      [
+        299,
+        "        %tmp.125 = getv ? :Rez;"
+      ],
+      [
+        301,
+        "        %tmp.126 = getv %tmp.125 :JsonData;"
+      ],
+      [
+        303,
+        "        %tmp.127 = getv %tmp.126 :D03MapShard9;"
+      ],
+      [
+        304,
+        "        %tmp.128 = invoke %tmp.122 %tmp.123(%tmp.127);"
+      ],
+      [
+        305,
+        "        %tmp.129 = \"raw\";"
+      ],
+      [
+        306,
+        "        %tmp.130 = agetv %tmp.128 %tmp.129;"
+      ],
+      [
+        307,
+        "        ret %tmp.130;"
+      ],
+      [
+        308,
+        "L50:"
+      ],
+      [
+        309,
+        "        goto @L47;"
+      ],
+      [
+        310,
+        "L47:"
+      ],
+      [
+        312,
+        "L51:"
+      ],
+      [
+        313,
+        "        %tmp.131 = lgetv %key;"
+      ],
+      [
+        316,
+        "        %tmp.132 = getv function %tmp.131 :equals;"
+      ],
+      [
+        317,
+        "        %tmp.133 = \"sf.obj.9107867a46a828266cdc4669352d110734f23c385ef52bc1ca7073709bb415ee\";"
+      ],
+      [
+        318,
+        "        %tmp.134 = invoke %tmp.131 %tmp.132(%tmp.133);"
+      ],
+      [
+        319,
+        "        bf %tmp.134 @L52;"
+      ],
+      [
+        320,
+        "L53:"
+      ],
+      [
+        321,
+        "L54:"
+      ],
+      [
+        324,
+        "        %tmp.135 = getm $.Toybox.WatchUi;"
+      ],
+      [
+        326,
+        "        %tmp.136 = getv function %tmp.135 :loadResource;"
+      ],
+      [
+        328,
+        "        %tmp.138 = getv ? :Rez;"
+      ],
+      [
+        330,
+        "        %tmp.139 = getv %tmp.138 :JsonData;"
+      ],
+      [
+        332,
+        "        %tmp.140 = getv %tmp.139 :D03MapShard10;"
+      ],
+      [
+        333,
+        "        %tmp.141 = invoke %tmp.135 %tmp.136(%tmp.140);"
+      ],
+      [
+        334,
+        "        %tmp.142 = \"raw\";"
+      ],
+      [
+        335,
+        "        %tmp.143 = agetv %tmp.141 %tmp.142;"
+      ],
+      [
+        336,
+        "        ret %tmp.143;"
+      ],
+      [
+        337,
+        "L55:"
+      ],
+      [
+        338,
+        "        goto @L52;"
+      ],
+      [
+        339,
+        "L52:"
+      ],
+      [
+        341,
+        "        %tmp.144 = null;"
+      ],
+      [
+        342,
+        "        ret %tmp.144;"
+      ],
+      [
+        343,
+        "L56:"
+      ],
+      [
+        344,
+        "    }"
+      ],
+      [
+        345,
+        "}"
+      ],
+      [
+        347,
+        "function display03RealMapDecode(logger) {"
+      ],
+      [
+        348,
+        "L57:"
+      ],
+      [
+        350,
+        "    [ \"L57\" \"L58\" ]"
+      ],
+      [
+        351,
+        "    %d.1 = local;"
+      ],
+      [
+        354,
+        "    %tmp.1 = getm $.Toybox.WatchUi;"
+      ],
+      [
+        356,
+        "    %tmp.2 = getv function %tmp.1 :loadResource;"
+      ],
+      [
+        358,
+        "    %tmp.4 = getv ? :Rez;"
+      ],
+      [
+        360,
+        "    %tmp.5 = getv %tmp.4 :JsonData;"
+      ],
+      [
+        362,
+        "    %tmp.6 = getv %tmp.5 :D03MapDescriptor;"
+      ],
+      [
+        363,
+        "    %tmp.7 = invoke %tmp.1 %tmp.2(%tmp.6);"
+      ],
+      [
+        364,
+        "    lputv %d.1 %tmp.7;"
+      ],
+      [
+        367,
+        "    [ \"L57\" \"L58\" ]"
+      ],
+      [
+        368,
+        "    %start.2 = local;"
+      ],
+      [
+        371,
+        "    %tmp.8 = getm $.Toybox.System;"
+      ],
+      [
+        373,
+        "    %tmp.9 = getv function %tmp.8 :getTimer;"
+      ],
+      [
+        374,
+        "    %tmp.10 = invoke %tmp.8 %tmp.9();"
+      ],
+      [
+        375,
+        "    lputv %start.2 %tmp.10;"
+      ],
+      [
+        378,
+        "    [ \"L57\" \"L58\" ]"
+      ],
+      [
+        379,
+        "    %decoder.3 = local;"
+      ],
+      [
+        382,
+        "    %tmp.14 = getv ? :NativeSfrDecoder;"
+      ],
+      [
+        384,
+        "    %tmp.18 = getv ? :D03MapStore;"
+      ],
+      [
+        385,
+        "    %tmp.15 = newc %tmp.18 ();"
+      ],
+      [
+        386,
+        "    %tmp.19 = lgetv %d.1;"
+      ],
+      [
+        388,
+        "    %tmp.11 = newc %tmp.14 (%tmp.15, %tmp.19);"
+      ],
+      [
+        389,
+        "    lputv %decoder.3 %tmp.11;"
+      ],
+      [
+        392,
+        "    [ \"L57\" \"L58\" ]"
+      ],
+      [
+        393,
+        "    %steps.4 = local;"
+      ],
+      [
+        395,
+        "    %tmp.20 = 0;"
+      ],
+      [
+        396,
+        "    lputv %steps.4 %tmp.20;"
+      ],
+      [
+        399,
+        "    while @L59 @L60;"
+      ],
+      [
+        400,
+        "L59:"
+      ],
+      [
+        401,
+        "    %tmp.21 = lgetv %decoder.3;"
+      ],
+      [
+        404,
+        "    %tmp.22 = getv function %tmp.21 :step;"
+      ],
+      [
+        405,
+        "    %tmp.23 = invoke %tmp.21 %tmp.22();"
+      ],
+      [
+        406,
+        "    %tmp.24 = not %tmp.23;"
+      ],
+      [
+        407,
+        "    bf %tmp.24 @L60;"
+      ],
+      [
+        408,
+        "L61:"
+      ],
+      [
+        409,
+        "L62:"
+      ],
+      [
+        411,
+        "    %tmp.25 = lgetv %steps.4;"
+      ],
+      [
+        413,
+        "    %tmp.26 = 1;"
+      ],
+      [
+        414,
+        "    %tmp.27 = add %tmp.25 %tmp.26;"
+      ],
+      [
+        415,
+        "    lputv %steps.4 %tmp.27;"
+      ],
+      [
+        419,
+        "    %tmp.28 = getm $.Toybox.Test;"
+      ],
+      [
+        421,
+        "    %tmp.29 = getv function %tmp.28 :assert;"
+      ],
+      [
+        422,
+        "    %tmp.30 = lgetv %steps.4;"
+      ],
+      [
+        424,
+        "    %tmp.31 = 2000;"
+      ],
+      [
+        425,
+        "    %tmp.32 = lt %tmp.30 %tmp.31;"
+      ],
+      [
+        426,
+        "    invoke %tmp.28 %tmp.29(%tmp.32);"
+      ],
+      [
+        427,
+        "L63:"
+      ],
+      [
+        428,
+        "    goto @L59;"
+      ],
+      [
+        429,
+        "L60:"
+      ],
+      [
+        432,
+        "    %tmp.33 = getm $.Toybox.Test;"
+      ],
+      [
+        434,
+        "    %tmp.34 = getv function %tmp.33 :assert;"
+      ],
+      [
+        435,
+        "L64:"
+      ],
+      [
+        436,
+        "L65:"
+      ],
+      [
+        437,
+        "    %tmp.35 = lgetv %decoder.3;"
+      ],
+      [
+        440,
+        "    %tmp.36 = getv %tmp.35 :done;"
+      ],
+      [
+        441,
+        "    %tmp.37 = dup %tmp.36;"
+      ],
+      [
+        442,
+        "    bf %tmp.37 @L66;"
+      ],
+      [
+        443,
+        "L67:"
+      ],
+      [
+        444,
+        "    %tmp.38 = lgetv %decoder.3;"
+      ],
+      [
+        447,
+        "    %tmp.39 = getv %tmp.38 :bitmap;"
+      ],
+      [
+        448,
+        "    %tmp.40 = null;"
+      ],
+      [
+        449,
+        "    %tmp.41 = ne %tmp.39 %tmp.40;"
+      ],
+      [
+        450,
+        "    %tmp.42 = and %tmp.36 %tmp.41;"
+      ],
+      [
+        451,
+        "    push %tmp.42;"
+      ],
+      [
+        452,
+        "L66:"
+      ],
+      [
+        453,
+        "    %tmp.43 = phi [%tmp.37 @L65] [%tmp.42 @L67] [%tmp.43 @L66];"
+      ],
+      [
+        454,
+        "    %tmp.44 = dup %tmp.43;"
+      ],
+      [
+        455,
+        "    bf %tmp.44 @L68;"
+      ],
+      [
+        456,
+        "L69:"
+      ],
+      [
+        457,
+        "    %tmp.45 = lgetv %decoder.3;"
+      ],
+      [
+        460,
+        "    %tmp.46 = getv %tmp.45 :outlineBitmap;"
+      ],
+      [
+        461,
+        "    %tmp.47 = null;"
+      ],
+      [
+        462,
+        "    %tmp.48 = ne %tmp.46 %tmp.47;"
+      ],
+      [
+        463,
+        "    %tmp.49 = and %tmp.43 %tmp.48;"
+      ],
+      [
+        464,
+        "    push %tmp.49;"
+      ],
+      [
+        465,
+        "L68:"
+      ],
+      [
+        466,
+        "    %tmp.50 = phi [%tmp.44 @L64] [%tmp.49 @L69] [%tmp.50 @L68];"
+      ],
+      [
+        467,
+        "    invoke %tmp.33 %tmp.34(%tmp.50);"
+      ],
+      [
+        469,
+        "    %tmp.51 = lgetv %logger;"
+      ],
+      [
+        472,
+        "    %tmp.52 = getv function %tmp.51 :debug;"
+      ],
+      [
+        473,
+        "    %tmp.53 = \"REAL_MAP_DECODE launch=ll2:launch:ef9850ad-1096-425b-9d27-f7bbd186e61a sourceSite=ll2:site:29 checksum=verified outline=true steps=\";"
+      ],
+      [
+        474,
+        "    %tmp.54 = lgetv %steps.4;"
+      ],
+      [
+        476,
+        "    %tmp.55 = add %tmp.53 %tmp.54;"
+      ],
+      [
+        477,
+        "    %tmp.56 = \" elapsedMs=\";"
+      ],
+      [
+        478,
+        "    %tmp.57 = add %tmp.55 %tmp.56;"
+      ],
+      [
+        480,
+        "    %tmp.58 = getm $.Toybox.System;"
+      ],
+      [
+        482,
+        "    %tmp.59 = getv function %tmp.58 :getTimer;"
+      ],
+      [
+        483,
+        "    %tmp.60 = invoke %tmp.58 %tmp.59();"
+      ],
+      [
+        484,
+        "    %tmp.61 = lgetv %start.2;"
+      ],
+      [
+        486,
+        "    %tmp.62 = sub %tmp.60 %tmp.61;"
+      ],
+      [
+        487,
+        "    %tmp.63 = add %tmp.57 %tmp.62;"
+      ],
+      [
+        488,
+        "    invoke %tmp.51 %tmp.52(%tmp.63);"
+      ],
+      [
+        490,
+        "    %tmp.64 = true;"
+      ],
+      [
+        491,
+        "    ret %tmp.64;"
+      ],
+      [
+        492,
+        "L58:"
+      ],
+      [
+        493,
+        "}"
+      ],
+      [
+        495,
+        "<init> {"
+      ],
+      [
+        496,
+        "}"
+      ]
+    ],
+    "omitted": "Only source/positional annotations and symbol metadata, retained original separately",
+    "projection": "/Users/jekamas/.codex/tmp/archive-mir-15-alpha.txt"
+  },
+  "16": {
+    "path": "openspec/changes/spacefox-watchface/evidence/fields018/peer-display-256680ec/mir/MetricBoundary.mir",
+    "labelAlphaMap": {
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_14_41_14_137_start": "L0",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_14_41_14_137_stop": "L1",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_21_112_21_127_start": "L2",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_21_112_21_127_stop": "L3",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_24_37_24_49_start": "L4",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_24_37_24_49_stop": "L5",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_25_41_27_106_start": "L6",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_25_85_25_170_if_stmt": "L7",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_25_85_25_170_if_end": "L8",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_25_85_25_170_if_true": "L9",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_25_96_25_170_start": "L10",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_25_96_25_170_stop": "L11",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_26_2_26_36_if_stmt": "L12",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_26_2_26_36_if_end": "L13",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_26_2_26_36_if_true": "L14",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_26_23_26_36_start": "L15",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_26_23_26_36_stop": "L16",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_27_26_27_75_begin": "L17",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_27_26_27_75_else_false": "L18",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_27_26_27_75_true": "L19",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_27_26_27_75_end": "L20",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_27_50_27_75_begin": "L21",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_27_50_27_75_else_false": "L22",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_27_50_27_75_true": "L23",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_27_50_27_75_end": "L24",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_25_41_27_106_stop": "L25",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_31_51_31_237_start": "L26",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_31_89_31_174_if_stmt": "L27",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_31_89_31_174_if_end": "L28",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_31_89_31_174_if_true": "L29",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_31_110_31_174_start": "L30",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_31_110_31_174_stop": "L31",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_31_182_31_235_begin": "L32",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_31_182_31_235_else_false": "L33",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_31_182_31_235_true": "L34",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_31_182_31_235_end": "L35",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_31_51_31_237_stop": "L36",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_35_42_35_185_start": "L37",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_35_79_35_159_if_stmt": "L38",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_35_79_35_159_if_end": "L39",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_35_79_35_159_if_true": "L40",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_35_100_35_159_start": "L41",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_35_100_35_159_stop": "L42",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_35_42_35_185_stop": "L43",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_40_86_40_380_start": "L44",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_40_121_40_263_if_stmt": "L45",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_40_124_40_181_begin": "L46",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_40_124_40_161_begin": "L47",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_40_121_40_263_if_true": "L48",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_40_143_40_161_false": "L49",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_40_143_40_161_end": "L50",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_40_164_40_181_false": "L51",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_40_164_40_181_end": "L52",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_40_121_40_263_if_end": "L53",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_40_184_40_263_start": "L54",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_40_184_40_263_stop": "L55",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_40_264_40_347_if_stmt": "L56",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_40_264_40_347_if_end": "L57",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_40_264_40_347_if_true": "L58",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_40_285_40_347_start": "L59",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_40_285_40_347_stop": "L60",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_40_86_40_380_stop": "L61",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_41_86_41_116_start": "L62",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_41_86_41_116_stop": "L63",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_42_88_42_119_start": "L64",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_42_88_42_119_stop": "L65",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_43_83_43_114_start": "L66",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_43_83_43_114_stop": "L67",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_45_59_45_225_start": "L68",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_45_60_45_117_if_stmt": "L69",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_45_60_45_117_if_end": "L70",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_45_60_45_117_if_true": "L71",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_45_103_45_117_start": "L72",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_45_103_45_117_stop": "L73",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_45_118_45_212_for_test": "L74",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_45_118_45_212_for_incr": "L75",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_45_118_45_212_for_end": "L76",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_45_118_45_212_for_init": "L77",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_45_118_45_212_for_begin": "L78",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_45_153_45_212_start": "L79",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_45_154_45_211_if_stmt": "L80",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_45_154_45_211_if_end": "L81",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_45_154_45_211_if_true": "L82",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_45_197_45_211_start": "L83",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_45_197_45_211_stop": "L84",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_45_153_45_212_stop": "L85",
+      "_Users_jekamas__codex_tmp_spacefox_fields018_peer_display_probe_MetricBoundary_mc_45_59_45_225_stop": "L86"
+    },
+    "completeLineMap": [
+      [
+        2,
+        "import Toybox.Lang;"
+      ],
+      [
+        4,
+        "import Toybox.Time;"
+      ],
+      [
+        6,
+        "import Toybox.Test;"
+      ],
+      [
+        8,
+        "module AvailableFeatures {"
+      ],
+      [
+        10,
+        "    <init> {"
+      ],
+      [
+        11,
+        "    }"
+      ],
+      [
+        13,
+        "    module ActivityMonitor {"
+      ],
+      [
+        15,
+        "        <init> {"
+      ],
+      [
+        16,
+        "        }"
+      ],
+      [
+        17,
+        "    }"
+      ],
+      [
+        19,
+        "    module SensorHistory {"
+      ],
+      [
+        21,
+        "        <init> {"
+      ],
+      [
+        22,
+        "        }"
+      ],
+      [
+        23,
+        "    }"
+      ],
+      [
+        24,
+        "}"
+      ],
+      [
+        26,
+        "module UnavailableFeatures {"
+      ],
+      [
+        28,
+        "    <init> {"
+      ],
+      [
+        29,
+        "    }"
+      ],
+      [
+        30,
+        "}"
+      ],
+      [
+        32,
+        "module MetricSDK {"
+      ],
+      [
+        34,
+        "    <init> {"
+      ],
+      [
+        37,
+        "        %tmp.4 = getv ? :ActivityApi;"
+      ],
+      [
+        38,
+        "        %tmp.1 = newc %tmp.4 ();"
+      ],
+      [
+        39,
+        "        putv self :activity %tmp.1;"
+      ],
+      [
+        42,
+        "        %tmp.8 = getv ? :HistoryApi;"
+      ],
+      [
+        43,
+        "        %tmp.5 = newc %tmp.8 ();"
+      ],
+      [
+        44,
+        "        putv self :history %tmp.5;"
+      ],
+      [
+        47,
+        "        %tmp.12 = getv ? :SystemApi;"
+      ],
+      [
+        48,
+        "        %tmp.9 = newc %tmp.12 ();"
+      ],
+      [
+        49,
+        "        putv self :system %tmp.9;"
+      ],
+      [
+        51,
+        "        %tmp.13 = newa 0;"
+      ],
+      [
+        52,
+        "        putv self :trace %tmp.13;"
+      ],
+      [
+        53,
+        "    }"
+      ],
+      [
+        55,
+        "    var activity as ActivityApi or NoApis;"
+      ],
+      [
+        57,
+        "    var history as HistoryApi or MissingHistory;"
+      ],
+      [
+        59,
+        "    var system as SystemApi;"
+      ],
+      [
+        61,
+        "    var mode as Number = 0;"
+      ],
+      [
+        63,
+        "    var trace as Array<String>;"
+      ],
+      [
+        65,
+        "    function reset(value as Number) as Void {"
+      ],
+      [
+        66,
+        "L0:"
+      ],
+      [
+        68,
+        "        %tmp.1 = lgetv %value;"
+      ],
+      [
+        71,
+        "        putv self :mode %tmp.1;"
+      ],
+      [
+        73,
+        "        %tmp.2 = newa 0;"
+      ],
+      [
+        75,
+        "        putv self :trace %tmp.2;"
+      ],
+      [
+        78,
+        "        %tmp.6 = getv ? :ActivityApi;"
+      ],
+      [
+        79,
+        "        %tmp.3 = newc %tmp.6 ();"
+      ],
+      [
+        81,
+        "        putv self :activity %tmp.3;"
+      ],
+      [
+        84,
+        "        %tmp.10 = getv ? :HistoryApi;"
+      ],
+      [
+        85,
+        "        %tmp.7 = newc %tmp.10 ();"
+      ],
+      [
+        87,
+        "        putv self :history %tmp.7;"
+      ],
+      [
+        90,
+        "        %tmp.14 = getv ? :SystemApi;"
+      ],
+      [
+        91,
+        "        %tmp.11 = newc %tmp.14 ();"
+      ],
+      [
+        93,
+        "        putv self :system %tmp.11;"
+      ],
+      [
+        94,
+        "L1:"
+      ],
+      [
+        95,
+        "    }"
+      ],
+      [
+        96,
+        "}"
+      ],
+      [
+        98,
+        "class NoApis {"
+      ],
+      [
+        100,
+        "    <init> {"
+      ],
+      [
+        101,
+        "    }"
+      ],
+      [
+        103,
+        "    static"
+      ],
+      [
+        104,
+        "    <init> {"
+      ],
+      [
+        105,
+        "    }"
+      ],
+      [
+        107,
+        "    function initialize() as Void {"
+      ],
+      [
+        108,
+        "    }"
+      ],
+      [
+        109,
+        "}"
+      ],
+      [
+        111,
+        "class MissingHistory {"
+      ],
+      [
+        113,
+        "    <init> {"
+      ],
+      [
+        114,
+        "    }"
+      ],
+      [
+        116,
+        "    static"
+      ],
+      [
+        117,
+        "    <init> {"
+      ],
+      [
+        118,
+        "    }"
+      ],
+      [
+        120,
+        "    var ORDER_NEWEST_FIRST as Number = 91;"
+      ],
+      [
+        122,
+        "    function initialize() as Void {"
+      ],
+      [
+        123,
+        "    }"
+      ],
+      [
+        124,
+        "}"
+      ],
+      [
+        126,
+        "class MissingFields {"
+      ],
+      [
+        128,
+        "    <init> {"
+      ],
+      [
+        129,
+        "    }"
+      ],
+      [
+        131,
+        "    static"
+      ],
+      [
+        132,
+        "    <init> {"
+      ],
+      [
+        133,
+        "    }"
+      ],
+      [
+        135,
+        "    function initialize() as Void {"
+      ],
+      [
+        136,
+        "    }"
+      ],
+      [
+        137,
+        "}"
+      ],
+      [
+        139,
+        "class MetricInfo {"
+      ],
+      [
+        141,
+        "    <init> {"
+      ],
+      [
+        142,
+        "    }"
+      ],
+      [
+        144,
+        "    static"
+      ],
+      [
+        145,
+        "    <init> {"
+      ],
+      [
+        146,
+        "    }"
+      ],
+      [
+        148,
+        "    var steps as Number = 0;"
+      ],
+      [
+        150,
+        "    var calories as Number = 2345;"
+      ],
+      [
+        152,
+        "    function initialize() as Void {"
+      ],
+      [
+        153,
+        "    }"
+      ],
+      [
+        154,
+        "}"
+      ],
+      [
+        156,
+        "class MetricStats {"
+      ],
+      [
+        158,
+        "    <init> {"
+      ],
+      [
+        159,
+        "    }"
+      ],
+      [
+        161,
+        "    static"
+      ],
+      [
+        162,
+        "    <init> {"
+      ],
+      [
+        163,
+        "    }"
+      ],
+      [
+        165,
+        "    var battery as Number = 82;"
+      ],
+      [
+        167,
+        "    function initialize() as Void {"
+      ],
+      [
+        168,
+        "    }"
+      ],
+      [
+        169,
+        "}"
+      ],
+      [
+        171,
+        "class MetricSample {"
+      ],
+      [
+        173,
+        "    <init> {"
+      ],
+      [
+        174,
+        "    }"
+      ],
+      [
+        176,
+        "    static"
+      ],
+      [
+        177,
+        "    <init> {"
+      ],
+      [
+        178,
+        "    }"
+      ],
+      [
+        180,
+        "    var data as Number;"
+      ],
+      [
+        182,
+        "    var when as Time.Moment;"
+      ],
+      [
+        184,
+        "    function initialize(v as Number, t as Time.Moment) as Void {"
+      ],
+      [
+        185,
+        "L2:"
+      ],
+      [
+        187,
+        "        %tmp.1 = lgetv %v;"
+      ],
+      [
+        190,
+        "        putv self :data %tmp.1;"
+      ],
+      [
+        192,
+        "        %tmp.2 = lgetv %t;"
+      ],
+      [
+        195,
+        "        putv self :when %tmp.2;"
+      ],
+      [
+        196,
+        "L3:"
+      ],
+      [
+        197,
+        "    }"
+      ],
+      [
+        198,
+        "}"
+      ],
+      [
+        200,
+        "class MetricIterator {"
+      ],
+      [
+        202,
+        "    <init> {"
+      ],
+      [
+        203,
+        "    }"
+      ],
+      [
+        205,
+        "    static"
+      ],
+      [
+        206,
+        "    <init> {"
+      ],
+      [
+        207,
+        "    }"
+      ],
+      [
+        209,
+        "    var role as String;"
+      ],
+      [
+        211,
+        "    var calls as Number = 0;"
+      ],
+      [
+        213,
+        "    function initialize(value as String) as Void {"
+      ],
+      [
+        214,
+        "L4:"
+      ],
+      [
+        216,
+        "        %tmp.1 = lgetv %value;"
+      ],
+      [
+        219,
+        "        putv self :role %tmp.1;"
+      ],
+      [
+        220,
+        "L5:"
+      ],
+      [
+        221,
+        "    }"
+      ],
+      [
+        223,
+        "    function next() as MetricSample or Null {"
+      ],
+      [
+        224,
+        "L6:"
+      ],
+      [
+        227,
+        "        %tmp.1 = getv self :calls;"
+      ],
+      [
+        228,
+        "        %tmp.2 = 1;"
+      ],
+      [
+        229,
+        "        %tmp.3 = add %tmp.1 %tmp.2;"
+      ],
+      [
+        231,
+        "        putv self :calls dup %tmp.3;"
+      ],
+      [
+        234,
+        "        %tmp.5 = getv ? :MetricSDK;"
+      ],
+      [
+        236,
+        "        %tmp.6 = getv %tmp.5 :trace;"
+      ],
+      [
+        238,
+        "        %tmp.7 = getv function %tmp.6 :add;"
+      ],
+      [
+        240,
+        "        %tmp.9 = getv ? :role;"
+      ],
+      [
+        241,
+        "        %tmp.10 = \".next\";"
+      ],
+      [
+        242,
+        "        %tmp.11 = add %tmp.9 %tmp.10;"
+      ],
+      [
+        243,
+        "        invoke %tmp.6 %tmp.7(%tmp.11);"
+      ],
+      [
+        245,
+        "L7:"
+      ],
+      [
+        247,
+        "        %tmp.13 = getv ? :calls;"
+      ],
+      [
+        248,
+        "        %tmp.14 = 1;"
+      ],
+      [
+        249,
+        "        %tmp.15 = gt %tmp.13 %tmp.14;"
+      ],
+      [
+        250,
+        "        bf %tmp.15 @L8;"
+      ],
+      [
+        251,
+        "L9:"
+      ],
+      [
+        252,
+        "L10:"
+      ],
+      [
+        255,
+        "        %tmp.18 = getm $.Toybox.Lang;"
+      ],
+      [
+        257,
+        "        %tmp.19 = getv function ? %tmp.18 :InvalidValueException;"
+      ],
+      [
+        258,
+        "        %tmp.20 = \"full history traversal forbidden\";"
+      ],
+      [
+        259,
+        "        %tmp.16 = newc %tmp.19 (%tmp.20);"
+      ],
+      [
+        260,
+        "        throw %tmp.16;"
+      ],
+      [
+        261,
+        "L11:"
+      ],
+      [
+        262,
+        "        goto @L8;"
+      ],
+      [
+        263,
+        "L8:"
+      ],
+      [
+        265,
+        "L12:"
+      ],
+      [
+        267,
+        "        %tmp.22 = getv ? :MetricSDK;"
+      ],
+      [
+        269,
+        "        %tmp.23 = getv %tmp.22 :mode;"
+      ],
+      [
+        270,
+        "        %tmp.24 = 3;"
+      ],
+      [
+        271,
+        "        %tmp.25 = eq %tmp.23 %tmp.24;"
+      ],
+      [
+        272,
+        "        bf %tmp.25 @L13;"
+      ],
+      [
+        273,
+        "L14:"
+      ],
+      [
+        274,
+        "L15:"
+      ],
+      [
+        276,
+        "        %tmp.26 = null;"
+      ],
+      [
+        277,
+        "        ret %tmp.26;"
+      ],
+      [
+        278,
+        "L16:"
+      ],
+      [
+        279,
+        "        goto @L13;"
+      ],
+      [
+        280,
+        "L13:"
+      ],
+      [
+        283,
+        "        %tmp.30 = getv ? :MetricSample;"
+      ],
+      [
+        284,
+        "L17:"
+      ],
+      [
+        286,
+        "        %tmp.32 = getv ? :role;"
+      ],
+      [
+        288,
+        "        %tmp.33 = getv function %tmp.32 :equals;"
+      ],
+      [
+        289,
+        "        %tmp.34 = \"heart\";"
+      ],
+      [
+        290,
+        "        %tmp.35 = invoke %tmp.32 %tmp.33(%tmp.34);"
+      ],
+      [
+        291,
+        "        bf %tmp.35 @L18;"
+      ],
+      [
+        292,
+        "L19:"
+      ],
+      [
+        293,
+        "        %tmp.36 = 72;"
+      ],
+      [
+        294,
+        "        push %tmp.36;"
+      ],
+      [
+        295,
+        "        goto @L20;"
+      ],
+      [
+        296,
+        "L18:"
+      ],
+      [
+        297,
+        "L21:"
+      ],
+      [
+        299,
+        "        %tmp.38 = getv ? :role;"
+      ],
+      [
+        301,
+        "        %tmp.39 = getv function %tmp.38 :equals;"
+      ],
+      [
+        302,
+        "        %tmp.40 = \"energy\";"
+      ],
+      [
+        303,
+        "        %tmp.41 = invoke %tmp.38 %tmp.39(%tmp.40);"
+      ],
+      [
+        304,
+        "        bf %tmp.41 @L22;"
+      ],
+      [
+        305,
+        "L23:"
+      ],
+      [
+        306,
+        "        %tmp.42 = 68;"
+      ],
+      [
+        307,
+        "        push %tmp.42;"
+      ],
+      [
+        308,
+        "        goto @L24;"
+      ],
+      [
+        309,
+        "L22:"
+      ],
+      [
+        310,
+        "        %tmp.43 = 0;"
+      ],
+      [
+        311,
+        "        push %tmp.43;"
+      ],
+      [
+        312,
+        "L24:"
+      ],
+      [
+        313,
+        "        %tmp.44 = phi [%tmp.41 @L21] [%tmp.42 @L23] [%tmp.43 @L22] [%tmp.44 @L24];"
+      ],
+      [
+        314,
+        "        push %tmp.44;"
+      ],
+      [
+        315,
+        "L20:"
+      ],
+      [
+        316,
+        "        %tmp.45 = phi [%tmp.35 @L17] [%tmp.36 @L19] [%tmp.44 @L18] [%tmp.45 @L20];"
+      ],
+      [
+        318,
+        "        %tmp.48 = getm $.Toybox.Time;"
+      ],
+      [
+        320,
+        "        %tmp.49 = getv function ? %tmp.48 :Moment;"
+      ],
+      [
+        321,
+        "        %tmp.50 = 1800000000;"
+      ],
+      [
+        322,
+        "        %tmp.46 = newc %tmp.49 (%tmp.50);"
+      ],
+      [
+        323,
+        "        %tmp.27 = newc %tmp.30 (%tmp.45, %tmp.46);"
+      ],
+      [
+        324,
+        "        ret %tmp.27;"
+      ],
+      [
+        325,
+        "L25:"
+      ],
+      [
+        326,
+        "    }"
+      ],
+      [
+        327,
+        "}"
+      ],
+      [
+        329,
+        "class ActivityApi {"
+      ],
+      [
+        331,
+        "    <init> {"
+      ],
+      [
+        332,
+        "    }"
+      ],
+      [
+        334,
+        "    static"
+      ],
+      [
+        335,
+        "    <init> {"
+      ],
+      [
+        336,
+        "    }"
+      ],
+      [
+        338,
+        "    function initialize() as Void {"
+      ],
+      [
+        339,
+        "    }"
+      ],
+      [
+        341,
+        "    function getInfo() as MetricInfo or MissingFields {"
+      ],
+      [
+        342,
+        "L26:"
+      ],
+      [
+        345,
+        "        %tmp.2 = getv ? :MetricSDK;"
+      ],
+      [
+        347,
+        "        %tmp.3 = getv %tmp.2 :trace;"
+      ],
+      [
+        349,
+        "        %tmp.4 = getv function %tmp.3 :add;"
+      ],
+      [
+        350,
+        "        %tmp.5 = \"activity.info\";"
+      ],
+      [
+        351,
+        "        invoke %tmp.3 %tmp.4(%tmp.5);"
+      ],
+      [
+        353,
+        "L27:"
+      ],
+      [
+        355,
+        "        %tmp.7 = getv ? :MetricSDK;"
+      ],
+      [
+        357,
+        "        %tmp.8 = getv %tmp.7 :mode;"
+      ],
+      [
+        358,
+        "        %tmp.9 = 1;"
+      ],
+      [
+        359,
+        "        %tmp.10 = eq %tmp.8 %tmp.9;"
+      ],
+      [
+        360,
+        "        bf %tmp.10 @L28;"
+      ],
+      [
+        361,
+        "L29:"
+      ],
+      [
+        362,
+        "L30:"
+      ],
+      [
+        365,
+        "        %tmp.13 = getm $.Toybox.Lang;"
+      ],
+      [
+        367,
+        "        %tmp.14 = getv function ? %tmp.13 :InvalidValueException;"
+      ],
+      [
+        368,
+        "        %tmp.15 = \"denied ActivityMonitor\";"
+      ],
+      [
+        369,
+        "        %tmp.11 = newc %tmp.14 (%tmp.15);"
+      ],
+      [
+        370,
+        "        throw %tmp.11;"
+      ],
+      [
+        371,
+        "L31:"
+      ],
+      [
+        372,
+        "        goto @L28;"
+      ],
+      [
+        373,
+        "L28:"
+      ],
+      [
+        375,
+        "L32:"
+      ],
+      [
+        377,
+        "        %tmp.17 = getv ? :MetricSDK;"
+      ],
+      [
+        379,
+        "        %tmp.18 = getv %tmp.17 :mode;"
+      ],
+      [
+        380,
+        "        %tmp.19 = 3;"
+      ],
+      [
+        381,
+        "        %tmp.20 = eq %tmp.18 %tmp.19;"
+      ],
+      [
+        382,
+        "        bf %tmp.20 @L33;"
+      ],
+      [
+        383,
+        "L34:"
+      ],
+      [
+        385,
+        "        %tmp.24 = getv ? :MissingFields;"
+      ],
+      [
+        386,
+        "        %tmp.21 = newc %tmp.24 ();"
+      ],
+      [
+        387,
+        "        push %tmp.21;"
+      ],
+      [
+        388,
+        "        goto @L35;"
+      ],
+      [
+        389,
+        "L33:"
+      ],
+      [
+        391,
+        "        %tmp.28 = getv ? :MetricInfo;"
+      ],
+      [
+        392,
+        "        %tmp.25 = newc %tmp.28 ();"
+      ],
+      [
+        393,
+        "        push %tmp.25;"
+      ],
+      [
+        394,
+        "L35:"
+      ],
+      [
+        395,
+        "        %tmp.29 = phi [%tmp.20 @L32] [%tmp.21 @L34] [%tmp.25 @L33] [%tmp.29 @L35];"
+      ],
+      [
+        396,
+        "        ret %tmp.29;"
+      ],
+      [
+        397,
+        "L36:"
+      ],
+      [
+        398,
+        "    }"
+      ],
+      [
+        399,
+        "}"
+      ],
+      [
+        401,
+        "class SystemApi {"
+      ],
+      [
+        403,
+        "    <init> {"
+      ],
+      [
+        404,
+        "    }"
+      ],
+      [
+        406,
+        "    static"
+      ],
+      [
+        407,
+        "    <init> {"
+      ],
+      [
+        408,
+        "    }"
+      ],
+      [
+        410,
+        "    function initialize() as Void {"
+      ],
+      [
+        411,
+        "    }"
+      ],
+      [
+        413,
+        "    function getSystemStats() as MetricStats {"
+      ],
+      [
+        414,
+        "L37:"
+      ],
+      [
+        417,
+        "        %tmp.2 = getv ? :MetricSDK;"
+      ],
+      [
+        419,
+        "        %tmp.3 = getv %tmp.2 :trace;"
+      ],
+      [
+        421,
+        "        %tmp.4 = getv function %tmp.3 :add;"
+      ],
+      [
+        422,
+        "        %tmp.5 = \"system.stats\";"
+      ],
+      [
+        423,
+        "        invoke %tmp.3 %tmp.4(%tmp.5);"
+      ],
+      [
+        425,
+        "L38:"
+      ],
+      [
+        427,
+        "        %tmp.7 = getv ? :MetricSDK;"
+      ],
+      [
+        429,
+        "        %tmp.8 = getv %tmp.7 :mode;"
+      ],
+      [
+        430,
+        "        %tmp.9 = 1;"
+      ],
+      [
+        431,
+        "        %tmp.10 = eq %tmp.8 %tmp.9;"
+      ],
+      [
+        432,
+        "        bf %tmp.10 @L39;"
+      ],
+      [
+        433,
+        "L40:"
+      ],
+      [
+        434,
+        "L41:"
+      ],
+      [
+        437,
+        "        %tmp.13 = getm $.Toybox.Lang;"
+      ],
+      [
+        439,
+        "        %tmp.14 = getv function ? %tmp.13 :InvalidValueException;"
+      ],
+      [
+        440,
+        "        %tmp.15 = \"unavailable stats\";"
+      ],
+      [
+        441,
+        "        %tmp.11 = newc %tmp.14 (%tmp.15);"
+      ],
+      [
+        442,
+        "        throw %tmp.11;"
+      ],
+      [
+        443,
+        "L42:"
+      ],
+      [
+        444,
+        "        goto @L39;"
+      ],
+      [
+        445,
+        "L39:"
+      ],
+      [
+        448,
+        "        %tmp.19 = getv ? :MetricStats;"
+      ],
+      [
+        449,
+        "        %tmp.16 = newc %tmp.19 ();"
+      ],
+      [
+        450,
+        "        ret %tmp.16;"
+      ],
+      [
+        451,
+        "L43:"
+      ],
+      [
+        452,
+        "    }"
+      ],
+      [
+        453,
+        "}"
+      ],
+      [
+        455,
+        "class HistoryApi {"
+      ],
+      [
+        457,
+        "    <init> {"
+      ],
+      [
+        458,
+        "    }"
+      ],
+      [
+        460,
+        "    static"
+      ],
+      [
+        461,
+        "    <init> {"
+      ],
+      [
+        462,
+        "    }"
+      ],
+      [
+        464,
+        "    var ORDER_NEWEST_FIRST as Number = 91;"
+      ],
+      [
+        466,
+        "    function initialize() as Void {"
+      ],
+      [
+        467,
+        "    }"
+      ],
+      [
+        469,
+        "    function open(role as String, options as Dictionary<Symbol, Number>) as MetricIterator {"
+      ],
+      [
+        470,
+        "L44:"
+      ],
+      [
+        473,
+        "        %tmp.2 = getv ? :MetricSDK;"
+      ],
+      [
+        475,
+        "        %tmp.3 = getv %tmp.2 :trace;"
+      ],
+      [
+        477,
+        "        %tmp.4 = getv function %tmp.3 :add;"
+      ],
+      [
+        478,
+        "        %tmp.5 = lgetv %role;"
+      ],
+      [
+        480,
+        "        %tmp.6 = \".open\";"
+      ],
+      [
+        481,
+        "        %tmp.7 = add %tmp.5 %tmp.6;"
+      ],
+      [
+        482,
+        "        invoke %tmp.3 %tmp.4(%tmp.7);"
+      ],
+      [
+        484,
+        "L45:"
+      ],
+      [
+        485,
+        "L46:"
+      ],
+      [
+        486,
+        "L47:"
+      ],
+      [
+        487,
+        "        %tmp.8 = lgetv %options;"
+      ],
+      [
+        490,
+        "        %tmp.9 = getv function %tmp.8 :size;"
+      ],
+      [
+        491,
+        "        %tmp.10 = invoke %tmp.8 %tmp.9();"
+      ],
+      [
+        492,
+        "        %tmp.11 = 2;"
+      ],
+      [
+        493,
+        "        %tmp.12 = ne %tmp.10 %tmp.11;"
+      ],
+      [
+        494,
+        "        bt %tmp.12 @L48;"
+      ],
+      [
+        495,
+        "L49:"
+      ],
+      [
+        496,
+        "        %tmp.13 = lgetv %options;"
+      ],
+      [
+        498,
+        "        %tmp.15 = const :period;"
+      ],
+      [
+        500,
+        "        %tmp.16 = agetv %tmp.13 %tmp.15;"
+      ],
+      [
+        501,
+        "        %tmp.17 = 1;"
+      ],
+      [
+        502,
+        "        %tmp.18 = ne %tmp.16 %tmp.17;"
+      ],
+      [
+        503,
+        "        push %tmp.18;"
+      ],
+      [
+        504,
+        "L50:"
+      ],
+      [
+        505,
+        "        %tmp.19 = phi [%tmp.12 @L47] [%tmp.18 @L49] [%tmp.19 @L50];"
+      ],
+      [
+        506,
+        "        bt %tmp.19 @L48;"
+      ],
+      [
+        507,
+        "L51:"
+      ],
+      [
+        508,
+        "        %tmp.20 = lgetv %options;"
+      ],
+      [
+        510,
+        "        %tmp.22 = const :order;"
+      ],
+      [
+        512,
+        "        %tmp.23 = agetv %tmp.20 %tmp.22;"
+      ],
+      [
+        513,
+        "        %tmp.24 = 91;"
+      ],
+      [
+        514,
+        "        %tmp.25 = ne %tmp.23 %tmp.24;"
+      ],
+      [
+        515,
+        "        push %tmp.25;"
+      ],
+      [
+        516,
+        "L52:"
+      ],
+      [
+        517,
+        "        %tmp.26 = phi [%tmp.19 @L46] [%tmp.25 @L51] [%tmp.26 @L52];"
+      ],
+      [
+        518,
+        "        bf %tmp.26 @L53;"
+      ],
+      [
+        519,
+        "L48:"
+      ],
+      [
+        520,
+        "L54:"
+      ],
+      [
+        523,
+        "        %tmp.29 = getm $.Toybox.Lang;"
+      ],
+      [
+        525,
+        "        %tmp.30 = getv function ? %tmp.29 :InvalidValueException;"
+      ],
+      [
+        526,
+        "        %tmp.31 = \"history request not one newest sample\";"
+      ],
+      [
+        527,
+        "        %tmp.27 = newc %tmp.30 (%tmp.31);"
+      ],
+      [
+        528,
+        "        throw %tmp.27;"
+      ],
+      [
+        529,
+        "L55:"
+      ],
+      [
+        530,
+        "        goto @L53;"
+      ],
+      [
+        531,
+        "L53:"
+      ],
+      [
+        533,
+        "L56:"
+      ],
+      [
+        535,
+        "        %tmp.33 = getv ? :MetricSDK;"
+      ],
+      [
+        537,
+        "        %tmp.34 = getv %tmp.33 :mode;"
+      ],
+      [
+        538,
+        "        %tmp.35 = 1;"
+      ],
+      [
+        539,
+        "        %tmp.36 = eq %tmp.34 %tmp.35;"
+      ],
+      [
+        540,
+        "        bf %tmp.36 @L57;"
+      ],
+      [
+        541,
+        "L58:"
+      ],
+      [
+        542,
+        "L59:"
+      ],
+      [
+        545,
+        "        %tmp.39 = getm $.Toybox.Lang;"
+      ],
+      [
+        547,
+        "        %tmp.40 = getv function ? %tmp.39 :InvalidValueException;"
+      ],
+      [
+        548,
+        "        %tmp.41 = \"denied SensorHistory\";"
+      ],
+      [
+        549,
+        "        %tmp.37 = newc %tmp.40 (%tmp.41);"
+      ],
+      [
+        550,
+        "        throw %tmp.37;"
+      ],
+      [
+        551,
+        "L60:"
+      ],
+      [
+        552,
+        "        goto @L57;"
+      ],
+      [
+        553,
+        "L57:"
+      ],
+      [
+        556,
+        "        %tmp.45 = getv ? :MetricIterator;"
+      ],
+      [
+        557,
+        "        %tmp.46 = lgetv %role;"
+      ],
+      [
+        559,
+        "        %tmp.42 = newc %tmp.45 (%tmp.46);"
+      ],
+      [
+        560,
+        "        ret %tmp.42;"
+      ],
+      [
+        561,
+        "L61:"
+      ],
+      [
+        562,
+        "    }"
+      ],
+      [
+        564,
+        "    function getHeartRateHistory(options as Dictionary<Symbol, Number>) as MetricIterator {"
+      ],
+      [
+        565,
+        "L62:"
+      ],
+      [
+        567,
+        "        %tmp.1 = self;"
+      ],
+      [
+        569,
+        "        %tmp.2 = getv function %tmp.1 :open;"
+      ],
+      [
+        570,
+        "        %tmp.3 = \"heart\";"
+      ],
+      [
+        571,
+        "        %tmp.4 = lgetv %options;"
+      ],
+      [
+        573,
+        "        %tmp.5 = invoke %tmp.1 %tmp.2(%tmp.3, %tmp.4);"
+      ],
+      [
+        574,
+        "        ret %tmp.5;"
+      ],
+      [
+        575,
+        "L63:"
+      ],
+      [
+        576,
+        "    }"
+      ],
+      [
+        578,
+        "    function getBodyBatteryHistory(options as Dictionary<Symbol, Number>) as MetricIterator {"
+      ],
+      [
+        579,
+        "L64:"
+      ],
+      [
+        581,
+        "        %tmp.1 = self;"
+      ],
+      [
+        583,
+        "        %tmp.2 = getv function %tmp.1 :open;"
+      ],
+      [
+        584,
+        "        %tmp.3 = \"energy\";"
+      ],
+      [
+        585,
+        "        %tmp.4 = lgetv %options;"
+      ],
+      [
+        587,
+        "        %tmp.5 = invoke %tmp.1 %tmp.2(%tmp.3, %tmp.4);"
+      ],
+      [
+        588,
+        "        ret %tmp.5;"
+      ],
+      [
+        589,
+        "L65:"
+      ],
+      [
+        590,
+        "    }"
+      ],
+      [
+        592,
+        "    function getStressHistory(options as Dictionary<Symbol, Number>) as MetricIterator {"
+      ],
+      [
+        593,
+        "L66:"
+      ],
+      [
+        595,
+        "        %tmp.1 = self;"
+      ],
+      [
+        597,
+        "        %tmp.2 = getv function %tmp.1 :open;"
+      ],
+      [
+        598,
+        "        %tmp.3 = \"stress\";"
+      ],
+      [
+        599,
+        "        %tmp.4 = lgetv %options;"
+      ],
+      [
+        601,
+        "        %tmp.5 = invoke %tmp.1 %tmp.2(%tmp.3, %tmp.4);"
+      ],
+      [
+        602,
+        "        ret %tmp.5;"
+      ],
+      [
+        603,
+        "L67:"
+      ],
+      [
+        604,
+        "    }"
+      ],
+      [
+        605,
+        "}"
+      ],
+      [
+        607,
+        "function traceEquals(expected as Array<String>) as Boolean {"
+      ],
+      [
+        608,
+        "L68:"
+      ],
+      [
+        610,
+        "L69:"
+      ],
+      [
+        612,
+        "    %tmp.2 = getv ? :MetricSDK;"
+      ],
+      [
+        614,
+        "    %tmp.3 = getv %tmp.2 :trace;"
+      ],
+      [
+        616,
+        "    %tmp.4 = getv function %tmp.3 :size;"
+      ],
+      [
+        617,
+        "    %tmp.5 = invoke %tmp.3 %tmp.4();"
+      ],
+      [
+        618,
+        "    %tmp.6 = lgetv %expected;"
+      ],
+      [
+        621,
+        "    %tmp.7 = getv function %tmp.6 :size;"
+      ],
+      [
+        622,
+        "    %tmp.8 = invoke %tmp.6 %tmp.7();"
+      ],
+      [
+        623,
+        "    %tmp.9 = ne %tmp.5 %tmp.8;"
+      ],
+      [
+        624,
+        "    bf %tmp.9 @L70;"
+      ],
+      [
+        625,
+        "L71:"
+      ],
+      [
+        626,
+        "L72:"
+      ],
+      [
+        628,
+        "    %tmp.10 = false;"
+      ],
+      [
+        629,
+        "    ret %tmp.10;"
+      ],
+      [
+        630,
+        "L73:"
+      ],
+      [
+        631,
+        "    goto @L70;"
+      ],
+      [
+        632,
+        "L70:"
+      ],
+      [
+        634,
+        "    for @L74 @L75 @L76;"
+      ],
+      [
+        635,
+        "L77:"
+      ],
+      [
+        636,
+        "    [ \"L78\" \"L76\" ]"
+      ],
+      [
+        637,
+        "    %i.1 = local;"
+      ],
+      [
+        639,
+        "    %tmp.11 = 0;"
+      ],
+      [
+        640,
+        "    lputv %i.1 %tmp.11;"
+      ],
+      [
+        642,
+        "L74:"
+      ],
+      [
+        643,
+        "    %tmp.12 = lgetv %i.1;"
+      ],
+      [
+        645,
+        "    %tmp.13 = lgetv %expected;"
+      ],
+      [
+        648,
+        "    %tmp.14 = getv function %tmp.13 :size;"
+      ],
+      [
+        649,
+        "    %tmp.15 = invoke %tmp.13 %tmp.14();"
+      ],
+      [
+        650,
+        "    %tmp.16 = lt %tmp.12 %tmp.15;"
+      ],
+      [
+        651,
+        "    bf %tmp.16 @L76;"
+      ],
+      [
+        652,
+        "L78:"
+      ],
+      [
+        653,
+        "L79:"
+      ],
+      [
+        655,
+        "L80:"
+      ],
+      [
+        657,
+        "    %tmp.18 = getv ? :MetricSDK;"
+      ],
+      [
+        659,
+        "    %tmp.19 = getv %tmp.18 :trace;"
+      ],
+      [
+        660,
+        "    %tmp.20 = lgetv %i.1;"
+      ],
+      [
+        662,
+        "    %tmp.21 = agetv %tmp.19 %tmp.20;"
+      ],
+      [
+        664,
+        "    %tmp.22 = getv function %tmp.21 :equals;"
+      ],
+      [
+        665,
+        "    %tmp.23 = lgetv %expected;"
+      ],
+      [
+        667,
+        "    %tmp.24 = lgetv %i.1;"
+      ],
+      [
+        669,
+        "    %tmp.25 = agetv %tmp.23 %tmp.24;"
+      ],
+      [
+        670,
+        "    %tmp.26 = invoke %tmp.21 %tmp.22(%tmp.25);"
+      ],
+      [
+        671,
+        "    %tmp.27 = not %tmp.26;"
+      ],
+      [
+        672,
+        "    bf %tmp.27 @L81;"
+      ],
+      [
+        673,
+        "L82:"
+      ],
+      [
+        674,
+        "L83:"
+      ],
+      [
+        676,
+        "    %tmp.28 = false;"
+      ],
+      [
+        677,
+        "    ret %tmp.28;"
+      ],
+      [
+        678,
+        "L84:"
+      ],
+      [
+        679,
+        "    goto @L81;"
+      ],
+      [
+        680,
+        "L81:"
+      ],
+      [
+        681,
+        "L85:"
+      ],
+      [
+        682,
+        "L75:"
+      ],
+      [
+        684,
+        "    %tmp.29 = lgetv %i.1;"
+      ],
+      [
+        686,
+        "    %tmp.30 = 1;"
+      ],
+      [
+        687,
+        "    %tmp.31 = add %tmp.29 %tmp.30;"
+      ],
+      [
+        688,
+        "    lputv %i.1 %tmp.31;"
+      ],
+      [
+        690,
+        "    goto @L74;"
+      ],
+      [
+        691,
+        "L76:"
+      ],
+      [
+        693,
+        "    %tmp.32 = true;"
+      ],
+      [
+        694,
+        "    ret %tmp.32;"
+      ],
+      [
+        695,
+        "L86:"
+      ],
+      [
+        696,
+        "}"
+      ],
+      [
+        698,
+        "<init> {"
+      ],
+      [
+        699,
+        "}"
+      ]
+    ],
+    "omitted": "Only source/positional annotations and symbol metadata, retained original separately",
+    "projection": "/Users/jekamas/.codex/tmp/archive-mir-16-alpha.txt"
+  }
+}

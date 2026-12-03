@@ -1,0 +1,20 @@
+{
+  "status": "failed",
+  "raw_exit_code": 1,
+  "expected_tests": [
+    "assetTraceFixturesAreIsolated",
+    "generatedAssetBatch",
+    "assetBatchRejectsPrematureCompletion",
+    "freshStoredCleared"
+  ],
+  "observed_tests": {
+    "assetTraceFixturesAreIsolated": "PASS",
+    "generatedAssetBatch": "PASS",
+    "assetBatchRejectsPrematureCompletion": "PASS",
+    "freshStoredCleared": "ERROR"
+  },
+  "observed_count": 4,
+  "launcher_nonzero_framework_pass": false,
+  "elapsedSeconds": 102.41487083397806,
+  "sourceStable": true
+}

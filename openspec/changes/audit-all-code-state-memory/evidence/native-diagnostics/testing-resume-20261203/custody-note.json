@@ -1,0 +1,5 @@
+{
+  "status": "EVIDENCE_BOUNDARY_QUALIFIED",
+  "observation": "The earlier private diagnostic directory was reused without first archiving its generated inputs/program. Earlier native.log/result.json were copied to preserved-earlier-receipts before the current observer wrote its partial output. Earlier exact Isolate.mc and program were overwritten. They are not used as current source-bound proof. The new current diagnostic inputs/build/log/timeout are copied independently under testing-resume-20261203/dictionary-current.",
+  "remaining": "Use exclusive new private directories for subsequent diagnostics. Original canonical source snapshots and the18long-campaign receipts are unaffected."
+}

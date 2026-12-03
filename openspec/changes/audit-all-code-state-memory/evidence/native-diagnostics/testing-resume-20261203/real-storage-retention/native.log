@@ -1,0 +1,21 @@
+------------------------------------------------------------------------------
+Executing test actualStoredClosureLifetimes...
+DEBUG (08:16): REAL_STORED 0 used=307984
+DEBUG (08:17): REAL_STORED 2000 used=563632
+DEBUG (08:17): REAL_STORED 4000 used=833680
+DEBUG (08:17): REAL_STORED 6000 used=1108144
+DEBUG (08:18): REAL_STORED 8000 used=1374144
+
+Error: Too Many Objects Error
+Details: Failed invoking <symbol>
+Stack: 
+  -  at 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                               Status:
+actualStoredClosureLifetimes        ERROR
+Ran 1 test
+
+FAILED (passed=0, failed=0, errors=1)

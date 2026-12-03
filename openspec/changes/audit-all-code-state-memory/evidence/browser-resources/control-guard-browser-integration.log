@@ -1,0 +1,38 @@
+### Result
+[{"case":"changed-scenes","status":"Ошибка: Сцены сохранённого контроля изменились","downloadDisabled":true,"bedEmpty":true,"controlsRecovered":true},{"case":"unreviewed-current-source","status":"Ошибка: Исходник контроля изменился: prototype/relay/review.js","downloadDisabled":true,"bedEmpty":true,"controlsRecovered":true},{"case":"changed-historical-source","status":"Ошибка: Исторический исходник контроля изменился: prototype/relay/review.js","downloadDisabled":true,"bedEmpty":true,"controlsRecovered":true}]
+### Ran Playwright code
+```js
+await (async (page) => {
+  const cases=[
+    {name:'changed-scenes',pattern:'**/relay-refinement/browser.json',json:data=>{data.scenes[0].id='changed';return data;}},
+    {name:'unreviewed-current-source',pattern:'**/control-source-compatibility.json',json:data=>{data.sources['prototype/relay/review.js'].currentSHA256='0'.repeat(64);return data;}},
+    {name:'changed-historical-source',pattern:'**/before/prototype/relay/review.js',text:body=>body+'\n/* changed historical source */'},
+  ];
+  const results=[];
+  for(const item of cases){
+    await page.route(item.pattern,async route=>{
+      const response=await route.fetch({timeout:0});
+      if(item.json)await route.fulfill({response,json:item.json(await response.json())});
+      else await route.fulfill({response,body:item.text(await response.text())});
+    });
+    await page.goto('http://127.0.0.1:58386/prototype/relay/header.html');
+    await page.waitForFunction(()=>document.querySelector('#measure')?.onclick&&document.querySelector('.face'),{},{timeout:0});
+    await page.getByRole('button',{name:'Проверить',exact:true}).click();
+    await page.waitForFunction(()=>/^(Ошибка|Готово)/.test(document.querySelector('#status').textContent),{},{timeout:0});
+    const result=await page.evaluate(()=>({status:document.querySelector('#status').textContent,
+      downloadDisabled:document.querySelector('#download').disabled,
+      bedEmpty:document.querySelector('#bed').childElementCount===0,
+      controlsRecovered:[...document.querySelectorAll('.toolbar button,.toolbar select')].filter(e=>e.id!=='download').every(e=>!e.disabled)}));
+    if(!result.status.startsWith('Ошибка')||!result.downloadDisabled||!result.bedEmpty||!result.controlsRecovered)throw Error(JSON.stringify(result));
+    results.push({case:item.name,...result});
+    await page.unroute(item.pattern);
+  }
+  return results;
+})(page);
+```
+### Page
+- Page URL: http://127.0.0.1:58386/prototype/relay/header.html
+- Page Title: SpaceFox · верхний блок миссии
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: openspec/changes/audit-all-code-state-memory/evidence/browser-resources/playwright/console-2026-12-02T17-53-26-219Z.log#L1-L6

@@ -11,7 +11,7 @@ class FeedService extends System.ServiceDelegate {
     var deadlineArmed as Boolean=false;var flight as NativeRequestLifecycle;var volatileSnapshot as Array or Null=null;
     var pendingCallback as NativeRequestCallback or Null=null;
     function initialize(){ServiceDelegate.initialize();transfer=null;assetRequest=null;flight=new NativeRequestLifecycle();}
-    function log(message as String) as Void {System.println(message);}
+    function log(message as String) as Void {try{System.println(message);}catch(e){}}
     function createTransfer() as NativeTransfer {return new NativeTransfer(configuredFeedUrl(),null);}
     function requestUrl(path as String) as String {return ((transfer as NativeTransfer).base as String)+"/"+path+".txt";}
     function nowMillis() as Number {return System.getTimer();}
@@ -97,7 +97,7 @@ class FeedService extends System.ServiceDelegate {
     }
     function callbackAllowed() as Boolean {if(!flight.consume()){return false;}if(deadlineArmed&&nowMillis()-started>=22000){finish();return false;}return true;}
     (:typecheck(false))
-    function optional() as Void {try{if(batch!=null){assetRequest=batch.next();if(assetRequest!=null){request(assetRequest["path"],ASSET_RESPONSE);return;}if(batch.head!=null){finish();return;}}}catch(e){log("SF_BG batch_error");}finish();}
+    function optional() as Void {try{if(batch!=null){assetRequest=batch.next();if(batch.state==batch.FAILED){log("SF_BG batch_error");finish();return;}if(assetRequest!=null){request(assetRequest["path"],ASSET_RESPONSE);return;}if(batch.head!=null){finish();return;}}}catch(e){log("SF_BG batch_error");}finish();}
     (:typecheck(false))
     function receiveBatch(code as Number,data as Dictionary or String or Null) as Void {if(!callbackAllowed()){return;}try{log("SF_BG object_http="+code+" catalog="+(assetRequest["path"].find("wire3/catalogs/")==0));if(code==200&&data instanceof String&&batch.immutable.put(assetRequest,data)){
         // The catalog is the admission prerequisite. Exit now so the foreground
@@ -105,7 +105,7 @@ class FeedService extends System.ServiceDelegate {
         // optional visual downloads at the next permitted background event.
         if(assetRequest["path"].find("wire3/catalogs/")==0){log("SF_BG catalog_ready");finish();return;}optional();return;}}catch(e){log("SF_BG object_error");}finish();}
     (:typecheck(false))
-    function finish() as Void {if(flight.finished()){return;}var cancel=flight.finish();var pending=pendingCallback;pendingCallback=null;if(pending!=null){pending.cancel();}if(cancel){try{cancelOutstanding();}catch(e){}}try{rearm();}catch(e){}leave();}
+    function finish() as Void {if(flight.finished()){return;}var cancel=flight.finish();var pending=pendingCallback;pendingCallback=null;if(pending!=null){pending.cancel();}if(cancel){try{cancelOutstanding();}catch(e){}}try{rearm();}catch(e){}try{leave();}catch(e){log("SF_BG exit_error");}}
 }
 // Request transitions: IDLE -> IN_FLIGHT -> IDLE, or either -> ENDED.
 // A monotonically increasing identity rejects late and duplicate callbacks.
@@ -121,7 +121,6 @@ class NativeRequestLifecycle {
     function begin(){if(!canStart()){return null;}serial+=1;state=IN_FLIGHT;return serial;}
     function isCurrent(id){return state==IN_FLIGHT&&serial==id;}
     function consume(){if(state!=IN_FLIGHT){return false;}state=IDLE;return true;}
-    function abandon(){if(state==IN_FLIGHT){state=IDLE;}}
     function finished(){return state==ENDED;}
     function finish(){var cancel=state==IN_FLIGHT;state=ENDED;serial+=1;return cancel;}
 }

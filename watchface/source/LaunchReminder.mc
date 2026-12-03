@@ -88,12 +88,13 @@ module LaunchReminder {
   return slot;
  }
  function post(slot,s){if(slot==3&&Time.now().value().toLong()>s["target"]){return;}var label=slot==3?"Scheduled launch time":"Launch in "+[15,10,5][slot]+" min";Notifications.showNotification(label,s["title"],{:dismissPrevious=>true});}
- function wake(cache,now){try{if(!enabled()){return;}wakeWith(cache,now,null,method(:post));}catch(e){}}
- function wakeWith(cache,now,quietState,postMethod){wakeWithServices(cache,now,quietState,postMethod,null);}
- function wakeWithServices(cache,now,quietState,postMethod,services){
+ function wake(cache,now){try{if(!enabled()){return;}wakeWith(cache,now,null,null);}catch(e){}}
+ function wakeWith(cache,now,quietState,poster){wakeWithServices(cache,now,quietState,poster,null);}
+ function wakeWithServices(cache,now,quietState,poster,services){
   try{var control=syncEnableWith(cache.store,now,services);if(!control["enabled"]){return;}var s=selected(cache.store.read("sf.reminder.snapshot"),now);if(!bound(cache.store,s,cache.base,now)){return;}var since=control["since"]>s["since"]?control["since"]:s["since"];var slot=consume(cache.store,s,now,since);if(slot==null){return;}
    var checkNow=now;if(quietState==null){if(services==null){checkNow=Time.now().value().toLong();quietState=isQuiet(checkNow);}else{checkNow=services.now();quietState=services.isQuiet(checkNow);}}if(checkNow<now||quietState!=false||!(services==null?enabled():services.enabled())||candidate(s,checkNow,since,null)!=slot){return;}
-   var current=selected(cache.store.read("sf.reminder.snapshot"),checkNow);if(!(current instanceof Dictionary)||current["sequence"]!=s["sequence"]||!same(current["id"],s["id"])||current["target"]!=s["target"]||!bound(cache.store,current,cache.base,checkNow)){return;}postMethod.invoke(slot,s);
+   var current=selected(cache.store.read("sf.reminder.snapshot"),checkNow);if(!(current instanceof Dictionary)||current["sequence"]!=s["sequence"]||!same(current["id"],s["id"])||current["target"]!=s["target"]||!bound(cache.store,current,cache.base,checkNow)){return;}
+   if(poster==null){post(slot,s);}else{poster.post(slot,s);}
   }catch(e){}
  }
  function nextWake(cache,now,last){try{var control=syncEnable(cache.store,now);if(!control["enabled"]){return null;}var snapshot=cache.store.read("sf.reminder.snapshot");var at=now;

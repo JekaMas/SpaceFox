@@ -1,0 +1,16 @@
+{
+  "status": "AUTHOR_SELF_GREEN_FOCUSED",
+  "sources": [
+    "prototype/wide-map/exposure.js",
+    "prototype/rocket-models/core.js"
+  ],
+  "red": [
+    "wide-exposure-red.log",
+    "wide-exposure-port-corrected-red.log",
+    "wide-full-clock-identity-red.log"
+  ],
+  "green": "wide-full-clock-identity-green.log",
+  "unique_tests": 5,
+  "controls": "Public measure via image/canvas/URL ports covers success, constructor/src/decode/canvas/draw/pixels failure cleanup plus normal90x50/full390x390 clock. Fullclock original RangeError reproduced. Exact original transformation binds unchanged pixel arithmetic and streaming max equivalence. Exported validate realcatalog identity positives/negatives plus all3crosscategory collisions.",
+  "qualification": "No actual browser/native/generation rerun. Prior font browser and export observations retain original semantic source scope. Current/historical loader source epoch qualification remains open."
+}

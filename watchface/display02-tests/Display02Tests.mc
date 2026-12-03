@@ -109,7 +109,7 @@ import Toybox.Test;
  var store=new DisplayStore();var catalog=WatchUi.loadResource(Rez.JsonData.DisplayCatalog);store.write("sf.obj."+catalog["catalogDigest"],catalog["catalog"]);var base="https://fixture.invalid/display-show";
  var cache=new TestNativeCache(base,store);var clock=new DisplayClock();Test.assert(cache.accept(displayPacket(Rez.JsonData.DisplayInitial),clock.now));var bridge=cache.packet.bridge;
  store.write("sf.batch.head",{"base"=>base,"pending"=>false,"catalogDigest"=>bridge["catalogDigest"],"transfer"=>bridge["transfer"],"serial"=>1});store.write("sf.batch.pending",{"base"=>base,"pending"=>false});
- Application.Properties.setValue("FeedBaseUrl",base);var app=new SpaceFoxApp();var view=new SpaceFoxView(clock,new ScheduleState(null,"empty"));app.view=view;app.feed=cache;view.setPacket(cache.packet);view.setAssetCache(new NativeRenderSource(store,base,bridge));view.pendingLoader=app.method(:reloadFeed);
+ Application.Properties.setValue("FeedBaseUrl",base);var app=new SpaceFoxApp();var view=new SpaceFoxView(clock,new ScheduleState(null,"empty"));app.view=view;app.feed=cache;view.setPacket(cache.packet);view.setAssetCache(new NativeRenderSource(store,base,bridge));view.pendingLoader=app;
  view.syncDisplayMode(System.DISPLAY_MODE_HIGH_POWER);view.onShow();Test.assert(!view.sceneLifecycle.pending());Test.assert(view.sfrTimer==null);var dc=Graphics.createBufferedBitmap({:width=>390,:height=>390}).get().getDc();view.onLayout(dc);view.updateForDisplayMode(dc,System.DISPLAY_MODE_HIGH_POWER);Test.assert(!view.canForegroundWork());view.onHide();Application.Properties.setValue("FeedBaseUrl","");
  logger.debug("HIGH_BEFORE_SHOW productionReloadWired=true completedBatch=true deferredThroughFirstFrame=true");return true;
 }

@@ -1,0 +1,31 @@
+{
+  "status": "GREEN",
+  "scope": "N05 current public native identity and ordinary historical/current guarantee bridge",
+  "sources": {
+    "tests/public_proof_inputs.py": "620d8cd193523cda265ced4daa5dcde76113a4e81ee0dc8b5c0691aed7e9e706",
+    "tests/test_public_proof_portability.py": "0df9827bb048474847e733cc1aac72a83522fc9475b38e4d495ae4f56dbc9b94",
+    "tools/complete_audit_acceptance.py": "5a667d80f2cd7172608e7a76861904e4b00ac53c24ab29d3a7ca3d95b79fe588"
+  },
+  "affectedPublicCases": [
+    "VC20.P1.C03.POSITIVE.CURRENT",
+    "VC20.P1.C05.POSITIVE.CURRENT",
+    "VC20.P1.C06.POSITIVE.CURRENT",
+    "VC20.P1.MOTIONWHOLE.POSITIVE.CURRENT",
+    "VC20.P1.MOTIONWHOLE.HOSTSPARSE.POSITIVE.CURRENT",
+    "VC20.P1.MOTIONWHOLE.SDKPIXELS.POSITIVE.CURRENT"
+  ],
+  "implementedCallers": [
+    "tests.test_public_case_mappings.PublicMappedCases.test_vc20_p1_c03_positive_current",
+    "tests.test_public_case_mappings.PublicMappedCases.test_vc20_p1_motionwhole_hostsparse_positive_current"
+  ],
+  "currentDirectControls": "current-native-public-bridge-first.log twoPASS, actual current540-input archive and204selector/19owner source-bound evidence, changedNativeImmutable input refuses",
+  "originalOrdinaryProof": {
+    "path": "openspec/changes/spacefox-watchface/evidence/decoder-stream-013/proof.json",
+    "sha256": "7b360aa8ef2d34affed06912e9d169f7fd4acbf291bb9efe87f9cd6ed098979d",
+    "scope": "Original0.1.13ordinaryscene126784bytes and5703ms stay historical, original bytes/source/log refs authenticated."
+  },
+  "currentProof": "final-native-peer/final-native-verdict.json",
+  "retainedPixelComponentScope": "The other two mapped implementations retain their unchanged component assertions and exact original pixel/producer observations. The changed conjunct is directly checked through its two current source/admission controls. No SDK, browser or historical reconstruction is launched by this bridge.",
+  "originalBody": "retired-routes/original/tests/test_public_proof_portability-before-native-bridge.py.txt",
+  "remaining": "Physical current-watch/OS/firmware and publication observations remain distinct."
+}

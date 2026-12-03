@@ -1,0 +1,14 @@
+{
+  "status": "failed",
+  "raw_exit_code": 1,
+  "expected_tests": [
+    "nativeInputFuzzBatch",
+    "parserDisposeReleasesTokenAndProjectionBuffers"
+  ],
+  "observed_tests": {
+    "nativeInputFuzzBatch": "PASS",
+    "parserDisposeReleasesTokenAndProjectionBuffers": "ERROR"
+  },
+  "observed_count": 2,
+  "launcher_nonzero_framework_pass": false
+}

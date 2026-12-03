@@ -1,0 +1,41 @@
+FFFF
+======================================================================
+FAIL: test_null_marker_rejects_nonfinite_size_and_each_changed_replica (tests.test_audit_host_recovery.MarkerNativeAuditRecovery.test_null_marker_rejects_nonfinite_size_and_each_changed_replica) (case='invalidSize')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 1149, in test_null_marker_rejects_nonfinite_size_and_each_changed_replica
+    self.assertFalse(result["passed"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_null_marker_rejects_nonfinite_size_and_each_changed_replica (tests.test_audit_host_recovery.MarkerNativeAuditRecovery.test_null_marker_rejects_nonfinite_size_and_each_changed_replica) (case='changed1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 1149, in test_null_marker_rejects_nonfinite_size_and_each_changed_replica
+    self.assertFalse(result["passed"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_null_marker_rejects_nonfinite_size_and_each_changed_replica (tests.test_audit_host_recovery.MarkerNativeAuditRecovery.test_null_marker_rejects_nonfinite_size_and_each_changed_replica) (case='changed3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 1149, in test_null_marker_rejects_nonfinite_size_and_each_changed_replica
+    self.assertFalse(result["passed"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_direct_entry_declares_all_test_classes_before_unittest_main (tests.test_audit_host_recovery.MarkerNativeAuditRecovery.test_direct_entry_declares_all_test_classes_before_unittest_main)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_audit_host_recovery.py", line 1159, in test_direct_entry_declares_all_test_classes_before_unittest_main
+    self.assertTrue(all(node.end_lineno < main.lineno for node in classes))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.372s
+
+FAILED (failures=4)

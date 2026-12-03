@@ -1,0 +1,19 @@
+------------------------------------------------------------------------------
+Executing test assetClosuresStayWithinWatchHeap...
+
+Error: Unhandled Exception
+Exception: ASSERTION FAILED: completed asset closure memory grows at cycle 1792
+Stack: 
+  - API code 0x30000203 
+  - assetClosuresStayWithinWatchHeap() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/AssetBatchPbt.mc:180 0x10011d2f 
+  - evaluate_test_entries_60_to_90() at /Users/jekamas/.codex/tmp/spacefox-store31-checksum-repair-hyak4uzp/allocation-mutant/gen/006-B4433-00/source/UnitTests.mcgen:334 0x10025ac7 
+  - runTest() at /Users/jekamas/.codex/tmp/spacefox-store31-checksum-repair-hyak4uzp/allocation-mutant/gen/006-B4433-00/source/UnitTests.mcgen:707 0x10026224 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                               Status:
+assetClosuresStayWithinWatchHeap    ERROR
+Ran 1 test
+
+FAILED (passed=0, failed=0, errors=1)

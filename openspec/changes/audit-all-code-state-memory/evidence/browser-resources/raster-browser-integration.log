@@ -1,0 +1,45 @@
+### Result
+{"latest":{"created":2,"alive":1},"detached":0,"equivalence":[true,true],"method":"Real SVG/Image/canvas measurement, WeakRef buffers and Chromium HeapProfiler.collectGarbage. Full observations equal retained original measurement body for both colors."}
+### Ran Playwright code
+```js
+await (async (page) => {
+  await page.goto('http://127.0.0.1:58386/prototype/relay/header.html');
+  await page.waitForFunction(()=>window.SpaceFoxCM&&document.querySelector('.face'),{},{timeout:0});
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    const [scenes,policy]=await Promise.all(['../composition/scenes.json','../composition/policy.json'].map(async p=>(await fetch(p)).json()));
+    window.rasterOwnerAudit={refs:[],scene:scenes[0],policy,current:SpaceFoxCM};
+    const get=CanvasRenderingContext2D.prototype.getImageData;
+    CanvasRenderingContext2D.prototype.getImageData=function(...args){const result=get.apply(this,args);rasterOwnerAudit.refs.push(new WeakRef(result.data));return result;};
+    const face=document.querySelector('.face').cloneNode(true);document.querySelector('#bed').append(face);rasterOwnerAudit.face=face;
+    await SpaceFoxCM.measure(face,{id:'owner-check',control:true},scenes[0],policy);
+    face.querySelector('.ocean').style.fill='#123456';
+    await SpaceFoxCM.measure(face,{id:'owner-check',control:true},scenes[0],policy);
+  });
+  const cdp=await page.context().newCDPSession(page);
+  await cdp.send('HeapProfiler.collectGarbage');
+  const latest=await page.evaluate(()=>({created:rasterOwnerAudit.refs.length,alive:rasterOwnerAudit.refs.filter(ref=>ref.deref()).length}));
+  await page.evaluate(()=>{rasterOwnerAudit.face.remove();rasterOwnerAudit.face=null;});
+  await cdp.send('HeapProfiler.collectGarbage');
+  const detached=await page.evaluate(()=>rasterOwnerAudit.refs.filter(ref=>ref.deref()).length);
+  const equivalence=await page.evaluate(async()=>{
+    const original=await(await fetch('../../openspec/changes/audit-all-code-state-memory/evidence/browser-resources/before/prototype/composition/metrics.js')).text();
+    (0,eval)(original);const historical=SpaceFoxCM,current=rasterOwnerAudit.current;window.SpaceFoxCM=current;
+    const face=document.querySelector('.face').cloneNode(true);document.querySelector('#bed').append(face);
+    const results=[];
+    for(const color of ['#315d7e','#123456']){
+      face.querySelector('.ocean').style.fill=color;
+      const a=await historical.measure(face,{id:'equivalence',control:true},rasterOwnerAudit.scene,rasterOwnerAudit.policy);
+      const b=await current.measure(face,{id:'equivalence',control:true},rasterOwnerAudit.scene,rasterOwnerAudit.policy);
+      results.push(JSON.stringify(a)===JSON.stringify(b));
+    }
+    face.remove();return results;
+  });
+  await cdp.detach();
+  if(latest.created!==2||latest.alive!==1||detached!==0||equivalence.some(value=>!value))throw Error(JSON.stringify({latest,detached,equivalence}));
+  return {latest,detached,equivalence,method:'Real SVG/Image/canvas measurement, WeakRef buffers and Chromium HeapProfiler.collectGarbage. Full observations equal retained original measurement body for both colors.'};
+})(page);
+```
+### Page
+- Page URL: http://127.0.0.1:58386/prototype/relay/header.html
+- Page Title: SpaceFox · верхний блок миссии

@@ -1,0 +1,15 @@
+{
+  "semanticChange": "generation_errors rejects missing/extra generation banks before zip, exactly three required",
+  "red": "generation-cardinality-red.log",
+  "green": "generation-cardinality-green.log",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "tests.test_composition.CompositionTest.test_generations_reject_missing_and_extra_banks",
+    "tests.test_composition.CompositionTest.test_generations_positive",
+    "tests.test_composition.CompositionTest.test_generations_negative"
+  ],
+  "exit": 0,
+  "scope": "New cardinality regression and both directly affected positive/negative generation checks; unchanged browser/metrics greens retained"
+}

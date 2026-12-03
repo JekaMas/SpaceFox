@@ -1,0 +1,58 @@
+diff --git a/watchface/source/NativeForegroundApp.mc b/watchface/source/NativeForegroundApp.mc
+index 67a7b4739..3d74cc4d6 100644
+--- a/watchface/source/NativeForegroundApp.mc
++++ b/watchface/source/NativeForegroundApp.mc
+@@ -8,7 +8,7 @@ module NativeForegroundApp {
+     function traceWake(stage){try{var now=Time.now().value();var registered=Background.getTemporalEventRegisteredTime();var last=Background.getLastTemporalEventTime();System.println("SF_WAKE "+stage+" build="+NativeVersion.BUILD+" id="+NativeVersion.ID+" now="+now+" registered="+(registered==null?"none":registered.value())+" last="+(last==null?"none":last.value()));}catch(ignore){System.println("SF_WAKE status_unavailable");}}
+     function initial(app) as [WatchUi.WatchFace] {
+         app.view=app.createView();
+-        try{app.view.setSettings(app.initialSettings());}catch(e){}app.view.bootstrapPending=true;app.view.pendingLoader=app.method(:reloadFeed);app.view.cancelAdmission=null;app.view.syncDisplayMode(app.currentDisplayMode());return [app.view as WatchUi.WatchFace];
++        try{app.view.setSettings(app.initialSettings());}catch(e){}app.view.bootstrapPending=true;app.view.pendingLoader=app;return [app.view as WatchUi.WatchFace];
+     }
+     function display(app,cache){
+         if(app.view==null){return;}var now=app.currentUtc();var rebound=cache.packet==null||app.view.packet!=cache.packet||cache.packet.document.hasKey("dictionaries")||app.view.context!=cache.packet.presentation;
+@@ -25,7 +25,7 @@ module NativeForegroundApp {
+     }
+     // A complete response that failed its durable commit may be delivered by
+     // the OS to a currently visible foreground. It never moves the slot pointer.
+-    function receiveVolatile(app,data){
++    function receiveVolatile(app,data,displayObserved){
+         var url=app.createForegroundTransfer(app.feedUrl(),null).base;
+         if(!(data["base"] instanceof String)||!data["base"].equals(url)){return;}
+         var value=data["volatileSnapshot"];
+@@ -35,7 +35,7 @@ module NativeForegroundApp {
+         var selected=bindSource(app,url);
+         if(!selected.queueVolatile(value)){return;}
+         app.failedToken=null;app.failedAt=null;
+-        if(app.view!=null&&app.view.canAcceptBackground()){flushVolatile(app,selected);}
++        if(displayObserved&&app.view!=null&&app.view.canAcceptBackground()){flushVolatile(app,selected);}
+     }
+     function flushVolatile(app,selected){
+         var value=selected.takeVolatile();if(value==null){return;}
+@@ -62,8 +62,15 @@ module NativeForegroundApp {
+     // The background service publishes one complete projected snapshot. Read
+     // the pointer first; a later wake with the same pointer need not allocate a
+     // second scene or disturb a running optional artwork job.
+-    function shouldAdmit(app,sequence,now){
+-        if(!(sequence instanceof Number||sequence instanceof Long)||sequence==app.trustedToken){return false;}
++    function shouldAdmit(app,marker,now){
++        var sequence=marker instanceof Dictionary?marker["sequence"]:null;
++        if(!(sequence instanceof Number||sequence instanceof Long)){return false;}
++        if(sequence==app.trustedToken){
++            // A repaired corrupt pointer can reuse a numeric token. A newer
++            // accepted-source publisher still needs normal snapshot admission.
++            var floor=app.feed==null?null:app.feed.publisherFloor;
++            if(floor==null||!nativePublisherNewer(marker["publisher"],floor,false)){return false;}
++        }
+         var failed=app.failedAt;
+         return sequence!=app.failedToken||failed==null||now<failed||now-failed>=300;
+     }
+@@ -71,7 +78,7 @@ module NativeForegroundApp {
+         var url=app.createForegroundTransfer(app.feedUrl(),null).base;var now=app.currentUtc();var selected=bindSource(app,url);
+         if(app.view!=null&&app.view.canAcceptBackground()&&selected.pendingVolatile!=null){flushVolatile(app,selected);}
+         var disk=new NativeTrustedStore(selected.store,url);var marker=disk.marker();var sequence=marker instanceof Dictionary&&marker["base"] instanceof String&&marker["base"].equals(url)?marker["sequence"]:null;
+-        if(app.view!=null&&shouldAdmit(app,sequence,now)){
++        if(app.view!=null&&shouldAdmit(app,marker,now)){
+             if(selected.packet!=null&&selected.ramState!=selected.VOLATILE){try{new NativeUpcomingCache(selected.store,url,selected.packet.document["publisher"]["instance"]).save(app.view.queueSnapshots());}catch(e){app.traceMessage("SF_FG queue_save_error");}}
+             app.view.beginAdmission();if(selected.ramState!=selected.VOLATILE){selected.packet=null;}
+             try{

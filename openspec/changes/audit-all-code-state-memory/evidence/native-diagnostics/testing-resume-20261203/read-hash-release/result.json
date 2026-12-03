@@ -1,0 +1,16 @@
+{
+  "status": "failed",
+  "raw_exit_code": 1,
+  "expected_tests": [
+    "assetStorageFaultsRecoverRepeatedly",
+    "freshStoredCleared"
+  ],
+  "observed_tests": {
+    "assetStorageFaultsRecoverRepeatedly": "PASS",
+    "freshStoredCleared": "ERROR"
+  },
+  "observed_count": 2,
+  "launcher_nonzero_framework_pass": false,
+  "elapsedSeconds": 56.79177645803429,
+  "sourceStable": true
+}

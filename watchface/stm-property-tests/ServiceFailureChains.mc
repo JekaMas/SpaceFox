@@ -29,7 +29,9 @@ import Toybox.Test;
   last=now;succeeded=false;arms+=1;
   if(!online){coverage["offline"]+=1;terminal(0,0);return;}
   sends+=1;serial+=1;state=1;
-  if(sendError){coverage["send_throw"]+=1;state=0;terminal(0,0);return;}
+  // A throwing transport may already have registered its callback. The owner
+  // must cancel the outstanding lease before ending this session.
+  if(sendError){coverage["send_throw"]+=1;terminal(0,0);return;}
   identities.add([epoch,serial]);localCallbacks+=1;
  }
  function responseModel(index,code,generation){

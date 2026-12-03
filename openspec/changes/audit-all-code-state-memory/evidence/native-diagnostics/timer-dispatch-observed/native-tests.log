@@ -1,0 +1,60 @@
+------------------------------------------------------------------------------
+Executing test timerCallbackFailureReleasesAndRecovers...
+PASS
+------------------------------------------------------------------------------
+Executing test timerFailureCannotCancelSuccessor...
+PASS
+------------------------------------------------------------------------------
+Executing test visualTimerFailureRetainsFactsAndWaitsForNewBatch...
+PASS
+------------------------------------------------------------------------------
+Executing test generatedSceneOwners...
+DEBUG (22:31): GENERATED_SCENEOWNERS seeds=64 events=3272 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test generatedLifecycleEffects...
+DEBUG (22:31): GENERATED_LIFECYCLE_EFFECTS seeds=64 events=3628 after_each=true end=true external_timer=fake independent_effects=true
+PASS
+------------------------------------------------------------------------------
+Executing test lifecycleEffectOracleRejectsMissingSchedule...
+PASS
+------------------------------------------------------------------------------
+Executing test timerStartFailureRecovers...
+PASS
+------------------------------------------------------------------------------
+Executing test staleTimerCannotAffectSuccessor...
+PASS
+------------------------------------------------------------------------------
+Executing test timerStopFailureKeepsCleanup...
+PASS
+------------------------------------------------------------------------------
+Executing test generatedViewLifecycle...
+DEBUG (22:31): GENERATED_VIEWLIFECYCLE seeds=32 events=1974 after_each=true end=true assertions=2780 skipped=0 coverage={hide_no=>90, low_paint=>75, sleep_applied=>110, hidden_wake_no=>47, timer_applied=>32, wake_applied=>196, timer_no=>121, hidden_frame_no=>96, wake_reconciles_low=>35, os_context_change=>375, same_minute_no=>35, sleep_no=>78, first_wake_without_sleep=>67, wake_no=>90, hide_applied=>134, show_no=>68, show_applied=>149}
+PASS
+------------------------------------------------------------------------------
+Executing test generatedForegroundDelivery...
+DEBUG (22:31): GENERATED_FOREGROUNDDELIVERY seeds=32 events=1494 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test generatedSourceSwitch...
+DEBUG (22:31): GENERATED_SOURCESWITCH seeds=32 events=1174 after_each=true end=true
+PASS
+
+==============================================================================
+RESULTS
+Test:                                             Status:
+timerCallbackFailureReleasesAndRecovers           PASS
+timerFailureCannotCancelSuccessor                 PASS
+visualTimerFailureRetainsFactsAndWaitsForNewBatch PASS
+generatedSceneOwners                              PASS
+generatedLifecycleEffects                         PASS
+lifecycleEffectOracleRejectsMissingSchedule       PASS
+timerStartFailureRecovers                         PASS
+staleTimerCannotAffectSuccessor                   PASS
+timerStopFailureKeepsCleanup                      PASS
+generatedViewLifecycle                            PASS
+generatedForegroundDelivery                       PASS
+generatedSourceSwitch                             PASS
+Ran 12 tests
+
+PASSED (passed=12, failed=0, errors=0)

@@ -8,7 +8,8 @@
   const overlap=(a,b,g=0)=>a.x<b.x+b.w+g&&b.x<a.x+a.w+g&&a.y<b.y+b.h+g&&b.y<a.y+a.h+g;
   const inside=(b,r=191)=>[[b.x,b.y],[b.x+b.w,b.y],[b.x,b.y+b.h],[b.x+b.w,b.y+b.h]].every(([x,y])=>Math.hypot(x-195,y-195)<=r);
   const svg=(tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);return e;};
-  const memo=new Map();
+  // Each live face owns only its latest raster. Detached faces can be collected.
+  const memo=new WeakMap();
   async function raster(face,rect){
     const geo=face.querySelector('.geography'),source=geo.querySelector('svg');if(!source)return new Uint8ClampedArray(N*N*4);
     const g=rect(geo),clone=source.cloneNode(true),original=[source,...source.querySelectorAll('*')],copies=[clone,...clone.querySelectorAll('*')];
@@ -16,8 +17,8 @@
     clone.querySelectorAll('[data-marker-root]').forEach(e=>e.remove());if(!source.querySelector('[data-marker-root]'))[...clone.querySelectorAll(':scope>circle')].slice(-2).forEach(e=>e.remove());
     for(const k of ['x','y','width','height'])clone.setAttribute(k,String({x:g.x,y:g.y,width:g.w,height:g.h}[k]));clone.style.overflow='hidden';
     const doc=svg('svg',{xmlns:NS,width:N,height:N,viewBox:`0 0 ${N} ${N}`}),defs=svg('defs'),clip=svg('clipPath',{id:'watch'});clip.append(svg('circle',{cx:195,cy:195,r:195}));defs.append(clip);const group=svg('g',{'clip-path':'url(#watch)'});group.append(clone);doc.append(defs,group);
-    const text=new XMLSerializer().serializeToString(doc);if(memo.has(text))return memo.get(text);
-    const url=URL.createObjectURL(new Blob([text],{type:'image/svg+xml'})),im=new Image();try{await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=()=>reject(Error('Map SVG raster failed'));im.src=url;});const canvas=document.createElement('canvas');canvas.width=N;canvas.height=N;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0);const bytes=ctx.getImageData(0,0,N,N).data;memo.set(text,bytes);return bytes;}finally{URL.revokeObjectURL(url);}
+    const text=new XMLSerializer().serializeToString(doc);const cached=memo.get(face);if(cached?.text===text)return cached.bytes;
+    const url=URL.createObjectURL(new Blob([text],{type:'image/svg+xml'}));try{const im=new Image();await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=()=>reject(Error('Map SVG raster failed'));im.src=url;});const canvas=document.createElement('canvas');canvas.width=N;canvas.height=N;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0);const bytes=ctx.getImageData(0,0,N,N).data;memo.set(face,{text,bytes});return bytes;}finally{URL.revokeObjectURL(url);}
   }
   function component(mask,total){if(!total)return 0;const seen=new Uint8Array(mask.length),queue=new Int32Array(mask.length);let largest=0;for(let i=0;i<mask.length;i++)if(mask[i]&&!seen[i]){let head=0,tail=0;queue[tail++]=i;seen[i]=1;while(head<tail){const k=queue[head++],x=k%N;for(const j of [x?k-1:-1,x<N-1?k+1:-1,k>=N?k-N:-1,k+N<mask.length?k+N:-1])if(j>=0&&mask[j]&&!seen[j]){seen[j]=1;queue[tail++]=j;}}largest=Math.max(largest,tail);}return largest/total;}
   async function measure(face,c,s,p){

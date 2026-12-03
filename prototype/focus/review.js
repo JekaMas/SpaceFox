@@ -1,5 +1,8 @@
 /* SPDX-License-Identifier: MIT. Actual browser diagnostics; no native or human acceptance claims. */
-(async()=>{'use strict';const $=s=>document.querySelector(s),load=async p=>(await fetch(p,{cache:'no-store'})).json();
+(async()=>{
+  'use strict';
+  await window.SpaceFoxFonts.require(["600 80px 'Barlow Semi Condensed'", "600 80px 'Roboto Condensed'", "500 21px 'Noto Sans'"].map(font => [font, 'Россия USA']));
+const $=s=>document.querySelector(s),load=async p=>(await fetch(p,{cache:'no-store'})).json();
 const [config,paints,selection,author,extra,oldPolicy]=await Promise.all(['variants.json','../relay/variants.json','../marker/final-selection.json','../composition/scenes.json','../composition/additional-scenes.json','../composition/policy.json'].map(load));
 const parent=selection.candidates.find(c=>c.id===paints.baseId),paint=paints.variants.find(p=>p.id==='clear'),scenes=[...author,...extra],policy={...oldPolicy,fontMin:{...oldPolicy.fontMin,field:28}},roles={source:'Исходное',steps:'Шаги',energy:'Body Battery',heart:'Пульс',stress:'Стресс',calories:'Калории',battery:'Заряд'};let index=0,native=true,solo=false,selected=config.selected,result;
 const configure=(source,chosen=['source','source','source','source'])=>{const s=structuredClone(source);s.deviceBattery=source.fields.find(f=>f.role==='battery')?.value??null;s.fields=chosen.map((r,i)=>r==='source'?structuredClone(source.fields[i]):structuredClone(source.fields.find(f=>f.role===r)||{role:r,value:null,displayLabel:'—'}));return s;};
@@ -23,6 +26,19 @@ $('#measure').onclick=async()=>{document.querySelectorAll('button,select').forEa
  for(const p of paths){const path=new URL(p,location.href).pathname.slice(1);sourceSHA256[path]=await hash(await(await fetch(p,{cache:'no-store'})).arrayBuffer());}
  result={config,policy,sourceScenes:scenes,sourceSHA256,rows,observedAt:new Date().toISOString(),scope:'Actual browser DOM/SVG measurements. Existing metric v3 uses navy reference backdrop for transparent raster diagnostics; black-background contrast is conservatively modeled with this brighter navy reference. Feathered map masks protect text. Not human/native/power evidence.'};$('#status').textContent='Готово: '+rows.length+' наблюдений. Ошибки сохранены в экспорте.';
 }catch(e){$('#status').textContent='Ошибка: '+e.message;throw e;}finally{$('#bed').replaceChildren();document.querySelectorAll('button,select').forEach(e=>e.disabled=false);$('#download').disabled=!result;}};
-$('#download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(result)],{type:'application/json'}));a.download='spacefox-focus.json';a.click();};
-await Promise.all(["600 80px 'Barlow Condensed'","600 80px 'Roboto Condensed'","500 21px 'Noto Sans'"].map(f=>document.fonts.load(f,'Россия USA')));await document.fonts.ready;gallery();
+$('#download').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(result)],{type:'application/json'}));
+  try{
+    const link=document.createElement('a');
+    link.href=url;
+    link.download='spacefox-focus.json';
+    link.click();
+    // Keep the download URL alive until the browser has consumed the click.
+    setTimeout(()=>URL.revokeObjectURL(url),5000);
+  }catch(error){
+    URL.revokeObjectURL(url);
+    throw error;
+  }
+};
+gallery();
 })();

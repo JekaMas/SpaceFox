@@ -1,0 +1,271 @@
+{
+  "date": "2026-12-03",
+  "worktree": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202",
+  "scope": "SpaceFox watchface reliability. Cybersecurity observations are journal-only.",
+  "observedLongOwnerCount": 19,
+  "longOwners": [
+    {
+      "owner": "display",
+      "events": 8380641,
+      "assertions": 16447678,
+      "productive_ms": 606006,
+      "receipt": "/Users/jekamas/.codex/tmp/spacefox-store31-campaign-600-all/summary.json"
+    },
+    {
+      "owner": "request",
+      "events": 5830466,
+      "assertions": 10664717,
+      "productive_ms": 606005,
+      "receipt": "/Users/jekamas/.codex/tmp/spacefox-store31-campaign-600-all/summary.json"
+    },
+    {
+      "owner": "scene",
+      "events": 8811495,
+      "assertions": 15124072,
+      "productive_ms": 606003,
+      "receipt": "/Users/jekamas/.codex/tmp/spacefox-store31-campaign-600-all/summary.json"
+    },
+    {
+      "owner": "storage",
+      "events": 1270310,
+      "assertions": 3476578,
+      "productive_ms": 606020,
+      "receipt": "/Users/jekamas/.codex/tmp/spacefox-store31-campaign-600-all/summary.json"
+    },
+    {
+      "owner": "temporal",
+      "events": 1311311,
+      "assertions": 3903437,
+      "productive_ms": 606099,
+      "receipt": "/Users/jekamas/.codex/tmp/spacefox-store31-campaign-600-all/summary.json"
+    },
+    {
+      "owner": "cache-map",
+      "events": 1020738,
+      "assertions": 3520924,
+      "productive_ms": 606174,
+      "receipt": "/Users/jekamas/.codex/tmp/spacefox-store31-campaign-600-all/summary.json"
+    },
+    {
+      "owner": "view",
+      "events": 2969550,
+      "assertions": 4189516,
+      "productive_ms": 606072,
+      "receipt": "/Users/jekamas/.codex/tmp/spacefox-store31-campaign-600-all/summary.json"
+    },
+    {
+      "owner": "foreground",
+      "events": 513253,
+      "assertions": 2772441,
+      "productive_ms": 606001,
+      "receipt": "/Users/jekamas/.codex/tmp/spacefox-store31-campaign-600-all/summary.json"
+    },
+    {
+      "owner": "reminder",
+      "events": 607200,
+      "assertions": 2362826,
+      "productive_ms": 606110,
+      "receipt": "/Users/jekamas/.codex/tmp/spacefox-store31-campaign-600-all/summary.json"
+    },
+    {
+      "owner": "source",
+      "events": 442495,
+      "assertions": 1580889,
+      "productive_ms": 606094,
+      "receipt": "/Users/jekamas/.codex/tmp/spacefox-store31-campaign-600-all/summary.json"
+    },
+    {
+      "owner": "art-lease",
+      "events": 1885955,
+      "assertions": 4710181,
+      "productive_ms": 606076,
+      "receipt": "/Users/jekamas/.codex/tmp/spacefox-store31-campaign-600-remaining/summary.json"
+    },
+    {
+      "owner": "wake",
+      "events": 3025577,
+      "assertions": 3706337,
+      "productive_ms": 606047,
+      "receipt": "/Users/jekamas/.codex/tmp/spacefox-store31-campaign-600-remaining/summary.json"
+    },
+    {
+      "owner": "service-failure",
+      "events": 1016457,
+      "assertions": 6802592,
+      "productive_ms": 606282,
+      "receipt": "/Users/jekamas/.codex/tmp/spacefox-store31-campaign-600-remaining/summary.json"
+    },
+    {
+      "owner": "lifecycle-effects",
+      "events": 2849936,
+      "assertions": 3669776,
+      "productive_ms": 606089,
+      "receipt": "/Users/jekamas/.codex/tmp/spacefox-store31-campaign-600-remaining/summary.json"
+    },
+    {
+      "owner": "fields",
+      "events": 1024284,
+      "assertions": 5470620,
+      "productive_ms": 606273,
+      "receipt": "/Users/jekamas/.codex/tmp/spacefox-store31-campaign-600-leases-cache/summary.json"
+    },
+    {
+      "owner": "fitness",
+      "events": 982536,
+      "assertions": 5125568,
+      "productive_ms": 606221,
+      "receipt": "/Users/jekamas/.codex/tmp/spacefox-store31-campaign-600-leases-cache/summary.json"
+    },
+    {
+      "owner": "field-lease",
+      "events": 1283587,
+      "assertions": 1564371,
+      "productive_ms": 606157,
+      "receipt": "/Users/jekamas/.codex/tmp/spacefox-store31-campaign-600-leases-cache/summary.json"
+    },
+    {
+      "owner": "cache-retention",
+      "events": 1196619,
+      "assertions": 1484699,
+      "productive_ms": 606303,
+      "receipt": "/Users/jekamas/.codex/tmp/spacefox-store31-campaign-600-leases-cache/summary.json"
+    },
+    {
+      "owner": "asset-batch",
+      "events": 408318,
+      "assertions": 1297738,
+      "productive_ms": 606211,
+      "receipt": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/campaign-600-checksum/summary.json"
+    }
+  ],
+  "longAssetOwner": "GREEN completed606211productive ms,408318events,1297738assertions,7704traces. Full declared coverage nonzero. Exact current owner source preserved.",
+  "parserCurrent": "GREEN completed exact4selector actual SDK FR165Music batch.4864JSON/35raster mutations plus960digest lexical refusals, disposal and parser restart. Diagnostic release admission remains open.",
+  "authoritativeTasks": "tasks.md",
+  "completedTaskCount": 1,
+  "totalTaskCount": 15,
+  "physicalCorrectedWatchAcceptance": "OPEN",
+  "release": "OPEN",
+  "currentImmutableBatch": {
+    "state": "TARGETED_GREEN",
+    "profiles": {
+      "fr165": 11,
+      "fr165m": 11
+    },
+    "negativeAllocationControl": "Original failure retained. Permanent assertion rejects allocating mutant at cycle1792.",
+    "longCampaign": "GREEN",
+    "ordinaryStorage": "GREEN"
+  },
+  "returnControl": "Refuted in temporary source copy, production wrapper returns unchanged.",
+  "currentHead": "e2cf09dffbaaa05a726a59e5447cd89149db48ee",
+  "sourceState": "Preserved author/peer WIP on fix/fr165m-store31-complete-audit",
+  "nativeUi": "Inspection timeout, visual acceptance open",
+  "next": "Final software source/content/provenance/DAG checker, same retained peer acceptance, then Root commit binding/sign/export/publication and separate physical observation.",
+  "currentDiagnostics": {
+    "checksumPorts": "All three finite controls still grow used memory. Read-only checksum replacement and both replacements survived20000iterations, writer-only replacement failed. These test fakes are not product acceptance.",
+    "loopLocalRelease": "Three recovery controls PASS, full closure ERROR after12000checkpoint. Temporary source copy not applied.",
+    "singleClassResident": "Full closure TooManyObjects after10000checkpoint. Temporary residency copy not applied.",
+    "ordinaryCallbackStorage": "Ordinary watchface131072byte heap, actual Storage,20closures per draw callback. OutOfMemory before1000cycle checkpoint. Initial peak versus accumulation still unresolved.",
+    "optimizerExperiment": "O0/O1 exact-source comparison running at /Users/jekamas/.codex/tmp/spacefox-store31-optimizer-levels-kellzfdi. Earlier driver failed to replace separated -O 2 arguments, preserved as misconfiguration, stopped duplicate observation."
+  },
+  "checksumRepair": {
+    "states": "COLD READY",
+    "owner": "NativeImmutableChecksum owned by application VM",
+    "independentInputOracle": "Python hashlib fixture identities with fresh decoded-like strings",
+    "targetedProfiles": {
+      "fr165": {
+        "PASS": 11,
+        "cycles": 9216,
+        "baselineBytes": 307760,
+        "finalBytes": 307760,
+        "peakBytes": 307760
+      },
+      "fr165m": {
+        "PASS": 11,
+        "cycles": 9216,
+        "baselineBytes": 307776,
+        "finalBytes": 307776,
+        "peakBytes": 307776
+      }
+    },
+    "allocationMutation": "Rejected by permanent memory assertion at cycle1792",
+    "longCampaign": {
+      "state": "GREEN",
+      "directory": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/campaign-600-checksum",
+      "productiveMs": 606211,
+      "events": 408318,
+      "assertions": 1297738,
+      "traces": 7704,
+      "coverage": {
+        "request": 73318,
+        "invalid_put": 34938,
+        "recovery": 42871,
+        "complete": 27812,
+        "terminal_cleanup": 7704,
+        "restart": 34942,
+        "valid_put": 88848,
+        "select": 35162,
+        "write_fault": 18290,
+        "corrupt": 35282,
+        "read_fault": 35127,
+        "write_noop": 24599
+      }
+    }
+  },
+  "ordinaryFrameProbe": {
+    "status": "passed",
+    "completion": [
+      16000,
+      800,
+      73992,
+      72088
+    ],
+    "fatal": false,
+    "scope": "Same16000closure real-Storage ordinary131072byte watchface benchmark as retained RED; actual current checksum pool source. Private disposable UUID only.",
+    "sourceStable": true,
+    "elapsedSeconds": 186.65836362494156,
+    "rawExit": 143,
+    "directory": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/framed-checksum",
+    "cycles": 16000,
+    "frames": 800,
+    "observedPeak": 73992,
+    "releasedBytes": 72088,
+    "memoryLimit": 131072
+  },
+  "sourceApplicability": "Nineteen separate requested owner campaigns have completed with their exact source scopes. Prior18greens retain their original claim boundaries. Final current-tree reconciliation and peer acceptance remain open.",
+  "currentPeer": "/root/final_native_peer",
+  "currentNativeVerification": {
+    "version": "0.2.23",
+    "nativeId": "60ab14d1",
+    "requiredSelectorsPerProfile": 102,
+    "profiles": [
+      "fr165",
+      "fr165m"
+    ],
+    "status": "GREEN",
+    "realResourceControls": "GREEN, retained peer receipts",
+    "normalSource": "evidence/final-native-peer/",
+    "observationCount": 204,
+    "fr165Passed": 102,
+    "fr165mPassed": 102,
+    "rawWholeBatchStatus": "Earlier whole-batch REDs retained",
+    "proofBoundary": "Exact204current-set observations retain their actual source/program/input domains. Latest animation-only selector extension has both-profile direct PASS.",
+    "retainedReconciledObservations": 194,
+    "remaining": "Full software ledger/DAG checker closure then root signed export/publication. Physical corrected-watch and opaque external observations remain pending.",
+    "currentAffectedObservations": 8,
+    "extendedResourceObservations": 2,
+    "receipt": "final-native-peer/final-native-verdict.json",
+    "latestAnimationCases": 23,
+    "latestAnimationProfiles": 2
+  },
+  "hostErrorContract": {
+    "status": "GREEN",
+    "properties": [
+      "A05.complete",
+      "A06.complete"
+    ],
+    "uniquePassedTests": 23,
+    "counterexamples": 17,
+    "report": "error-contract-review/REPORT.md",
+    "peer": "final-native-peer/host-error-contract-peer.json"
+  }
+}

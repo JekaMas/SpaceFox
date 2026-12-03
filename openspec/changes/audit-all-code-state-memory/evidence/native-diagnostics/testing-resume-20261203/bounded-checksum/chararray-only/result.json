@@ -1,0 +1,22 @@
+{
+  "status": "failed",
+  "raw_exit_code": 1,
+  "expected_tests": [
+    "assetReadbackRejectsSilentMutation",
+    "assetStorageFaultsRecoverRepeatedly",
+    "assetBatchMalformedIndexStateRecovers",
+    "digestLexicalScanPreservesCanonicalIdentity",
+    "freshStoredCleared"
+  ],
+  "observed_tests": {
+    "assetReadbackRejectsSilentMutation": "PASS",
+    "assetStorageFaultsRecoverRepeatedly": "PASS",
+    "assetBatchMalformedIndexStateRecovers": "PASS",
+    "digestLexicalScanPreservesCanonicalIdentity": "PASS",
+    "freshStoredCleared": "ERROR"
+  },
+  "observed_count": 5,
+  "launcher_nonzero_framework_pass": false,
+  "elapsedSeconds": 78.72520858398639,
+  "sourceStable": true
+}

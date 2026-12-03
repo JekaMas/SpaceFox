@@ -1,0 +1,98 @@
+[
+  {
+    "path": "prototype/composition/core.js",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "tools/composition_audit.py",
+    "pythonCompile": "PASS"
+  },
+  {
+    "path": "prototype/composition/metrics.js",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "prototype/relay/header-review.js",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "prototype/relay/review.js",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "prototype/countdown-status/status-review.js",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "prototype/focus/review.js",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "prototype/rocket-models/review.js",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "prototype/wide-map/review.js",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "prototype/marker/compare.js",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "prototype/marker/lab.js",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "prototype/composition/recheck.js",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "prototype/composition/lab.js",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "prototype/features/lab.js",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "tests/test_composition.py",
+    "pythonCompile": "PASS"
+  },
+  {
+    "path": "tests/test_browser_resources.py",
+    "pythonCompile": "PASS"
+  },
+  {
+    "check": "git diff --check owned files",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

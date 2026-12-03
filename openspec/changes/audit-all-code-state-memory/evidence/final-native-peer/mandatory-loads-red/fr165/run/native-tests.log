@@ -1,0 +1,21 @@
+------------------------------------------------------------------------------
+Executing test sf017...
+
+Error: Unhandled Exception
+Exception: ASSERTION FAILED
+Stack: 
+  - API code 0x30000203 
+  - API code 0x30000174 
+  - realFontAndColdLowFailuresRecover() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/NativeResourceEffects.mc:108 0x100152d3 
+  - sf017() at /private/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/spacefox-build-14qw_cmd/runtime-dispatch/RuntimeSelectors.mc:20 0x1000a7ad 
+  - evaluate_test_entries_210_to_240() at /Users/jekamas/.codex/tmp/spacefox-native-peer-mandatory-loads-023-20261203/fr165/gen/006-B4432-00/source/UnitTests.mcgen:806 0x10027ca8 
+  - runTest() at /Users/jekamas/.codex/tmp/spacefox-native-peer-mandatory-loads-023-20261203/fr165/gen/006-B4432-00/source/UnitTests.mcgen:1110 0x10028018 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                               Status:
+sf017                               ERROR
+Ran 1 test
+
+FAILED (passed=0, failed=0, errors=1)

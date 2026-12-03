@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "reviewer": "final_native_peer",
+  "status": "GREEN",
+  "authorReceipt": "openspec/changes/audit-all-code-state-memory/evidence/error-contract-review/self-green.json",
+  "sourceSha256": {
+    "tools/spacefox/provider.py": "df83aa8b6cd98ced2b7c942e8586cc459e25ff1cc47d6bc248ed933557fbaf8e",
+    "tools/spacefox/wire.py": "e0da5763499ca5fb53047a2761e8348808c3c2a9fbc5dccf0427f771a8ee65d0",
+    "tools/spacefox/publisher.py": "8a39405d048991a10237f124cafb4b8dc5e1b721819e6bd02d2b791823177f3d",
+    "tools/update_feed.py": "34ac23f705f182919ab3f1e49e596fa81443d4f57216917d6981a2d3b82a5035",
+    "tests/test_complete_boundary_audit.py": "e7dbd65fa1d60426110d96151f5f3f85cd64747453f48ac51fb85b9804eb920e",
+    "tests/test_wire_selection_age.py": "1b3a2a8e9892aba07a6ba93f5a2d641d16b060472b5d7ec66b928d6c5c001b21"
+  },
+  "review": "Complete six frozen delta bodies plus surrounding required-key, typed record/timing/ascent, publisher and public wire validation. Shared decoder normalizes selected/upcoming records once. Finite float refusal occurs during JSON allocation. Existing iterative source pin traversal remains unchanged.",
+  "observations": "Retained23unique source-bound author tests,17explicit failure replays, original typed boundary RED and combined invalid-UTC/ascent RED preserved.",
+  "independentChecks": "Required-key presence precedes indexing. LaunchRecord/Timing validate before epoch comparison. AcceptedLaunch validates flags. ScheduleState validates supplied now. Raw8192byte feed bound remains below65536byte durable entry bound after extraction. Canonical encoding remains checked once. Source-fence iterative traversal and exact pin validation retain current source.",
+  "limitations": "Finite host decoder/provider/source-fence scope. Native boundary SDK and physical watch tracked separately."
+}

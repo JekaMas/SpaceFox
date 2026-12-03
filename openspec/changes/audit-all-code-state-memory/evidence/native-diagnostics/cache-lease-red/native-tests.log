@@ -1,0 +1,55 @@
+------------------------------------------------------------------------------
+Executing test malformedPublisherStampDoesNotFreezeValidUpdates...
+
+Error: Unhandled Exception
+Exception: ASSERTION FAILED: malformed summary must not freeze newer valid response
+Stack: 
+  - API code 0x30000203 
+  - malformedPublisherStampDoesNotFreezeValidUpdates() at /Users/jekamas/.codex/tmp/spacefox-store31-cache-lease-counterexamples/Counterexamples.mc:7 0x10010d04 
+  - evaluate_test_entries_0_to_30() at /Users/jekamas/.codex/tmp/spacefox-store31-cache-lease-counterexamples/gen/006-B4433-00/source/UnitTests.mcgen:85 0x100215f2 
+  - runTest() at /Users/jekamas/.codex/tmp/spacefox-store31-cache-lease-counterexamples/gen/006-B4433-00/source/UnitTests.mcgen:601 0x10022003 
+ERROR
+------------------------------------------------------------------------------
+Executing test foreignPointerCannotBlockCurrentSource...
+
+Error: Unhandled Exception
+Exception: ASSERTION FAILED: foreign pointer cannot supply current-source publisher floor
+Stack: 
+  - API code 0x30000203 
+  - foreignPointerCannotBlockCurrentSource() at /Users/jekamas/.codex/tmp/spacefox-store31-cache-lease-counterexamples/Counterexamples.mc:15 0x10001be8 
+  - evaluate_test_entries_0_to_30() at /Users/jekamas/.codex/tmp/spacefox-store31-cache-lease-counterexamples/gen/006-B4433-00/source/UnitTests.mcgen:87 0x1002160d 
+  - runTest() at /Users/jekamas/.codex/tmp/spacefox-store31-cache-lease-counterexamples/gen/006-B4433-00/source/UnitTests.mcgen:601 0x10022003 
+ERROR
+------------------------------------------------------------------------------
+Executing test failedSubscriptionReleasesPossibleAcquisition...
+
+Error: Unhandled Exception
+Exception: ASSERTION FAILED: failed subscribe may acquire before throwing and must release its lease
+Stack: 
+  - API code 0x30000203 
+  - failedSubscriptionReleasesPossibleAcquisition() at /Users/jekamas/.codex/tmp/spacefox-store31-cache-lease-counterexamples/Counterexamples.mc:28 0x10013403 
+  - evaluate_test_entries_0_to_30() at /Users/jekamas/.codex/tmp/spacefox-store31-cache-lease-counterexamples/gen/006-B4433-00/source/UnitTests.mcgen:89 0x10021628 
+  - runTest() at /Users/jekamas/.codex/tmp/spacefox-store31-cache-lease-counterexamples/gen/006-B4433-00/source/UnitTests.mcgen:601 0x10022003 
+ERROR
+------------------------------------------------------------------------------
+Executing test failedSubscriptionReleaseRetainsRetryOwnership...
+
+Error: Unhandled Exception
+Exception: ASSERTION FAILED: failed release must stay owned for next lifecycle cleanup
+Stack: 
+  - API code 0x30000203 
+  - failedSubscriptionReleaseRetainsRetryOwnership() at /Users/jekamas/.codex/tmp/spacefox-store31-cache-lease-counterexamples/Counterexamples.mc:33 0x10006730 
+  - evaluate_test_entries_0_to_30() at /Users/jekamas/.codex/tmp/spacefox-store31-cache-lease-counterexamples/gen/006-B4433-00/source/UnitTests.mcgen:91 0x10021643 
+  - runTest() at /Users/jekamas/.codex/tmp/spacefox-store31-cache-lease-counterexamples/gen/006-B4433-00/source/UnitTests.mcgen:601 0x10022003 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                                            Status:
+malformedPublisherStampDoesNotFreezeValidUpdates ERROR
+foreignPointerCannotBlockCurrentSource           ERROR
+failedSubscriptionReleasesPossibleAcquisition    ERROR
+failedSubscriptionReleaseRetainsRetryOwnership   ERROR
+Ran 4 tests
+
+FAILED (passed=0, failed=0, errors=4)

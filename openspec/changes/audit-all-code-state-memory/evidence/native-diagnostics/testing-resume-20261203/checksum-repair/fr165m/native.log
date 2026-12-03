@@ -1,0 +1,56 @@
+------------------------------------------------------------------------------
+Executing test immutableChecksumFailureRecovers...
+PASS
+------------------------------------------------------------------------------
+Executing test immutableChecksumReleasedOnAppStop...
+PASS
+------------------------------------------------------------------------------
+Executing test assetClosuresStayWithinWatchHeap...
+DEBUG (10:12): ASSET_CLOSURE_MEMORY cycles=9216 baseline=307776 final=307776 peak=307776 relativeBudget=131072
+PASS
+------------------------------------------------------------------------------
+Executing test generatedAssetBatch...
+DEBUG (10:12): GENERATED_ASSET_BATCH seeds=64 events=3372 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test assetIndexRetainsActiveAndPendingClosures...
+DEBUG (10:12): ASSET_INDEX entries=84 packedChars=5712 observedUsedPeak=366408
+PASS
+------------------------------------------------------------------------------
+Executing test assetIndexCompactsInstalledRowsAndRetriesWrite...
+PASS
+------------------------------------------------------------------------------
+Executing test assetStorageFaultsRecoverRepeatedly...
+DEBUG (10:12): ASSET_STORAGE_FAULTS cycles=2048 recovered=true
+PASS
+------------------------------------------------------------------------------
+Executing test assetBatchMalformedIndexStateRecovers...
+PASS
+------------------------------------------------------------------------------
+Executing test assetReadbackRejectsSilentMutation...
+PASS
+------------------------------------------------------------------------------
+Executing test appStopDetachesAfterTeardownFailure...
+PASS
+------------------------------------------------------------------------------
+Executing test generatedForegroundDelivery...
+DEBUG (10:12): GENERATED_FOREGROUNDDELIVERY seeds=32 events=1494 after_each=true end=true
+PASS
+
+==============================================================================
+RESULTS
+Test:                                          Status:
+immutableChecksumFailureRecovers               PASS
+immutableChecksumReleasedOnAppStop             PASS
+assetClosuresStayWithinWatchHeap               PASS
+generatedAssetBatch                            PASS
+assetIndexRetainsActiveAndPendingClosures      PASS
+assetIndexCompactsInstalledRowsAndRetriesWrite PASS
+assetStorageFaultsRecoverRepeatedly            PASS
+assetBatchMalformedIndexStateRecovers          PASS
+assetReadbackRejectsSilentMutation             PASS
+appStopDetachesAfterTeardownFailure            PASS
+generatedForegroundDelivery                    PASS
+Ran 11 tests
+
+PASSED (passed=11, failed=0, errors=0)

@@ -1,0 +1,64 @@
+{
+  "at": "2026-12-02T18:25:24.277710+00:00",
+  "agent": "/root/complete_archive_code_audit",
+  "completePrototypeBodyMatches": [
+    {
+      "currentPath": "prototype/relay/header-renderer.js",
+      "sha256": "a817803c8366202d0d1ab10c83c1da1580243a97cdb6cb5b9786ae249c8ba44d",
+      "bytes": 3276,
+      "group": 45,
+      "reviewedRepresentative": "openspec/changes/compose-brighter-geography/evidence/relay-header/observed-source/header-renderer.js",
+      "reviewedOriginalLines": {
+        "start": 1,
+        "end": 33
+      },
+      "bodyReviewStatus": "COMPLETE_ACTUAL_BODY_REVIEW",
+      "notes": "archive-review-notes.json#45",
+      "applicability": "Peer retains live callsites/state/resource/failure/proof applicability. Full exact-body review only reused."
+    },
+    {
+      "currentPath": "prototype/composition/renderer.js",
+      "sha256": "8dc0947a57445416cabbc15577f766a34578c3a1a8ba497299da80583a7e71ff",
+      "bytes": 8333,
+      "group": 58,
+      "reviewedRepresentative": "openspec/changes/compose-brighter-geography/evidence/versions/G3/renderer.js",
+      "reviewedOriginalLines": {
+        "start": 1,
+        "end": 53
+      },
+      "bodyReviewStatus": "COMPLETE_ACTUAL_BODY_REVIEW",
+      "notes": "archive-review-notes.json#58",
+      "applicability": "Peer retains live callsites/state/resource/failure/proof applicability. Full exact-body review only reused."
+    },
+    {
+      "currentPath": "prototype/composition/review.js",
+      "sha256": "2bb544235defb2f616a1f6f6f2229ef8701dfc91dc36155f510cd9458c6aa975",
+      "bytes": 2426,
+      "group": 61,
+      "reviewedRepresentative": "openspec/changes/compose-brighter-geography/evidence/versions/pre-v3/review.js",
+      "reviewedOriginalLines": {
+        "start": 1,
+        "end": 8
+      },
+      "bodyReviewStatus": "COMPLETE_ACTUAL_BODY_REVIEW",
+      "notes": "archive-review-notes.json#61",
+      "applicability": "Peer retains live callsites/state/resource/failure/proof applicability. Full exact-body review only reused."
+    },
+    {
+      "currentPath": "prototype/countdown-status/countdown-status.js",
+      "sha256": "996b634f3faa08ed37f872bcb0260854e52dfc76612786e9c58e758e1fe1d656",
+      "bytes": 1151,
+      "group": 62,
+      "reviewedRepresentative": "openspec/changes/enlarge-relay-fields/evidence/countdown-status/before-relocation/countdown-status.js",
+      "reviewedOriginalLines": {
+        "start": 1,
+        "end": 16
+      },
+      "bodyReviewStatus": "COMPLETE_ACTUAL_BODY_REVIEW",
+      "notes": "archive-review-notes.json#62",
+      "applicability": "Peer retains live callsites/state/resource/failure/proof applicability. Full exact-body review only reused."
+    }
+  ],
+  "vendorBoundary": "This archive agent has no complete model-visible D3/topojson/lucide body read receipt. Runtime loading and dependency/hash checks do not establish full vendor-body review.",
+  "changedBrowserBodies": "Current browser batch differs from original archived snapshots. Exact pre-repair sources preserved, source-bound self-GREEN and diffs in browser-resources/. Peer should review current stable deltas."
+}

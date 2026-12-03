@@ -1,0 +1,41 @@
+FFFF
+======================================================================
+FAIL: test_new_measurement_buttons_keep_historical_controls_and_current_rows_separate (tests.test_browser_resources.BrowserResourceTest.test_new_measurement_buttons_keep_historical_controls_and_current_rows_separate) (kind='rocket-models', failure=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 346, in test_new_measurement_buttons_keep_historical_controls_and_current_rows_separate
+    self.assertNotIn('error', case)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 'error' unexpectedly found in {'kind': 'rocket-models', 'failure': None, 'measured': 0, 'error': 'Error: Retained control source drift: prototype/layout-data.js', 'status': 'Ошибка: Retained control source drift: prototype/layout-data.js', 'downloadDisabled': True, 'controlsDisabled': False, 'result': None}
+
+======================================================================
+FAIL: test_new_measurement_buttons_keep_historical_controls_and_current_rows_separate (tests.test_browser_resources.BrowserResourceTest.test_new_measurement_buttons_keep_historical_controls_and_current_rows_separate) (kind='rocket-models', failure='measurement')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 342, in test_new_measurement_buttons_keep_historical_controls_and_current_rows_separate
+    self.assertEqual(case['measured'], 0 if case['failure'] == 'witness' else 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_new_measurement_buttons_keep_historical_controls_and_current_rows_separate (tests.test_browser_resources.BrowserResourceTest.test_new_measurement_buttons_keep_historical_controls_and_current_rows_separate) (kind='wide-map', failure=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 346, in test_new_measurement_buttons_keep_historical_controls_and_current_rows_separate
+    self.assertNotIn('error', case)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 'error' unexpectedly found in {'kind': 'wide-map', 'failure': None, 'measured': 0, 'error': 'Error: Retained control source drift: prototype/layout-data.js', 'status': 'Ошибка: Retained control source drift: prototype/layout-data.js', 'downloadDisabled': True, 'controlsDisabled': False, 'result': None}
+
+======================================================================
+FAIL: test_new_measurement_buttons_keep_historical_controls_and_current_rows_separate (tests.test_browser_resources.BrowserResourceTest.test_new_measurement_buttons_keep_historical_controls_and_current_rows_separate) (kind='wide-map', failure='measurement')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 342, in test_new_measurement_buttons_keep_historical_controls_and_current_rows_separate
+    self.assertEqual(case['measured'], 0 if case['failure'] == 'witness' else 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 1 test in 0.151s
+
+FAILED (failures=4)

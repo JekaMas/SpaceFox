@@ -1,0 +1,50 @@
+test_cas_parent_timeout_cleans_killed_child_databases (tests.test_child_temp_ownership.ChildTempOwnership.test_cas_parent_timeout_cleans_killed_child_databases) ... FAIL
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tempfile.py:962: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/spacefox-state-mos1hik3'>
+  _warnings.warn(warn_message, ResourceWarning)
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tempfile.py:962: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/var/folders/5q/gkjywh617zn6lrvf1_f51kv40000gn/T/durable-authority-clwcdcqe'>
+  _warnings.warn(warn_message, ResourceWarning)
+test_normal_death_entries_keep_child_databases_under_parent_cleanup (tests.test_child_temp_ownership.ChildTempOwnership.test_normal_death_entries_keep_child_databases_under_parent_cleanup) ... FAIL
+
+======================================================================
+FAIL: test_cas_parent_timeout_cleans_killed_child_databases (tests.test_child_temp_ownership.ChildTempOwnership.test_cas_parent_timeout_cleans_killed_child_databases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_child_temp_ownership.py", line 95, in test_cas_parent_timeout_cleans_killed_child_databases
+    observations = self.run_fixture(durable.DurableAuthorityWholeTest,
+        'test_two_process_reservation_cas', ambient, cancel_barrier=True)
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_child_temp_ownership.py", line 64, in run_fixture
+    self.assertIn('worker barrier timed out', result.failures[0][1])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'worker barrier timed out' not found in 'Traceback (most recent call last):\n  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_durable_publisher_whole.py", line 29, in setUp\n    self.pub = Publisher(self.store, self.code)\n               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/publisher.py", line 978, in __init__\n    self.head, self._ledger = store.load()\n                              ~~~~~~~~~~^^\n  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/publisher.py", line 665, in load\n    return self._load_authority(validate_artifacts=True)\n           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/publisher.py", line 688, in _load_authority\n    doc = self._ledger_at(head)\n  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/publisher.py", line 660, in _ledger_at\n    return decode_ledger(self._blob(revision, \'ledger.json\', MAX_LEDGER_BYTES),\n                         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/publisher.py", line 657, in _blob\n    return self._blobs(revision, {path: limit})[path]\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/publisher.py", line 619, in _blobs\n    result = _run_bounded_child(argv, names, maximum=budget + len(missing) * 256,\n                                timeout=GIT_TOTAL_SECONDS)\n  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/catalog.py", line 1071, in _run_bounded_child\n    remaining = deadline - time.monotonic()\n                           ~~~~~~~~~~~~~~^^\n  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_child_temp_ownership.py", line 45, in cancellation_clock\n    raise AssertionError(\'controlled children did not reach the actual barrier\')\nAssertionError: controlled children did not reach the actual barrier\n'
+
+======================================================================
+FAIL: test_normal_death_entries_keep_child_databases_under_parent_cleanup (tests.test_child_temp_ownership.ChildTempOwnership.test_normal_death_entries_keep_child_databases_under_parent_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_child_temp_ownership.py", line 88, in test_normal_death_entries_keep_child_databases_under_parent_cleanup
+    observations.extend(self.run_fixture(owner, method, ambient))
+                        ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_child_temp_ownership.py", line 67, in run_fixture
+    self.assertEqual(result.errors + result.failures, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [(<tests.test_hosted_durable_controls.Dura[438 chars]\n')] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+(<tests.test_hosted_durable_controls.DurableAuthorityWholeTest testMethod=test_actual_http_then_process_death_retains_consumed_permission>, 'Traceback (most recent call last):\n  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_hosted_durable_controls.py", line 102, in test_actual_http_then_process_death_retains_consumed_permission\n    self.assertEqual(1,len(calls))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\nAssertionError: 1 != 0\n')
+
++ []
+- [(<tests.test_hosted_durable_controls.DurableAuthorityWholeTest testMethod=test_actual_http_then_process_death_retains_consumed_permission>,
+-   'Traceback (most recent call last):\n'
+-   '  File '
+-   '"/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_hosted_durable_controls.py", '
+-   'line 102, in '
+-   'test_actual_http_then_process_death_retains_consumed_permission\n'
+-   '    self.assertEqual(1,len(calls))\n'
+-   '    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n'
+-   'AssertionError: 1 != 0\n')]
+
+----------------------------------------------------------------------
+Ran 2 tests in 11.941s
+
+FAILED (failures=2)

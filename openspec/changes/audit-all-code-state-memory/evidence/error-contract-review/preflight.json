@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-03T07:54:49.003412+00:00",
+  "personal": {
+    "source": "/Users/jekamas/.codex/AGENTS.md",
+    "resolved": "/Users/jekamas/.local/share/agent-workflow/releases/55d39c4376a0f569e41a827cccf00bbb4332c89c/defaults/personal.md",
+    "bytes": 6895,
+    "sha256": "50e5389053fb3a499125f331bc8ff414937378279ac61418007d5f3c6b78a641",
+    "delivery": "complete own tool read this turn"
+  },
+  "project": {
+    "source": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/AGENTS.md",
+    "bytes": 794,
+    "sha256": "0683e117f44624af3ef9a532acd1d4049a9fa5983e2b2a3c2d37a1cbbb7d3eee",
+    "delivery": "complete own tool read this turn"
+  },
+  "scope": "Own SpaceFox schedule boundary error necessity/type/algorithm review. No cybersecurity work.",
+  "before": [
+    {
+      "path": "tools/spacefox/provider.py",
+      "sha256": "5aa3c1333531425573338637de2949d4ecbbe8d49426cd49584855ca177026e9",
+      "bytes": 23502,
+      "preserved": "openspec/changes/audit-all-code-state-memory/evidence/error-contract-review/before/tools/spacefox/provider.py"
+    },
+    {
+      "path": "tools/spacefox/wire.py",
+      "sha256": "7101b2d633984540d410541eb879fb18857e1c2d5ac19798fdda7f6ceae56bd1",
+      "bytes": 17267,
+      "preserved": "openspec/changes/audit-all-code-state-memory/evidence/error-contract-review/before/tools/spacefox/wire.py"
+    },
+    {
+      "path": "tools/spacefox/publisher.py",
+      "sha256": "aba1dbc97da8bc8fe6690f8fd428d208a7217b76046fadef9dafe08d0f9e6c56",
+      "bytes": 73608,
+      "preserved": "openspec/changes/audit-all-code-state-memory/evidence/error-contract-review/before/tools/spacefox/publisher.py"
+    },
+    {
+      "path": "tools/update_feed.py",
+      "sha256": "34ac23f705f182919ab3f1e49e596fa81443d4f57216917d6981a2d3b82a5035",
+      "bytes": 18152,
+      "preserved": "openspec/changes/audit-all-code-state-memory/evidence/error-contract-review/before/tools/update_feed.py"
+    },
+    {
+      "path": "tests/test_complete_boundary_audit.py",
+      "sha256": "72d28e2eb1d1bd252f6a689f45187884b93ba2b8ecf8639fb28470744ef222d3",
+      "bytes": 12384,
+      "preserved": "openspec/changes/audit-all-code-state-memory/evidence/error-contract-review/before/tests/test_complete_boundary_audit.py"
+    },
+    {
+      "path": "tests/test_wire_selection_age.py",
+      "sha256": "8970306b1b262a5698f3edda39b3e851d134d5294459fef4f969d37cd9b438d3",
+      "bytes": 1913,
+      "preserved": "openspec/changes/audit-all-code-state-memory/evidence/error-contract-review/before/tests/test_wire_selection_age.py"
+    }
+  ]
+}

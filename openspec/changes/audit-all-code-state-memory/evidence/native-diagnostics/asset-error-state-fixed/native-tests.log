@@ -1,0 +1,52 @@
+------------------------------------------------------------------------------
+Executing test generatedAssetBatch...
+DEBUG (01:31): GENERATED_ASSET_BATCH seeds=64 events=3372 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test assetBatchRejectsPrematureCompletion...
+PASS
+------------------------------------------------------------------------------
+Executing test assetTraceFixturesAreIsolated...
+PASS
+------------------------------------------------------------------------------
+Executing test assetStorageFaultsRecoverRepeatedly...
+DEBUG (01:31): ASSET_STORAGE_FAULTS cycles=2048 recovered=true
+PASS
+------------------------------------------------------------------------------
+Executing test assetBatchMalformedIndexStateRecovers...
+PASS
+------------------------------------------------------------------------------
+Executing test assetReferenceOracleRejectsPathAndSize...
+PASS
+------------------------------------------------------------------------------
+Executing test assetIndexFuzzAndRecovery...
+DEBUG (01:31): ASSET_INDEX_FUZZ refusals=89 recovery=true
+PASS
+------------------------------------------------------------------------------
+Executing test campaignParameterSmoke...
+DEBUG (01:31): PBT_CAMPAIGN_SMOKE owners=19 seeds_per_owner=8 fresh_seed_per_owner=true after_each=true
+PASS
+------------------------------------------------------------------------------
+Executing test generatedServiceFailure...
+DEBUG (01:31): GENERATED_SERVICE_FAILURE seeds=16 events=1209 fake_ports=true after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test nativeReadAndBuildDisposeDropAllReferences...
+PASS
+
+==============================================================================
+RESULTS
+Test:                                      Status:
+generatedAssetBatch                        PASS
+assetBatchRejectsPrematureCompletion       PASS
+assetTraceFixturesAreIsolated              PASS
+assetStorageFaultsRecoverRepeatedly        PASS
+assetBatchMalformedIndexStateRecovers      PASS
+assetReferenceOracleRejectsPathAndSize     PASS
+assetIndexFuzzAndRecovery                  PASS
+campaignParameterSmoke                     PASS
+generatedServiceFailure                    PASS
+nativeReadAndBuildDisposeDropAllReferences PASS
+Ran 10 tests
+
+PASSED (passed=10, failed=0, errors=0)

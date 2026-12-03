@@ -1,0 +1,28 @@
+------------------------------------------------------------------------------
+Executing test assetStorageFaultsRecoverRepeatedly...
+DEBUG (08:40): ASSET_STORAGE_FAULTS cycles=2048 recovered=true
+PASS
+------------------------------------------------------------------------------
+Executing test freshStoredCleared...
+DEBUG (08:40): STORED_CLEARED 0 used=305112
+DEBUG (08:40): STORED_CLEARED 2000 used=476624
+DEBUG (08:41): STORED_CLEARED 4000 used=695392
+DEBUG (08:41): STORED_CLEARED 6000 used=919024
+DEBUG (08:41): STORED_CLEARED 8000 used=1138704
+DEBUG (08:41): STORED_CLEARED 10000 used=1365376
+DEBUG (08:41): STORED_CLEARED 12000 used=1584256
+
+Error: Out Of Memory Error
+Details: Failed invoking <symbol>
+Stack: 
+  -  at 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                               Status:
+assetStorageFaultsRecoverRepeatedly PASS
+freshStoredCleared                  ERROR
+Ran 2 tests
+
+FAILED (passed=1, failed=0, errors=1)

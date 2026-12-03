@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-03T08:25:29.312220+00:00",
+  "remoteRefs": "341656ee6658d5e363b7521ada3fe74bd6263ae2\trefs/heads/main",
+  "latestPolicy": {
+    "version": "0.2.22",
+    "package_sha256": "ae03e93c37f8c935d43938e4a2fe865110c9ad3f8aa70c6244137e9242a99598",
+    "kind": "github_release",
+    "tag": "v0.2.22",
+    "url": "https://github.com/JekaMas/SpaceFox/releases/tag/v0.2.22",
+    "source_revision": "a756c25eeac36158798bbd759300c2556c6a70d8",
+    "tag_revision": "a756c25eeac36158798bbd759300c2556c6a70d8",
+    "original_receipt_sha256": "dbedda8dc6bb79403bfa0b5a44dbda55554371ac6cf3a4a87a478de2c8363b03",
+    "proof_boundary": "Signed IQ, 42 profiles, 91 verified program variants, 53 GitHub assets and 52 matching manifest digests. Garmin delivery is recorded in openspec/changes/spacefox-watchface/evidence/fr165m-store30-crash/PUBLICATION.md."
+  },
+  "publishedRelease": {
+    "isDraft": false,
+    "publishedAt": "2026-12-01T20:29:43Z",
+    "tagName": "v0.2.22",
+    "url": "https://github.com/JekaMas/SpaceFox/releases/tag/v0.2.22"
+  },
+  "priorAssets": [
+    {
+      "apiUrl": "https://api.github.com/repos/JekaMas/SpaceFox/releases/assets/819101501",
+      "contentType": "application/json",
+      "createdAt": "2026-12-01T20:29:19Z",
+      "digest": "sha256:ff89fbd7e7f27576d601e2b2f2cea97d2bafbcdaf44698def0cebb68434c9064",
+      "downloadCount": 1,
+      "id": "RA_kwDOVpmFRs4w0n89",
+      "label": "",
+      "name": "package-summary.json",
+      "size": 8834,
+      "state": "uploaded",
+      "updatedAt": "2026-12-01T20:29:19Z",
+      "url": "https://github.com/JekaMas/SpaceFox/releases/download/v0.2.22/package-summary.json"
+    },
+    {
+      "apiUrl": "https://api.github.com/repos/JekaMas/SpaceFox/releases/assets/819101388",
+      "contentType": "application/octet-stream",
+      "createdAt": "2026-12-01T20:29:17Z",
+      "digest": "sha256:ae03e93c37f8c935d43938e4a2fe865110c9ad3f8aa70c6244137e9242a99598",
+      "downloadCount": 1,
+      "id": "RA_kwDOVpmFRs4w0n7M",
+      "label": "",
+      "name": "SpaceFox.iq",
+      "size": 49684737,
+      "state": "uploaded",
+      "updatedAt": "2026-12-01T20:29:42Z",
+      "url": "https://github.com/JekaMas/SpaceFox/releases/download/v0.2.22/SpaceFox.iq"
+    }
+  ],
+  "toolchain": {
+    "sdk_version": "9.3.0",
+    "compiler_options": [
+      "-l",
+      "3",
+      "-O",
+      "2",
+      "-w"
+    ],
+    "official_uuid": "ec8b7c8a8ea54ee9ac91ee6e7a674d15",
+    "development_uuid": "f2295855b20d43f7be595c065fe94c31",
+    "test_uuid": "5bb6fca4fe174f9da6bfdc2ac6d70b59"
+  },
+  "scope": "Read-only current release preparation. No build, key access, merge or publication yet.",
+  "priorDownload": {
+    "directory": "/Users/jekamas/.codex/tmp/spacefox-023-prior-release-s8vyhn0u",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "originalPriorReceipt": {
+    "source": "/Users/jekamas/.codex/tmp/spacefox-release-0222-20261201.9JQhWG8f/build/release.json",
+    "copied": "/Users/jekamas/.codex/tmp/spacefox-023-prior-release-s8vyhn0u/release.json",
+    "sha256": "dbedda8dc6bb79403bfa0b5a44dbda55554371ac6cf3a4a87a478de2c8363b03",
+    "package_sha256": "ae03e93c37f8c935d43938e4a2fe865110c9ad3f8aa70c6244137e9242a99598",
+    "binding": "Exact original receipt and public downloaded IQ match committed latest_release policy."
+  }
+}

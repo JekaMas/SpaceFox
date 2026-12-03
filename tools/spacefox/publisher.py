@@ -122,6 +122,21 @@ def schedule_document(state):
     return result
 
 
+def _launch_record(value) -> LaunchRecord:
+    """Decode the durable record shape into the shared immutable domain type."""
+    _optional_keys(value, 'launch_id configuration_id operator_id site_id country_id configuration_name '
+              'operator_name mission_name mission_purpose timing status source_validated_utc',
+              'source_updated_utc source_updated_subsecond source_updated_iso source_status_id source_status_name site_name country_name country_code site_location_name operator_abbrev site_position ascent_end')
+    _optional_keys(value['timing'], 'precision exact_utc date_utc window_start_utc window_end_utc',
+                       'nominal_utc source_net source_precision_id source_precision_name source_precision_abbrev source_precision_description')
+    timing = dict(value['timing'])
+    timing['precision'] = TimePrecision(timing['precision'])
+    fields = {key: _identity(value[key]) for key in ('launch_id', 'configuration_id', 'operator_id', 'site_id', 'country_id')}
+    fields.update({key: value[key] for key in ('configuration_name', 'operator_name', 'mission_name', 'mission_purpose', 'source_validated_utc')})
+    fields.update({key: value[key] for key in ('source_updated_utc', 'source_updated_subsecond', 'source_updated_iso', 'source_status_id', 'source_status_name', 'site_name', 'country_name', 'country_code', 'site_location_name', 'operator_abbrev', 'site_position', 'ascent_end') if key in value})
+    return LaunchRecord(**fields, timing=Timing(**timing), status=LaunchStatus(value['status']))
+
+
 def _schedule(value):
     _keys(value, 'entries evaluated_at_utc')
     if type(value['entries']) is not list or len(value['entries']) > 128:
@@ -131,18 +146,7 @@ def _schedule(value):
         _keys(entry, 'record rescheduled stale')
         if len(_canonical({'entries': [entry], 'evaluated_at_utc': value['evaluated_at_utc']})) > MAX_LEDGER_BYTES:
             raise StateError('individual record exceeds durable retirement archive budget')
-        r = entry['record']
-        _optional_keys(r, 'launch_id configuration_id operator_id site_id country_id configuration_name '
-              'operator_name mission_name mission_purpose timing status source_validated_utc',
-              'source_updated_utc source_updated_subsecond source_updated_iso source_status_id source_status_name site_name country_name country_code site_location_name operator_abbrev site_position ascent_end')
-        _optional_keys(r['timing'], 'precision exact_utc date_utc window_start_utc window_end_utc',
-                       'nominal_utc source_net source_precision_id source_precision_name source_precision_abbrev source_precision_description')
-        timing = dict(r['timing'])
-        timing['precision'] = TimePrecision(timing['precision'])
-        fields = {k: _identity(r[k]) for k in ('launch_id', 'configuration_id', 'operator_id', 'site_id', 'country_id')}
-        fields.update({k: r[k] for k in ('configuration_name', 'operator_name', 'mission_name', 'mission_purpose', 'source_validated_utc')})
-        fields.update({k: r[k] for k in ('source_updated_utc', 'source_updated_subsecond', 'source_updated_iso', 'source_status_id', 'source_status_name', 'site_name', 'country_name', 'country_code', 'site_location_name', 'operator_abbrev', 'site_position', 'ascent_end') if k in r})
-        record = LaunchRecord(**fields, timing=Timing(**timing), status=LaunchStatus(r['status']))
+        record = _launch_record(entry['record'])
         entries.append(AcceptedLaunch(record, entry['rescheduled'], entry['stale']))
     return ScheduleState(tuple(entries), value['evaluated_at_utc'])
 

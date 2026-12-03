@@ -1,0 +1,11 @@
+{
+  "owner": "tools.update_feed._no_work_source_fence",
+  "inputBytes": 2258,
+  "arrayNesting": 1100,
+  "ports": "Read-only unit call with explicit Git/tracked-byte ports. No repository write, network or provider call.",
+  "boundary": "Invalid/unsupported deep recipe should reject probe/fall back as other caught decode errors do. This probe demonstrates uncaught RecursionError, not acceptance of a valid catalog.",
+  "observation": {
+    "exception": "RecursionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 10, in <module>\n  File \"/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/update_feed.py\", line 237, in _no_work_source_fence\n    for pin in pins(value):\n               ~~~~^^^^^^^\n  File \"/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/update_feed.py\", line 222, in pins\n    yield from pins(child)\n  File \"/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/update_feed.py\", line 225, in pins\n    yield from pins(child)\n  File \"/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/update_feed.py\", line 225, in pins\n    yield from pins(child)\n  File \"/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/update_feed.py\", line 225, in pins\n    yield from pins(child)\n  [Previous line repeated 994 more times]\nRecursionError: maximum recursion depth exceeded\n"
+  }
+}

@@ -1,0 +1,51 @@
+------------------------------------------------------------------------------
+Executing test digestLexicalScanPreservesCanonicalIdentity...
+DEBUG (08:11): DIGEST_LEXICAL refusals=960 exact_lowercase_ascii=true
+PASS
+------------------------------------------------------------------------------
+Executing test assetReadbackRejectsSilentMutation...
+PASS
+------------------------------------------------------------------------------
+Executing test generatedAssetBatch...
+DEBUG (08:11): GENERATED_ASSET_BATCH seeds=64 events=3372 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test assetIndexRetainsActiveAndPendingClosures...
+DEBUG (08:11): ASSET_INDEX entries=84 packedChars=5712 observedUsedPeak=363952
+PASS
+------------------------------------------------------------------------------
+Executing test assetIndexFuzzAndRecovery...
+DEBUG (08:11): ASSET_INDEX_FUZZ refusals=89 recovery=true
+PASS
+------------------------------------------------------------------------------
+Executing test assetBatchMalformedIndexStateRecovers...
+PASS
+------------------------------------------------------------------------------
+Executing test freshStoredCleared...
+DEBUG (08:11): STORED_CLEARED 0 used=305056
+DEBUG (08:11): STORED_CLEARED 2000 used=444536
+DEBUG (08:11): STORED_CLEARED 4000 used=665224
+DEBUG (08:11): STORED_CLEARED 6000 used=884808
+DEBUG (08:11): STORED_CLEARED 8000 used=1110296
+DEBUG (08:12): STORED_CLEARED 10000 used=1337224
+DEBUG (08:12): STORED_CLEARED 12000 used=1555416
+
+Error: Out Of Memory Error
+Details: Failed invoking <symbol>
+Stack: 
+  -  at 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                                       Status:
+digestLexicalScanPreservesCanonicalIdentity PASS
+assetReadbackRejectsSilentMutation          PASS
+generatedAssetBatch                         PASS
+assetIndexRetainsActiveAndPendingClosures   PASS
+assetIndexFuzzAndRecovery                   PASS
+assetBatchMalformedIndexStateRecovers       PASS
+freshStoredCleared                          ERROR
+Ran 7 tests
+
+FAILED (passed=6, failed=0, errors=1)

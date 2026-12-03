@@ -1,0 +1,23 @@
+FF
+======================================================================
+FAIL: test_wrong_worktree_mount_is_refused_before_compilation (tests.test_native_stm_campaign.NativeCampaignOutputControl.test_wrong_worktree_mount_is_refused_before_compilation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_native_stm_campaign.py", line 77, in test_wrong_worktree_mount_is_refused_before_compilation
+    with self.assertRaisesRegex(RuntimeError, 'source mount'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_compile_source_drift_is_refused (tests.test_native_stm_campaign.NativeCampaignOutputControl.test_compile_source_drift_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_native_stm_campaign.py", line 81, in test_compile_source_drift_is_refused
+    with self.assertRaisesRegex(RuntimeError, 'changed during compilation'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.007s
+
+FAILED (failures=2)

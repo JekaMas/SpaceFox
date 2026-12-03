@@ -1,0 +1,28 @@
+test_upcoming_records_share_one_json_decode (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_upcoming_records_share_one_json_decode) ... FAIL
+test_launch_types_are_validated_before_epoch_comparison (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_launch_types_are_validated_before_epoch_comparison) ... ERROR
+
+======================================================================
+ERROR: test_launch_types_are_validated_before_epoch_comparison (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_launch_types_are_validated_before_epoch_comparison)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 223, in test_launch_types_are_validated_before_epoch_comparison
+    validate_current_feed(canonical_bytes(candidate))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/spacefox/wire.py", line 209, in validate_current_feed
+    evaluation = max(record['source_validated_utc'], reviewed) if type(reviewed) is int else record['source_validated_utc']
+                 ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: '>' not supported between instances of 'int' and 'NoneType'
+
+======================================================================
+FAIL: test_upcoming_records_share_one_json_decode (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_upcoming_records_share_one_json_decode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 216, in test_upcoming_records_share_one_json_decode
+    self.assertEqual(decode.call_count, 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 1
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.006s
+
+FAILED (failures=1, errors=1)

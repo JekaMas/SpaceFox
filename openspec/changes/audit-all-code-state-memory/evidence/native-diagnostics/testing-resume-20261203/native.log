@@ -1,0 +1,34 @@
+------------------------------------------------------------------------------
+Executing test nativeInputFuzzBatch...
+DEBUG (07:41): NATIVE_INPUT_FUZZ json=4864 raster=35 complete_prefix_control_mutations=true recovery=true
+PASS
+------------------------------------------------------------------------------
+Executing test parserDisposeReleasesOwnedBuffers...
+PASS
+------------------------------------------------------------------------------
+Executing test parserRestartDropsPartialToken...
+PASS
+------------------------------------------------------------------------------
+Executing test digestLexicalScanPreservesCanonicalIdentity...
+DEBUG (07:41): DIGEST_LEXICAL refusals=960 exact_lowercase_ascii=true
+PASS
+------------------------------------------------------------------------------
+Executing test digestRepeatedLexicalScan...
+DEBUG (07:41): LEXICAL_SCAN 0 used=304760
+DEBUG (07:41): LEXICAL_SCAN 40000 used=304768
+DEBUG (07:42): LEXICAL_SCAN 80000 used=304768
+DEBUG (07:42): LEXICAL_SCAN 120000 used=304768
+DEBUG (07:42): LEXICAL_SCAN 160000 used=304768
+PASS
+------------------------------------------------------------------------------
+Executing test freshStorePuts...
+DEBUG (07:42): STORE_PUTS 0 used=308232
+DEBUG (07:42): STORE_PUTS 2000 used=325608
+DEBUG (07:42): STORE_PUTS 4000 used=368456
+DEBUG (07:42): STORE_PUTS 6000 used=469656
+DEBUG (07:42): STORE_PUTS 8000 used=595672
+DEBUG (07:42): STORE_PUTS 10000 used=728616
+DEBUG (07:43): STORE_PUTS 12000 used=861816
+DEBUG (07:43): STORE_PUTS 14000 used=999944
+DEBUG (07:43): STORE_PUTS 16000 used=1140344
+DEBUG (07:43): STORE_PUTS 18000 used=1279720

@@ -1,0 +1,1 @@
+Repeated index string reconstruction and validation is the accumulating composition. Compare complete closures with index metadata omitted only in a fixture control, and with an integrity/pin/quota preserving34byte binary index candidate. All other source remains unchanged. Neither private variant is production acceptance.

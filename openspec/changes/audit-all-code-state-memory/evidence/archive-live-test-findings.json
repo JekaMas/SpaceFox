@@ -1,0 +1,130 @@
+{
+  "scope": "Readonly extension original86, active84, two mutation-owner returns preserved. All findings sent parent as discovered. No product/test source edits in this extension. Owner repairs tracked separately.",
+  "findings": [
+    {
+      "id": "LIVE-TEST-01",
+      "status": "REPAIRED_BY_PEER_DELTA_REVIEWED",
+      "paths": [
+        "tests/test_reviewed_model_bindings.py:34",
+        "tests/test_rocket_source_proportions.py:33",
+        "tests/test_rocket_source_proportions.py:69"
+      ],
+      "mechanism": "Regex-to-dict chose final duplicate model ID while native execution returns first branch. Shared unique model binding guard now rejects duplicate code branches before pixel assertions.",
+      "repair": "ffee28dbe8f8f15ca04888d7f496f239749d2acb",
+      "receipt": "f17504 exact original full-body SHA plus complete current diff, helper1b6422"
+    },
+    {
+      "id": "LIVE-TEST-02",
+      "status": "OWNER_NOTIFIED",
+      "paths": [
+        "tests/test_performance021_b_cloud.py:23",
+        "tests/test_performance021_b_cloud.py:86"
+      ],
+      "mechanism": "Actual UTC now plus7200 asserted same date, fails daily22:00\u201324:00UTC independent of scheduling correctness.",
+      "reproduction": "Use fixed epoch at23:00UTC, preserve same-date scheduling witness with explicit noon fixture for intended positive case."
+    },
+    {
+      "id": "LIVE-TEST-03",
+      "status": "OWNER_NOTIFIED",
+      "paths": [
+        "tests/test_current_format_acceptance.py:170",
+        "tests/test_display04_operation_trace.py:41",
+        "tests/test_display04_operation_trace.py:56"
+      ],
+      "mechanism": "Warm class/lru proof cache accepts earlier authenticated mutable snapshot/source/receipt/image identity after later mutation or removal.",
+      "reproduction": "Isolated valid file first authentication, mutate or delete after warming, repeat exact observer, require refusal."
+    },
+    {
+      "id": "LIVE-TEST-04",
+      "status": "OWNER_NOTIFIED",
+      "paths": [
+        "tests/test_remaining_art.py:35",
+        "tests/test_current_catalog_closure.py:41",
+        "tests/test_catalog_coverage_budget.py:209",
+        "tests/test_reviewed_model_bindings.py:90"
+      ],
+      "mechanism": "Dated R1/closure/current coverage expectations use current ROOT recipe.598/656/683 asset cohorts conflict, configuration505 generic expectation conflicts current family-art binding.",
+      "reproduction": "Bind each dated recipe and original inputs explicitly, retain literal original assertions and separately test current source."
+    },
+    {
+      "id": "LIVE-TEST-05",
+      "status": "OWNER_NOTIFIED",
+      "paths": [
+        "tests/test_devices020_admission.py:131",
+        "tests/test_watchdog_release_qualification.py:45",
+        "tests/test_display03_receipt_binding.py:74",
+        "tests/test_public_proof_portability.py:119"
+      ],
+      "mechanism": "Removed current supportPolicy.softwareQualificationProof/decoderStreamProof lookup raises before intended proof admission or negative assertion.",
+      "reproduction": "Retained original proof references and source bytes must be read as explicit historical epoch. Do not repin old SDK input hashes to current."
+    },
+    {
+      "id": "LIVE-TEST-06",
+      "status": "OWNER_NOTIFIED",
+      "paths": [
+        "tests/test_basic_publisher_clock.py:183",
+        "tests/test_basic_publisher_clock.py:347",
+        "tests/test_basic_publisher_clock.py:360"
+      ],
+      "mechanism": "Current deployed runtime/current closure/test sources compared directly with original publication/Ubuntu commit4db280e9, invalid after authorized semantic repairs.",
+      "reproduction": "Preserve source-bound original11test Ubuntu and operational receipts, qualify historical currentness, use separate current Python controls."
+    },
+    {
+      "id": "LIVE-TEST-07",
+      "status": "AUTHOR_SELF_GREEN_PENDING_INDEPENDENT_PEER",
+      "paths": [
+        "tests/test_hosted_durable_controls.py:96",
+        "tests/test_hosted_durable_controls.py:146",
+        "tests/test_durable_publisher_whole.py:93",
+        "tests/test_durable_publisher_whole.py:442",
+        "tools/spacefox/publisher.py:578"
+      ],
+      "mechanism": "Child GitState creates ambient global temp object DB then os._exit9 bypasses cleanup/finalizers. Parent cleanup owns separate temp root/store, leaves child DB. Similar kill failure paths in CAS children.",
+      "reproduction": "Control child temp directory inside parent-owned test temporary root while preserving abrupt death and exact source-age/quota checks.",
+      "repairReceipt": "child-resources/self-green.json",
+      "receipt": "child-resources/self-green.json"
+    },
+    {
+      "id": "LIVE-TEST-08",
+      "status": "AUTHOR_SELF_GREEN_PENDING_INDEPENDENT_PEER",
+      "paths": [
+        "tests/test_performance021_b.py:488"
+      ],
+      "mechanism": "Cancellation-test failure cleanup kills only main child and does not clean recorded HTTP workers if readiness or communicate fails.",
+      "reproduction": "Inject readiness/communicate failure, retain raw output and assert parent-owned process group/workers are terminated and reaped.",
+      "repairReceipt": "child-resources/self-green.json",
+      "receipt": "child-resources/self-green.json"
+    },
+    {
+      "id": "LIVE-TEST-09",
+      "status": "AUTHOR_SELF_GREEN_PENDING_INDEPENDENT_PEER",
+      "paths": [
+        "tests/test_hosted_delivery_controls.py:349"
+      ],
+      "mechanism": "Blocking stdout.readline readiness has no deadline. A hung child before ready prevents reaching bounded communicate or finally cleanup.",
+      "reproduction": "Bound readiness observation and child poll with preserved stderr, then inject child that never emits readiness.",
+      "repairReceipt": "child-resources/self-green.json",
+      "receipt": "child-resources/self-green.json"
+    },
+    {
+      "id": "LIVE-TEST-10",
+      "status": "URGENT_OWNER_NOTIFIED_NO_EXECUTION",
+      "paths": [
+        "tests/test_basic_selected_scene.py:70",
+        "tests/test_basic_selected_scene.py:155"
+      ],
+      "mechanism": "Default test setup invokes native compilation and simulator for old fixture owners, reuse environment opt-in. Helper hashes sources only after compile and admits preexisting PRG on compiler zero exit.",
+      "reproduction": "Retire default unsupported old-SDK route into preserved historical receipt observer or migrate actual supported current fixture/custody with behavior coverage. No old SDK run performed by this audit."
+    },
+    {
+      "id": "LIVE-TEST-11",
+      "status": "OWNER_NOTIFIED",
+      "paths": [
+        "tests/test_basic_selected_scene.py:591",
+        "tests/test_display03_receipt_binding.py:574"
+      ],
+      "mechanism": "SVG geometry zip omits exactly-three circle guard. LOW phase reader omits exactly-four phase cardinality before disjoint intersection.",
+      "reproduction": "Empty/short SVG child list and reduced disjoint LOW phase inventory must refuse before proof credit."
+    }
+  ]
+}

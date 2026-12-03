@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/check-mandatory-loads.py", line 11, in <module>
+    row={'profile':profile,**parsed,'build':receipt,'command':actual['command'],'scope':'Current directly affected mandatory/vector/LOW resource acquisition refusal and recovery selector'};(folder/'result.json').write_text(json.dumps(row,indent=2)+'\n');rows.append(row);assert parsed['status']=='passed',profile
+                                                                                                                                                                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: fr165

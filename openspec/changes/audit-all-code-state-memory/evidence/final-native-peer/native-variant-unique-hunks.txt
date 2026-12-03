@@ -1,0 +1,580 @@
+# HUNK 0 b3dddcf2d5a8dd2e2c57a18b3a7dab8d9d9727025bb3ba25a97176b8f4b6df28
+ import Toybox.Lang;
+-
+-// One checksum workspace belongs to this application VM. Immutable operations
+-// finish it synchronously before invoking storage. digest() resets its native
+-// state, and the application releases the workspace on stop.
+-(:background, :typecheck(false))
+-module NativeImmutableChecksum {
+-    var wire=null;
+-    function release(){wire=null;}
+-    function measure(value){
+-        if(wire==null){wire=new NativeWireHash();}
+-        wire.count=0;wire.buffer="";
+-        try{
+-            wire.put(value);
+-            var digest=wire.digest();
+-            var count=wire.count;
+-            return [digest,count];
+-        }catch(e){wire=null;throw e;}
+-    }
+-}
+ 
+ // Raw <=4KiB immutable strings only. No parsed scene, native object or bitmap is
+ // written by background. Active/recovery/feed pins protect referenced content.
+-(:background, :extendedCode, :typecheck(false))
++(:background, :typecheck(false))
+ class NativeImmutable {
+     // One active closure and one selected pending closure each own at most
+     // forty objects plus catalog/transfer. Packed rows avoid the former
+# HUNK 1 dcb8dc2803aedda62dbb41bbb447a3f31ca1209fe9c094e6c4f4c879ffc64f02
+     function initialize(adapter){store=adapter;}
+     function raw(ref){try{return readRaw(ref);}catch(e){return null;}}
+     function readRaw(ref){
+-        var value=store.read("sf.obj."+ref["sha256"]);
+-        if(!(value instanceof String)||value.length()>4096){return null;}
+-        var measured=NativeImmutableChecksum.measure(value);
+-        var digest=measured[0];var count=measured[1];measured=null;
+-        var expectedBytes=ref["decodedBytes"];
+-        if(count>4096||expectedBytes!=null&&count!=expectedBytes||!digest.equals(ref["sha256"])){return null;}
+-        return value;
++        var value=store.read("sf.obj."+ref["sha256"]);if(!(value instanceof String)||value.length()>4096){return null;}var h=new NativeWireHash();h.put(value);var digest=h.digest();if(h.count>4096||ref["decodedBytes"]!=null&&h.count!=ref["decodedBytes"]||!digest.equals(ref["sha256"])){return null;}return value;
+     }
+     function protectedHashes(){
+         var pins={};var head=store.read("sf.batch.head");
+# HUNK 2 5c5ef049565cbea36ea402c5e4741352dc9e73fcd26928aa75bdbe96d15944a5
+     function put(ref,value){try{return writeRaw(ref,value);}catch(e){return false;}}
+     function writeRaw(ref,value){
+         if(!(value instanceof String)||value.length()>4096||!nativeHex(ref["sha256"])){return false;}
+-        var measured=NativeImmutableChecksum.measure(value);
+-        var digest=measured[0];
+-        var byteCount=measured[1];
+-        measured=null;
++        var hash=new NativeWireHash();hash.put(value);var digest=hash.digest();
++        var byteCount=hash.count;
++        hash=null;
+         if(byteCount<1||byteCount>4096||ref["decodedBytes"]!=null&&byteCount!=ref["decodedBytes"]||!digest.equals(ref["sha256"])){return false;}
+         if(raw(ref)!=null){return true;}
+         var index=indexRows();if(index==null){return false;}var total=byteCount;var next="";
+# HUNK 3 8da22a12e8758a311206609a1527cc990d7facccb652abd799d888a81e736e16
+ 
+ // This scanner schedules only finite, same-host, digest-addressed provisional
+ // downloads. Full closed JSON/schema/selection validation remains foreground.
+-(:background, :extendedCode, :typecheck(false))
++(:background, :typecheck(false))
+ class NativeBatch {
+     const EMPTY=0;const WAITING=1;const COMPLETE=2;const FAILED=3;
+     var state=EMPTY;var store;var base;var immutable;var head=null;var refs=null;var verifiedPrefix=0;
+# HUNK 4 1524376708cd3c322f5769ec85897d250450e7c0e16b1da5545da235049aa8f8
+             current.pendingLoader=null;
+             try{current.onHide();}catch(e){traceMessage("SF_FG stop_cleanup_error");}
+         }
+-        NativeImmutableChecksum.release();
+     }
+     function getServiceDelegate() as [System.ServiceDelegate] {return [new FeedService()];}
+     (:typecheck(disableBackgroundCheck))
+# HUNK 5 7233d20ed9663788d82c198fa7884edcb8c4a3d46b1ec5b3eec27a7a0081cdf7
+ import Toybox.Lang;
+-
+-// One checksum workspace belongs to this application VM. Immutable operations
+-// finish it synchronously before invoking storage. digest() resets its native
+-// state, and the application releases the workspace on stop.
+-(:background, :typecheck(false))
+-module NativeImmutableChecksum {
+-    var wire=null;
+-    function release(){wire=null;}
+-    function measure(value){
+-        if(wire==null){wire=new NativeWireHash();}
+-        wire.count=0;wire.buffer="";
+-        try{
+-            wire.put(value);
+-            var digest=wire.digest();
+-            var count=wire.count;
+-            return [digest,count];
+-        }catch(e){wire=null;throw e;}
+-    }
+-}
+ 
+ // Raw <=4KiB immutable strings only. No parsed scene, native object or bitmap is
+ // written by background. Active/recovery/feed pins protect referenced content.
+# HUNK 6 782360fefc36be532bd9761aeb7b23f45d711a2957f212b00efbaff26f748ff9
+ (:background, :typecheck(false))
+ function nativeHex(value){
+     if(!(value instanceof String)||value.length()!=64){return false;}
+-    try{var bytes=StringUtil.convertEncodedString(value,{:fromRepresentation=>StringUtil.REPRESENTATION_STRING_HEX,:toRepresentation=>StringUtil.REPRESENTATION_BYTE_ARRAY});var encoded=StringUtil.convertEncodedString(bytes,{:fromRepresentation=>StringUtil.REPRESENTATION_BYTE_ARRAY,:toRepresentation=>StringUtil.REPRESENTATION_STRING_HEX});return bytes.size()==32&&encoded.toLower().equals(value);}catch(e){return false;}
++    var chars=value.toCharArray();
++    for(var i=0;i<chars.size();i+=1){
++        var n=chars[i].toNumber();
++        if((n<48||n>57)&&(n<97||n>102)){return false;}
++    }
++    return true;
+ }
+ 
+ (:background, :typecheck(false))
+# HUNK 7 8bdb904f888af1bbe7a183eefb6118594d27b1d7fa8ef62fa7f2281941317e28
+ import Toybox.Lang;
+ 
+-// One checksum workspace belongs to this application VM. Immutable operations
+-// finish it synchronously before invoking storage. digest() resets its native
+-// state, and the application releases the workspace on stop.
++// Diagnostic shared owner for synchronous immutable checksum operations.
+ (:background, :typecheck(false))
+-module NativeImmutableChecksum {
++module ImmutableChecksumExperiment {
+     var wire=null;
+-    function release(){wire=null;}
+     function measure(value){
+         if(wire==null){wire=new NativeWireHash();}
+         wire.count=0;wire.buffer="";
+         try{
+-            wire.put(value);
+-            var digest=wire.digest();
+-            var count=wire.count;
++            wire.put(value);var digest=wire.digest();var count=wire.count;
+             return [digest,count];
+         }catch(e){wire=null;throw e;}
+     }
+# HUNK 8 7cb131d7deea7644c6753c199b8f6861e956147dddc9b582a9b35636384e40e5
+     function initialize(adapter){store=adapter;}
+     function raw(ref){try{return readRaw(ref);}catch(e){return null;}}
+     function readRaw(ref){
+-        var value=store.read("sf.obj."+ref["sha256"]);
+-        if(!(value instanceof String)||value.length()>4096){return null;}
+-        var measured=NativeImmutableChecksum.measure(value);
+-        var digest=measured[0];var count=measured[1];measured=null;
+-        var expectedBytes=ref["decodedBytes"];
+-        if(count>4096||expectedBytes!=null&&count!=expectedBytes||!digest.equals(ref["sha256"])){return null;}
+-        return value;
++        var value=store.read("sf.obj."+ref["sha256"]);if(!(value instanceof String)||value.length()>4096){return null;}var measured=ImmutableChecksumExperiment.measure(value);var digest=measured[0];var count=measured[1];measured=null;if(count>4096||ref["decodedBytes"]!=null&&count!=ref["decodedBytes"]||!digest.equals(ref["sha256"])){return null;}return value;
+     }
+     function protectedHashes(){
+         var pins={};var head=store.read("sf.batch.head");
+# HUNK 9 679cabd30075ab9a75d90282b8791bf030fac2a6aff98ab42f9742fb1e2529e0
+     function put(ref,value){try{return writeRaw(ref,value);}catch(e){return false;}}
+     function writeRaw(ref,value){
+         if(!(value instanceof String)||value.length()>4096||!nativeHex(ref["sha256"])){return false;}
+-        var measured=NativeImmutableChecksum.measure(value);
+-        var digest=measured[0];
++        var measured=ImmutableChecksumExperiment.measure(value);var digest=measured[0];
+         var byteCount=measured[1];
+         measured=null;
+         if(byteCount<1||byteCount>4096||ref["decodedBytes"]!=null&&byteCount!=ref["decodedBytes"]||!digest.equals(ref["sha256"])){return false;}
+# HUNK 10 372c010fb56db6bb108c3a38404575c22d7be4fa6d00ed3c866d8c09e7bae12a
+     function initialize(adapter){store=adapter;}
+     function raw(ref){try{return readRaw(ref);}catch(e){return null;}}
+     function readRaw(ref){
+-        var value=store.read("sf.obj."+ref["sha256"]);
+-        if(!(value instanceof String)||value.length()>4096){return null;}
+-        var measured=NativeImmutableChecksum.measure(value);
+-        var digest=measured[0];var count=measured[1];measured=null;
+-        var expectedBytes=ref["decodedBytes"];
+-        if(count>4096||expectedBytes!=null&&count!=expectedBytes||!digest.equals(ref["sha256"])){return null;}
+-        return value;
++        var value=store.read("sf.obj."+ref["sha256"]);if(!(value instanceof String)||value.length()>4096){return null;}return value;
+     }
+     function protectedHashes(){
+         var pins={};var head=store.read("sf.batch.head");
+# HUNK 11 6060c030cdd6f8c8c3edaf97527eb01a341e947564c7917b08ecd396db3d2151
+     function put(ref,value){try{return writeRaw(ref,value);}catch(e){return false;}}
+     function writeRaw(ref,value){
+         if(!(value instanceof String)||value.length()>4096||!nativeHex(ref["sha256"])){return false;}
+-        var measured=NativeImmutableChecksum.measure(value);
+-        var digest=measured[0];
+-        var byteCount=measured[1];
+-        measured=null;
++        var digest=ref["sha256"];
++        var byteCount=value.length();
+         if(byteCount<1||byteCount>4096||ref["decodedBytes"]!=null&&byteCount!=ref["decodedBytes"]||!digest.equals(ref["sha256"])){return false;}
+         if(raw(ref)!=null){return true;}
+         var index=indexRows();if(index==null){return false;}var total=byteCount;var next="";
+# HUNK 12 b4828af5bc36b5895d775a60ef0193a100ac3994fa1271b53ea4480fc6599d77
+     var wire=null;
+     function release(){wire=null;}
+     function measure(value){
+-        if(wire==null){wire=new NativeWireHash();}
++        wire=new NativeWireHash();
+         wire.count=0;wire.buffer="";
+         try{
+             wire.put(value);
+# HUNK 13 cd9b312b588f60fdc4f30898f5917fb295bceb0116366fbbfbb03304e6cd8bd9
+     // forty objects plus catalog/transfer. Packed rows avoid the former
+     // nested-array serialization peak while preserving both closures.
+     const MAX_ENTRIES=84;const MAX_OBJECT_BYTES=245760;const INDEX_ROW_CHARS=68;
+-    var store;
++    var store;var reusableHash=null;
+     function initialize(adapter){store=adapter;}
+-    function raw(ref){try{return readRaw(ref);}catch(e){return null;}}
++    function nextHash(){
++        if(reusableHash==null){reusableHash=new NativeWireHash();}
++        else{reusableHash.count=0;reusableHash.buffer="";}
++        return reusableHash;
++    }
++    function raw(ref){try{return readRaw(ref);}catch(e){reusableHash=null;return null;}}
+     function readRaw(ref){
+-        var value=store.read("sf.obj."+ref["sha256"]);
+-        if(!(value instanceof String)||value.length()>4096){return null;}
+-        var measured=NativeImmutableChecksum.measure(value);
+-        var digest=measured[0];var count=measured[1];measured=null;
+-        var expectedBytes=ref["decodedBytes"];
+-        if(count>4096||expectedBytes!=null&&count!=expectedBytes||!digest.equals(ref["sha256"])){return null;}
+-        return value;
++        var value=store.read("sf.obj."+ref["sha256"]);if(!(value instanceof String)||value.length()>4096){return null;}var h=nextHash();h.put(value);var digest=h.digest();if(h.count>4096||ref["decodedBytes"]!=null&&h.count!=ref["decodedBytes"]||!digest.equals(ref["sha256"])){return null;}return value;
+     }
+     function protectedHashes(){
+         var pins={};var head=store.read("sf.batch.head");
+# HUNK 14 a949f648b8fb89ada49c1eda832beb9baf860aa61e0d528cab1962f344fc84b5
+         var size=token.toNumber();return size>=1&&size<=4096?size:null;
+     }
+ 
+-    function put(ref,value){try{return writeRaw(ref,value);}catch(e){return false;}}
++    function put(ref,value){try{return writeRaw(ref,value);}catch(e){reusableHash=null;return false;}}
+     function writeRaw(ref,value){
+         if(!(value instanceof String)||value.length()>4096||!nativeHex(ref["sha256"])){return false;}
+-        var measured=NativeImmutableChecksum.measure(value);
+-        var digest=measured[0];
+-        var byteCount=measured[1];
+-        measured=null;
++        var hash=nextHash();hash.put(value);var digest=hash.digest();
++        var byteCount=hash.count;
++        hash=null;
+         if(byteCount<1||byteCount>4096||ref["decodedBytes"]!=null&&byteCount!=ref["decodedBytes"]||!digest.equals(ref["sha256"])){return false;}
+         if(raw(ref)!=null){return true;}
+         var index=indexRows();if(index==null){return false;}var total=byteCount;var next="";
+# HUNK 15 6b974d9456172d94693648ce983d9f0979fdf7020066059682508167544b2165
+  var store;var batch;var refs;var values;var present=[false,false,false,false];var selected=false;var lastSerial=0;var base="https://assets.test";var trace=[];
+  var coverage={"select"=>0,"request"=>0,"complete"=>0,"valid_put"=>0,"invalid_put"=>0,"restart"=>0,"corrupt"=>0,"read_fault"=>0,"write_fault"=>0,"write_noop"=>0,"recovery"=>0,"terminal_cleanup"=>0};
+  function initialize(){
+-  // Independently computed SHA-256 identities. Fresh input strings preserve
+-  // decoded-response ownership without using the checksum SUT as its oracle.
+   store=new AssetEventStore();
+   values=["{}","{\"objects\":[[1,\"7692c3ad3540bb803c020b3aee66cd8887123234ea0c6e7143c0add73ff431ed\",3],[1,\"3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3\",3]]}","one","two"];
+   values[1] = ("x"+values[1]).substring(1,values[1].length()+1);
+# HUNK 16 8d4876e9d766426f96f1edd7ffdfcaf8d6a108f40baf27773915b7a85ad51d67
+  // observation uses real simulator Storage; generated traces use fake ports.
+  Toybox.Application.Storage.clearValues();try{var store=new NativeStore();fillAssetIndex(new NativeImmutable(store),store,logger,true);}finally{Toybox.Application.Storage.clearValues();}return true;
+ }
+-
+-// Actual SDK resource observations complement the event model's fake storage.
+-(:test,:typecheck(false)) function completeAssetMemoryFixture(){
+- var run=new AssetBatchTrace();
+- Test.assert(run.batch.select(run.bridge()));
+- for(var j=0;j<4;j+=1){Test.assert(run.batch.immutable.put(run.refs[j],run.values[j]));}
+- Test.assert(run.batch.next()==null&&run.batch.state==run.batch.COMPLETE);
+- run.batch=null;run.store.data={};run.store=null;run.refs=null;run.values=null;
+-}
+-(:test,:typecheck(false)) function assetClosuresStayWithinWatchHeap(logger){
+- for(var warm=0;warm<1024;warm+=1){completeAssetMemoryFixture();}
+- var baseline=Toybox.System.getSystemStats().usedMemory;var peak=baseline;
+- // A completed fixture may not accumulate an entire FR165 watchface heap.
+- // This is a relative SDK regression bound, not a limit on accepted asset data.
+- for(var i=0;i<8192;i+=1){
+-  completeAssetMemoryFixture();
+-  if(i%256==0){
+-   var used=Toybox.System.getSystemStats().usedMemory;if(used>peak){peak=used;}
+-   Test.assertMessage(used-baseline<131072,"completed asset closure memory grows at cycle "+i);
+-  }
+- }
+- var finalMemory=Toybox.System.getSystemStats().usedMemory;
+- Test.assert(finalMemory-baseline<131072);
+- logger.debug("ASSET_CLOSURE_MEMORY cycles=9216 baseline="+baseline+" final="+finalMemory+" peak="+peak+" relativeBudget=131072");
+- return true;
+-}
+-(:test,:typecheck(false)) class FailingImmutableChecksumWire {
+- var count=0;var buffer="";var fault;
+- function initialize(kind){fault=kind;}
+- function put(value){if(fault==0){throw new Lang.InvalidValueException("checksum update fault");}buffer=value;count=value.length();}
+- function digest(){throw new Lang.InvalidValueException("checksum digest fault");}
+-}
+-(:test,:typecheck(false)) function immutableChecksumFailureRecovers(logger){
+- try{
+-  for(var fault=0;fault<2;fault+=1){
+-   NativeImmutableChecksum.release();
+-   NativeImmutableChecksum.wire=new FailingImmutableChecksumWire(fault);
+-   var run=new AssetBatchTrace();
+-   Test.assert(!run.batch.immutable.put(run.refs[0],run.values[0]));
+-   Test.assert(NativeImmutableChecksum.wire==null);
+-   Test.assert(run.batch.immutable.put(run.refs[0],run.values[0]));
+-   Test.assert(run.batch.immutable.raw(run.refs[0]).equals(run.values[0]));
+-  }
+- }finally{NativeImmutableChecksum.release();}
+- return true;
+-}
+-(:test,:typecheck(false)) function immutableChecksumReleasedOnAppStop(logger){
+- NativeImmutableChecksum.measure("{}");
+- var weak=NativeImmutableChecksum.wire.weak();
+- var app=new SpaceFoxApp();app.onStop(null);
+- Test.assert(NativeImmutableChecksum.wire==null&&weak.get()==null);
+- var result=NativeImmutableChecksum.measure("two");
+- Test.assert(result[0].equals("3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3")&&result[1]==3);
+- NativeImmutableChecksum.release();return true;
+-}
+# HUNK 17 f6f493acec87a9d04943b72957bf613dba87fc0765809e4dc2b3e82ad53f182e
++import Toybox.StringUtil;
+ import Toybox.Lang;
+-
+-// One checksum workspace belongs to this application VM. Immutable operations
+-// finish it synchronously before invoking storage. digest() resets its native
+-// state, and the application releases the workspace on stop.
+-(:background, :typecheck(false))
+-module NativeImmutableChecksum {
+-    var wire=null;
+-    function release(){wire=null;}
+-    function measure(value){
+-        if(wire==null){wire=new NativeWireHash();}
+-        wire.count=0;wire.buffer="";
+-        try{
+-            wire.put(value);
+-            var digest=wire.digest();
+-            var count=wire.count;
+-            return [digest,count];
+-        }catch(e){wire=null;throw e;}
+-    }
+-}
+ 
+ // Raw <=4KiB immutable strings only. No parsed scene, native object or bitmap is
+ // written by background. Active/recovery/feed pins protect referenced content.
+# HUNK 18 cbbf7de6025a9d9001a6deade46b3cc54e1b2c77ad54b35708457a848b3af745
+     // One active closure and one selected pending closure each own at most
+     // forty objects plus catalog/transfer. Packed rows avoid the former
+     // nested-array serialization peak while preserving both closures.
+-    const MAX_ENTRIES=84;const MAX_OBJECT_BYTES=245760;const INDEX_ROW_CHARS=68;
++    const MAX_ENTRIES=84;const MAX_OBJECT_BYTES=245760;const INDEX_ROW_CHARS=68;const INDEX_ROW_BYTES=34;
+     var store;
+     function initialize(adapter){store=adapter;}
+     function raw(ref){try{return readRaw(ref);}catch(e){return null;}}
+     function readRaw(ref){
+-        var value=store.read("sf.obj."+ref["sha256"]);
+-        if(!(value instanceof String)||value.length()>4096){return null;}
+-        var measured=NativeImmutableChecksum.measure(value);
+-        var digest=measured[0];var count=measured[1];measured=null;
+-        var expectedBytes=ref["decodedBytes"];
+-        if(count>4096||expectedBytes!=null&&count!=expectedBytes||!digest.equals(ref["sha256"])){return null;}
+-        return value;
++        var value=store.read("sf.obj."+ref["sha256"]);if(!(value instanceof String)||value.length()>4096){return null;}var h=new NativeWireHash();h.put(value);var digest=h.digest();if(h.count>4096||ref["decodedBytes"]!=null&&h.count!=ref["decodedBytes"]||!digest.equals(ref["sha256"])){return null;}return value;
+     }
+     function protectedHashes(){
+         var pins={};var head=store.read("sf.batch.head");
+# HUNK 19 f322dde4d802071656fc044f0054156f8f53183d9368eed6d3eaadf275f5b14e
+             }}
+         }return pins;
+     }
++    function indexRecord(digest,byteCount){
++        var record=StringUtil.convertEncodedString(digest,{:fromRepresentation=>StringUtil.REPRESENTATION_STRING_HEX,:toRepresentation=>StringUtil.REPRESENTATION_BYTE_ARRAY});
++        record.add((byteCount >> 8)&255);record.add(byteCount&255);return record;
++    }
+     function indexRows(){
+-        var saved=store.read("sf.objects");if(saved==null){return "";}
+-        if(saved instanceof String){return saved.length()%INDEX_ROW_CHARS==0&&saved.length()<=96*INDEX_ROW_CHARS?saved:null;}
+-        // Existing installed cache rows are compacted by the next write.
+-        // This is the same index and the same immutable object identities.
+-        if(!(saved instanceof Array)||saved.size()>96){return null;}var packed="";
+-        for(var i=0;i<saved.size();i+=1){var row=saved[i];
++        var saved=store.read("sf.objects");if(saved==null){return []b;}
++        if(saved instanceof ByteArray){return saved.size()%INDEX_ROW_BYTES==0&&saved.size()<=96*INDEX_ROW_BYTES?saved:null;}
++        var result=[]b;
++        if(saved instanceof String){
++            if(saved.length()%INDEX_ROW_CHARS!=0||saved.length()>96*INDEX_ROW_CHARS){return null;}
++            for(var offset=0;offset<saved.length();offset+=INDEX_ROW_CHARS){
++                var row=saved.substring(offset,offset+INDEX_ROW_CHARS);var digest=row.substring(0,64);var size=indexSize(row);
++                if(!nativeHex(digest)||size==null){return null;}
++                result.addAll(indexRecord(digest,size));
++            }
++            return result;
++        }
++        if(!(saved instanceof Array)||saved.size()>96){return null;}
++        for(var i=0;i<saved.size();i+=1){
++            var row=saved[i];
+             if(!(row instanceof Array)||row.size()!=2||!nativeHex(row[0])||!(row[1] instanceof Number||row[1] instanceof Long)||row[1]<1||row[1]>4096){return null;}
+-            packed+=row[0]+row[1].format("%04d");
+-        }return packed;
++            result.addAll(indexRecord(row[0],row[1]));
++        }
++        return result;
++    }
++    function binaryIndexSize(index,offset){return index[offset+32]*256+index[offset+33];}
++    function binaryIndexDigest(index,offset){
++        return StringUtil.convertEncodedString(index.slice(offset,offset+32),{:fromRepresentation=>StringUtil.REPRESENTATION_BYTE_ARRAY,:toRepresentation=>StringUtil.REPRESENTATION_STRING_HEX}).toLower();
+     }
+     function indexSize(row){
+         var token=row.substring(64,68);for(var i=0;i<4;i+=1){if("0123456789".find(token.substring(i,i+1))==null){return null;}}
+# HUNK 20 3a6520e4ea844396a26987326aac883b0089ed94c11676d8aee21098ae288fd5
+     function put(ref,value){try{return writeRaw(ref,value);}catch(e){return false;}}
+     function writeRaw(ref,value){
+         if(!(value instanceof String)||value.length()>4096||!nativeHex(ref["sha256"])){return false;}
+-        var measured=NativeImmutableChecksum.measure(value);
+-        var digest=measured[0];
+-        var byteCount=measured[1];
+-        measured=null;
++        var hash=new NativeWireHash();hash.put(value);var digest=hash.digest();
++        var byteCount=hash.count;
++        hash=null;
+         if(byteCount<1||byteCount>4096||ref["decodedBytes"]!=null&&byteCount!=ref["decodedBytes"]||!digest.equals(ref["sha256"])){return false;}
+         if(raw(ref)!=null){return true;}
+-        var index=indexRows();if(index==null){return false;}var total=byteCount;var next="";
+-        for(var offset=0;offset<index.length();offset+=INDEX_ROW_CHARS){var row=index.substring(offset,offset+INDEX_ROW_CHARS);var identity=row.substring(0,64);var size=indexSize(row);
+-            if(!nativeHex(identity)||size==null){return false;}if(!identity.equals(ref["sha256"])){total+=size;next+=row;}
++        var index=indexRows();if(index==null){return false;}
++        var record=indexRecord(ref["sha256"],byteCount);var wanted=record.slice(0,32);var total=byteCount;var next=[]b;
++        for(var offset=0;offset<index.size();offset+=INDEX_ROW_BYTES){
++            var size=binaryIndexSize(index,offset);if(size<1||size>4096){return false;}
++            if(!index.slice(offset,offset+32).equals(wanted)){total+=size;next.addAll(index.slice(offset,offset+INDEX_ROW_BYTES));}
+         }
+-        index=null;var pins=null;
+-        if(total>MAX_OBJECT_BYTES||next.length()/INDEX_ROW_CHARS>=MAX_ENTRIES){pins=protectedHashes();}
+-        var retained="";
+-        for(var offset=0;offset<next.length();offset+=INDEX_ROW_CHARS){var row=next.substring(offset,offset+INDEX_ROW_CHARS);var identity=row.substring(0,64);
+-            if((total>MAX_OBJECT_BYTES||(next.length()-offset+retained.length())/INDEX_ROW_CHARS>=MAX_ENTRIES)&&!pins.hasKey(identity)){store.remove("sf.obj."+identity);total-=indexSize(row);}
+-            else{retained+=row;}
++        index=null;var retained=next;
++        if(total>MAX_OBJECT_BYTES||next.size()/INDEX_ROW_BYTES>=MAX_ENTRIES){
++            var pins=protectedHashes();retained=[]b;
++            for(var offset=0;offset<next.size();offset+=INDEX_ROW_BYTES){
++                var identity=binaryIndexDigest(next,offset);
++                if((total>MAX_OBJECT_BYTES||(next.size()-offset+retained.size())/INDEX_ROW_BYTES>=MAX_ENTRIES)&&!pins.hasKey(identity)){
++                    store.remove("sf.obj."+identity);total-=binaryIndexSize(next,offset);
++                }else{retained.addAll(next.slice(offset,offset+INDEX_ROW_BYTES));}
++            }
+         }
+-        if(total>MAX_OBJECT_BYTES||retained.length()/INDEX_ROW_CHARS>=MAX_ENTRIES){return false;}
+-        retained+=ref["sha256"]+byteCount.format("%04d");pins=null;next=null;
+-        store.write("sf.objects",retained);
++        if(total>MAX_OBJECT_BYTES||retained.size()/INDEX_ROW_BYTES>=MAX_ENTRIES){return false;}
++        retained.addAll(record);next=null;store.write("sf.objects",retained);
+         var objectKey="sf.obj."+ref["sha256"];
+         store.write(objectKey,value);
+         // The input digest and byte count were checked before the write.
+# HUNK 21 bdbecb1ed7ff231129ae1094d9bcae2bf3ceea5fd5999fb04f179c5f005e8c20
+  var store;var batch;var refs;var values;var present=[false,false,false,false];var selected=false;var lastSerial=0;var base="https://assets.test";var trace=[];
+  var coverage={"select"=>0,"request"=>0,"complete"=>0,"valid_put"=>0,"invalid_put"=>0,"restart"=>0,"corrupt"=>0,"read_fault"=>0,"write_fault"=>0,"write_noop"=>0,"recovery"=>0,"terminal_cleanup"=>0};
+  function initialize(){
+-  // Independently computed SHA-256 identities. Fresh input strings preserve
+-  // decoded-response ownership without using the checksum SUT as its oracle.
+-  store=new AssetEventStore();
+-  values=["{}","{\"objects\":[[1,\"7692c3ad3540bb803c020b3aee66cd8887123234ea0c6e7143c0add73ff431ed\",3],[1,\"3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3\",3]]}","one","two"];
+-  values[1] = ("x"+values[1]).substring(1,values[1].length()+1);
+-  refs=[];
+-  refs.add({"path"=>("x"+"wire3/catalogs/44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a.json").substring(1,85),"sha256"=>("x"+"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a").substring(1,65),"decodedBytes"=>null});
+-  refs.add({"path"=>("x"+"descriptors/f5bfe1beeacb17195123ad614e7e9f0f5cb04bcf2d23fb909cff40b3e228fae9.json").substring(1,82),"sha256"=>("x"+"f5bfe1beeacb17195123ad614e7e9f0f5cb04bcf2d23fb909cff40b3e228fae9").substring(1,65),"decodedBytes"=>159});
+-  refs.add({"path"=>("x"+"rasters/7692c3ad3540bb803c020b3aee66cd8887123234ea0c6e7143c0add73ff431ed.sfr").substring(1,77),"sha256"=>("x"+"7692c3ad3540bb803c020b3aee66cd8887123234ea0c6e7143c0add73ff431ed").substring(1,65),"decodedBytes"=>3});
+-  refs.add({"path"=>("x"+"rasters/3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3.sfr").substring(1,77),"sha256"=>("x"+"3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3").substring(1,65),"decodedBytes"=>3});
+-  batch=new NativeBatch(store,base);
++  store=new AssetEventStore();values=["{}","","one","two"];
++  refs=[assetRef(values[0],0),null,assetRef(values[2],1),assetRef(values[3],1)];
++  values[1]="{\"objects\":[[1,\""+refs[2]["sha256"]+"\",3],[1,\""+refs[3]["sha256"]+"\",3]]}";refs[1]=assetRef(values[1],0);refs[0]["path"]="wire3/catalogs/"+refs[0]["sha256"]+".json";refs[0]["decodedBytes"]=null;batch=new NativeBatch(store,base);
+  }
+  function expected(){if(!selected){return -1;}for(var i=0;i<4;i+=1){if(!present[i]){return i;}}return -1;}
+  function missingReference(got){
+# HUNK 22 ed5722303cb7e6e4679416d33153d5e1c69bf6424a8c33ef7a847ed9c59f8165
+  store.write("sf.batch.refs",{"base"=>"https://index.test","catalogDigest"=>refs[42]["sha256"],"transferDigest"=>refs[43]["sha256"],"refs"=>pending});
+  for(var i=0;i<84;i+=1){Test.assertMessage(owner.put(refs[i],i.toString()+padding),"both current asset closures must fit index="+i);var used=Toybox.System.getSystemStats().usedMemory;if(used>peak){peak=used;}}
+  for(var i=0;i<84;i+=1){Test.assert(owner.raw(refs[i])!=null);}
+- var packed=store.read("sf.objects");Test.assert(packed instanceof String&&packed.length()==84*68);
+- logger.debug("ASSET_INDEX entries=84 packedChars="+packed.length()+" observedUsedPeak="+peak);return refs;
++ var packed=store.read("sf.objects");Test.assert(packed instanceof ByteArray&&packed.size()==84*34);
++ logger.debug("ASSET_INDEX entries=84 packedChars="+packed.size()+" observedUsedPeak="+peak);return refs;
+ }
+ (:test,:typecheck(false)) function assetIndexRetainsActiveAndPendingClosures(logger){
+  var store=new AssetEventStore();var owner=new NativeImmutable(store);var refs=fillAssetIndex(owner,store,logger,false);
+# HUNK 23 121ec326cb8cca8833b41bf9bf39f8802157da3c624784aab0e33f44fcc458df
+ }
+ (:test,:typecheck(false)) function assetIndexCompactsInstalledRowsAndRetriesWrite(logger){
+  var store=new AssetEventStore();var ref=assetRef("installed",0);store.write("sf.objects",[[ref["sha256"],ref["decodedBytes"]]]);store.write("sf.obj."+ref["sha256"],"installed");var owner=new NativeImmutable(store);var next=assetRef("next",0);
+- store.failWrite=true;Test.assert(!owner.put(next,"next"));store.failWrite=false;Test.assert(owner.put(next,"next"));Test.assert(store.read("sf.objects") instanceof String);Test.assert(owner.raw(ref).equals("installed")&&owner.raw(next).equals("next"));return true;
++ store.failWrite=true;Test.assert(!owner.put(next,"next"));store.failWrite=false;Test.assert(owner.put(next,"next"));Test.assert(store.read("sf.objects") instanceof ByteArray);Test.assert(owner.raw(ref).equals("installed")&&owner.raw(next).equals("next"));return true;
+ }
+ (:test,:typecheck(false)) class SilentAssetWriteStore extends AssetEventStore {
+  var fault=0;
+# HUNK 24 c00b1c2dffeee2cd0593f1791c7f1e5d14eeb2ba7bc51ddccf783b5e16b65067
+     function put(ref,value){try{return writeRaw(ref,value);}catch(e){return false;}}
+     function writeRaw(ref,value){
+         if(!(value instanceof String)||value.length()>4096||!nativeHex(ref["sha256"])){return false;}
+-        var measured=NativeImmutableChecksum.measure(value);
+-        var digest=measured[0];
+-        var byteCount=measured[1];
+-        measured=null;
++        var hash=new NativeWireHash();hash.put(value);var digest=hash.digest();
++        var byteCount=hash.count;
++        hash=null;
+         if(byteCount<1||byteCount>4096||ref["decodedBytes"]!=null&&byteCount!=ref["decodedBytes"]||!digest.equals(ref["sha256"])){return false;}
+         if(raw(ref)!=null){return true;}
+-        var index=indexRows();if(index==null){return false;}var total=byteCount;var next="";
+-        for(var offset=0;offset<index.length();offset+=INDEX_ROW_CHARS){var row=index.substring(offset,offset+INDEX_ROW_CHARS);var identity=row.substring(0,64);var size=indexSize(row);
+-            if(!nativeHex(identity)||size==null){return false;}if(!identity.equals(ref["sha256"])){total+=size;next+=row;}
+-        }
+-        index=null;var pins=null;
+-        if(total>MAX_OBJECT_BYTES||next.length()/INDEX_ROW_CHARS>=MAX_ENTRIES){pins=protectedHashes();}
+-        var retained="";
+-        for(var offset=0;offset<next.length();offset+=INDEX_ROW_CHARS){var row=next.substring(offset,offset+INDEX_ROW_CHARS);var identity=row.substring(0,64);
+-            if((total>MAX_OBJECT_BYTES||(next.length()-offset+retained.length())/INDEX_ROW_CHARS>=MAX_ENTRIES)&&!pins.hasKey(identity)){store.remove("sf.obj."+identity);total-=indexSize(row);}
+-            else{retained+=row;}
+-        }
+-        if(total>MAX_OBJECT_BYTES||retained.length()/INDEX_ROW_CHARS>=MAX_ENTRIES){return false;}
+-        retained+=ref["sha256"]+byteCount.format("%04d");pins=null;next=null;
+-        store.write("sf.objects",retained);
++        // Fixture-only discriminator. This bypass does not certify quota or pins.
+         var objectKey="sf.obj."+ref["sha256"];
+         store.write(objectKey,value);
+-        // The input digest and byte count were checked before the write.
+-        // Exact readback equality preserves that proof without another hash.
+         return value.equals(store.read(objectKey));
+     }
+ 
+# HUNK 25 f9f002289f6450b16c6d9fe6c7263e5c6980a2fb346ca6c65864ba1b1ed3796b
+     function put(ref,value){try{return writeRaw(ref,value);}catch(e){return false;}}
+     function writeRaw(ref,value){
+         if(!(value instanceof String)||value.length()>4096||!nativeHex(ref["sha256"])){return false;}
+-        var measured=NativeImmutableChecksum.measure(value);
+-        var digest=measured[0];
+-        var byteCount=measured[1];
+-        measured=null;
++        var hash=new NativeWireHash();hash.put(value);var digest=hash.digest();
++        var byteCount=hash.count;
++        hash=null;
+         if(byteCount<1||byteCount>4096||ref["decodedBytes"]!=null&&byteCount!=ref["decodedBytes"]||!digest.equals(ref["sha256"])){return false;}
+         if(raw(ref)!=null){return true;}
+         var index=indexRows();if(index==null){return false;}var total=byteCount;var next="";
+         for(var offset=0;offset<index.length();offset+=INDEX_ROW_CHARS){var row=index.substring(offset,offset+INDEX_ROW_CHARS);var identity=row.substring(0,64);var size=indexSize(row);
+-            if(!nativeHex(identity)||size==null){return false;}if(!identity.equals(ref["sha256"])){total+=size;next+=row;}
++            if(!nativeHex(identity)||size==null){return false;}if(!identity.equals(ref["sha256"])){total+=size;next+=row;}row=null;identity=null;size=null;
+         }
+         index=null;var pins=null;
+         if(total>MAX_OBJECT_BYTES||next.length()/INDEX_ROW_CHARS>=MAX_ENTRIES){pins=protectedHashes();}
+         var retained="";
+         for(var offset=0;offset<next.length();offset+=INDEX_ROW_CHARS){var row=next.substring(offset,offset+INDEX_ROW_CHARS);var identity=row.substring(0,64);
+             if((total>MAX_OBJECT_BYTES||(next.length()-offset+retained.length())/INDEX_ROW_CHARS>=MAX_ENTRIES)&&!pins.hasKey(identity)){store.remove("sf.obj."+identity);total-=indexSize(row);}
+-            else{retained+=row;}
++            else{retained+=row;}row=null;identity=null;
+         }
+         if(total>MAX_OBJECT_BYTES||retained.length()/INDEX_ROW_CHARS>=MAX_ENTRIES){return false;}
+         retained+=ref["sha256"]+byteCount.format("%04d");pins=null;next=null;
+# HUNK 26 af2ac3c58bced1e31b8ed948d2dc36b8f1f441bb7c6334089816b696d5ccec07
+         var prefix="\"objects\":[";var at=raw.find(prefix);if(at==null){throw new Lang.InvalidValueException("Batch objects absent");}at+=prefix.length();var rows=[];var total=0;var seen={};
+         while(at<raw.length()&&!raw.substring(at,at+1).equals("]")){
+             if(rows.size()>0){if(!raw.substring(at,at+1).equals(",")){throw new Lang.InvalidValueException("Batch comma");}at+=1;}
+-            if(at+70>=raw.length()||!raw.substring(at,at+1).equals("[")){throw new Lang.InvalidValueException("Batch row");}var kind=raw.substring(at+1,at+2);if(!kind.equals("0")&&!kind.equals("1")||!raw.substring(at+2,at+4).equals(",\"")){throw new Lang.InvalidValueException("Batch kind");}var digest=raw.substring(at+4,at+68);if(!nativeHex(digest)||!raw.substring(at+68,at+70).equals("\",")){throw new Lang.InvalidValueException("Batch digest");}at+=70;var start=at;while(at<raw.length()&&"0123456789".find(raw.substring(at,at+1))!=null){at+=1;}var number=raw.substring(start,at);if(number.length()==0||number.length()>4||number.substring(0,1).equals("0")||!raw.substring(at,at+1).equals("]")){throw new Lang.InvalidValueException("Batch size");}at+=1;var size=number.toNumber();if(size<1||size>4096||seen.hasKey(digest)){throw new Lang.InvalidValueException("Batch bound");}seen[digest]=true;total+=size;rows.add([kind.equals("1")?1:0,digest,size]);if(rows.size()>40||total>114688){throw new Lang.InvalidValueException("Batch complete bound");}
++            if(at+70>=raw.length()||!raw.substring(at,at+1).equals("[")){throw new Lang.InvalidValueException("Batch row");}var kind=raw.substring(at+1,at+2);if(!kind.equals("0")&&!kind.equals("1")||!raw.substring(at+2,at+4).equals(",\"")){throw new Lang.InvalidValueException("Batch kind");}var digest=raw.substring(at+4,at+68);if(!nativeHex(digest)||!raw.substring(at+68,at+70).equals("\",")){throw new Lang.InvalidValueException("Batch digest");}at+=70;var start=at;while(at<raw.length()&&"0123456789".find(raw.substring(at,at+1))!=null){at+=1;}var number=raw.substring(start,at);if(number.length()==0||number.length()>4||number.substring(0,1).equals("0")||!raw.substring(at,at+1).equals("]")){throw new Lang.InvalidValueException("Batch size");}at+=1;var size=number.toNumber();if(size<1||size>4096||seen.hasKey(digest)){throw new Lang.InvalidValueException("Batch bound");}seen[digest]=true;total+=size;rows.add([kind.equals("1")?1:0,digest,size]);if(rows.size()>40||total>114688){throw new Lang.InvalidValueException("Batch complete bound");}kind=null;digest=null;number=null;size=null;
+         }
+         if(at>=raw.length()||!raw.substring(at,at+1).equals("]")){throw new Lang.InvalidValueException("Batch end");}return rows;
+     }
+     function reference(row){return {"path"=>(row[0]==1?"rasters/"+row[1]+".sfr":"descriptors/"+row[1]+".json"),"sha256"=>row[1],"decodedBytes"=>row[2]};}
+     function durableRefs(rows){var result=[];for(var i=0;i<rows.size();i+=1){result.add(reference(rows[i]));}return result;}
+-    function sameRefs(rows){var saved=store.read("sf.batch.refs");if(!(saved instanceof Dictionary)||saved.size()!=4||!nativeSame(saved["catalogDigest"],head["catalogDigest"])||!nativeSame(saved["transferDigest"],head["transfer"]["sha256"])||!(saved["base"] instanceof String)||!saved["base"].equals(base)||!(saved["refs"] instanceof Array)||saved["refs"].size()!=rows.size()){return false;}for(var i=0;i<rows.size();i+=1){var a=saved["refs"][i];var b=reference(rows[i]);if(!(a instanceof Dictionary)||a.size()!=3||!(a["path"] instanceof String)||!a["path"].equals(b["path"])||!(a["sha256"] instanceof String)||!a["sha256"].equals(b["sha256"])||!(a["decodedBytes"] instanceof Number||a["decodedBytes"] instanceof Long)||a["decodedBytes"]!=b["decodedBytes"]){return false;}}return true;}
++    function sameRefs(rows){var saved=store.read("sf.batch.refs");if(!(saved instanceof Dictionary)||saved.size()!=4||!nativeSame(saved["catalogDigest"],head["catalogDigest"])||!nativeSame(saved["transferDigest"],head["transfer"]["sha256"])||!(saved["base"] instanceof String)||!saved["base"].equals(base)||!(saved["refs"] instanceof Array)||saved["refs"].size()!=rows.size()){return false;}for(var i=0;i<rows.size();i+=1){var a=saved["refs"][i];var b=reference(rows[i]);if(!(a instanceof Dictionary)||a.size()!=3||!(a["path"] instanceof String)||!a["path"].equals(b["path"])||!(a["sha256"] instanceof String)||!a["sha256"].equals(b["sha256"])||!(a["decodedBytes"] instanceof Number||a["decodedBytes"] instanceof Long)||a["decodedBytes"]!=b["decodedBytes"]){return false;}a=null;b=null;}return true;}
+     // Prefix work is local to this event; the final scan rechecks the full
+     // closure before completion, including already verified objects.
+     function next(){
+# HUNK 27 334d5554502bb57a020098b5c004da32bccd4fb538f2f092c49e8c28606cbf08
+         }
+         index=null;var pins=null;
+         if(total>MAX_OBJECT_BYTES||next.length()/INDEX_ROW_CHARS>=MAX_ENTRIES){pins=protectedHashes();}
+-        var retained="";
++        var retained=next;
++        if(pins!=null){
++            retained="";
+         for(var offset=0;offset<next.length();offset+=INDEX_ROW_CHARS){var row=next.substring(offset,offset+INDEX_ROW_CHARS);var identity=row.substring(0,64);
+             if((total>MAX_OBJECT_BYTES||(next.length()-offset+retained.length())/INDEX_ROW_CHARS>=MAX_ENTRIES)&&!pins.hasKey(identity)){store.remove("sf.obj."+identity);total-=indexSize(row);}
+             else{retained+=row;}
++        }
+         }
+         if(total>MAX_OBJECT_BYTES||retained.length()/INDEX_ROW_CHARS>=MAX_ENTRIES){return false;}
+         retained+=ref["sha256"]+byteCount.format("%04d");pins=null;next=null;

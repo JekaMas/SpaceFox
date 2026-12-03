@@ -1,0 +1,11 @@
+--- watchface/source/SceneSettings.mc-measured
++++ watchface/source/SceneSettings.mc-0223
+@@ -30,7 +30,7 @@
+         else {language=SceneStrings.locale(SceneStrings.index(languageValue));}
+     }
+     function selectSystemLanguage(code as Object or Null) as Void {if(autoLanguage){language=SceneStrings.locale(SceneStrings.systemIndex(code));}}
+-    function refreshLanguage() as Void {if(autoLanguage){selectSystemLanguage(System.getDeviceSettings().systemLanguage);}}
++    function refreshLanguage() as Void {if(autoLanguage){try{selectSystemLanguage(System.getDeviceSettings().systemLanguage);}catch(e){}}}
+     function color(value as Object or Null, fallback as Number) as Number {
+         var palette=[0x7FE7C6,0xF7F9FC,0x9AD5FF,0xCDB7FF,0xFFD686,0xFFAFCF];
+         return value instanceof Number&&value>=0&&value<palette.size()?palette[value]:palette[fallback];

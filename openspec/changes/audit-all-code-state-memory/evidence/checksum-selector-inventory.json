@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "tests.test_runtime_regression_inventory.RuntimeRegressionInventory.test_exact_selectors_exist_once_in_compiled_runtime_sources"
+  ],
+  "exit": 0,
+  "tests": 1,
+  "observedOutput": "Ran 1 test in 0.207s\nOK",
+  "scope": "Only the invalidated selector inventory method. Does not execute native SDK."
+}

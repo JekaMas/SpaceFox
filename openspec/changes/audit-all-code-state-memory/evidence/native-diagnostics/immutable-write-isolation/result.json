@@ -1,0 +1,37 @@
+{
+  "status": "failed",
+  "raw_exit_code": 1,
+  "expected_tests": [
+    "freshWriteFaultOwners",
+    "repeatedValidPuts",
+    "repeatedInvalidPuts",
+    "freshStoredOwners"
+  ],
+  "observed_tests": {
+    "freshWriteFaultOwners": "PASS",
+    "repeatedValidPuts": "PASS",
+    "repeatedInvalidPuts": "PASS",
+    "freshStoredOwners": "ERROR"
+  },
+  "observed_count": 4,
+  "launcher_nonzero_framework_pass": false,
+  "command": [
+    "/opt/homebrew/Cellar/openjdk@11/11.0.21/libexec/openjdk.jdk/Contents/Home/bin/java",
+    "-Dfile.encoding=UTF-8",
+    "-classpath",
+    "/Users/jekamas/Library/Application Support/Garmin/ConnectIQ/Sdks/connectiq-sdk-mac-9.3.0-2026-10-20-95888f262/bin/monkeybrains.jar",
+    "com.garmin.monkeybrains.monkeydodeux.MonkeyDoDeux",
+    "-f",
+    "/Users/jekamas/.codex/tmp/spacefox-store31-immutable-write-isolation/tests.prg",
+    "-d",
+    "fr165m",
+    "-s",
+    "/Users/jekamas/Library/Application Support/Garmin/ConnectIQ/Sdks/connectiq-sdk-mac-9.3.0-2026-10-20-95888f262/bin/shell",
+    "-t",
+    "freshWriteFaultOwners",
+    "repeatedValidPuts",
+    "repeatedInvalidPuts",
+    "freshStoredOwners"
+  ],
+  "scope": "Four finite causal controls, explicit180s observation window. No campaign-duration claim."
+}

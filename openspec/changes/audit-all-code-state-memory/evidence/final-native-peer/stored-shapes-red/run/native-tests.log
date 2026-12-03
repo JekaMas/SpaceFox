@@ -1,0 +1,46 @@
+------------------------------------------------------------------------------
+Executing test storedSnapshotCellShapesRecover...
+
+Error: Symbol Not Found Error
+Details: Could not find symbol 'toLong'
+Stack: 
+  - integer() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/source/NativeTrustedSnapshot.mc:46 0x50001950 
+  - normalize() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/source/NativeTrustedSnapshot.mc:51 0x50001d8b 
+  - save() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/source/NativeTrustedSnapshot.mc:66 0x50001850 
+  - storedSnapshotCellShapesRecover() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/StoredShapeRecovery.mc:19 0x1001b4ed 
+  - evaluate_test_entries_180_to_210() at /Users/jekamas/.codex/tmp/spacefox-native-peer-stored-shapes-red-023-20261203/gen/006-B4433-00/source/UnitTests.mcgen:732 0x10029eec 
+  - runTest() at /Users/jekamas/.codex/tmp/spacefox-native-peer-stored-shapes-red-023-20261203/gen/006-B4433-00/source/UnitTests.mcgen:1118 0x10028572 
+ERROR
+------------------------------------------------------------------------------
+Executing test storedPacketPointShapesRecover...
+
+Error: Symbol Not Found Error
+Details: Could not find symbol 'toFloat'
+Stack: 
+  - scene() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/source/NativeTrustedSnapshot.mc:107 0x5000f1ea 
+  - initialize() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/source/NativeTrustedSnapshot.mc:112 0x5000efbb 
+  - storedPacketPointShapesRecover() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/StoredShapeRecovery.mc:32 0x1000a475 
+  - evaluate_test_entries_180_to_210() at /Users/jekamas/.codex/tmp/spacefox-native-peer-stored-shapes-red-023-20261203/gen/006-B4433-00/source/UnitTests.mcgen:736 0x10029f24 
+  - runTest() at /Users/jekamas/.codex/tmp/spacefox-native-peer-stored-shapes-red-023-20261203/gen/006-B4433-00/source/UnitTests.mcgen:1118 0x10028572 
+ERROR
+------------------------------------------------------------------------------
+Executing test storedUpcomingPointShapesRecover...
+
+Error: Symbol Not Found Error
+Details: Could not find symbol 'toFloat'
+Stack: 
+  - load() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/source/NativeUpcomingCache.mc:14 0x5000e993 
+  - storedUpcomingPointShapesRecover() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/StoredShapeRecovery.mc:46 0x10012779 
+  - evaluate_test_entries_180_to_210() at /Users/jekamas/.codex/tmp/spacefox-native-peer-stored-shapes-red-023-20261203/gen/006-B4433-00/source/UnitTests.mcgen:738 0x10029f40 
+  - runTest() at /Users/jekamas/.codex/tmp/spacefox-native-peer-stored-shapes-red-023-20261203/gen/006-B4433-00/source/UnitTests.mcgen:1118 0x10028572 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                               Status:
+storedSnapshotCellShapesRecover     ERROR
+storedPacketPointShapesRecover      ERROR
+storedUpcomingPointShapesRecover    ERROR
+Ran 3 tests
+
+FAILED (passed=0, failed=0, errors=3)

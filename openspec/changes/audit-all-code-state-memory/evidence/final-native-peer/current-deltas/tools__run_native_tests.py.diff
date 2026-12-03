@@ -1,0 +1,20 @@
+diff --git a/tools/run_native_tests.py b/tools/run_native_tests.py
+index 641d8d854..02e268ea0 100644
+--- a/tools/run_native_tests.py
++++ b/tools/run_native_tests.py
+@@ -87,13 +87,13 @@ def observe_program(package: str, output: Path, context: dict, test_filter: str
+         command.extend((test_filter,) if isinstance(test_filter, str) else test_filter)
+     output.mkdir(parents=True, exist_ok=True)
+     try:
+-        result = run(command, output, timeout=45)
++        result = run(command, output, timeout=None)
+     except subprocess.TimeoutExpired as exc:
+         partial = exc.stdout or ""
+         if isinstance(partial, bytes):
+             partial = partial.decode("utf-8", errors="replace")
+         (output / "native-tests.log").write_text(partial)
+-        (output / "timeout.json").write_text(json.dumps({"status": "timeout", "command": command, "seconds": 45}) + "\n")
++        (output / "timeout.json").write_text(json.dumps({"status": "unexpected_timeout", "command": command, "configured_timeout": None}) + "\n")
+         raise
+     (output / "native-tests.log").write_text(result.stdout)
+     return {"raw": result.stdout, "raw_exit_code": result.returncode, "command": command}

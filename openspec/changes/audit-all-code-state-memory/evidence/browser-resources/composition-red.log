@@ -1,0 +1,188 @@
+test_numeric_policy_rejects_nonfinite_and_non_numeric_metrics (tests.test_composition.CompositionTest.test_numeric_policy_rejects_nonfinite_and_non_numeric_metrics) ... FAIL
+test_final_recomputes_metrics_instead_of_trusting_saved_pass (tests.test_composition.CompositionTest.test_final_recomputes_metrics_instead_of_trusting_saved_pass) ... 
+  test_final_recomputes_metrics_instead_of_trusting_saved_pass (tests.test_composition.CompositionTest.test_final_recomputes_metrics_instead_of_trusting_saved_pass) (field='usableFraction') ... FAIL
+  test_final_recomputes_metrics_instead_of_trusting_saved_pass (tests.test_composition.CompositionTest.test_final_recomputes_metrics_instead_of_trusting_saved_pass) (field='meanLuminance') ... FAIL
+  test_final_recomputes_metrics_instead_of_trusting_saved_pass (tests.test_composition.CompositionTest.test_final_recomputes_metrics_instead_of_trusting_saved_pass) (field='energy') ... FAIL
+test_final_recomputes_metrics_instead_of_trusting_saved_pass (tests.test_composition.CompositionTest.test_final_recomputes_metrics_instead_of_trusting_saved_pass) ... FAIL
+test_final_rejects_broken_scene_candidate_and_baseline_joins (tests.test_composition.CompositionTest.test_final_rejects_broken_scene_candidate_and_baseline_joins) ... 
+  test_final_rejects_broken_scene_candidate_and_baseline_joins (tests.test_composition.CompositionTest.test_final_rejects_broken_scene_candidate_and_baseline_joins) (mutation=0) ... ERROR
+  test_final_rejects_broken_scene_candidate_and_baseline_joins (tests.test_composition.CompositionTest.test_final_rejects_broken_scene_candidate_and_baseline_joins) (mutation=1) ... FAIL
+  test_final_rejects_broken_scene_candidate_and_baseline_joins (tests.test_composition.CompositionTest.test_final_rejects_broken_scene_candidate_and_baseline_joins) (mutation=2) ... FAIL
+  test_final_rejects_broken_scene_candidate_and_baseline_joins (tests.test_composition.CompositionTest.test_final_rejects_broken_scene_candidate_and_baseline_joins) (mutation=3) ... FAIL
+  test_final_rejects_broken_scene_candidate_and_baseline_joins (tests.test_composition.CompositionTest.test_final_rejects_broken_scene_candidate_and_baseline_joins) (mutation=4) ... FAIL
+  test_final_rejects_broken_scene_candidate_and_baseline_joins (tests.test_composition.CompositionTest.test_final_rejects_broken_scene_candidate_and_baseline_joins) (mutation=5) ... FAIL
+
+======================================================================
+ERROR: test_final_rejects_broken_scene_candidate_and_baseline_joins (tests.test_composition.CompositionTest.test_final_rejects_broken_scene_candidate_and_baseline_joins) (mutation=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_composition.py", line 57, in test_final_rejects_broken_scene_candidate_and_baseline_joins
+    self.assertTrue(final_errors(data,ids))
+                    ~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/composition_audit.py", line 26, in final_errors
+    scene=next(s for s in data['scenes'] if s['id']==o['scene'])
+StopIteration
+
+======================================================================
+FAIL: test_numeric_policy_rejects_nonfinite_and_non_numeric_metrics (tests.test_composition.CompositionTest.test_numeric_policy_rejects_nonfinite_and_non_numeric_metrics)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_composition.py", line 33, in test_numeric_policy_rejects_nonfinite_and_non_numeric_metrics
+    self.assertEqual(result,[False]*35)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [True, False, True, True, True, False, Tru[180 chars]True] != [False, False, False, False, False, False,[198 chars]alse]
+
+First differing element 0:
+True
+False
+
+- [True,
+-  False,
+? ^
+
++ [False,
+? ^
+
+-  True,
+-  True,
+-  True,
+-  False,
+-  True,
+-  True,
+-  True,
+-  True,
+-  False,
+-  True,
+-  False,
+-  True,
+-  True,
+-  False,
+-  True,
+-  True,
+-  False,
+-  True,
+-  False,
+-  True,
+-  True,
+   False,
+   False,
+   False,
+   False,
+   False,
+   False,
+   False,
+   False,
+   False,
+-  True,
+   False,
+-  True]
++  False,
++  False,
++  False,
++  False,
++  False,
++  False,
++  False,
++  False,
++  False,
++  False,
++  False,
++  False,
++  False,
++  False,
++  False,
++  False,
++  False,
++  False,
++  False,
++  False,
++  False,
++  False,
++  False,
++  False]
+
+======================================================================
+FAIL: test_final_recomputes_metrics_instead_of_trusting_saved_pass (tests.test_composition.CompositionTest.test_final_recomputes_metrics_instead_of_trusting_saved_pass) (field='usableFraction')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_composition.py", line 41, in test_final_recomputes_metrics_instead_of_trusting_saved_pass
+    self.assertTrue(final_errors(data,ids))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_final_recomputes_metrics_instead_of_trusting_saved_pass (tests.test_composition.CompositionTest.test_final_recomputes_metrics_instead_of_trusting_saved_pass) (field='meanLuminance')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_composition.py", line 41, in test_final_recomputes_metrics_instead_of_trusting_saved_pass
+    self.assertTrue(final_errors(data,ids))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_final_recomputes_metrics_instead_of_trusting_saved_pass (tests.test_composition.CompositionTest.test_final_recomputes_metrics_instead_of_trusting_saved_pass) (field='energy')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_composition.py", line 41, in test_final_recomputes_metrics_instead_of_trusting_saved_pass
+    self.assertTrue(final_errors(data,ids))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_final_recomputes_metrics_instead_of_trusting_saved_pass (tests.test_composition.CompositionTest.test_final_recomputes_metrics_instead_of_trusting_saved_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_composition.py", line 44, in test_final_recomputes_metrics_instead_of_trusting_saved_pass
+    self.assertTrue(final_errors(data,ids))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_final_rejects_broken_scene_candidate_and_baseline_joins (tests.test_composition.CompositionTest.test_final_rejects_broken_scene_candidate_and_baseline_joins) (mutation=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_composition.py", line 57, in test_final_rejects_broken_scene_candidate_and_baseline_joins
+    self.assertTrue(final_errors(data,ids))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_final_rejects_broken_scene_candidate_and_baseline_joins (tests.test_composition.CompositionTest.test_final_rejects_broken_scene_candidate_and_baseline_joins) (mutation=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_composition.py", line 57, in test_final_rejects_broken_scene_candidate_and_baseline_joins
+    self.assertTrue(final_errors(data,ids))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_final_rejects_broken_scene_candidate_and_baseline_joins (tests.test_composition.CompositionTest.test_final_rejects_broken_scene_candidate_and_baseline_joins) (mutation=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_composition.py", line 57, in test_final_rejects_broken_scene_candidate_and_baseline_joins
+    self.assertTrue(final_errors(data,ids))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_final_rejects_broken_scene_candidate_and_baseline_joins (tests.test_composition.CompositionTest.test_final_rejects_broken_scene_candidate_and_baseline_joins) (mutation=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_composition.py", line 57, in test_final_rejects_broken_scene_candidate_and_baseline_joins
+    self.assertTrue(final_errors(data,ids))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_final_rejects_broken_scene_candidate_and_baseline_joins (tests.test_composition.CompositionTest.test_final_rejects_broken_scene_candidate_and_baseline_joins) (mutation=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_composition.py", line 57, in test_final_rejects_broken_scene_candidate_and_baseline_joins
+    self.assertTrue(final_errors(data,ids))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.151s
+
+FAILED (failures=10, errors=1)

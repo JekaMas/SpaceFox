@@ -12,11 +12,11 @@ import Toybox.WatchUi;
 
 (:test) class DisplayResumeCounter {
     var calls as Number = 0;
-    function load() as Void {calls += 1;}
+    function reloadFeed() as Void {calls += 1;}
 }
 (:test,:typecheck(false)) function displayDrawDefersResume(logger){
     var clock=new DisplayClock();var view=new SpaceFoxView(clock,new ScheduleState(1794609900,"exact"));
-    var counter=new DisplayResumeCounter();view.pendingLoader=counter.method(:load);
+    var counter=new DisplayResumeCounter();view.pendingLoader=counter;
     var image=Graphics.createBufferedBitmap({:width=>390,:height=>390}).get();view.onLayout(image.getDc());view.onShow();view.onEnterSleep();
     var before=counter.calls;var loads=view.renderer.resourceLoads;
     view.updateForDisplayMode(image.getDc(),System.DISPLAY_MODE_HIGH_POWER);

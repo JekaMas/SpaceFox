@@ -25,6 +25,10 @@ import Toybox.Test;
  if(owner==12){return runGeneratedArtLease(seed,count);}
  if(owner==13){return runGeneratedWakeOwner(seed,count);}
  if(owner==14){return runGeneratedServiceFailure(seed,count);}
+ if(owner==15){return runGeneratedLifecycleEffects(seed,count);}
+ if(owner==16){return runGeneratedFieldLease(seed,count);}
+ if(owner==17){return runGeneratedCacheRetention(seed,count);}
+ if(owner==18){return runGeneratedAssetBatch(seed,count);}
  Test.assertMessage(false,"unknown campaign owner");return 0;
 }
 (:test,:typecheck(false)) function campaignPilot(logger){
@@ -43,8 +47,8 @@ import Toybox.Test;
  Test.assertMessage(budget.productive==3,"control gap must not count as productive execution");return true;
 }
 (:test,:typecheck(false)) function campaignParameterSmoke(logger){
- for(var owner=0;owner<15;owner+=1){var n=campaignBatch(owner,1001+owner*100,8);Test.assertMessage(n>0,"campaign owner had no events");}
- logger.debug("PBT_CAMPAIGN_SMOKE owners=15 seeds_per_owner=8 fresh_seed_per_owner=true after_each=true");return true;
+ for(var owner=0;owner<19;owner+=1){var n=campaignBatch(owner,1001+owner*100,8);Test.assertMessage(n>0,"campaign owner had no events");}
+ logger.debug("PBT_CAMPAIGN_SMOKE owners=19 seeds_per_owner=8 fresh_seed_per_owner=true after_each=true");return true;
 }
 
 // Exact seed reproduction runs the same production seam and independent model.

@@ -1,0 +1,278 @@
+{
+  "schema": 1,
+  "owners": [
+    {
+      "owner": "display",
+      "files": [
+        "watchface/source/NativeDisplayLifecycle.mc"
+      ],
+      "states": "HIDDEN ACTIVE LOW OFF",
+      "eventClasses": "show hide observed-mode frame invalidation minute/backward-time",
+      "failureRecovery": "No external effects in scalar owner",
+      "resourceOwnership": "Display/cadence scalars; view owns effects",
+      "selector": "generatedDisplayOwners",
+      "status": "FINITE_EXECUTION_OBSERVED_INDEPENDENT_ACCEPTANCE_PENDING",
+      "proofBoundary": "The named generator and retained directed SDK controls prove their recorded event/port domain. Complete source-level obligations are reconciled separately."
+    },
+    {
+      "owner": "request",
+      "files": [
+        "watchface/source/FeedService.mc"
+      ],
+      "states": "IDLE IN_FLIGHT ENDED; monotonic request serial",
+      "eventClasses": "begin response duplicate stale timeout finish next-session",
+      "failureRecovery": "Response/send/cancel/rearm/IPC failures terminate through service owner",
+      "resourceOwnership": "Callback lease detached before dispatch/cancel",
+      "selector": "generatedRequestOwners",
+      "status": "FINITE_EXECUTION_OBSERVED_INDEPENDENT_ACCEPTANCE_PENDING",
+      "proofBoundary": "The named generator and retained directed SDK controls prove their recorded event/port domain. Complete source-level obligations are reconciled separately."
+    },
+    {
+      "owner": "scene",
+      "files": [
+        "watchface/source/SceneLifecycle.mc"
+      ],
+      "states": "FACTS ART_PENDING ART_READY; QUEUED BUILDING FAILED",
+      "eventClasses": "request begin complete fail cancel replace ready",
+      "failureRecovery": "Failed batch retained until newer completed serial",
+      "resourceOwnership": "Job generation rejects obsolete completion",
+      "selector": "generatedSceneOwners",
+      "status": "FINITE_EXECUTION_OBSERVED_INDEPENDENT_ACCEPTANCE_PENDING",
+      "proofBoundary": "The named generator and retained directed SDK controls prove their recorded event/port domain. Complete source-level obligations are reconciled separately."
+    },
+    {
+      "owner": "storage",
+      "files": [
+        "watchface/source/NativeTrustedSnapshot.mc"
+      ],
+      "states": "IDLE CANDIDATE SLOT_WRITTEN COMMITTED",
+      "eventClasses": "save normalize reopen reject equal/new/old publisher",
+      "failureRecovery": "Slot failure retains old pointer; pointer failure retains complete old slot",
+      "resourceOwnership": "Two durable slots plus compact pointer/publisher stamp",
+      "selector": "generatedStorageOwners",
+      "status": "FINITE_EXECUTION_OBSERVED_INDEPENDENT_ACCEPTANCE_PENDING",
+      "proofBoundary": "The named generator and retained directed SDK controls prove their recorded event/port domain. Complete source-level obligations are reconciled separately."
+    },
+    {
+      "owner": "temporal",
+      "files": [
+        "watchface/source/FeedService.mc",
+        "watchface/source/NativeTransfer.mc"
+      ],
+      "states": "service session/request state \u00d7 persisted attempt outcome",
+      "eventClasses": "OS entry connected/offline reply error timeout reentry",
+      "failureRecovery": "Persisted unsuccessful attempt remains retryable; OS five-minute floor",
+      "resourceOwnership": "One pending request and bounded service budget",
+      "selector": "generatedTemporalService",
+      "status": "FINITE_EXECUTION_OBSERVED_INDEPENDENT_ACCEPTANCE_PENDING",
+      "proofBoundary": "The named generator and retained directed SDK controls prove their recorded event/port domain. Complete source-level obligations are reconciled separately."
+    },
+    {
+      "owner": "cache-map",
+      "files": [
+        "watchface/source/NativeCache.mc",
+        "watchface/source/SceneLifecycle.mc"
+      ],
+      "states": "EMPTY VOLATILE DURABLE \u00d7 pending lease \u00d7 NONE SIMPLIFIED FULL",
+      "eventClasses": "queue accept replace source change map failure restore",
+      "failureRecovery": "Accepted facts persist across art failure; old source cannot replace current",
+      "resourceOwnership": "One accepted packet, compact floor, one pending delivery, scalar map point",
+      "selector": "generatedCacheMapOwners",
+      "status": "FINITE_EXECUTION_OBSERVED_INDEPENDENT_ACCEPTANCE_PENDING",
+      "proofBoundary": "The named generator and retained directed SDK controls prove their recorded event/port domain. Complete source-level obligations are reconciled separately."
+    },
+    {
+      "owner": "view",
+      "files": [
+        "watchface/source/SpaceFoxView.mc"
+      ],
+      "states": "display owner \u00d7 deferred resume \u00d7 optional art job",
+      "eventClasses": "show hide sleep wake frame timer settings",
+      "failureRecovery": "Timer effects/callback failures revoke only their current delivery",
+      "resourceOwnership": "View owns renderer/fonts/decoded graphics and current timers",
+      "selector": "generatedViewLifecycle",
+      "status": "FINITE_EXECUTION_OBSERVED_INDEPENDENT_ACCEPTANCE_PENDING",
+      "proofBoundary": "The named generator and retained directed SDK controls prove their recorded event/port domain. Complete source-level obligations are reconciled separately."
+    },
+    {
+      "owner": "foreground",
+      "files": [
+        "watchface/source/NativeForegroundApp.mc",
+        "watchface/source/SpaceFoxApp.mc"
+      ],
+      "states": "source selection \u00d7 hidden/visible \u00d7 durable/volatile admission",
+      "eventClasses": "bootstrap OS data frame hide show reopen write failure",
+      "failureRecovery": "Complete accepted scene retained; failed delivery remains owned by retry",
+      "resourceOwnership": "App detaches view/feed before teardown and loader delivery",
+      "selector": "generatedForegroundDelivery",
+      "status": "FINITE_EXECUTION_OBSERVED_INDEPENDENT_ACCEPTANCE_PENDING",
+      "proofBoundary": "The named generator and retained directed SDK controls prove their recorded event/port domain. Complete source-level obligations are reconciled separately."
+    },
+    {
+      "owner": "fields",
+      "files": [
+        "watchface/source/FieldSources.mc"
+      ],
+      "states": "inactive active acquisition cleanup-pending; per-source WAITING READY UNAVAILABLE",
+      "eventClasses": "start stop read provider change unavailable/error retry",
+      "failureRecovery": "Provider errors remain unavailable; failed cleanup retained before reacquisition",
+      "resourceOwnership": "At most four distinct subscriptions and one callback owner",
+      "selector": "generatedSelectedFields",
+      "status": "FINITE_EXECUTION_OBSERVED_INDEPENDENT_ACCEPTANCE_PENDING",
+      "proofBoundary": "The named generator and retained directed SDK controls prove their recorded event/port domain. Complete source-level obligations are reconciled separately."
+    },
+    {
+      "owner": "fitness",
+      "files": [
+        "watchface/source/Fitness.mc",
+        "watchface/source/FieldSources.mc"
+      ],
+      "states": "inactive/active \u00d7 per-source availability and freshness",
+      "eventClasses": "start stop sample read missing failure zero steps fallback",
+      "failureRecovery": "Missing samples do not become fabricated values; subsequent sample recovers",
+      "resourceOwnership": "Four formatted values, bounded three-sample history",
+      "selector": "generatedFitnessOwners",
+      "status": "FINITE_EXECUTION_OBSERVED_INDEPENDENT_ACCEPTANCE_PENDING",
+      "proofBoundary": "The named generator and retained directed SDK controls prove their recorded event/port domain. Complete source-level obligations are reconciled separately."
+    },
+    {
+      "owner": "reminder",
+      "files": [
+        "watchface/source/LaunchReminder.mc",
+        "watchface/source/LaunchReminderForeground.mc"
+      ],
+      "states": "disabled enabled \u00d7 watermark/consumption/source identity",
+      "eventClasses": "publish wake quiet change post failure reentry",
+      "failureRecovery": "Consumption precedes external post; failed post cannot duplicate consumed slot",
+      "resourceOwnership": "Compact accepted reminder queue, background-only effect",
+      "selector": "generatedReminderOwners",
+      "status": "FINITE_EXECUTION_OBSERVED_INDEPENDENT_ACCEPTANCE_PENDING",
+      "proofBoundary": "The named generator and retained directed SDK controls prove their recorded event/port domain. Complete source-level obligations are reconciled separately."
+    },
+    {
+      "owner": "source",
+      "files": [
+        "watchface/source/NativeForegroundApp.mc"
+      ],
+      "states": "current URL/publisher \u00d7 visible/hidden delivery",
+      "eventClasses": "switch hide show delivery frame old-source callback art completion",
+      "failureRecovery": "Old sources and stale visual jobs cannot clear current admission",
+      "resourceOwnership": "Source-scoped cache and map/rocket identity move together",
+      "selector": "generatedSourceSwitch",
+      "status": "FINITE_EXECUTION_OBSERVED_INDEPENDENT_ACCEPTANCE_PENDING",
+      "proofBoundary": "The named generator and retained directed SDK controls prove their recorded event/port domain. Complete source-level obligations are reconciled separately."
+    },
+    {
+      "owner": "art-lease",
+      "files": [
+        "watchface/source/SpaceFoxView.mc",
+        "watchface/source/NativeSfr.mc"
+      ],
+      "states": "scene job state \u00d7 build/read/decoder leases",
+      "eventClasses": "prepare start step refuse cancel fail complete hide sleep",
+      "failureRecovery": "Failure/cancellation disposes owned jobs and preserves accepted facts",
+      "resourceOwnership": "Build/read/parser/hash/decoder/result ownership transferred explicitly",
+      "selector": "generatedArtLease",
+      "status": "FINITE_EXECUTION_OBSERVED_INDEPENDENT_ACCEPTANCE_PENDING",
+      "proofBoundary": "The named generator and retained directed SDK controls prove their recorded event/port domain. Complete source-level obligations are reconciled separately."
+    },
+    {
+      "owner": "wake",
+      "files": [
+        "watchface/source/FeedService.mc",
+        "watchface/source/NativeTransfer.mc"
+      ],
+      "states": "registered/pending/success/offline/reminder temporal decision",
+      "eventClasses": "arm existing registration failed registration next event",
+      "failureRecovery": "Healthy future schedule hourly; connected unsuccessful due; disconnected five minutes",
+      "resourceOwnership": "OS owns registered event; no foreground polling timer",
+      "selector": "generatedWakeOwner",
+      "status": "FINITE_EXECUTION_OBSERVED_INDEPENDENT_ACCEPTANCE_PENDING",
+      "proofBoundary": "The named generator and retained directed SDK controls prove their recorded event/port domain. Complete source-level obligations are reconciled separately."
+    },
+    {
+      "owner": "service-failure",
+      "files": [
+        "watchface/source/FeedService.mc"
+      ],
+      "states": "session/request state \u00d7 mocked service ports",
+      "eventClasses": "send throw slot/pointer/checkpoint failure IPC fail stale callback restart",
+      "failureRecovery": "Terminal session revokes current callback; later session recovers",
+      "resourceOwnership": "No predecessor error can cancel successor callback",
+      "selector": "generatedServiceFailure",
+      "status": "FINITE_EXECUTION_OBSERVED_INDEPENDENT_ACCEPTANCE_PENDING",
+      "proofBoundary": "The named generator and retained directed SDK controls prove their recorded event/port domain. Complete source-level obligations are reconciled separately."
+    },
+    {
+      "owner": "lifecycle-effects",
+      "files": [
+        "watchface/source/SpaceFoxView.mc",
+        "watchface/source/SpaceFoxApp.mc"
+      ],
+      "states": "display \u00d7 loader \u00d7 resume/visual timer ownership",
+      "eventClasses": "all display events timer start/stop error loader/mode read failure",
+      "failureRecovery": "Flags owned by current display retain retry; stale deliveries are inert",
+      "resourceOwnership": "Typed one-shot/repeating deliveries clear owner before completion",
+      "selector": "generatedLifecycleEffects",
+      "status": "FINITE_EXECUTION_OBSERVED_INDEPENDENT_ACCEPTANCE_PENDING",
+      "proofBoundary": "The named generator and retained directed SDK controls prove their recorded event/port domain. Complete source-level obligations are reconciled separately."
+    },
+    {
+      "owner": "field-lease",
+      "files": [
+        "watchface/source/FieldSources.mc"
+      ],
+      "states": "selected/acquiring/subscribed \u00d7 pending releases and callback release",
+      "eventClasses": "before/after acquisition error release error register error stop/retry",
+      "failureRecovery": "Physical fake-port leases always have current/pending owner; healthy terminal stop clears all",
+      "resourceOwnership": "No duplicate release owner; no acquisition before failed cleanup drains",
+      "selector": "generatedFieldLease",
+      "status": "FINITE_EXECUTION_OBSERVED_INDEPENDENT_ACCEPTANCE_PENDING",
+      "proofBoundary": "The named generator and retained directed SDK controls prove their recorded event/port domain. Complete source-level obligations are reconciled separately."
+    },
+    {
+      "owner": "cache-retention",
+      "files": [
+        "watchface/source/NativeCache.mc"
+      ],
+      "states": "EMPTY VOLATILE DURABLE \u00d7 accepted floor \u00d7 pending snapshot",
+      "eventClasses": "durable/volatile accept queue flush full-packet release source reset",
+      "failureRecovery": "Packet disposal cannot roll back accepted publisher ordering",
+      "resourceOwnership": "Compact floor remains source-owned after heap-heavy packet release",
+      "selector": "generatedCacheRetention",
+      "status": "FINITE_EXECUTION_OBSERVED_INDEPENDENT_ACCEPTANCE_PENDING",
+      "proofBoundary": "The named generator and retained directed SDK controls prove their recorded event/port domain. Complete source-level obligations are reconciled separately."
+    },
+    {
+      "owner": "asset-batch",
+      "files": [
+        "watchface/source/NativeImmutable.mc"
+      ],
+      "states": "EMPTY WAITING COMPLETE FAILED, current source/catalog/transfer-bound pending serial",
+      "eventClasses": "select next correct/incorrect object restart corruption read/write fault retry",
+      "failureRecovery": "Missing/corrupt content and storage failures retain their existing retry owner. Checksum update/digest failure clears its native workspace and the next valid measurement reacquires it.",
+      "resourceOwnership": "One synchronous checksum workspace per application VM, reset by digest and released after app stop teardown. Raw objects, packed index and active/pending pins retain their existing format/bounds.",
+      "selector": "generatedAssetBatch",
+      "status": "TWO_PROFILE_TARGETED_GREEN_600SECOND_GREEN_ORDINARY_STORAGE_GREEN_INDEPENDENT_ACCEPTANCE_PENDING",
+      "proofBoundary": "The named generator and retained directed SDK controls prove their recorded event/port domain. Complete source-level obligations are reconciled separately.",
+      "checksumStates": "COLD -> READY after successful lazy acquisition/measurement; READY -> COLD on checksum update/digest failure or app stop. Hashing invokes no storage callback. Current temporary text/digest/count die before storage effects.",
+      "complementarySelectors": [
+        "assetClosuresStayWithinWatchHeap",
+        "immutableChecksumFailureRecovers",
+        "immutableChecksumReleasedOnAppStop"
+      ],
+      "targetedEvidence": "native-diagnostics/testing-resume-20261203/checksum-repair/{fr165,fr165m}/result.json",
+      "campaignEvidence": "native-diagnostics/testing-resume-20261203/campaign-600-checksum/summary.json",
+      "ordinaryResourceEvidence": "native-diagnostics/testing-resume-20261203/framed-checksum/result.json"
+    }
+  ],
+  "complementaryTests": [
+    "nativeInputFuzzBatch",
+    "assetIndexFuzzAndRecovery",
+    "verifiedRocketDecode",
+    "nativeReadAndBuildDisposeDropAllReferences",
+    "settingsEventFailuresAreContainedAndRetryable",
+    "rocketDrawFailureRestoresClip"
+  ],
+  "remainingBoundary": "Current normal-entry FR165/FR165m, source-admission reconciliation, independent review and physical corrected-watch observation remain open."
+}

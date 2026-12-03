@@ -1,0 +1,45 @@
+------------------------------------------------------------------------------
+Executing test viewEntryFaultsAreContained...
+DEBUG (23:34): ENTRY_FAULT escaped=[0, 1, 2, 3, 4, 5, 6]
+
+Error: Unhandled Exception
+Exception: ASSERTION FAILED: OS entry faults must be contained
+Stack: 
+  - API code 0x30000203 
+  - viewEntryFaultsAreContained() at /Users/jekamas/.codex/tmp/spacefox-store31-native-entry-faults/EntryFaults.mc:19 0x1001469a 
+  - evaluate_test_entries_0_to_30() at /Users/jekamas/.codex/tmp/spacefox-store31-native-entry-faults/gen/006-B4433-00/source/UnitTests.mcgen:85 0x1002080e 
+  - runTest() at /Users/jekamas/.codex/tmp/spacefox-store31-native-entry-faults/gen/006-B4433-00/source/UnitTests.mcgen:574 0x1002121f 
+ERROR
+------------------------------------------------------------------------------
+Executing test appEntryModeFaultsAreContained...
+DEBUG (23:34): APP_ENTRY_FAULT escaped=[0, 1, 2]
+
+Error: Unhandled Exception
+Exception: ASSERTION FAILED: app display observation faults must be contained
+Stack: 
+  - API code 0x30000203 
+  - appEntryModeFaultsAreContained() at /Users/jekamas/.codex/tmp/spacefox-store31-native-entry-faults/EntryFaults.mc:32 0x10006448 
+  - evaluate_test_entries_0_to_30() at /Users/jekamas/.codex/tmp/spacefox-store31-native-entry-faults/gen/006-B4433-00/source/UnitTests.mcgen:87 0x10020829 
+  - runTest() at /Users/jekamas/.codex/tmp/spacefox-store31-native-entry-faults/gen/006-B4433-00/source/UnitTests.mcgen:574 0x1002121f 
+ERROR
+------------------------------------------------------------------------------
+Executing test terminalExitFaultDoesNotEscapeAndNextSessionRecovers...
+
+Error: Unhandled Exception
+Exception: ASSERTION FAILED: terminal IPC failure must retain terminal ownership and future wake
+Stack: 
+  - API code 0x30000203 
+  - terminalExitFaultDoesNotEscapeAndNextSessionRecovers() at /Users/jekamas/.codex/tmp/spacefox-store31-native-entry-faults/EntryFaults.mc:42 0x10001551 
+  - evaluate_test_entries_0_to_30() at /Users/jekamas/.codex/tmp/spacefox-store31-native-entry-faults/gen/006-B4433-00/source/UnitTests.mcgen:89 0x10020844 
+  - runTest() at /Users/jekamas/.codex/tmp/spacefox-store31-native-entry-faults/gen/006-B4433-00/source/UnitTests.mcgen:574 0x1002121f 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                                                Status:
+viewEntryFaultsAreContained                          ERROR
+appEntryModeFaultsAreContained                       ERROR
+terminalExitFaultDoesNotEscapeAndNextSessionRecovers ERROR
+Ran 3 tests
+
+FAILED (passed=0, failed=0, errors=3)

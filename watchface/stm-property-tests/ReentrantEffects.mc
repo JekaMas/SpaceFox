@@ -77,13 +77,31 @@ import Toybox.System;
 
 // Independent timer ownership model. Expected acquisitions are derived from
 // events, never discovered by enumerating the implementation's timers.
+(:test,:typecheck(false)) class EffectFaults {
+ var startFails=false;var stopFails=false;var loadFails=false;var modeFails=false;var loadCalls=0;
+ function reloadFeed(){loadCalls+=1;if(loadFails){throw new Lang.InvalidValueException("injected loader failure");}}
+}
+(:test,:typecheck(false)) class EffectFaultTimer extends PbtTimer {
+ var faults;
+ function initialize(input){PbtTimer.initialize();faults=input;}
+ function start(cb as Method,ms as Number,repeat as Boolean) as Void {
+  PbtTimer.start(cb,ms,repeat);if(faults.startFails){throw new Lang.InvalidValueException("injected timer start failure");}
+ }
+ function stop() as Void {stops+=1;if(faults.stopFails){throw new Lang.InvalidValueException("injected timer stop failure");}}
+}
+(:test,:typecheck(false)) class EffectFaultView extends PbtView {
+ var faults;
+ function initialize(){PbtView.initialize();faults=new EffectFaults();pendingLoader=faults;}
+ function deviceMode() as System.DisplayMode {if(faults.modeFails){throw new Lang.InvalidValueException("injected mode read failure");}return fakeMode;}
+ function newViewTimer() as Toybox.Timer.Timer {var timer=new EffectFaultTimer(faults);timers.add(timer);return timer;}
+}
 (:test,:typecheck(false)) class LifecycleEffectTrace {
  var view;var state=0;var mode=System.DISPLAY_MODE_HIGH_POWER;
  var pending=false;var current=-1;var expected=[];var callbacks=[];
- var sampled=null;var fitness=0;var trace=[];
- var coverage={"show_applied"=>0,"show_duplicate"=>0,"hide_applied"=>0,"hide_duplicate"=>0,"mode_applied"=>0,"mode_duplicate"=>0,"mode_hidden"=>0,"queue_applied"=>0,"queue_rejected"=>0,"delivery_applied"=>0,"delivery_consumed"=>0,"delivery_cancelled"=>0,"delivery_empty"=>0,"clock"=>0};
+ var sampled=null;var fitness=0;var trace=[];var startFails=false;var stopFails=false;var loadFails=false;var modeFails=false;var loads=0;
+ var coverage={"show_applied"=>0,"show_duplicate"=>0,"hide_applied"=>0,"hide_duplicate"=>0,"mode_applied"=>0,"mode_duplicate"=>0,"mode_hidden"=>0,"queue_applied"=>0,"queue_rejected"=>0,"delivery_applied"=>0,"delivery_consumed"=>0,"delivery_cancelled"=>0,"delivery_empty"=>0,"clock"=>0,"start_failure"=>0,"stop_failure"=>0,"loader_failure"=>0,"loader_success"=>0,"mode_failure"=>0,"mode_success"=>0};
  function initialize(target){view=target;}
- function cancel(){if(current>=0){expected[current][0]+=1;expected[current][1]=false;current=-1;}}
+ function cancel(){if(current>=0){expected[current][0]+=1;expected[current][1]=false;current=-1;if(stopFails){coverage["stop_failure"]+=1;}}}
  function observe(){
   if(state==0){coverage["mode_hidden"]+=1;return;}
   var next=mode==System.DISPLAY_MODE_HIGH_POWER?2:(mode==System.DISPLAY_MODE_OFF?3:1);
@@ -92,7 +110,7 @@ import Toybox.System;
   if(next==2){pending=true;}else{pending=false;cancel();}
  }
  function queue(){
-  if(state==2&&pending&&current<0){coverage["queue_applied"]+=1;pending=false;current=expected.size();expected.add([0,true,false]);}
+  if(state==2&&pending&&current<0){coverage["queue_applied"]+=1;pending=false;current=expected.size();expected.add([0,true,false]);if(startFails){coverage["start_failure"]+=1;cancel();pending=true;}}
   else{coverage["queue_rejected"]+=1;}
   view.queueResumeAfterFrame();
   while(callbacks.size()<expected.size()){
@@ -101,17 +119,25 @@ import Toybox.System;
  }
  function step(event,arg){
   trace.add([event,arg]);
-  if(event==0){if(state==0){coverage["show_applied"]+=1;state=3;observe();}else{coverage["show_duplicate"]+=1;}view.onShow();queue();}
+  if(event==0){if(state==0){coverage["show_applied"]+=1;state=3;if(modeFails){coverage["mode_failure"]+=1;}else{coverage["mode_success"]+=1;observe();}}else{coverage["show_duplicate"]+=1;}view.onShow();queue();}
   else if(event==1){if(state!=0){coverage["hide_applied"]+=1;state=0;pending=false;sampled=null;cancel();}else{coverage["hide_duplicate"]+=1;}view.onHide();}
   else if(event>=2&&event<=4){mode=event==2?System.DISPLAY_MODE_HIGH_POWER:(event==3?System.DISPLAY_MODE_LOW_POWER:System.DISPLAY_MODE_OFF);observe();view.fakeMode=mode;view.syncDisplayMode(mode);}
   else if(event==5){queue();}
   else if(event==7){coverage["clock"]+=1;view.clock.now+=arg;}
+  else if(event==8){startFails=arg%2==1;view.faults.startFails=startFails;}
+  else if(event==9){stopFails=arg%2==1;view.faults.stopFails=stopFails;}
+  else if(event==10){loadFails=arg%2==1;view.faults.loadFails=loadFails;}
+  else if(event==11){modeFails=arg%2==1;view.faults.modeFails=modeFails;}
   else if(callbacks.size()==0){coverage["delivery_empty"]+=1;}
   else{
    var index=arg%callbacks.size();var entry=expected[index];var active=state==2&&current==index&&entry[1];
    var oldUpdates=view.updates;var oldFitness=view.fitnessCalls;var oldReady=view.canForegroundWork();
    if(active){coverage["delivery_applied"]+=1;current=-1;entry[1]=false;entry[2]=true;
-    var now=view.clock.now;if(sampled==null||now<sampled||now-sampled>=60){fitness+=1;sampled=now;}
+    if(modeFails){pending=true;coverage["mode_failure"]+=1;}
+    else{coverage["mode_success"]+=1;
+     var now=view.clock.now;if(sampled==null||now<sampled||now-sampled>=60){fitness+=1;sampled=now;}
+     loads+=1;if(loadFails){pending=true;coverage["loader_failure"]+=1;}else{coverage["loader_success"]+=1;}
+    }
    }else if(entry[2]){coverage["delivery_consumed"]+=1;}else{coverage["delivery_cancelled"]+=1;}
    if(callbacks[index]!=null){callbacks[index].invoke();}
    if(!active&&(oldUpdates!=view.updates||oldFitness!=view.fitnessCalls||oldReady!=view.canForegroundWork())){return false;}
@@ -119,14 +145,14 @@ import Toybox.System;
   return matches();
  }
  function matches(){
-  if(view.visible()!=(state!=0)||view.canForegroundWork()!=(state==2&&!pending&&current<0)||view.timers.size()!=expected.size()||view.fitnessCalls!=fitness){return false;}
+  if(view.visible()!=(state!=0)||view.canForegroundWork()!=(state==2&&!pending&&current<0)||view.timers.size()!=expected.size()||view.fitnessCalls!=fitness||view.faults.loadCalls!=loads){return false;}
   for(var i=0;i<expected.size();i+=1){var timer=view.timers[i];if(timer.starts!=1||timer.period!=50||timer.repeating||timer.stops!=expected[i][0]||callbacks[i]==null){return false;}}
   return true;
  }
  function finish(){step(1,0);var updates=view.updates;var calls=view.fitnessCalls;for(var i=0;i<callbacks.size();i+=1){callbacks[i].invoke();}return matches()&&view.updates==updates&&view.fitnessCalls==calls;}
 }
-(:test,:typecheck(false)) class MissingResumeSchedule extends PbtView {
- function initialize(){PbtView.initialize();}
+(:test,:typecheck(false)) class MissingResumeSchedule extends EffectFaultView {
+ function initialize(){EffectFaultView.initialize();}
  function queueResumeAfterFrame() as Void {}
 }
 (:test,:typecheck(false)) function lifecycleEffectOracleRejectsMissingSchedule(logger){
@@ -136,10 +162,11 @@ import Toybox.System;
 (:typecheck(false)) function runGeneratedLifecycleEffects(firstSeed,seedCount){
  var total=0;
  for(var seed=firstSeed;seed<firstSeed+seedCount;seed+=1){
-  var random=new OwnerRandom(seed);var run=new LifecycleEffectTrace(seed%2==0?new PbtView():new StopFailureView());
-  var prefix=[[6,0],[0,0],[0,0],[6,0],[6,0],[7,61],[3,0],[2,0],[2,0],[5,0],[1,0],[1,0],[6,1],[4,0],[0,0],[3,0],[2,0],[5,0],[6,2],[4,0],[3,0],[1,0]];
+  var random=new OwnerRandom(seed);var run=new LifecycleEffectTrace(new EffectFaultView());
+  var prefix=[[6,0],[8,1],[0,0],[6,0],[5,0],[8,0],[10,1],[5,0],[6,2],[10,0],[5,0],[6,3],[9,1],[0,0],[0,0],[6,2],[7,61],[3,0],[2,0],[2,0],[5,0],[1,0],[1,0],[6,4],[4,0],[0,0],[3,0],[2,0],[5,0],[6,5],[4,0],[3,0],[1,0],[2,0],[11,1],[0,0],[11,0],[2,0],[5,0],[11,1],[6,-1],[11,0],[5,0],[6,-1],[1,0]];
   var count=prefix.size()+12+random.draw(33);
-  for(var i=0;i<count;i+=1){var event=i<prefix.size()?prefix[i][0]:random.draw(8);var arg=i<prefix.size()?prefix[i][1]:(event==7?random.draw(181)-60:random.draw(100));
+  for(var i=0;i<count;i+=1){var event=i<prefix.size()?prefix[i][0]:random.draw(12);var arg=i<prefix.size()?prefix[i][1]:(event==7?random.draw(181)-60:random.draw(100));
+   if(event==6&&arg== -1){arg=run.expected.size()-1;}
    ownerCheck(run.step(event,arg),"effect-transition",seed,i,run.trace,[run.state,run.pending,run.current,run.expected.size(),run.fitness],[run.view.visible(),run.view.canForegroundWork(),run.view.timers.size(),run.view.fitnessCalls]);total+=1;
   }
   ownerCheck(run.finish(),"effect-trace-end",seed,count,run.trace,true,false);

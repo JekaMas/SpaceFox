@@ -6,7 +6,7 @@ import Toybox.Test;
  var aodPreparations=0;var loads=0;var pointSeen=false;var timerSeen="";
  function initialize(){PbtView.initialize();}
  function prepareOptionalAod() as Void {aodPreparations+=1;}
- function loadOnce() as Void {loads+=1;}
+ function reloadFeed() as Void {loads+=1;}
  function drawPendingLow(dc){pointSeen=mapDecision.pointVisible(true);timerSeen=snapshotAt(clock.now).lowCountdown;PbtView.drawPendingLow(dc);}
 }
 (:test,:typecheck(false)) function offToLowReentersAod(logger) {
@@ -48,7 +48,7 @@ import Toybox.Test;
 }
 
 (:test,:typecheck(false)) function offLateSettingsAndFirstFrame(logger) {
- var view=new OffLowView();var dc=new PbtGraphics();view.pendingLoader=view.method(:loadOnce);view.onShow();
+ var view=new OffLowView();var dc=new PbtGraphics();view.pendingLoader=view;view.onShow();
  view.fakeMode=System.DISPLAY_MODE_OFF;view.syncDisplayMode(view.fakeMode);var before=view.updates;var reads=view.fitnessCalls+view.lowSnapshots;
  view.setSettings(new SceneSettings(null));view.fieldsChanged(new Toybox.Complications.Id(2));view.onUpdate(dc);
  Test.assertMessage(view.updates==before&&view.fitnessCalls+view.lowSnapshots==reads&&view.loads==0&&view.lowFrames==0,"OFF may not schedule, sample, load or paint");

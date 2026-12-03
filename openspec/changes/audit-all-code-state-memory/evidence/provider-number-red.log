@@ -1,0 +1,32 @@
+FFF
+======================================================================
+FAIL: test_provider_numeric_grammar_never_accepts_nonfinite_values (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_provider_numeric_grammar_never_accepts_nonfinite_values) (token='1e309')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 47, in test_provider_numeric_grammar_never_accepts_nonfinite_values
+    with self.subTest(token=token), self.assertRaises(ProviderError):
+                                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: ProviderError not raised
+
+======================================================================
+FAIL: test_provider_numeric_grammar_never_accepts_nonfinite_values (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_provider_numeric_grammar_never_accepts_nonfinite_values) (token='-1e309')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 47, in test_provider_numeric_grammar_never_accepts_nonfinite_values
+    with self.subTest(token=token), self.assertRaises(ProviderError):
+                                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: ProviderError not raised
+
+======================================================================
+FAIL: test_provider_numeric_grammar_never_accepts_nonfinite_values (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_provider_numeric_grammar_never_accepts_nonfinite_values) (token='9.9e99999')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 47, in test_provider_numeric_grammar_never_accepts_nonfinite_values
+    with self.subTest(token=token), self.assertRaises(ProviderError):
+                                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: ProviderError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=3)

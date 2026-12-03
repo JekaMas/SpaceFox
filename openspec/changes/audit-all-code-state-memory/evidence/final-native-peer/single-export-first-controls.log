@@ -1,0 +1,11 @@
+test_derivation_requires_all_profile_variants_to_agree (tests.test_release_single_export.SingleExport.test_derivation_requires_all_profile_variants_to_agree) ... ok
+test_divergence_refuses_before_writing_any_standalone (tests.test_release_single_export.SingleExport.test_divergence_refuses_before_writing_any_standalone) ... ok
+test_failed_export_retains_failure_and_rejects_artifact (tests.test_release_single_export.SingleExport.test_failed_export_retains_failure_and_rejects_artifact) ... ok
+test_missing_profile_or_unexpected_program_refuses (tests.test_release_single_export.SingleExport.test_missing_profile_or_unexpected_program_refuses) ... ok
+test_normal_build_invokes_one_unbounded_export_and_retains_packages (tests.test_release_single_export.SingleExport.test_normal_build_invokes_one_unbounded_export_and_retains_packages) ... ok
+test_peer_fence_requires_current_identity_and_semantic_scope (tests.test_current_language_admission.CurrentLanguageAdmission.test_peer_fence_requires_current_identity_and_semantic_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 4.521s
+
+OK

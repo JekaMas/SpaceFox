@@ -1,0 +1,54 @@
+------------------------------------------------------------------------------
+Executing test singleCatalogWriteLifetimes...
+DEBUG (09:28): PREFIX start=0 count=1 cycles=0 used=308544
+DEBUG (09:28): PREFIX start=0 count=1 cycles=2000 used=308552
+DEBUG (09:28): PREFIX start=0 count=1 cycles=4000 used=308664
+DEBUG (09:28): PREFIX start=0 count=1 cycles=6000 used=308744
+DEBUG (09:28): PREFIX start=0 count=1 cycles=8000 used=308872
+DEBUG (09:28): PREFIX start=0 count=1 cycles=10000 used=308968
+DEBUG (09:28): PREFIX start=0 count=1 cycles=12000 used=309160
+DEBUG (09:28): PREFIX start=0 count=1 cycles=14000 used=309224
+DEBUG (09:28): PREFIX start=0 count=1 cycles=16000 used=309240
+DEBUG (09:28): PREFIX start=0 count=1 cycles=18000 used=309304
+PASS
+------------------------------------------------------------------------------
+Executing test singleTransferWriteLifetimes...
+DEBUG (09:28): PREFIX start=1 count=1 cycles=0 used=308544
+DEBUG (09:28): PREFIX start=1 count=1 cycles=2000 used=308552
+DEBUG (09:28): PREFIX start=1 count=1 cycles=4000 used=308632
+DEBUG (09:28): PREFIX start=1 count=1 cycles=6000 used=308632
+DEBUG (09:28): PREFIX start=1 count=1 cycles=8000 used=308808
+DEBUG (09:28): PREFIX start=1 count=1 cycles=10000 used=308824
+DEBUG (09:28): PREFIX start=1 count=1 cycles=12000 used=308920
+DEBUG (09:28): PREFIX start=1 count=1 cycles=14000 used=308920
+DEBUG (09:28): PREFIX start=1 count=1 cycles=16000 used=308920
+DEBUG (09:28): PREFIX start=1 count=1 cycles=18000 used=308920
+PASS
+------------------------------------------------------------------------------
+Executing test twoObjectWriteLifetimes...
+DEBUG (09:28): PREFIX start=0 count=2 cycles=0 used=308536
+DEBUG (09:28): PREFIX start=0 count=2 cycles=2000 used=308560
+DEBUG (09:28): PREFIX start=0 count=2 cycles=4000 used=308784
+DEBUG (09:28): PREFIX start=0 count=2 cycles=6000 used=308928
+DEBUG (09:28): PREFIX start=0 count=2 cycles=8000 used=309248
+DEBUG (09:28): PREFIX start=0 count=2 cycles=10000 used=309536
+DEBUG (09:28): PREFIX start=0 count=2 cycles=12000 used=309808
+DEBUG (09:28): PREFIX start=0 count=2 cycles=14000 used=309968
+DEBUG (09:28): PREFIX start=0 count=2 cycles=16000 used=310192
+DEBUG (09:28): PREFIX start=0 count=2 cycles=18000 used=310960
+PASS
+------------------------------------------------------------------------------
+Executing test stringWeakReferenceKind...
+DEBUG (09:28): STRING_WEAK null=false weakReference=false string=true
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+singleCatalogWriteLifetimes         PASS
+singleTransferWriteLifetimes        PASS
+twoObjectWriteLifetimes             PASS
+stringWeakReferenceKind             PASS
+Ran 4 tests
+
+PASSED (passed=4, failed=0, errors=0)

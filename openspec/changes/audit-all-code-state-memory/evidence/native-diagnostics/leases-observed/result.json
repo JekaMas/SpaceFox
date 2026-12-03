@@ -1,0 +1,20 @@
+{
+  "status": "failed",
+  "raw_exit_code": 1,
+  "expected_tests": [
+    "callbackLeaseOwnershipAndReentrantCompletion",
+    "callbackFailureTerminatesAndRecovers",
+    "generatedRequestOwners",
+    "generatedTemporalService",
+    "generatedServiceFailure"
+  ],
+  "observed_tests": {
+    "callbackLeaseOwnershipAndReentrantCompletion": "PASS",
+    "callbackFailureTerminatesAndRecovers": "PASS",
+    "generatedRequestOwners": "PASS",
+    "generatedTemporalService": "PASS",
+    "generatedServiceFailure": "ERROR"
+  },
+  "observed_count": 5,
+  "launcher_nonzero_framework_pass": false
+}

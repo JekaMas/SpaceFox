@@ -1,0 +1,31 @@
+test_equal_later_and_empty_selection_remain_valid (tests.test_wire_selection_age.SelectionAgeAdmission.test_equal_later_and_empty_selection_remain_valid) ... ok
+test_selected_epoch_must_cover_source_validation (tests.test_wire_selection_age.SelectionAgeAdmission.test_selected_epoch_must_cover_source_validation) ... 
+  test_selected_epoch_must_cover_source_validation (tests.test_wire_selection_age.SelectionAgeAdmission.test_selected_epoch_must_cover_source_validation) (epoch=None) ... FAIL
+  test_selected_epoch_must_cover_source_validation (tests.test_wire_selection_age.SelectionAgeAdmission.test_selected_epoch_must_cover_source_validation) (epoch=1794551191) ... FAIL
+
+======================================================================
+FAIL: test_selected_epoch_must_cover_source_validation (tests.test_wire_selection_age.SelectionAgeAdmission.test_selected_epoch_must_cover_source_validation) (epoch=None)
+----------------------------------------------------------------------
+ValueError: launch lacks traversal validation
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_wire_selection_age.py", line 27, in test_selected_epoch_must_cover_source_validation
+    with self.assertRaisesRegex(ValueError, 'selection validation precedes selected source'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "selection validation precedes selected source" does not match "launch lacks traversal validation"
+
+======================================================================
+FAIL: test_selected_epoch_must_cover_source_validation (tests.test_wire_selection_age.SelectionAgeAdmission.test_selected_epoch_must_cover_source_validation) (epoch=1794551191)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_wire_selection_age.py", line 27, in test_selected_epoch_must_cover_source_validation
+    with self.assertRaisesRegex(ValueError, 'selection validation precedes selected source'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.038s
+
+FAILED (failures=2)

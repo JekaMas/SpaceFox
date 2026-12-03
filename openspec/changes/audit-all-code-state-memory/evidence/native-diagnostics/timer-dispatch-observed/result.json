@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "raw_exit_code": 1,
+  "expected_tests": [
+    "timerCallbackFailureReleasesAndRecovers",
+    "timerFailureCannotCancelSuccessor",
+    "visualTimerFailureRetainsFactsAndWaitsForNewBatch",
+    "generatedSceneOwners",
+    "generatedLifecycleEffects",
+    "lifecycleEffectOracleRejectsMissingSchedule",
+    "timerStartFailureRecovers",
+    "staleTimerCannotAffectSuccessor",
+    "timerStopFailureKeepsCleanup",
+    "generatedViewLifecycle",
+    "generatedForegroundDelivery",
+    "generatedSourceSwitch"
+  ],
+  "observed_tests": {
+    "timerCallbackFailureReleasesAndRecovers": "PASS",
+    "timerFailureCannotCancelSuccessor": "PASS",
+    "visualTimerFailureRetainsFactsAndWaitsForNewBatch": "PASS",
+    "generatedSceneOwners": "PASS",
+    "generatedLifecycleEffects": "PASS",
+    "lifecycleEffectOracleRejectsMissingSchedule": "PASS",
+    "timerStartFailureRecovers": "PASS",
+    "staleTimerCannotAffectSuccessor": "PASS",
+    "timerStopFailureKeepsCleanup": "PASS",
+    "generatedViewLifecycle": "PASS",
+    "generatedForegroundDelivery": "PASS",
+    "generatedSourceSwitch": "PASS"
+  },
+  "observed_count": 12,
+  "launcher_nonzero_framework_pass": true
+}

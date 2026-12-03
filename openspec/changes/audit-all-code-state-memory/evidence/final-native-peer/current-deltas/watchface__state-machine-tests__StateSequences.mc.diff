@@ -1,0 +1,52 @@
+diff --git a/watchface/state-machine-tests/StateSequences.mc b/watchface/state-machine-tests/StateSequences.mc
+index ef0d079ea..fca6df9d7 100644
+--- a/watchface/state-machine-tests/StateSequences.mc
++++ b/watchface/state-machine-tests/StateSequences.mc
+@@ -7,6 +7,7 @@ import Toybox.WatchUi;
+  function nowMillis() as Number {return clock;}
+  function sendRequest(path,cb){sent.add(cb);}
+  function received(code,data){if(callbackAllowed()){accepted.add(data);}}
++ function receiveResponse(kind,code,data) as Void {if(kind==1){received(code,data);}else{FeedService.receiveResponse(kind,code,data);}}
+  function rearm() as Void {rearms+=1;}
+  function leave() as Void {exits+=1;}
+  function cancelOutstanding() as Void {cancellations+=1;}
+@@ -27,7 +28,7 @@ import Toybox.WatchUi;
+   events.add(["response",1,200,"duplicate-b"]);events.add(["finish"]);events.add(["finish"]);events.add(["start","after-finish"]);
+   var state=0;var active=-1;var sent=0;var expected=[];var logical=0;var cancellations=0;var exits=0;
+   for(var i=0;i<events.size();i+=1){var e=events[i];var name=e[0];var disposition="observed_no_mutation";
+-   if(name.equals("start")){if(state==0){active=sent;sent+=1;state=1;disposition="applied";}s.request(e[1],s.method(:received));}
++   if(name.equals("start")){if(state==0){active=sent;sent+=1;state=1;disposition="applied";}s.request(e[1],1);}
+    else if(name.equals("response")){if(state==1&&e[1]==active){state=0;expected.add(e[3]);disposition="applied";}s.sent[e[1]].invoke(e[2],e[3]);}
+    else if(name.equals("finish")){if(state!=2){if(state==1){cancellations+=1;}exits+=1;state=2;disposition="applied";}s.finish();}
+    else{logical+=e[1];s.clock=logical;disposition="applied";}
+@@ -143,7 +144,7 @@ import Toybox.WatchUi;
+ // storage adapter; it does not claim a physical sleep or phone observation.
+ (:test,:typecheck(false)) function lowFirstDeliveryFrame(logger){
+  var base="https://jekamas.github.io/SpaceFox";var store=new SequenceStore();var app=new SpaceFoxApp();var view=new SpaceFoxView(new WatchClock(),new ScheduleState(null,"empty"));
+- app.view=view;app.feed=new NativeCache(base,store);view.bootstrapPending=true;view.pendingLoader=app.method(:reloadFeed);view.onShow();view.onEnterSleep();
++ app.view=view;app.feed=new NativeCache(base,store);view.bootstrapPending=true;view.pendingLoader=app;view.onShow();view.onEnterSleep();
+  Test.assert(view.context==null);var owner=new NativeTrustedStore(store,base);Test.assert(owner.save(WatchUi.loadResource(Rez.JsonData.Coarse)["payload"]));app.onBackgroundData({});
+  Test.assert(view.context!=null&&view.context.point!=null&&view.context.displayTarget==1795042200l);Test.assertEqual(view.displayMode(),0);
+  var dc=Toybox.Graphics.createBufferedBitmap({:width=>390,:height=>390}).get().getDc();view.updateForDisplayMode(dc,Toybox.System.DISPLAY_MODE_LOW_POWER);
+@@ -151,8 +152,8 @@ import Toybox.WatchUi;
+  logger.debug("LOW first delivery: normal LOW draw with point and target; no ACTIVE event between delivery and frame");return true;
+ }
+ (:test,:typecheck(false)) function lateResponseAcrossSleep(logger){
+- var view=new SpaceFoxView(new WatchClock(),new ScheduleState(null,"empty"));view.onShow();var service=new SequenceService();service.startDeadline();service.request("first",service.method(:received));var old=service.sent[0];
+- view.onEnterSleep();old.invoke(200,"first");Test.assertEqual(service.accepted.size(),1);service.request("second",service.method(:received));view.onExitSleep();old.invoke(200,"stale");Test.assertEqual(service.accepted.size(),1);service.sent[1].invoke(200,"second");Test.assertEqual(service.accepted.size(),2);Test.assert(service.accepted[1].equals("second"));view.onHide();return true;
++ var view=new SpaceFoxView(new WatchClock(),new ScheduleState(null,"empty"));view.onShow();var service=new SequenceService();service.startDeadline();service.request("first",1);var old=service.sent[0];
++ view.onEnterSleep();old.invoke(200,"first");Test.assertEqual(service.accepted.size(),1);service.request("second",1);view.onExitSleep();old.invoke(200,"stale");Test.assertEqual(service.accepted.size(),1);service.sent[1].invoke(200,"second");Test.assertEqual(service.accepted.size(),2);Test.assert(service.accepted[1].equals("second"));view.onHide();return true;
+ }
+ // One connected domain trace checks the reference state after every event.
+ // Dependency counters observe actual production writes and request dispatches.
+@@ -163,8 +164,8 @@ import Toybox.WatchUi;
+  for(var i=0;i<events.size();i+=1){var event=events[i];covered[event]=true;
+   if(event.equals("show")){view.onShow();mode=1;}
+   else if(event.equals("sleep")){view.onEnterSleep();mode=0;}
+-  else if(event.equals("request")){service.request("schedule",service.method(:received));callback=service.sent[0];sent=1;}
+-  else if(event.equals("duplicate-start")){service.request("duplicate",service.method(:received));}
++  else if(event.equals("request")){service.request("schedule",1);callback=service.sent[0];sent=1;}
++  else if(event.equals("duplicate-start")){service.request("duplicate",1);}
+   else if(event.equals("commit")){var owner=new NativeTrustedStore(store,base);Test.assert(owner.save(WatchUi.loadResource(Rez.JsonData.Coarse)["payload"]));slotWrites=1;pointerWrites=1;target=1795042200l;app.onBackgroundData({});}
+   else if(event.equals("render")){var dc=Toybox.Graphics.createBufferedBitmap({:width=>390,:height=>390}).get().getDc();view.updateForDisplayMode(dc,Toybox.System.DISPLAY_MODE_LOW_POWER);}
+   else if(event.equals("time")){current+=1;}

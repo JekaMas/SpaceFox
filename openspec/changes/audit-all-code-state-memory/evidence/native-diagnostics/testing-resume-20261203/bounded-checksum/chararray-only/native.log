@@ -1,0 +1,40 @@
+------------------------------------------------------------------------------
+Executing test assetReadbackRejectsSilentMutation...
+PASS
+------------------------------------------------------------------------------
+Executing test assetStorageFaultsRecoverRepeatedly...
+DEBUG (09:53): ASSET_STORAGE_FAULTS cycles=2048 recovered=true
+PASS
+------------------------------------------------------------------------------
+Executing test assetBatchMalformedIndexStateRecovers...
+PASS
+------------------------------------------------------------------------------
+Executing test digestLexicalScanPreservesCanonicalIdentity...
+DEBUG (09:53): DIGEST_LEXICAL refusals=960 exact_lowercase_ascii=true
+PASS
+------------------------------------------------------------------------------
+Executing test freshStoredCleared...
+DEBUG (09:53): STORED_CLEARED 0 used=305056
+DEBUG (09:54): STORED_CLEARED 2000 used=476520
+DEBUG (09:54): STORED_CLEARED 4000 used=719352
+DEBUG (09:54): STORED_CLEARED 6000 used=963736
+DEBUG (09:54): STORED_CLEARED 8000 used=1210632
+DEBUG (09:54): STORED_CLEARED 10000 used=1456568
+
+Error: Too Many Objects Error
+Details: Failed invoking <symbol>
+Stack: 
+  -  at 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                                       Status:
+assetReadbackRejectsSilentMutation          PASS
+assetStorageFaultsRecoverRepeatedly         PASS
+assetBatchMalformedIndexStateRecovers       PASS
+digestLexicalScanPreservesCanonicalIdentity PASS
+freshStoredCleared                          ERROR
+Ran 5 tests
+
+FAILED (passed=4, failed=0, errors=1)

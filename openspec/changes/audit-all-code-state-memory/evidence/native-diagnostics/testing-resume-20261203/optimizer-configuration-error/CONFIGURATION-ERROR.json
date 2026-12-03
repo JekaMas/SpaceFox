@@ -1,0 +1,11 @@
+{
+  "actualCompilerArguments": [
+    "-O",
+    "2"
+  ],
+  "intendedLevels": [
+    "0",
+    "1"
+  ],
+  "reason": "Driver handled joined -O2 only, while compiler template uses separate -O 2 arguments. Both compilation processes stopped before simulator observation. No behavior result."
+}

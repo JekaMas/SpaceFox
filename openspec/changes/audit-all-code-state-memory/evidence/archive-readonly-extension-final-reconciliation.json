@@ -1,0 +1,33 @@
+{
+  "readonlyOriginal": 86,
+  "readonlyActive": 84,
+  "readonlyBodyComplete": 84,
+  "readonlyPending": 0,
+  "readonlyTransferredBack": 2,
+  "retiredAfterRead": [
+    {
+      "path": "tests/test_launch_reminders.py",
+      "change": "removed",
+      "reviewedSHA256": "4f25ccc6db675c213e49e7ef039044cbc1b37329e26d94ccc36f8199fc0ee97f"
+    }
+  ],
+  "archiveBaseline": 1438,
+  "archiveAdditive": 263,
+  "archiveTotal": 1701,
+  "archivePerPathDisposition": 1701,
+  "proofBoundary": "Complete source bodies and known caller/proof-epoch dispositions. Eleven owner findinggroups, current production whole-runtime and physical qualification remain separately scoped. No tests rerun.",
+  "metadataValidation": "Unique path denominators and nonempty per-file state/error/ownership/proof/body-range records asserted. This metadata check does not replace code review.",
+  "priorArchiveCheckpoint": {
+    "additive": 254,
+    "total": 1692
+  },
+  "subsequentAuthorRepairs": {
+    "paths": 4,
+    "beforeCapturesAdded": 4,
+    "receipt": "child-resources/self-green.json"
+  },
+  "browserCampaignBeforeCaptures": {
+    "count": 5,
+    "evidence": "browser-resources/campaign-recovery/self-green.json"
+  }
+}

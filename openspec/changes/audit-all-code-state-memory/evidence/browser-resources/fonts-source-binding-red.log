@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_retained_relay_controls_qualify_export_and_font_acquisition_deltas (tests.test_composition.CompositionTest.test_retained_relay_controls_qualify_export_and_font_acquisition_deltas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_composition.py", line 149, in test_retained_relay_controls_qualify_export_and_font_acquisition_deltas
+    self.assertEqual(hashlib.sha256(current.encode()).hexdigest(),entry['currentSHA256'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'cdb99c5f7609b03029a72833214cc7d0f3a590952c72704d3f1cfee92ee29b1d' != '7cb1d438e667a960e35400d536709ecf3260e4e4a229775e49c66e1e020353b1'
+- cdb99c5f7609b03029a72833214cc7d0f3a590952c72704d3f1cfee92ee29b1d
++ 7cb1d438e667a960e35400d536709ecf3260e4e4a229775e49c66e1e020353b1
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.010s
+
+FAILED (failures=1)

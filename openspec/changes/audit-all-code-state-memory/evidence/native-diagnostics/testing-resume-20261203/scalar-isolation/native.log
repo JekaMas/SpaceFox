@@ -1,0 +1,49 @@
+------------------------------------------------------------------------------
+Executing test indexSizeLifetimes...
+DEBUG (07:50): INDEX_SIZE 0 used=304528
+DEBUG (07:50): INDEX_SIZE 20000 used=304528
+DEBUG (07:50): INDEX_SIZE 40000 used=304528
+DEBUG (07:50): INDEX_SIZE 60000 used=304528
+DEBUG (07:50): INDEX_SIZE 80000 used=304528
+DEBUG (07:50): INDEX_SIZE 100000 used=304528
+DEBUG (07:50): INDEX_SIZE 120000 used=304528
+DEBUG (07:50): INDEX_SIZE 140000 used=304528
+DEBUG (07:50): INDEX_SIZE 160000 used=304528
+DEBUG (07:50): INDEX_SIZE 180000 used=304528
+PASS
+------------------------------------------------------------------------------
+Executing test indexFormatLifetimes...
+DEBUG (07:50): INDEX_FORMAT 0 used=304080
+DEBUG (07:50): INDEX_FORMAT 20000 used=304088
+DEBUG (07:50): INDEX_FORMAT 40000 used=304088
+DEBUG (07:50): INDEX_FORMAT 60000 used=304088
+DEBUG (07:50): INDEX_FORMAT 80000 used=304088
+DEBUG (07:50): INDEX_FORMAT 100000 used=304088
+DEBUG (07:50): INDEX_FORMAT 120000 used=304088
+DEBUG (07:50): INDEX_FORMAT 140000 used=304088
+DEBUG (07:50): INDEX_FORMAT 160000 used=304088
+DEBUG (07:50): INDEX_FORMAT 180000 used=304088
+PASS
+------------------------------------------------------------------------------
+Executing test transferHashLifetimes...
+DEBUG (07:50): TRANSFER_HASH 0 used=307632
+DEBUG (07:50): TRANSFER_HASH 10000 used=307704
+DEBUG (07:50): TRANSFER_HASH 20000 used=307896
+DEBUG (07:50): TRANSFER_HASH 30000 used=308152
+DEBUG (07:50): TRANSFER_HASH 40000 used=308184
+DEBUG (07:50): TRANSFER_HASH 50000 used=308200
+DEBUG (07:50): TRANSFER_HASH 60000 used=308360
+DEBUG (07:50): TRANSFER_HASH 70000 used=308440
+DEBUG (07:50): TRANSFER_HASH 80000 used=308520
+DEBUG (07:50): TRANSFER_HASH 90000 used=308712
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+indexSizeLifetimes                  PASS
+indexFormatLifetimes                PASS
+transferHashLifetimes               PASS
+Ran 3 tests
+
+PASSED (passed=3, failed=0, errors=0)

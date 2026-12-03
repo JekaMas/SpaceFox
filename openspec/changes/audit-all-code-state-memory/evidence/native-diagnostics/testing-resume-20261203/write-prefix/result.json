@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "raw_exit_code": 1,
+  "expected_tests": [
+    "singleCatalogWriteLifetimes",
+    "singleTransferWriteLifetimes",
+    "twoObjectWriteLifetimes",
+    "stringWeakReferenceKind"
+  ],
+  "observed_tests": {
+    "singleCatalogWriteLifetimes": "PASS",
+    "singleTransferWriteLifetimes": "PASS",
+    "twoObjectWriteLifetimes": "PASS",
+    "stringWeakReferenceKind": "PASS"
+  },
+  "observed_count": 4,
+  "launcher_nonzero_framework_pass": true,
+  "elapsedSeconds": 44.14649704191834,
+  "sourceStable": true
+}

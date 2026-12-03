@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/reconcile-final-ledger.py", line 147, in <module>
+    reconcile()
+    ~~~~~~~~~^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/reconcile-final-ledger.py", line 79, in reconcile
+    raise ValueError('Current source lacks reviewed body binding: '+name)
+ValueError: Current source lacks reviewed body binding: openspec/changes/audit-all-code-state-memory/evidence/error-contract-review/before/tests/test_complete_boundary_audit.py

@@ -18,8 +18,9 @@ class NativeSfrDecoder {
     function initialize(adapter,d){
         skipOutline=d.hasKey("__localBundledOutline")&&d["__localBundledOutline"]==true;d.remove("__localBundledOutline");verifyOnly=d.hasKey("__verifyOnly")&&d["__verifyOnly"]==true;d.remove("__verifyOnly");immutable=new NativeImmutable(adapter);descriptor=d;width=d["canvas"][0];height=d["canvas"][1];channels=d["channels"];hash=new Cryptography.Hash({:algorithm=>Cryptography.HASH_SHA256});
         if(verifyOnly&&channels!=4){fail();}
-        if(!verifyOnly){bitmap=Graphics.createBufferedBitmap({:width=>width,:height=>height,:alphaBlending=>Graphics.ALPHA_BLENDING_FULL}).get();dc=bitmap.getDc();dc.setColor(Graphics.COLOR_TRANSPARENT,Graphics.COLOR_TRANSPARENT);dc.clear();if(channels==3){rgbRowBitmap=Graphics.createBufferedBitmap({:width=>width,:height=>1,:alphaBlending=>Graphics.ALPHA_BLENDING_FULL}).get();rgbRowDc=rgbRowBitmap.getDc();if(!skipOutline){outlineBitmap=Graphics.createBufferedBitmap({:width=>390,:height=>390,:palette=>[Graphics.COLOR_BLACK,0xBEE1F0],:colorDepth=>1}).get();outlineDc=outlineBitmap.getDc();outlineDc.setColor(Graphics.COLOR_BLACK,Graphics.COLOR_BLACK);outlineDc.clear();outlineDc.setColor(0xBEE1F0,Graphics.COLOR_TRANSPARENT);}}}
+        if(!verifyOnly){bitmap=createBitmap({:width=>width,:height=>height,:alphaBlending=>Graphics.ALPHA_BLENDING_FULL});if(bitmap==null){fail();}dc=bitmap.getDc();dc.setColor(Graphics.COLOR_TRANSPARENT,Graphics.COLOR_TRANSPARENT);dc.clear();if(channels==3){rgbRowBitmap=createBitmap({:width=>width,:height=>1,:alphaBlending=>Graphics.ALPHA_BLENDING_FULL});if(rgbRowBitmap==null){fail();}rgbRowDc=rgbRowBitmap.getDc();if(!skipOutline){outlineBitmap=createBitmap({:width=>390,:height=>390,:palette=>[Graphics.COLOR_BLACK,0xBEE1F0],:colorDepth=>1});if(outlineBitmap==null){fail();}outlineDc=outlineBitmap.getDc();outlineDc.setColor(Graphics.COLOR_BLACK,Graphics.COLOR_BLACK);outlineDc.clear();outlineDc.setColor(0xBEE1F0,Graphics.COLOR_TRANSPARENT);}}}
     }
+    (:extendedCode) function createBitmap(options){return Graphics.createBufferedBitmap(options).get();}
     (:extendedCode) function dispose(){dc=null;rgbRowDc=null;outlineDc=null;bitmap=null;rgbRowBitmap=null;outlineBitmap=null;data=null;block=null;descriptor=null;immutable=null;hash=null;row=[]b;colors=[];}
     (:extendedCode)
     function fail(){throw new Lang.InvalidValueException("Invalid SFR1 raster");}
@@ -77,7 +78,8 @@ class NativeSfrDecoder {
     // Bound each callback by elapsed work as well as a fixed maximum number of
     // indivisible rows. The first row is always permitted so a slow row cannot
     // starve progress; shard boundaries still yield before the next read.
-    function step(){if(data==null&&!done){chunk();return false;}var start=System.getTimer();var rows=0;while(!done&&rows<16&&(rows==0||System.getTimer()-start<(channels==3&&skipOutline?12:18))){oneRow();rows+=1;if(data==null){break;}}return done;}
+    function nowMillis(){return System.getTimer();}
+    function step(){if(data==null&&!done){chunk();return false;}var start=nowMillis();var rows=0;while(!done&&rows<16&&(rows==0||nowMillis()-start<(channels==3&&skipOutline?12:18))){oneRow();rows+=1;if(data==null){break;}}return done;}
 }
 
 (:typecheck(false))
@@ -91,7 +93,7 @@ class NativeSfrRenderer extends NativeVisualRenderer {
 class NativeSfrBuild {
     var preferBundled=false;var preferBundledRocket=false;var store;var base;var packet;var immutable;var scene;var expected=[];var role=0;var decoder=null;var result;var complete=false;var closureChecked=false;var closureAt=0;var selection;var rootReady=false;var rootParsed=false;var pendingRoot=null;var pendingRead=null;var pendingDescriptor=null;var rasterBytes=0;var rasterObjects=0;var readKind=0;var names;var sceneFields=0;
     function initialize(adapter,url,p){store=adapter;base=url;packet=p;immutable=new NativeImmutable(store);selection=p.bridge["selection"];names=["map","rocket","siteCountry"];result=new NativeSfrRenderer();}
-    function dispose(){if(pendingRead!=null){pendingRead.dispose();pendingRead=null;}if(decoder!=null){decoder.dispose();decoder=null;}result=null;scene=null;pendingRoot=null;rootParsed=false;packet=null;immutable=null;pendingDescriptor=null;expected=[];}
+    function dispose(){if(pendingRead!=null){pendingRead.dispose();pendingRead=null;}if(decoder!=null){decoder.dispose();decoder=null;}result=null;scene=null;pendingRoot=null;rootParsed=false;packet=null;immutable=null;pendingDescriptor=null;expected=[];store=null;selection=null;names=null;}
     function fail(){throw new Lang.InvalidValueException("Invalid native SFR1M scene");}
     function same(a,b){return nativeSame(a,b);}
     function useBundledRocket(modelId,revision){
@@ -196,14 +198,15 @@ class NativeSfrBuild {
     function checkRaw(r){if(immutable.raw({"sha256"=>sfrDigestText(r[1]),"decodedBytes"=>r[2]})==null){fail();}}
     function closure(){
         // Commit only the complete decoded/pixel-verified current selection.
-        var prior=store.read("sf.raster.active");var samePrior=prior instanceof Dictionary&&prior["base"] instanceof String&&prior["base"].equals(base)&&prior["selectionHash"] instanceof String&&prior["selectionHash"].equals(selection["sha256"]);if(prior instanceof Dictionary&&!samePrior){store.write("sf.raster.recovery",prior);}prior=null;
+        var prior=store.read("sf.raster.active");var samePrior=prior instanceof Dictionary&&prior["base"] instanceof String&&prior["base"].equals(base)&&prior["selectionHash"] instanceof String&&prior["selectionHash"].equals(selection["sha256"]);prior=null;
         if(!samePrior){for(var i=0;i<expected.size();i+=1){expected[i][1]=sfrDigestText(expected[i][1]);}expected.add([0,packet.bridge["transfer"]["sha256"],packet.bridge["transfer"]["decodedBytes"]]);store.write("sf.raster.active",{"base"=>base,"catalogDigest"=>packet.bridge["catalogDigest"],"selectionHash"=>selection["sha256"],"refs"=>expected});}result.scene=displayScene();complete=true;packet=null;
     }
+    function createDecoder(descriptor){return new NativeSfrDecoder(store,descriptor);}
     function displayScene(){return {"position"=>scene["position"]};}
     function step(){
         if(!rootReady){beginStep();return false;}
         if(role>=names.size()){if(!closureChecked){if(pendingRead==null){readKind=2;pendingRead=new NativeSfrReadJob(self,ref(packet.bridge["transfer"],"descriptors"),false);return false;}if(!pendingRead.step()){return false;}var index=pendingRead.result;pendingRead=null;checkIndex(index);closureChecked=true;scene=displayScene();result.scene=scene;return false;}if(closureAt<expected.size()){var start=System.getTimer();var checked=0;while(closureAt<expected.size()&&checked<4&&(checked==0||System.getTimer()-start<18)){checkRaw(expected[closureAt]);closureAt+=1;checked+=1;}return false;}closure();return true;}
-        var name=names[role];if(decoder==null){if(pendingDescriptor!=null){var d=finishRole(name,pendingDescriptor);pendingDescriptor=null;if(name.equals("map")&&preferBundled){d["__localBundledOutline"]=true;result.bundledOutline=true;}if(name.equals("rocket")&&preferBundledRocket){d["__verifyOnly"]=true;}decoder=new NativeSfrDecoder(store,d);return false;}if(pendingRead==null){var r=roleRef(name);if(r==null){role+=1;return false;}pendingRead=new NativeSfrReadJob(self,r,false);return false;}if(!pendingRead.step()){return false;}pendingDescriptor=pendingRead.result;pendingRead=null;return false;}
+        var name=names[role];if(decoder==null){if(pendingDescriptor!=null){var d=finishRole(name,pendingDescriptor);pendingDescriptor=null;if(name.equals("map")&&preferBundled){d["__localBundledOutline"]=true;result.bundledOutline=true;}if(name.equals("rocket")&&preferBundledRocket){d["__verifyOnly"]=true;}decoder=createDecoder(d);return false;}if(pendingRead==null){var r=roleRef(name);if(r==null){role+=1;return false;}pendingRead=new NativeSfrReadJob(self,r,false);return false;}if(!pendingRead.step()){return false;}pendingDescriptor=pendingRead.result;pendingRead=null;return false;}
         if(decoder.step()){if(name.equals("map")){result.mapBitmap=decoder.bitmap;result.mapOutline=decoder.outlineBitmap;}else if(name.equals("rocket")){if(!preferBundledRocket){result.bitmap=decoder.bitmap;}}else if(name.equals("siteCountry")){result.siteCountryBitmap=decoder.bitmap;}decoder=null;role+=1;}return false;
     }
 }
@@ -211,7 +214,7 @@ class NativeSfrBuild {
 // Read one verified current-format descriptor with bounded hash/parser slices.
 (:extendedCode, :typecheck(false)) class NativeSfrReadJob {
     var owner;var ref;var root;var raw;var hashJob;var parser=null;var phase=0;var result=null;
-    function initialize(build,reference,isRoot){owner=build;ref=reference;root=isRoot;raw=owner.store.read("sf.obj."+ref["sha256"]);if(!(raw instanceof String)||raw.length()>4096){owner.fail();}hashJob=new NativeFeedHashJob(raw,[]);}
-    function dispose(){if(parser!=null){parser.dispose();parser=null;}owner=null;raw=null;hashJob=null;}
+    function initialize(build,reference,isRoot){owner=build;ref=reference;root=isRoot;raw=owner.store.read("sf.obj."+ref["sha256"]);if(!(raw instanceof String)||raw.length()>4096){owner.fail();}hashJob=new NativeDescriptorHashJob(raw);}
+    function dispose(){if(parser!=null){parser.dispose();parser=null;}owner=null;raw=null;hashJob=null;ref=null;result=null;phase=-1;}
     function step(){if(phase==0){if(!hashJob.step()){return false;}if(hashJob.byteCount>4096||ref["decodedBytes"]!=null&&hashJob.byteCount!=ref["decodedBytes"]||!hashJob.result.equals(ref["sha256"])){owner.fail();}hashJob=null;parser=new NativeIncrementalJson();parser.feedMode=true;parser.commonKeys=["decodedBytes","path","sha256"];parser.nodeOwner=owner;if(root){parser.rootOwner=owner;}parser.begin(raw,4096);phase=1;return false;}if(!parser.step()){return false;}result=parser.result;parser.dispose();raw=null;parser=null;owner=null;return true;}
 }

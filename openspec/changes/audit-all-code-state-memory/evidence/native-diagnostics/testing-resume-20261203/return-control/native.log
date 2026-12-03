@@ -1,0 +1,32 @@
+------------------------------------------------------------------------------
+Executing test assetStorageFaultsRecoverRepeatedly...
+DEBUG (08:22): ASSET_STORAGE_FAULTS cycles=2048 recovered=true
+PASS
+------------------------------------------------------------------------------
+Executing test assetBatchMalformedIndexStateRecovers...
+PASS
+------------------------------------------------------------------------------
+Executing test freshStoredCleared...
+DEBUG (08:22): STORED_CLEARED 0 used=305112
+DEBUG (08:22): STORED_CLEARED 2000 used=503424
+DEBUG (08:22): STORED_CLEARED 4000 used=730160
+DEBUG (08:22): STORED_CLEARED 6000 used=951776
+DEBUG (08:22): STORED_CLEARED 8000 used=1172384
+DEBUG (08:22): STORED_CLEARED 10000 used=1395760
+DEBUG (08:22): STORED_CLEARED 12000 used=1612496
+
+Error: Too Many Objects Error
+Details: Failed invoking <symbol>
+Stack: 
+  -  at 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                                 Status:
+assetStorageFaultsRecoverRepeatedly   PASS
+assetBatchMalformedIndexStateRecovers PASS
+freshStoredCleared                    ERROR
+Ran 3 tests
+
+FAILED (passed=2, failed=0, errors=1)

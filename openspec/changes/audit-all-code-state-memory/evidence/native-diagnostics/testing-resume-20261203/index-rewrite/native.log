@@ -1,0 +1,37 @@
+------------------------------------------------------------------------------
+Executing test substringIndexRewrites...
+DEBUG (07:53): REWRITE 0 used=308736
+DEBUG (07:53): REWRITE 4000 used=308744
+DEBUG (07:53): REWRITE 8000 used=308744
+DEBUG (07:53): REWRITE 12000 used=308744
+DEBUG (07:53): REWRITE 16000 used=308744
+PASS
+------------------------------------------------------------------------------
+Executing test indexedStringReferencesRelease...
+
+Error: Symbol Not Found Error
+Details: Could not find symbol 'get'
+Stack: 
+  - indexedStringReferencesRelease() at /Users/jekamas/.codex/tmp/spacefox-store31-index-rewrite-kot2cc83/Isolate.mc:12 0x100172f4 
+  - evaluate_test_entries_0_to_30() at /Users/jekamas/.codex/tmp/spacefox-store31-index-rewrite-kot2cc83/gen/006-B4433-00/source/UnitTests.mcgen:90 0x1002512f 
+  - runTest() at /Users/jekamas/.codex/tmp/spacefox-store31-index-rewrite-kot2cc83/gen/006-B4433-00/source/UnitTests.mcgen:696 0x10025e3b 
+ERROR
+------------------------------------------------------------------------------
+Executing test fixedStoreFourObjects...
+DEBUG (07:53): FIXED_FOUR 0 used=308712
+DEBUG (07:53): FIXED_FOUR 1000 used=309288
+DEBUG (07:53): FIXED_FOUR 2000 used=310376
+DEBUG (07:53): FIXED_FOUR 3000 used=321512
+DEBUG (07:53): FIXED_FOUR 4000 used=341880
+DEBUG (07:53): FIXED_FOUR 5000 used=372856
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+substringIndexRewrites              PASS
+indexedStringReferencesRelease      ERROR
+fixedStoreFourObjects               PASS
+Ran 3 tests
+
+FAILED (passed=2, failed=0, errors=1)

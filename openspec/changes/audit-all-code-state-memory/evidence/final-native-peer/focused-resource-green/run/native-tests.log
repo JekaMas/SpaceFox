@@ -1,0 +1,22 @@
+------------------------------------------------------------------------------
+Executing test realLowFontFailureReleasesAndRecovers...
+DEBUG (11:14): REAL_LOW_FONT partial_acquisition OFF_release cold_LOW_retry wake_HIGH facts_retained=true
+PASS
+------------------------------------------------------------------------------
+Executing test realFontAndColdLowFailuresRecover...
+DEBUG (11:14): REAL_FONT_FAILURES null_and_throw=12 cold_LOW_bitmap_font_retry=true all_refs_released=true
+PASS
+------------------------------------------------------------------------------
+Executing test realBitmapAllocationFailuresRecover...
+DEBUG (11:14): REAL_BITMAP_ALLOCATION phases=5 null_and_throw=10 view_facts_retry=true native_buffers=true
+PASS
+
+==============================================================================
+RESULTS
+Test:                                 Status:
+realLowFontFailureReleasesAndRecovers PASS
+realFontAndColdLowFailuresRecover     PASS
+realBitmapAllocationFailuresRecover   PASS
+Ran 3 tests
+
+PASSED (passed=3, failed=0, errors=0)

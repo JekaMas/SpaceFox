@@ -1,0 +1,10 @@
+"""Finite accidental native stored-cell discriminator through maintained SDK tools."""
+import pathlib,json,sys
+from tools.build_watchface import build,discover
+from tools.run_runtime_regressions import validate_runtime_build,parse_runtime_output
+from tools.run_native_tests import observe_program
+root=pathlib.Path.cwd();out=pathlib.Path(sys.argv[1]).resolve();out.mkdir(parents=True,exist_ok=False)
+selected=('storedSnapshotCellShapesRecover','storedPacketPointShapesRecover','storedUpcomingPointShapesRecover')
+profile='fr165m';receipt=build(out,root=root,tests=True,test_scope='runtime',profile=profile);validate_runtime_build(root,out,profile,receipt)
+actual=observe_program(receipt['package'],out/'run',discover(root),selected,profile);parsed=parse_runtime_output(actual['raw'],actual['raw_exit_code'],selected);validate_runtime_build(root,out,profile,receipt)
+(out/'result.json').write_text(json.dumps({**parsed,'build':receipt,'command':actual['command'],'scope':'finite current-format accidental stored-cell mutations; test-only key and UUID'},indent=2)+'\n');print(parsed['status'])

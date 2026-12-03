@@ -1,0 +1,74 @@
+F
+======================================================================
+FAIL: test_feed_shape_fuzz_refuses_without_runtime_exceptions (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_feed_shape_fuzz_refuses_without_runtime_exceptions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 155, in test_feed_shape_fuzz_refuses_without_runtime_exceptions
+    self.assertEqual(failures, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('upcoming', ('upcoming', 0, 'source_vali[904 chars]c'")] != []
+
+First list contains 9 additional elements.
+First extra element 0:
+('upcoming', ('upcoming', 0, 'source_validated_utc'), 'delete', 'None', 'KeyError', "'source_validated_utc'")
+
++ []
+- [('upcoming',
+-   ('upcoming', 0, 'source_validated_utc'),
+-   'delete',
+-   'None',
+-   'KeyError',
+-   "'source_validated_utc'"),
+-  ('upcoming',
+-   ('upcoming', 0, 'timing'),
+-   'replace',
+-   'None',
+-   'TypeError',
+-   "'NoneType' object is not subscriptable"),
+-  ('upcoming',
+-   ('upcoming', 0, 'timing'),
+-   'replace',
+-   'True',
+-   'TypeError',
+-   "'bool' object is not subscriptable"),
+-  ('upcoming',
+-   ('upcoming', 0, 'timing'),
+-   'replace',
+-   '0',
+-   'TypeError',
+-   "'int' object is not subscriptable"),
+-  ('upcoming',
+-   ('upcoming', 0, 'timing'),
+-   'replace',
+-   "''",
+-   'TypeError',
+-   "string indices must be integers, not 'str'"),
+-  ('upcoming',
+-   ('upcoming', 0, 'timing'),
+-   'replace',
+-   '[]',
+-   'TypeError',
+-   'list indices must be integers or slices, not str'),
+-  ('upcoming',
+-   ('upcoming', 0, 'timing'),
+-   'replace',
+-   '{}',
+-   'KeyError',
+-   "'exact_utc'"),
+-  ('upcoming',
+-   ('upcoming', 0, 'timing'),
+-   'delete',
+-   'None',
+-   'KeyError',
+-   "'timing'"),
+-  ('upcoming',
+-   ('upcoming', 0, 'timing', 'exact_utc'),
+-   'delete',
+-   'None',
+-   'KeyError',
+-   "'exact_utc'")]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.484s
+
+FAILED (failures=1)

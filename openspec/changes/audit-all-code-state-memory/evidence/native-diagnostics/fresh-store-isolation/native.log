@@ -1,0 +1,64 @@
+------------------------------------------------------------------------------
+Executing test freshTraceOnly...
+DEBUG (02:26): TRACE_ONLY 0 used=303200
+DEBUG (02:26): TRACE_ONLY 2000 used=303232
+DEBUG (02:26): TRACE_ONLY 4000 used=303840
+DEBUG (02:26): TRACE_ONLY 6000 used=304672
+DEBUG (02:26): TRACE_ONLY 8000 used=306112
+DEBUG (02:26): TRACE_ONLY 10000 used=310256
+DEBUG (02:26): TRACE_ONLY 12000 used=313040
+DEBUG (02:26): TRACE_ONLY 14000 used=315792
+DEBUG (02:26): TRACE_ONLY 16000 used=322688
+DEBUG (02:26): TRACE_ONLY 18000 used=327168
+PASS
+------------------------------------------------------------------------------
+Executing test freshStorePuts...
+DEBUG (02:26): STORE_PUTS 0 used=306776
+DEBUG (02:26): STORE_PUTS 2000 used=309016
+DEBUG (02:26): STORE_PUTS 4000 used=334344
+DEBUG (02:26): STORE_PUTS 6000 used=418536
+DEBUG (02:26): STORE_PUTS 8000 used=544136
+DEBUG (02:26): STORE_PUTS 10000 used=665656
+DEBUG (02:26): STORE_PUTS 12000 used=788840
+DEBUG (02:26): STORE_PUTS 14000 used=911000
+DEBUG (02:26): STORE_PUTS 16000 used=1028856
+DEBUG (02:26): STORE_PUTS 18000 used=1149288
+PASS
+------------------------------------------------------------------------------
+Executing test freshStoredCleared...
+DEBUG (02:26): STORED_CLEARED 0 used=303208
+DEBUG (02:27): STORED_CLEARED 2000 used=514800
+DEBUG (02:27): STORED_CLEARED 4000 used=784304
+DEBUG (02:27): STORED_CLEARED 6000 used=1057824
+DEBUG (02:27): STORED_CLEARED 8000 used=1331744
+DEBUG (02:27): STORED_CLEARED 10000 used=1604368
+
+Error: Too Many Objects Error
+Details: Failed invoking <symbol>
+Stack: 
+  -  at 
+ERROR
+------------------------------------------------------------------------------
+Executing test freshParsedOwners...
+DEBUG (02:27): PARSED 0 used=306776
+DEBUG (02:27): PARSED 2000 used=306784
+DEBUG (02:27): PARSED 4000 used=306784
+DEBUG (02:27): PARSED 6000 used=306784
+DEBUG (02:27): PARSED 8000 used=306784
+DEBUG (02:27): PARSED 10000 used=306784
+DEBUG (02:27): PARSED 12000 used=306784
+DEBUG (02:27): PARSED 14000 used=306784
+DEBUG (02:27): PARSED 16000 used=306784
+DEBUG (02:27): PARSED 18000 used=306784
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+freshTraceOnly                      PASS
+freshStorePuts                      PASS
+freshStoredCleared                  ERROR
+freshParsedOwners                   PASS
+Ran 4 tests
+
+FAILED (passed=3, failed=0, errors=1)

@@ -1,0 +1,46 @@
+------------------------------------------------------------------------------
+Executing test nativeInputFuzzBatch...
+DEBUG (23:44): NATIVE_INPUT_FUZZ json=4864 raster=35 complete_prefix_control_mutations=true recovery=true
+PASS
+------------------------------------------------------------------------------
+Executing test parserDisposeReleasesTokenAndProjectionBuffers...
+PASS
+------------------------------------------------------------------------------
+Executing test verifiedRocketDecode...
+DEBUG (23:44): ROCKET_VERIFY valid_paint_and_verify=true graphics_allocations=0 corrupt_digest_row_length=true
+PASS
+------------------------------------------------------------------------------
+Executing test menuRootProjection...
+DEBUG (23:44): ROOT_PROJECTION valid/maxSource accepted; missing/identity/role/provenance/duplicate/unknown refused
+PASS
+------------------------------------------------------------------------------
+Executing test menuShardProjection...
+DEBUG (23:44): SHARD_PROJECTION captured19 accepted; malformed digest and oversized input refused
+PASS
+------------------------------------------------------------------------------
+Executing test menuCompactPixel...
+DEBUG (23:44): COMPACT_PIXEL valid accepted; wrong pixel hash refused
+PASS
+------------------------------------------------------------------------------
+Executing test generatedArtLease...
+DEBUG (23:44): GENERATED_ART_LEASE seeds=32 events=1334 fake_decoder=true after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test campaignParameterSmoke...
+DEBUG (23:44): PBT_CAMPAIGN_SMOKE owners=16 seeds_per_owner=8 fresh_seed_per_owner=true after_each=true
+PASS
+
+==============================================================================
+RESULTS
+Test:                                          Status:
+nativeInputFuzzBatch                           PASS
+parserDisposeReleasesTokenAndProjectionBuffers PASS
+verifiedRocketDecode                           PASS
+menuRootProjection                             PASS
+menuShardProjection                            PASS
+menuCompactPixel                               PASS
+generatedArtLease                              PASS
+campaignParameterSmoke                         PASS
+Ran 8 tests
+
+PASSED (passed=8, failed=0, errors=0)

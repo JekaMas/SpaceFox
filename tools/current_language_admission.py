@@ -14,7 +14,7 @@ import re
 PRIMARY = ['en', 'ru', 'de', 'fr', 'es']
 # Updated only with the reviewed canonical record; it is not derived from an
 # untrusted caller-provided catalog, so a repinned manifest cannot grant access.
-CURRENT_PROOF_SHA256 = '8959ee010c2e31e33baf255a27b2a69185d3a8dea845f2ee197accc8c8e8334f'
+CURRENT_PROOF_SHA256 = '507135e911d49a21e6692a654f2200e71102221bde371d90e332bba6775b18b6'
 
 
 UI_KEYS = ('hour', 'minute', 'day', 'second', 'noSchedule', 'dateOnly', 'window',
@@ -189,7 +189,13 @@ def validate(root, catalog):
     relevant = current_native.get('semanticInputs')
     require(isinstance(relevant,dict) and set(relevant) == native_semantic_paths(current),
             'native semantic input closure differs')
-    for name, expected in relevant.items():
+    deltas = proof.get('semanticDeltas')
+    require(isinstance(deltas, dict) and set(deltas) == {
+        'watchface/source/SceneSettings.mc', 'tools/display_corpus.py', 'tools/spacefox/provider.py'},
+        'reviewed semantic delta inventory differs')
+    reviewed_inputs = {**relevant, 'tools/spacefox/provider.py':
+                      '5aa3c1333531425573338637de2949d4ecbbe8d49426cd49584855ca177026e9'}
+    for name, expected in reviewed_inputs.items():
         if name == 'watchface/source/SpaceFoxView.mc':
             # Retain the measured input and the complete reviewed lifecycle
             # diff. This is source applicability, not a new locale execution.
@@ -198,8 +204,20 @@ def validate(root, catalog):
             current_view = (root/name).read_text()
             delta = ''.join(difflib.unified_diff(historical.decode().splitlines(keepends=True),
                 current_view.splitlines(keepends=True), fromfile='SpaceFoxView-0221.mc',
-                tofile='SpaceFoxView-0222.mc')).encode()
+                tofile='SpaceFoxView-0223.mc')).encode()
             require(checked(root, proof['viewLifecycleDelta']) == delta, 'view locale applicability delta differs')
+        elif name in deltas:
+            entry = deltas[name]
+            require(isinstance(entry, dict) and set(entry) == {'historicalInput', 'delta'},
+                    'invalid reviewed semantic delta')
+            historical = checked(root, entry['historicalInput'])
+            require(hashlib.sha256(historical).hexdigest() == expected,
+                    'historical semantic input differs from native observation')
+            delta = ''.join(difflib.unified_diff(historical.decode().splitlines(keepends=True),
+                (root/name).read_text().splitlines(keepends=True),
+                fromfile=name + '-measured', tofile=name + '-0223')).encode()
+            require(checked(root, entry['delta']) == delta,
+                    'retained semantic applicability delta differs: ' + name)
         else:
             checked(root, {'path':name,'sha256':expected})
         if name.startswith('watchface/'):

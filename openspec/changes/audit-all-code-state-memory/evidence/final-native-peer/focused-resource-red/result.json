@@ -1,0 +1,39 @@
+{
+  "status": "failed",
+  "raw_exit_code": 1,
+  "expected_tests": [
+    "realLowFontFailureReleasesAndRecovers",
+    "realFontAndColdLowFailuresRecover",
+    "realViewFieldCallbacksAndStop",
+    "realAssetBuildReadFaultsAndRecovery",
+    "realBitmapAllocationFailuresRecover"
+  ],
+  "observed_tests": {
+    "realLowFontFailureReleasesAndRecovers": "ERROR",
+    "realFontAndColdLowFailuresRecover": "ERROR",
+    "realViewFieldCallbacksAndStop": "PASS",
+    "realAssetBuildReadFaultsAndRecovery": "PASS",
+    "realBitmapAllocationFailuresRecover": "ERROR"
+  },
+  "observed_count": 5,
+  "launcher_nonzero_framework_pass": false,
+  "command": [
+    "/opt/homebrew/Cellar/openjdk@11/11.0.21/libexec/openjdk.jdk/Contents/Home/bin/java",
+    "-Dfile.encoding=UTF-8",
+    "-classpath",
+    "/Users/jekamas/Library/Application Support/Garmin/ConnectIQ/Sdks/connectiq-sdk-mac-9.3.0-2026-10-20-95888f262/bin/monkeybrains.jar",
+    "com.garmin.monkeybrains.monkeydodeux.MonkeyDoDeux",
+    "-f",
+    "/Users/jekamas/.codex/tmp/spacefox-native-peer-resources-20261203/tests.prg",
+    "-d",
+    "fr165m",
+    "-s",
+    "/Users/jekamas/Library/Application Support/Garmin/ConnectIQ/Sdks/connectiq-sdk-mac-9.3.0-2026-10-20-95888f262/bin/shell",
+    "-t",
+    "realLowFontFailureReleasesAndRecovers",
+    "realFontAndColdLowFailuresRecover",
+    "realViewFieldCallbacksAndStop",
+    "realAssetBuildReadFaultsAndRecovery",
+    "realBitmapAllocationFailuresRecover"
+  ]
+}

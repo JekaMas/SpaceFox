@@ -1,0 +1,24 @@
+------------------------------------------------------------------------------
+Executing test nativeInputFuzzBatch...
+DEBUG (23:41): NATIVE_INPUT_FUZZ json=4864 raster=35 complete_prefix_control_mutations=true recovery=true
+PASS
+------------------------------------------------------------------------------
+Executing test parserDisposeReleasesTokenAndProjectionBuffers...
+
+Error: Unhandled Exception
+Exception: ASSERTION FAILED: disposed parser must release token/projection buffers
+Stack: 
+  - API code 0x30000203 
+  - parserDisposeReleasesTokenAndProjectionBuffers() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/NativeInputFuzz.mc:45 0x10002141 
+  - evaluate_test_entries_120_to_150() at /Users/jekamas/.codex/tmp/spacefox-store31-native-entry-faults/gen/006-B4433-00/source/UnitTests.mcgen:499 0x10021c15 
+  - runTest() at /Users/jekamas/.codex/tmp/spacefox-store31-native-entry-faults/gen/006-B4433-00/source/UnitTests.mcgen:605 0x10021b09 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                                          Status:
+nativeInputFuzzBatch                           PASS
+parserDisposeReleasesTokenAndProjectionBuffers ERROR
+Ran 2 tests
+
+FAILED (passed=1, failed=0, errors=1)

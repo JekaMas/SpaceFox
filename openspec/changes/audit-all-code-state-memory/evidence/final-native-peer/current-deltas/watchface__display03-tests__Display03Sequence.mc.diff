@@ -1,0 +1,27 @@
+diff --git a/watchface/display03-tests/Display03Sequence.mc b/watchface/display03-tests/Display03Sequence.mc
+index 0b68781d9..2a5ff1738 100644
+--- a/watchface/display03-tests/Display03Sequence.mc
++++ b/watchface/display03-tests/Display03Sequence.mc
+@@ -63,11 +63,11 @@ import Toybox.Application;
+  }
+  return true;
+ }
+-(:test,:typecheck(false)) class D03Loader {var calls=0;function load(){calls+=1;}}
++(:test,:typecheck(false)) class D03Loader {var calls=0;function reloadFeed(){calls+=1;}}
+ (:test,:typecheck(false)) function display03ReadyAndErrorOnWake(logger){
+  var clock=new Display03Clock();clock.now=1794551202;var store=new D03Store();var cat=WatchUi.loadResource(Rez.JsonData.DisplayCatalog);store.write("sf.obj."+cat["catalogDigest"],cat["catalog"]);
+  var cache=new TestNativeCache("https://fixture.invalid/display03-ready",store);var initial=WatchUi.loadResource(Rez.JsonData.DisplayInitial)["raw"];var moved=WatchUi.loadResource(Rez.JsonData.DisplayMoved)["raw"];Test.assert(cache.accept(initial,clock.now));
+- var v=new SpaceFoxView(clock,new ScheduleState(null,"empty"));v.setPacket(cache.packet);var d=new D03Recording();d.prepare(v.context,v.settings);v.renderer=d;var loader=new D03Loader();v.pendingLoader=loader.method(:load);
++ var v=new SpaceFoxView(clock,new ScheduleState(null,"empty"));v.setPacket(cache.packet);var d=new D03Recording();d.prepare(v.context,v.settings);v.renderer=d;var loader=new D03Loader();v.pendingLoader=loader;
+  v.onShow();v.onEnterSleep();Test.assert(cache.accept(moved,clock.now));v.setPacket(cache.packet);var identity=v.context.launchId;
+  var writes=store.writes;Test.assert(!cache.accept(initial,clock.now));Test.assertEqual(store.writes,writes);Test.assertEqual(v.context.launchId,identity);Test.assertEqual(v.snapshot().countdown,d03ActiveOracle(1794611100,clock.now));
+  var bridge=cache.packet.bridge;store.write("sf.batch.head",{"base"=>cache.base,"pending"=>false,"catalogDigest"=>bridge["catalogDigest"],"transfer"=>bridge["transfer"],"serial"=>1});store.write("sf.batch.pending",{"base"=>cache.base,"pending"=>false});
+@@ -81,7 +81,7 @@ import Toybox.Application;
+  (:typecheck(disableBackgroundCheck)) function reloadFeed(){reloads+=1;}
+ }
+ (:test,:typecheck(false)) function display03BackgroundBeforeFrame(logger){
+- var app=new D03CountingApp();var clock=new Display03Clock();var v=new SpaceFoxView(clock,new ScheduleState(1794762690,"exact"));var d=new Display03ModeRenderer();v.renderer=d;app.view=v;v.pendingLoader=app.method(:reloadFeed);
++ var app=new D03CountingApp();var clock=new Display03Clock();var v=new SpaceFoxView(clock,new ScheduleState(1794762690,"exact"));var d=new Display03ModeRenderer();v.renderer=d;app.view=v;v.pendingLoader=app;
+  v.onShow();v.onEnterSleep();app.onBackgroundData({"ready"=>true});Test.assert(app.reloads==1);
+  v.onExitSleep();app.onBackgroundData({"ready"=>true});Test.assert(app.reloads==1);
+  var dc=Graphics.createBufferedBitmap({:width=>390,:height=>390}).get().getDc();v.updateForDisplayMode(dc,System.DISPLAY_MODE_HIGH_POWER);Test.assert(d.activeCalls==1&&app.reloads==1);

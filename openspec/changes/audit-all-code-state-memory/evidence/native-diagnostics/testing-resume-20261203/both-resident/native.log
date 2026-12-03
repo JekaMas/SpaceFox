@@ -1,0 +1,23 @@
+------------------------------------------------------------------------------
+Executing test freshStoredCleared...
+DEBUG (09:30): STORED_CLEARED 0 used=310536
+DEBUG (09:30): STORED_CLEARED 2000 used=493168
+DEBUG (09:30): STORED_CLEARED 4000 used=711664
+DEBUG (09:30): STORED_CLEARED 6000 used=938224
+DEBUG (09:30): STORED_CLEARED 8000 used=1158960
+DEBUG (09:30): STORED_CLEARED 10000 used=1382304
+DEBUG (09:30): STORED_CLEARED 12000 used=1608768
+
+Error: Out Of Memory Error
+Details: Failed invoking <symbol>
+Stack: 
+  -  at 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                               Status:
+freshStoredCleared                  ERROR
+Ran 1 test
+
+FAILED (passed=0, failed=0, errors=1)

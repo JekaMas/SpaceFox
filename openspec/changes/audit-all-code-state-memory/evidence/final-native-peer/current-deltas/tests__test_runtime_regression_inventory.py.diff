@@ -1,0 +1,67 @@
+diff --git a/tests/test_runtime_regression_inventory.py b/tests/test_runtime_regression_inventory.py
+index 6998e2567..f68743bb7 100644
+--- a/tests/test_runtime_regression_inventory.py
++++ b/tests/test_runtime_regression_inventory.py
+@@ -15,6 +15,35 @@ class RuntimeRegressionInventory(unittest.TestCase):
+         self.assertEqual(PROFILES, ('fr165', 'fr165m'))
+         self.assertEqual(len(SELECTORS), len(set(SELECTORS)))
+         self.assertEqual(set(SELECTORS), {
++            'lifecycleEffectOracleRejectsMissingSchedule', 'rocketDrawFailureRestoresClip',
++            'callbackFailureTerminatesAndRecovers', 'callbackLeaseOwnershipAndReentrantCompletion',
++            'appStopDetachesAfterTeardownFailure', 'reminderPostFailureIsContained', 'generatedReminderOwners',
++            'timerCallbackFailureReleasesAndRecovers', 'timerFailureCannotCancelSuccessor',
++            'visualTimerFailureRetainsFactsAndWaitsForNewBatch', 'loaderFailureRetainsSceneAndAllowsRetry',
++            'lowLoaderFailureRetriesOnNextFrame', 'defaultLoaderFailureKeepsTheOwnedRetry',
++            'generatedCacheRetention', 'cacheRetentionOracleRejectsForgottenFloor',
++            'generatedFieldLease', 'fieldLeaseOracleRejectsForgottenRelease',
++            'malformedPublisherStampDoesNotFreezeValidUpdates', 'foreignPointerCannotBlockCurrentSource',
++            'failedSubscriptionReleasesPossibleAcquisition', 'failedSubscriptionReleaseRetainsRetryOwnership',
++            'releasedPacketRetainsAcceptedPublisherFloor', 'repairedPointerTokenStillAdmitsNewPublisher',
++            'initialHiddenViewDefersDisplayRead', 'viewEntryFaultsAreContained', 'appEntryModeFaultsAreContained',
++            'modeFailureQueuesVolatileUntilNextObservedFrame', 'terminalExitFaultDoesNotEscapeAndNextSessionRecovers',
++            'nativeInputFuzzBatch', 'parserDisposeReleasesOwnedBuffers', 'digestLexicalScanPreservesCanonicalIdentity', 'parserRestartDropsPartialToken',
++    'generatedAssetBatch', 'assetBatchRejectsPrematureCompletion', 'assetIndexFuzzAndRecovery',
++    'assetTraceFixturesAreIsolated', 'assetStorageFaultsRecoverRepeatedly',
++    'assetBatchMalformedIndexStateRecovers', 'assetReferenceOracleRejectsPathAndSize',
++    'assetIndexRetainsActiveAndPendingClosures', 'assetIndexCompactsInstalledRowsAndRetriesWrite',
++    'assetReadbackRejectsSilentMutation',
++    'assetClosuresStayWithinWatchHeap', 'immutableChecksumFailureRecovers', 'immutableChecksumReleasedOnAppStop',
++    'nativePackedIndexStorageBudget',
++    'nativeReadAndBuildDisposeDropAllReferences', 'settingsEventFailuresAreContainedAndRetryable',
++    'realLowFontFailureReleasesAndRecovers',
++    'realFontAndColdLowFailuresRecover',
++    'realViewFieldCallbacksAndStop',
++    'realAssetBuildReadFaultsAndRecovery',
++    'realBitmapAllocationFailuresRecover',
++    'realAppResourceEntryAndRecovery',
++
+             'stopDuringAcquisition', 'timerStopFailureKeepsCleanup', 'staleTimerCannotAffectSuccessor',
+             'timerStartFailureRecovers', 'generatedLifecycleEffects',
+             'reentrantFitnessStop', 'notificationDoesNotTearDown', 'generatedSelectedFields',
+@@ -66,5 +95,26 @@ class RuntimeRegressionInventory(unittest.TestCase):
+             for selection, arguments in [('one', ['one']), (('one', 'two'), ['one', 'two'])]:
+                 result = observe_program('/test/program.prg', Path(folder), context, selection)
+                 self.assertEqual(result['command'][-1-len(arguments):], ['-t', *arguments])
++                self.assertIsNone(run.call_args.kwargs['timeout'])
++
++    def test_short_aliases_preserve_every_native_test_boundary(self):
++        from tools.run_runtime_regressions import runtime_aliases, runtime_dispatch_source, parse_runtime_alias_output
++        aliases = runtime_aliases()
++        self.assertEqual(len(aliases), len(SELECTORS))
++        self.assertEqual(len(set(aliases)), len(aliases))
++        # The observed SDK transport truncated the original list at byte975.
++        self.assertLess(len(' '.join(aliases).encode('ascii')), 975)
++        source = runtime_dispatch_source()
++        calls = re.findall(r'function (sf\d+)\(logger\) \{return (\w+)\(logger\);\}', source)
++        self.assertEqual(calls, list(zip(aliases, SELECTORS)))
++        selected = SELECTORS[:2]
++        raw = ('Executing test sf000...\nPASS\nExecuting test sf001...\nPASS\n'
++               'RESULTS\nTest: Status:\nsf000 PASS\nsf001 PASS\n'
++               'Ran 2 tests\nPASSED (passed=2, failed=0, errors=0)\n')
++        result = parse_runtime_alias_output(raw, 1, selected)
++        self.assertEqual(result['status'], 'passed')
++        self.assertEqual(result['observed_tests'], dict.fromkeys(selected, 'PASS'))
++        for broken in (raw.replace('sf001', 'sf999'), raw + 'ERROR\n', raw.replace('sf001 PASS\n', 'sf000 PASS\n')):
++            self.assertEqual(parse_runtime_alias_output(broken, 1, selected)['status'], 'failed')
+ 
+ if __name__ == '__main__': unittest.main()

@@ -1,0 +1,16 @@
+{
+  "status": "failed",
+  "raw_exit_code": 1,
+  "expected_tests": [
+    "viewEntryFaultsAreContained",
+    "appEntryModeFaultsAreContained",
+    "terminalExitFaultDoesNotEscapeAndNextSessionRecovers"
+  ],
+  "observed_tests": {
+    "viewEntryFaultsAreContained": "ERROR",
+    "appEntryModeFaultsAreContained": "ERROR",
+    "terminalExitFaultDoesNotEscapeAndNextSessionRecovers": "ERROR"
+  },
+  "observed_count": 3,
+  "launcher_nonzero_framework_pass": false
+}

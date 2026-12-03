@@ -1,0 +1,30 @@
+{
+  "items": [
+    {
+      "id": "audit-all-code-state-memory",
+      "type": "change",
+      "valid": true,
+      "issues": [],
+      "durationMs": 15
+    }
+  ],
+  "summary": {
+    "totals": {
+      "items": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "byType": {
+      "change": {
+        "items": 1,
+        "passed": 1,
+        "failed": 0
+      }
+    }
+  },
+  "version": "1.0",
+  "root": {
+    "path": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202",
+    "source": "nearest"
+  }
+}

@@ -1,0 +1,85 @@
+diff --git a/watchface/reminder-tests/ReminderTests.mc b/watchface/reminder-tests/ReminderTests.mc
+index ee55b5680..4e53a085d 100644
+--- a/watchface/reminder-tests/ReminderTests.mc
++++ b/watchface/reminder-tests/ReminderTests.mc
+@@ -33,55 +33,55 @@ import Toybox.WatchUi;
+ }
+ (:test,:typecheck(false)) function cadencePositive(logger){
+  var c=new ReminderCache();reminderReady(c);var sink=new ReminderSink();
+- var times=[999100l,999400l,999700l,1000000l];for(var i=0;i<times.size();i+=1){LaunchReminder.wakeWith(c,times[i],false,sink.method(:post));Test.assertEqual(sink.calls,i+1);}
++ var times=[999100l,999400l,999700l,1000000l];for(var i=0;i<times.size();i+=1){LaunchReminder.wakeWith(c,times[i],false,sink);Test.assertEqual(sink.calls,i+1);}
+  Application.Properties.setValue("LaunchReminders",0);return true;
+ }
+ (:test,:typecheck(false)) function cadenceNegative(logger){
+  var c=new ReminderCache();reminderReady(c);var sink=new ReminderSink();Application.Properties.setValue("LaunchReminders",0);
+- LaunchReminder.wakeWith(c,999100l,false,sink.method(:post));Test.assertEqual(sink.calls,0);
+- Application.Properties.setValue("LaunchReminders",1);c.store.data["sf.reminder.control"]={"enabled"=>true,"since"=>999101l};LaunchReminder.wakeWith(c,999101l,false,sink.method(:post));Test.assertEqual(sink.calls,0);
+- LaunchReminder.wakeWith(c,1000001l,false,sink.method(:post));Test.assertEqual(sink.calls,0);Application.Properties.setValue("LaunchReminders",0);return true;
++ LaunchReminder.wakeWith(c,999100l,false,sink);Test.assertEqual(sink.calls,0);
++ Application.Properties.setValue("LaunchReminders",1);c.store.data["sf.reminder.control"]={"enabled"=>true,"since"=>999101l};LaunchReminder.wakeWith(c,999101l,false,sink);Test.assertEqual(sink.calls,0);
++ LaunchReminder.wakeWith(c,1000001l,false,sink);Test.assertEqual(sink.calls,0);Application.Properties.setValue("LaunchReminders",0);return true;
+ }
+ (:test,:typecheck(false)) function quietPositive(logger){Test.assert(!LaunchReminder.quiet(false,true,false,79200,25200,43200));return true;}
+ (:test,:typecheck(false)) function quietNegative(logger){
+  Test.assert(LaunchReminder.quiet(true,true,false,79200,25200,43200));Test.assert(LaunchReminder.quiet(false,false,false,79200,25200,43200));Test.assert(LaunchReminder.quiet(false,true,true,79200,25200,43200));
+  Test.assert(LaunchReminder.quiet(false,true,null,79200,25200,43200));Test.assert(LaunchReminder.quiet(false,true,false,null,25200,43200));Test.assert(LaunchReminder.quiet(false,true,false,79200,25200,82800));Test.assert(LaunchReminder.quiet(false,true,false,79200,25200,18000));
+- var c=new ReminderCache();reminderReady(c);var sink=new ReminderSink();LaunchReminder.wakeWith(c,999100l,true,sink.method(:post));LaunchReminder.wakeWith(c,999101l,false,sink.method(:post));Test.assertEqual(sink.calls,0);Application.Properties.setValue("LaunchReminders",0);return true;
++ var c=new ReminderCache();reminderReady(c);var sink=new ReminderSink();LaunchReminder.wakeWith(c,999100l,true,sink);LaunchReminder.wakeWith(c,999101l,false,sink);Test.assertEqual(sink.calls,0);Application.Properties.setValue("LaunchReminders",0);return true;
+ }
+ (:test,:typecheck(false)) function identityPositive(logger){
+- var c=new ReminderCache();reminderReady(c);var sink=new ReminderSink();LaunchReminder.wakeWith(c,999100l,false,sink.method(:post));LaunchReminder.wakeWith(c,999101l,false,sink.method(:post));Test.assertEqual(sink.calls,1);
+- var reopened=new ReminderCache();reopened.store=c.store;LaunchReminder.wakeWith(reopened,999102l,false,sink.method(:post));Test.assertEqual(sink.calls,1);
++ var c=new ReminderCache();reminderReady(c);var sink=new ReminderSink();LaunchReminder.wakeWith(c,999100l,false,sink);LaunchReminder.wakeWith(c,999101l,false,sink);Test.assertEqual(sink.calls,1);
++ var reopened=new ReminderCache();reopened.store=c.store;LaunchReminder.wakeWith(reopened,999102l,false,sink);Test.assertEqual(sink.calls,1);
+  var moved=reopened.store.data["sf.reminder.snapshot"];moved["target"]=1000600l;moved["since"]=999102l;moved["seal"]="two";reopened.store.data["sf.commit"]["seal"]="two";
+- LaunchReminder.wakeWith(reopened,999400l,false,sink.method(:post));Test.assertEqual(sink.calls,1);LaunchReminder.wakeWith(reopened,999700l,false,sink.method(:post));Test.assertEqual(sink.calls,2);LaunchReminder.wakeWith(reopened,999701l,false,sink.method(:post));Test.assertEqual(sink.calls,2);
++ LaunchReminder.wakeWith(reopened,999400l,false,sink);Test.assertEqual(sink.calls,1);LaunchReminder.wakeWith(reopened,999700l,false,sink);Test.assertEqual(sink.calls,2);LaunchReminder.wakeWith(reopened,999701l,false,sink);Test.assertEqual(sink.calls,2);
+  // Repeated callbacks at one instant around A→B→A must not erase A.
+  var x=new ReminderCache();reminderReady(x);var out=new ReminderSink();var a=x.store.data["sf.reminder.snapshot"];
+- LaunchReminder.wakeWith(x,999400l,false,out.method(:post));Test.assertEqual(out.calls,1);
++ LaunchReminder.wakeWith(x,999400l,false,out);Test.assertEqual(out.calls,1);
+  a["target"]=1000300l;a["seal"]="b";x.store.data["sf.commit"]["seal"]="b";
+- LaunchReminder.wakeWith(x,999400l,false,out.method(:post));Test.assertEqual(out.calls,2);
++ LaunchReminder.wakeWith(x,999400l,false,out);Test.assertEqual(out.calls,2);
+  a["target"]=1000000l;a["seal"]="a";x.store.data["sf.commit"]["seal"]="a";
+- var again=new ReminderCache();again.store=x.store;LaunchReminder.wakeWith(again,999400l,false,out.method(:post));Test.assertEqual(out.calls,2);
++ var again=new ReminderCache();again.store=x.store;LaunchReminder.wakeWith(again,999400l,false,out);Test.assertEqual(out.calls,2);
+  // A backward clock cannot revive an expired row after bounded pruning.
+  a["target"]=1001000l;a["seal"]="c";x.store.data["sf.commit"]["seal"]="c";
+- LaunchReminder.wakeWith(x,1000100l,false,out.method(:post));Test.assertEqual(out.calls,3);
++ LaunchReminder.wakeWith(x,1000100l,false,out);Test.assertEqual(out.calls,3);
+  a["target"]=1000000l;a["seal"]="a";x.store.data["sf.commit"]["seal"]="a";
+- LaunchReminder.wakeWith(x,999400l,false,out.method(:post));Test.assertEqual(out.calls,3);
++ LaunchReminder.wakeWith(x,999400l,false,out);Test.assertEqual(out.calls,3);
+  // Full history fails closed while all retained identities are actionable.
+  var full=new ReminderCache();reminderReady(full);var all=[];for(var k=0;k<16;k+=1){all.add({"base"=>full.base,"id"=>"other:"+k,"target"=>1000001l,"last"=>0});}full.store.data["sf.reminder.attempt"]={"watermark"=>999100l,"rows"=>all};
+- var suppressed=new ReminderSink();LaunchReminder.wakeWith(full,999100l,false,suppressed.method(:post));Test.assertEqual(suppressed.calls,0);Test.assertEqual(full.store.data["sf.reminder.attempt"]["rows"].size(),16);
++ var suppressed=new ReminderSink();LaunchReminder.wakeWith(full,999100l,false,suppressed);Test.assertEqual(suppressed.calls,0);Test.assertEqual(full.store.data["sf.reminder.attempt"]["rows"].size(),16);
+  Application.Properties.setValue("LaunchReminders",0);return true;
+ }
+ (:test,:typecheck(false)) function identityNegative(logger){
+  var c=new ReminderCache();reminderReady(c);var sink=new ReminderSink();var s=c.store.data["sf.reminder.snapshot"];
+  var exact=WatchUi.loadResource(Rez.JsonData.ReminderExact);var projection=new ReminderProjection(exact);Test.assert(projection.reminderProjection()!=null);exact["launch"]["status"]="unknown";Test.assert(projection.reminderProjection()==null);
+  var minute=WatchUi.loadResource(Rez.JsonData.ReminderMinute);var minProjection=new ReminderProjection(minute);Test.assert(minProjection.reminderProjection()!=null);var timing=minute["launch"]["timing"];var originalStart=timing["window_start_utc"];timing["window_start_utc"]=timing["nominal_utc"]+1;Test.assert(minProjection.reminderProjection()==null);timing["window_start_utc"]=originalStart;timing["source_precision_id"]=2;Test.assert(minProjection.reminderProjection()==null);
+- c.store.data["sf.incoming.feed"]={"base"=>c.base,"sha256"=>"new","sequence"=>1};LaunchReminder.wakeWith(c,999100l,false,sink.method(:post));Test.assertEqual(sink.calls,0);c.store.remove("sf.incoming.feed");
+- c.store.replaceCommitOnAttempt=true;LaunchReminder.wakeWith(c,999100l,false,sink.method(:post));Test.assertEqual(sink.calls,0);c.store.replaceCommitOnAttempt=false;c.store.data["sf.commit"]["seal"]="one";c.store.remove("sf.reminder.attempt");
+- s["stale"]=true;LaunchReminder.wakeWith(c,999100l,false,sink.method(:post));Test.assertEqual(sink.calls,0);s["stale"]=false;s["validated"]=980000l;LaunchReminder.wakeWith(c,999100l,false,sink.method(:post));Test.assertEqual(sink.calls,0);s["validated"]=999000l;c.store.data["sf.commit"]["seal"]="changed";LaunchReminder.wakeWith(c,999100l,false,sink.method(:post));Test.assertEqual(sink.calls,0);Application.Properties.setValue("LaunchReminders",0);return true;
++ c.store.data["sf.incoming.feed"]={"base"=>c.base,"sha256"=>"new","sequence"=>1};LaunchReminder.wakeWith(c,999100l,false,sink);Test.assertEqual(sink.calls,0);c.store.remove("sf.incoming.feed");
++ c.store.replaceCommitOnAttempt=true;LaunchReminder.wakeWith(c,999100l,false,sink);Test.assertEqual(sink.calls,0);c.store.replaceCommitOnAttempt=false;c.store.data["sf.commit"]["seal"]="one";c.store.remove("sf.reminder.attempt");
++ s["stale"]=true;LaunchReminder.wakeWith(c,999100l,false,sink);Test.assertEqual(sink.calls,0);s["stale"]=false;s["validated"]=980000l;LaunchReminder.wakeWith(c,999100l,false,sink);Test.assertEqual(sink.calls,0);s["validated"]=999000l;c.store.data["sf.commit"]["seal"]="changed";LaunchReminder.wakeWith(c,999100l,false,sink);Test.assertEqual(sink.calls,0);Application.Properties.setValue("LaunchReminders",0);return true;
+ }
+ (:test,:typecheck(false)) function schedulerPositive(logger){var s=reminderFixture();Test.assertEqual(LaunchReminder.next(s,999000l,null,998000l),999100l);Test.assertEqual(LaunchReminder.next(s,999101l,999101l,998000l),999401l);return true;}
+ (:test,:typecheck(false)) function schedulerNegative(logger){
+  var s=reminderFixture();Test.assertEqual(LaunchReminder.next(s,999300l,999300l,998000l),999700l);Test.assert(LaunchReminder.next(s,1000001l,null,998000l)==null);
+- var c=new ReminderCache();reminderReady(c);var sink=new ReminderSink();c.store.failWrite=true;LaunchReminder.wakeWith(c,999100l,false,sink.method(:post));Test.assertEqual(sink.calls,0);c.store.failWrite=false;LaunchReminder.wakeWith(c,999101l,false,sink.method(:post));LaunchReminder.wakeWith(c,999102l,false,sink.method(:post));Test.assertEqual(sink.calls,1);Application.Properties.setValue("LaunchReminders",0);return true;
++ var c=new ReminderCache();reminderReady(c);var sink=new ReminderSink();c.store.failWrite=true;LaunchReminder.wakeWith(c,999100l,false,sink);Test.assertEqual(sink.calls,0);c.store.failWrite=false;LaunchReminder.wakeWith(c,999101l,false,sink);LaunchReminder.wakeWith(c,999102l,false,sink);Test.assertEqual(sink.calls,1);Application.Properties.setValue("LaunchReminders",0);return true;
+ }
+ 
+ (:typecheck(false)) function reminderIncoming(store,raw){
+@@ -128,5 +128,5 @@ import Toybox.WatchUi;
+ // Whole background wake on the retained real exact-time feed, including the
+ // uncached comparison and its final same-token recheck.
+ (:test,:typecheck(false)) function reminderWholeCallback(logger){
+- var c=new ReminderCache();var now=1794631300l;var s=reminderAccepted();s["base"]=c.base;s["id"]="source:launch:one";s["target"]=now+900;s["title"]="Mission";s["since"]=now-1;s["stale"]=false;s["seal"]="one";s["commitKey"]="sf.commit";c.store.data["sf.commit"]={"base"=>c.base,"seal"=>"one"};c.store.data["sf.reminder.snapshot"]=s;c.store.data["sf.reminder.control"]={"enabled"=>true,"since"=>now-1};var raw=reminderRawFixture();var m=reminderIncoming(c.store,raw);m["base"]=c.base;Application.Properties.setValue("LaunchReminders",1);var sink=new ReminderSink();var start=System.getTimer();LaunchReminder.wakeWith(c,now,false,sink.method(:post));var elapsed=System.getTimer()-start;Application.Properties.setValue("LaunchReminders",0);Test.assertEqual(sink.calls,1);Test.assert(c.store.read("sf.reminder.compare")["same"]==true);logger.debug("REMINDER_CALLBACK realFeedBytes="+raw.length()+" ms="+elapsed+" accepted=true");return true;
++ var c=new ReminderCache();var now=1794631300l;var s=reminderAccepted();s["base"]=c.base;s["id"]="source:launch:one";s["target"]=now+900;s["title"]="Mission";s["since"]=now-1;s["stale"]=false;s["seal"]="one";s["commitKey"]="sf.commit";c.store.data["sf.commit"]={"base"=>c.base,"seal"=>"one"};c.store.data["sf.reminder.snapshot"]=s;c.store.data["sf.reminder.control"]={"enabled"=>true,"since"=>now-1};var raw=reminderRawFixture();var m=reminderIncoming(c.store,raw);m["base"]=c.base;Application.Properties.setValue("LaunchReminders",1);var sink=new ReminderSink();var start=System.getTimer();LaunchReminder.wakeWith(c,now,false,sink);var elapsed=System.getTimer()-start;Application.Properties.setValue("LaunchReminders",0);Test.assertEqual(sink.calls,1);Test.assert(c.store.read("sf.reminder.compare")["same"]==true);logger.debug("REMINDER_CALLBACK realFeedBytes="+raw.length()+" ms="+elapsed+" accepted=true");return true;
+ }

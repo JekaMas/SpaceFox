@@ -1,0 +1,42 @@
+{
+  "at": "2026-12-02T18:00:12.912830+00:00",
+  "owner": "/root/complete_archive_code_audit",
+  "status": "AUTHOR_SELF_GREEN_FOR_ASSIGNED_BROWSER_RESOURCE_AND_COMPOSITION_DEFECT_BATCH",
+  "sourceSHA256": {
+    "prototype/composition/core.js": "457859a2117210e0e83ad87d996f9dc800c10676b9a4935a5dbc72934b45174c",
+    "tools/composition_audit.py": "66257eb69b13958a5f9e58563a3549187cfe4f83d6e6b29024373ecb1051ab61",
+    "prototype/composition/metrics.js": "21410dd70ebae64a0d485f0e373b5da88b51671f8a9df93a07b4b982e36726a3",
+    "prototype/relay/header-review.js": "2a83e637360ca9b3c19b5665c9b53d4e403f26db955c02b4dd4ac0c76c11850a",
+    "prototype/relay/review.js": "1955dec1d5c6851b7cbac750b9c6a931d7fd8fe74e414e2f41f5d412536350b7",
+    "prototype/countdown-status/status-review.js": "c5475fa1e71a6d8e2370b5260a337889d78d3b7c160416226885b395296b5830",
+    "prototype/focus/review.js": "e667eeda0b95fd0bfd19d22a931ecf3d2f012daa4faa82d5d21043ffa55d8c7b",
+    "prototype/rocket-models/review.js": "34debee052f89e1e1eed1726802eee5d063add2cb7d482b2c3be7ca03e16cdd1",
+    "prototype/wide-map/review.js": "94ca74acd6f1e79859754ee70d9d12737e779f169d9bc98d1fcc6c026885a54a",
+    "prototype/marker/compare.js": "77dea75886a8f8fdc7475e0f836e8cc81788d8813e5cb9a45e5cb218f4258d73",
+    "prototype/marker/lab.js": "2354de45f98d2cd2ea147d703d54219ac517caa48f56892d115a4ea3a975b852",
+    "prototype/composition/recheck.js": "a28f97c5a0d26b43bf019ce16d40b23daf641d2775001c55cfca2820a1041482",
+    "prototype/composition/lab.js": "c5604e03200cb673461878474db84b7e405f95397187aac489698162c4437c98",
+    "prototype/features/lab.js": "831b7e919f999d17cc18741b8b1f89f09cc566cef4dc6c92bdeec096eaa1a843",
+    "tests/test_composition.py": "a8fff679f1836c69e88b2bd970de4a3d0a47b10bb2160a827463e63847f6ba56",
+    "tests/test_browser_resources.py": "f1f2887dd628af1cdc485f207112a61bd975094933ba4bbe31e8d32c1db7d49e",
+    "prototype/relay/control-source-compatibility.json": "b99bc95ca85e175a56295937406243182a02f614c23e3ca6b3ddd4a845346446"
+  },
+  "retainedEvidence": "All original-sources.json entries and before/ bytes preserved. Original historical artifacts unchanged.",
+  "tests": {
+    "retainedTargeted": "targeted-final.log has16testsGREEN. LatermetricsImage-constructioncleanup and source-identity test are covered by raster-final.log, twoGREENtests. Combined17unique tests. Otherunchangedgreens retained.",
+    "lastTwoExportOwners": "export-final-two-owners.json covers12cases/300callbackinvocations after preserving features original10000ms delay and formatting. Other9exportowner receipts remain applicable.",
+    "red": "resource-red-config-verification.log has54failures. composition-red.log has10failures+1error. image-construction-recovery.json executes original retained source and observesoneunreleasedURL, current0.",
+    "syntax": "syntax-whitespace.json records13JavaScriptwholefilechecks,3Pythoncompilechecks and scopedwhitespacecheck. Subsequent2callbackformat/delay changes remain syntactically exercised through normalcallbackcompilation in export-final-two-owners.json."
+  },
+  "realBrowser": {
+    "runtime": "Existing cached @playwright/cli0.1.25, Chromium1234 executable, task-owned localHTTP58386. No install. Action/navigation/idle defaults overridden0, session-only. NO_UPDATE_NOTIFIER1 forbrowsercommands.",
+    "jsonDownloads": "header-browser-integration.log records28actualnewheaderobservations and2equalrepeatedJSONdownloads,30URLscreated/30revoked/0active. ExportretainedControls listsreviewedhistorical/currentqualification.",
+    "gzipDownloads": "marker-browser-integration.log records2validactualgzipdownloads,2URLscreated/2revoked/0active. DecompressedJSONequal andprotocolvalidated.",
+    "rasterLifetime": "raster-browser-integration.log usesrealSVG/Image/canvas, WeakRefRGBAarrays andHeapProfiler.collectGarbage. Aftertwochangedrastersforliveface,2allocated/1alive. Afterfaceremoval0alive. Fullobservationsfromcurrentandoriginalretainedmeasurementbodyequalfortwocolors.",
+    "guardRecovery": "control-guard-browser-integration.log records3tampercases rejected,downloadstaysdisabled,bedempty,allothercontrolsreenabled.",
+    "cleanup": "Task-owned CLIbrowserclosed andHTTPserverstopped bySIGINT. Prior8769bindfailurepreservedintoolhistory."
+  },
+  "proofBoundary": "Saved composition final metrics are re-evaluated with current core, current policy and candidate/scene/control joins. This establishes recordedmetricvalidity. Historicalobservationsremainboundtotheiroriginalrenderer/measurementstate. Pre-existinglayout-data drift is reported. No newnative/human/physical/render-all-cases claim.",
+  "remaining": "Full1438archivepath audit, widerrepoPBT/fuzzmatrices andonefinalindependentpeerreviewremainOPEN. ThisbatchselfGREENdoesnotclosewholeaudit.",
+  "outputDelivery": "Outeroutputlimitationunchanged. Explicituserexceptionpermitscomplete numberedfragmentsandfullrawfiles. Failedfull-outputattemptspreserved. Oneauthor-diffreturnhad183tokenmiddleomission, recoveredbyfullnumberedfocus/review.js1-41 andmarker/compare.js1-23 reads. Broadthird-partyCLIdefaultsearchmatchedlargeembeddedsourceandtruncated, nofullbodyreviewclaimed; exactconfigdefaultsectionswereindependentlyread."
+}

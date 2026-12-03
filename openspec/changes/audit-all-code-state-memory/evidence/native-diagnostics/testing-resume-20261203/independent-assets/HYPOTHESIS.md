@@ -1,0 +1,1 @@
+The model currently creates input identities with the SUT NativeWireHash helper. Replace only this fixture construction with independently computed literal SHA-256 identities, retaining fresh String allocations. Compare unchanged production checksum allocation and process-owned synchronous pool. No production input or content validation is skipped.

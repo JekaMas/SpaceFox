@@ -1,0 +1,21 @@
+- main [ref=e2]:
+  - heading "SpaceFox · верхний блок миссии" [level=1] [ref=e3]
+  - paragraph [ref=e4]: "Сравнение исходника и двух вариантов группировки: ракета с задачей или ракета с компанией. Длинные названия переносятся целиком."
+  - generic [ref=e5]:
+    - combobox "Данные" [disabled] [ref=e6]
+    - combobox "Верхний блок" [disabled] [ref=e7]:
+      - option "Ракета + компания" [selected]
+      - option "Ракета + задача"
+    - button "Только выбранный" [disabled] [ref=e8] [cursor=pointer]
+    - button "390 / 222 px" [disabled] [ref=e9] [cursor=pointer]
+    - button "Проверить" [disabled] [ref=e10] [cursor=pointer]
+    - button "Скачать измерения" [disabled] [ref=e11] [cursor=pointer]
+  - status [ref=e12]: Ошибка загрузки шрифтов. Восстановите локальные ресурсы и обновите страницу.
+  - paragraph [ref=e13]:
+    - text: Данные условные. Цвета карты сохранены; большое время и нижние поля остаются на местах.
+    - link "Сравнение и проверка" [ref=e14] [cursor=pointer]:
+      - /url: ../../docs/RELAY_HEADER.md
+    - text: ·
+    - link "Уровни яркости карты" [ref=e15] [cursor=pointer]:
+      - /url: index.html
+    - text: .

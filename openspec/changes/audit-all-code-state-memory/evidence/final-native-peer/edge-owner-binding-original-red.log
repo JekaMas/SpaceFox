@@ -1,0 +1,26 @@
+test_identical_statement_cannot_restore_removed_owner (tests.test_complete_audit_acceptance.NativeEdgeBinding.test_identical_statement_cannot_restore_removed_owner) ... FAIL
+test_identical_statement_in_corresponding_owner_is_bound (tests.test_complete_audit_acceptance.NativeEdgeBinding.test_identical_statement_in_corresponding_owner_is_bound) ... ok
+test_identical_statement_in_other_function_cannot_bind_changed_owner (tests.test_complete_audit_acceptance.NativeEdgeBinding.test_identical_statement_in_other_function_cannot_bind_changed_owner) ... FAIL
+
+======================================================================
+FAIL: test_identical_statement_cannot_restore_removed_owner (tests.test_complete_audit_acceptance.NativeEdgeBinding.test_identical_statement_cannot_restore_removed_owner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_audit_acceptance.py", line 33, in test_identical_statement_cannot_restore_removed_owner
+    self.assertIsNone(line)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+AssertionError: 2 is not None
+
+======================================================================
+FAIL: test_identical_statement_in_other_function_cannot_bind_changed_owner (tests.test_complete_audit_acceptance.NativeEdgeBinding.test_identical_statement_in_other_function_cannot_bind_changed_owner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_audit_acceptance.py", line 25, in test_identical_statement_in_other_function_cannot_bind_changed_owner
+    self.assertIsNone(line)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+AssertionError: 5 is not None
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=2)

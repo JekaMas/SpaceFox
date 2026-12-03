@@ -1,0 +1,9 @@
+import Toybox.Lang;import Toybox.Test;import Toybox.System;import Toybox.StringUtil;
+(:test,:typecheck(false)) class PlainReadImmutable extends NativeImmutable {
+ function initialize(store){NativeImmutable.initialize(store);}
+ function readRaw(ref){return store.read("sf.obj."+ref["sha256"]);}
+}
+(:test,:typecheck(false)) function writeWithPlainReadback(logger){var known=new AssetBatchTrace();var owner=new PlainReadImmutable(known.store);for(var i=0;i<6000;i+=1){for(var j=0;j<4;j+=1){known.store.data.remove("sf.obj."+known.refs[j]["sha256"]);Test.assert(owner.put(known.refs[j],known.values[j]));}if(i%1000==0){logger.debug("PLAIN_READBACK "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+(:test,:typecheck(false)) function readRawLifetimes(logger){var known=new AssetBatchTrace();for(var j=0;j<4;j+=1){Test.assert(known.batch.immutable.put(known.refs[j],known.values[j]));}for(var i=0;i<25000;i+=1){for(var j=0;j<4;j+=1){Test.assert(known.batch.immutable.raw(known.refs[j]).equals(known.values[j]));}if(i%5000==0){logger.debug("READ_RAW "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+(:test,:typecheck(false)) function originalNativeHex(value){try{var bytes=StringUtil.convertEncodedString(value,{:fromRepresentation=>StringUtil.REPRESENTATION_STRING_HEX,:toRepresentation=>StringUtil.REPRESENTATION_BYTE_ARRAY});var encoded=StringUtil.convertEncodedString(bytes,{:fromRepresentation=>StringUtil.REPRESENTATION_BYTE_ARRAY,:toRepresentation=>StringUtil.REPRESENTATION_STRING_HEX});return bytes.size()==32&&encoded.toLower().equals(value);}catch(e){return false;}}
+(:test,:typecheck(false)) function nativeHexConversionLifetimes(logger){var value="0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";for(var i=0;i<200000;i+=1){Test.assert(originalNativeHex(value));if(i%40000==0){logger.debug("HEX_CONVERSION "+i+" used="+System.getSystemStats().usedMemory);}}return true;}

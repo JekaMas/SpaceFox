@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "reviewer": "root",
+  "recordedAt": "2026-12-03T08:47:29.183909+00:00",
+  "scope": "Controller source/custody review. No repeat SDK execution or behavioral proof.",
+  "files": [
+    {
+      "path": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/check-stored-shapes.py",
+      "sha256": "582397255f7a8d01879112c537adf96496d81543da9d574e108f1de94f5ff7cc",
+      "bytes": 1597,
+      "review": "Full current body read. Maintained build/validate/observe/parser, exclusive output, exact four selectors per profile, failed result on incomplete table."
+    },
+    {
+      "path": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/check-animation-shapes.py",
+      "sha256": "a3624302777dfd12316a00cf5335da05e4698bfccd4fcedc3e96957f5e6fc0af",
+      "bytes": 1517,
+      "review": "Full current body read. Same maintained entry and exclusive output, one directly invalidated fuzz selector per profile. No productive run deadline."
+    },
+    {
+      "path": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/finalize-native-evidence.py",
+      "sha256": "3e478b3199fce490b07f82fe6e8d55387c012e593acdc14803f13b3b4d8f7410",
+      "bytes": 7237,
+      "review": "Full current body read. Reconciles exact selector/profile Cartesian set, preserves retained source applicability and replaces ten invalidated observations. Later animation extension needs final verdict update by owner."
+    },
+    {
+      "path": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/reconcile-native-edges.py",
+      "sha256": "ecf8f5386e7df09ad719315d631ea88265273433deafb357e54204fc60af542e",
+      "bytes": 22937,
+      "review": "Full baseline body and current changed blocks read. Root found cross-owner statement matching and file-scope/comment misclassification. Peer repaired matching by symbol scope, added explicit file-scope/source-only classification and masked allocation token test. Contracts define finite directed/model domains and physical limits."
+    },
+    {
+      "path": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/stored-shapes-original-controller.py.txt",
+      "sha256": "c97e04367bf1154a958f8562c6209f2eb0272df3a508ac038cd0384be85e5c4d",
+      "bytes": 1092,
+      "review": "Full captured original body read. Historical direct three-selector discriminator, original failed source/program/results remain separately bound."
+    }
+  ],
+  "edgeMapperRepair": "Root counterexamples and same retained peer repair. Original failing controls preserved; current independent controls are peer-owned observations, exact final receipt reconciled there.",
+  "custody": {
+    "disclosure": "current-native-inputs.tar.gz was replaced while adding the animation-only selector extension. Original compressed archive bytes were not separately retained. Every previous source member has been reconstructed byte-for-byte and verified against the original539-input SDK build receipt. Original SDK program/generated bindings/raw results remain retained in the exclusive typed-shapes directory.",
+    "originalCompressedContainer": "UNAVAILABLE, excluded from original-byte claims",
+    "reconstructedMemberCount": 539,
+    "matchesOriginalBuildInputHashes": true,
+    "mismatches": [],
+    "priorBuild": "/Users/jekamas/.codex/tmp/spacefox-native-peer-stored-shapes4-023-20261203/fr165/build.json",
+    "reconstructedArchive": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/typed-shapes-inputs-reconstructed.tar.gz",
+    "authoritativeOriginals": "Original SDK program, generated inputs/bindings and raw results remain in exclusive typed-shapes directory. Reconstructed archive is explicitly labeled reconstructed."
+  },
+  "instructionRead": {
+    "personalReceipt": "/Users/jekamas/.codex/instruction-preflight/receipts/bca4121c-597a-459d-a0ef-f13f773eab18.json",
+    "projectSource": "AGENTS.md",
+    "projectBytes": 794,
+    "projectSha256": "0683e117f44624af3ef9a532acd1d4049a9fa5983e2b2a3c2d37a1cbbb7d3eee",
+    "projectWorkflow": "docs/SDD_WORKFLOW.md"
+  },
+  "remainingOwnerWork": [
+    "Final animation observation applicability and archive qualification in final verdict",
+    "Full master/DAG acceptance and source-bound peer closure",
+    "Release identity, merge, signed build and public delivery",
+    "Physical corrected-watch acceptance remains unobserved"
+  ]
+}

@@ -20,6 +20,13 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from tools.monkeyc_source import mask_non_code
+
+RUNTIME_TEST_DIRECTORIES = ("stm-property-tests", "activity-menu-tests", "health-incident-tests",
+                            "countdown-tests", "physical-six-tests", "fields018-tests")
+RUNTIME_RESOURCE_DIRECTORIES = ("activity-menu-tests", "countdown-tests")
 NS = {"iq": "http://www.garmin.com/xml/connectiq"}
 ET.register_namespace("iq", NS["iq"])
 
@@ -32,7 +39,7 @@ def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def run(argv: list[str], cwd: Path, timeout: int = 120) -> subprocess.CompletedProcess:
+def run(argv: list[str], cwd: Path, timeout: int | None = 120) -> subprocess.CompletedProcess:
     return subprocess.run(argv, cwd=cwd, text=True, stdout=subprocess.PIPE,
                           stderr=subprocess.STDOUT, timeout=timeout, check=False)
 
@@ -188,11 +195,74 @@ def validate_api_policy(root: Path, lock: dict) -> None:
         # Deliberately scoped to the explicitly evidenced unsupported symbol.
         # This is admission policy, not a general Monkey C/API analysis or a
         # native execution verdict. Other aliases/APIs require separate review.
-        text = re.sub(r"/\*.*?\*/|//[^\n]*", "", source.read_text(), flags=re.DOTALL)
+        try:
+            text = mask_non_code(source.read_text())
+        except ValueError as error:
+            raise BuildBlocked("invalid Monkey C source in API admission: " + str(source)) from error
         for unsupported in policy["evidenced_rejections"]:
             if re.search(r"\b" + re.escape(unsupported["symbol"]) + r"\b", text):
                 raise BuildBlocked("unsupported API" + unsupported["since"] + " symbol " +
                                    unsupported["symbol"] + " on FR165 API" + lock["profile_api"])
+
+
+def native_build_inputs(root: Path, *, tests: bool = False, test_scope: str = "clock",
+                        preview: Path | None = None) -> dict:
+    folders = [root / "watchface/source", root / "watchface/resources"]
+    folders.extend(root.glob("watchface/resources-*"))
+    if tests:
+        names = RUNTIME_TEST_DIRECTORIES if test_scope == "runtime" else (
+            "scene-tests" if test_scope == "scene" else
+            "transport-tests" if test_scope == "transport" else "tests",)
+        folders.extend(root / "watchface" / name for name in names)
+    if preview is not None:
+        folders.append(root / "watchface/preview")
+        if json.loads(preview.read_text()).get("runtimeLifecycle", False):
+            folders.append(root / "watchface/lifecycle-preview")
+    files = {path for folder in folders for path in folder.rglob("*") if path.is_file()}
+    files.update(root / name for name in (
+        "watchface/manifest.xml", "watchface/monkey.jungle", "watchface/toolchain-lock.json",
+        "watchface/api-policy.json", "locales/catalog.json", "tools/build_watchface.py"))
+    if tests and test_scope == 'runtime':
+        files.add(root / 'tools/run_runtime_regressions.py')
+    return {str(path.relative_to(root)): digest(path) for path in sorted(files)}
+
+
+def retained_compile_inputs(output: Path) -> dict:
+    folder = output / "compile-inputs"
+    return {str(path.relative_to(output)): digest(path)
+            for path in sorted(folder.rglob("*")) if path.is_file()}
+
+
+def capture_compile_inputs(temporary: Path, output: Path) -> dict:
+    folder = output / "compile-inputs"
+    folder.mkdir(parents=True, exist_ok=True)
+    files = [temporary / "manifest.xml", temporary / "monkey.jungle"]
+    files.extend((temporary / "preview").glob("*.mc"))
+    files.extend((temporary / "runtime-dispatch").glob("*.mc"))
+    expected = {}
+    for path in files:
+        target = folder / path.relative_to(temporary)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, target)
+        expected[str(target.relative_to(output))] = digest(path)
+    if retained_compile_inputs(output) != expected:
+        raise BuildBlocked("retained compiler inputs differ from the consumed input inventory")
+    return expected
+
+
+def archive_previous_build(output: Path, package: Path) -> Path | None:
+    owned = [package, package.with_suffix(".prg.debug.xml"),
+             package.with_name(package.stem + "-settings.json"),
+             output / "build.json", output / "compile.log", output / "compile-inputs"]
+    previous = [path for path in owned if path.exists() or path.is_symlink()]
+    if not previous:
+        return None
+    history = output / "previous-builds"
+    history.mkdir(exist_ok=True)
+    destination = Path(tempfile.mkdtemp(prefix="build-", dir=history))
+    for path in previous:
+        path.rename(destination / path.name)
+    return destination
 
 
 def build(output: Path, *, root: Path = ROOT, tests: bool = False, test_scope: str = "clock", preview: Path | None = None, profile: str | None = None) -> dict:
@@ -224,6 +294,8 @@ def build(output: Path, *, root: Path = ROOT, tests: bool = False, test_scope: s
         raise BuildBlocked("unsupported runtime regression profile")
     source_files = sorted(p for p in (root / "watchface").rglob("*") if p.is_file())
     sources = {str(p.relative_to(root)): digest(p) for p in source_files}
+    input_hashes = native_build_inputs(root, tests=tests, test_scope=test_scope, preview=preview)
+    preview_hash = digest(preview) if preview else None
     # Temporary generated manifest has a separate UUID. Original source is compiled
     # in place, rather than a vendor sample, generated domain code or Python model.
     with tempfile.TemporaryDirectory(prefix="spacefox-build-") as temporary:
@@ -247,8 +319,13 @@ def build(output: Path, *, root: Path = ROOT, tests: bool = False, test_scope: s
         resources = [root / "watchface/resources"]
         if tests:
             if test_scope == "runtime":
-                source_paths.extend(root / ("watchface/" + name) for name in ("stm-property-tests", "activity-menu-tests", "health-incident-tests", "countdown-tests", "physical-six-tests", "fields018-tests"))
-                resources.extend(root / ("watchface/" + name + "/resources") for name in ("activity-menu-tests", "countdown-tests"))
+                from tools.run_runtime_regressions import runtime_dispatch_source
+                dispatch = temp / 'runtime-dispatch'
+                dispatch.mkdir()
+                (dispatch / 'RuntimeSelectors.mc').write_text(runtime_dispatch_source())
+                source_paths.append(dispatch)
+                source_paths.extend(root / ("watchface/" + name) for name in RUNTIME_TEST_DIRECTORIES)
+                resources.extend(root / ("watchface/" + name + "/resources") for name in RUNTIME_RESOURCE_DIRECTORIES)
             else:
                 source_paths.append(root / ("watchface/scene-tests" if test_scope == "scene" else "watchface/transport-tests" if test_scope == "transport" else "watchface/tests"))
         jungle.write_text("project.manifest = " + str(manifest) + "\nbase.sourcePath = " +
@@ -259,8 +336,23 @@ def build(output: Path, *, root: Path = ROOT, tests: bool = False, test_scope: s
                 "-d", profile or lock["product"], "-o", str(prg), "-y", str(context["key"]), *lock["compiler_options"]]
         if tests:
             argv.append("--unit-test")
-        result = run(argv, temp)
+        archive_previous_build(output, prg)
+        generated_inputs = capture_compile_inputs(temp, output)
+        try:
+            result = run(argv, temp, timeout=None)
+        except subprocess.TimeoutExpired as error:
+            partial = error.stdout or b""
+            (output / "compile.log").write_bytes(partial if isinstance(partial, bytes) else partial.encode())
+            raise
         (output / "compile.log").write_text(result.stdout)
+        consumed_inputs = {name: digest(temp / Path(name).relative_to("compile-inputs"))
+                           for name in generated_inputs}
+        if (native_build_inputs(root, tests=tests, test_scope=test_scope, preview=preview) != input_hashes or consumed_inputs != generated_inputs
+                or retained_compile_inputs(output) != generated_inputs
+                or (digest(preview) if preview else None) != preview_hash):
+            raise BuildBlocked("native compilation inputs changed during compilation; compile log retained")
+        if result.returncode == 0 and (not prg.is_file() or prg.stat().st_size == 0):
+            raise BuildBlocked("compiler reported success without producing a fresh program; prior artifacts and compile log retained")
         state = subprocess.run(["git", "status", "--porcelain"], cwd=root, text=True,
                                capture_output=True, check=False)
         revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, text=True,
@@ -268,6 +360,7 @@ def build(output: Path, *, root: Path = ROOT, tests: bool = False, test_scope: s
         receipt = {"status": "compiled" if result.returncode == 0 else "compile_failed",
                    "exit_code": result.returncode, "command": argv, "source_revision": revision.stdout.strip(),
                    "source_dirty": bool(state.stdout.strip()), "source_sha256": sources,
+                   "input_hashes": input_hashes, "generated_inputs": generated_inputs,
                    "sdk_version": lock["sdk_version"], "compiler_sha256": digest(context["compiler"]),
                    "java_version": context["java_version"], "java_file_encoding": "UTF-8", "permissions": lock.get("permissions", []), "product": profile or lock["product"],
                    "profile_api": context["profiles"][profile or lock["product"]]["partNumbers"][0]["connectIQVersion"],

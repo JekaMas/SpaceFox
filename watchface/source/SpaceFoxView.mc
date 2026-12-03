@@ -20,14 +20,14 @@ class ClockSnapshot {
 // The SDK may deliver an already queued callback after stop. Canceling a
 // delivery releases its view reference before the external timer is stopped.
 class ViewTimerDelivery {
-    private var callback as Method or Null;
+    private var owner as SpaceFoxView or Null;
     private var repeating as Boolean;
-    function initialize(next as Method,repeat as Boolean){callback=next;repeating=repeat;}
-    function cancel() as Void {callback=null;}
+    function initialize(next as SpaceFoxView,repeat as Boolean){owner=next;repeating=repeat;}
+    function cancel() as Void {owner=null;}
     function fire() as Void {
-        var next=callback;if(next==null){return;}
-        if(!repeating){callback=null;}
-        next.invoke();
+        var target=owner;if(target==null){return;}
+        if(!repeating){owner=null;}
+        target.deliverTimer(self,repeating);
     }
 }
 
@@ -41,8 +41,9 @@ class SpaceFoxView extends WatchUi.WatchFace {
     private var _resumePending as Boolean = false;
     private var _resumeTimer as Timer.Timer or Null = null;
     private var _resumeDelivery as ViewTimerDelivery or Null=null;
+    private var _resumeSerial as Number=0;
     var bootstrapPending as Boolean=false;var lowNeedsLoader as Boolean=false;
-    var admissionPending as Boolean=false;var cancelAdmission as Method or Null=null;
+    var admissionPending as Boolean=false;
     var presentation as LocalePresentation;
     var settings as SceneSettings;
     var context as SceneContext or Null;var visualKey as Array or Null=null;
@@ -55,7 +56,7 @@ class SpaceFoxView extends WatchUi.WatchFace {
     private var sfrDelivery as ViewTimerDelivery or Null=null;
     var sfrDeferred as Boolean=false;var sfrFallbackPrepared as Boolean=false;var sfrBundled as Boolean=false;
     var sceneLifecycle as SceneLifecycle;var mapDecision as MapPresentation;var sfrGeneration as Number=0;
-    var pendingLoader as Method or Null=null;
+    var pendingLoader as Object or Null=null;
     var renderer as SceneRenderer or Null;
     var fitness as Fitness;
     var selectedFields as SelectedFields;
@@ -76,52 +77,88 @@ class SpaceFoxView extends WatchUi.WatchFace {
     function requestFrame() as Void {WatchUi.requestUpdate();}
     function logMode() as Void {System.println("SF_VIEW mode="+(lifecycle.mode()==LOW?"LOW":(lifecycle.mode()==NOT_LOW?"HIGH":"OFF"))+" pending="+admissionPending);}
     function newViewTimer() as Timer.Timer {return new Timer.Timer();}
+    function viewResource(id as ResourceId) as WatchUi.Resource {return WatchUi.loadResource(id);}
     // All OS observations enter the lifecycle owner before effects are chosen.
     function syncDisplayMode(mode as System.DisplayMode) as Void {observeDisplay(mode,false);}
     function observeDisplay(mode as System.DisplayMode,drawing as Boolean) as Void {
         var wasOff=lifecycle.mode()==-1;
-        if(!lifecycle.observe(mode)){return;}logMode();
+        if(!lifecycle.observe(mode)){return;}try{logMode();}catch(e){}
         var next=lifecycle.mode();
         if(next!=NOT_LOW){_resumePending=false;stopResume();stopSfrTimer();stopFitness();}
-        if(next==-1){restMask=null;if(renderer!=null){(renderer as SceneRenderer).releaseAod();}return;}
+        if(next==-1){restMask=null;releaseAod();return;}
         if(next==LOW){if(wasOff){lowNeedsLoader=true;}prepareOptionalAod();}
-        else{restMask=null;if(renderer!=null){(renderer as SceneRenderer).releaseAod();}_resumePending=true;}
+        else{restMask=null;releaseAod();_resumePending=true;}
         if(!drawing){requestVisibleFrame();}
     }
-    function requestVisibleFrame() as Void {if(lifecycle.permitsFrame()){requestFrame();}}
+    // A failed OS observation supplies no transition. Retain the last accepted
+    // state and let the next OS event retry without inventing a display mode.
+    function observeDeviceDisplay() as Boolean {
+        try{syncDisplayMode(deviceMode());return true;}catch(e){return false;}
+    }
+    function requestVisibleFrame() as Void {if(lifecycle.permitsFrame()){try{requestFrame();}catch(e){}}}
     function displayMode() as Number {return lifecycle.mode();}
     function visible() as Boolean {return lifecycle.shown();}
     function displayPermitsFrame() as Boolean {return lifecycle.permitsFrame();}
     function lastLowFrameMinute() as Long or Null {return lifecycle.frameMinute;}
     function markLowFramePainted(minute as Long) as Void {lifecycle.framePainted(minute);}
     function onShow() as Void {
-        if(!lifecycle.show()){return;}syncDisplayMode(deviceMode());if(lifecycle.permitsFrame()){try{refreshLocale();}catch(e){}}
+        if(!lifecycle.show()){return;}if(!observeDeviceDisplay()){return;}if(lifecycle.permitsFrame()){try{refreshLocale();}catch(e){}}
         // A hidden background delivery can update durable storage without a
         // volatile payload. Check once after the first LOW frame on every show.
         if(lifecycle.mode()!=NOT_LOW){lowNeedsLoader=true;}
     }
     function resumeAfterAdmission() as Void {_resumePending=true;requestVisibleFrame();}
     function stopResume() as Void {
+        _resumeSerial+=1;
         var old=_resumeTimer;_resumeTimer=null;
         if(_resumeDelivery!=null){_resumeDelivery.cancel();_resumeDelivery=null;}
         if(old!=null){try{old.stop();}catch(e){}}
     }
+    function deliverTimer(delivery as ViewTimerDelivery,visual as Boolean) as Void {
+        var serial=_resumeSerial;
+        if(visual){if(sfrDelivery!=delivery){return;}}
+        else if(_resumeDelivery!=delivery){return;}
+        try{
+            if(visual){sfrStep();}else{resumeAfterFrame();}
+        }catch(e){
+            if(visual){
+                if(sfrDelivery!=delivery){return;}
+                stopSfrTimer();var build=sfrBuild;sfrBuild=null;
+                if(build!=null){try{build.dispose();}catch(ignore){}}
+                sfrFallbackPrepared=false;sceneLifecycle.failPending();
+                _resumePending=lifecycle.permitsActive();
+            }else if(serial==_resumeSerial){
+                stopResume();_resumePending=lifecycle.permitsActive();
+            }
+            // The next OS frame owns recovery. A persistent dependency failure
+            // must not create an immediate requestUpdate/timer feedback loop.
+        }
+    }
     function resumeAfterFrame() as Void {
-        _resumeTimer=null;_resumeDelivery=null;syncDisplayMode(deviceMode());if(!lifecycle.permitsActive()){return;}
+        _resumeTimer=null;_resumeDelivery=null;if(!observeDeviceDisplay()){_resumePending=lifecycle.permitsActive();return;}if(!lifecycle.permitsActive()){return;}
         try{refreshLocale();}catch(e){}
         // First frame precedes optional work. Acquire the independently selected
         // health values before a new snapshot can suspend provider resources.
         if(!admissionPending){try{refreshFitness();}catch(e){}}
-        if(pendingLoader!=null){try{pendingLoader.invoke();}catch(e){}}
+        if(!loadPendingFeed()){return;}
         if(bootstrapPending){bootstrapPending=false;if(!admissionPending){try{if(renderer==null){prepareRenderer();}}catch(e){renderer=null;}_resumePending=true;requestVisibleFrame();}}
         if(admissionPending){return;}
         try{refreshFitness();}catch(e){}prepareVisual();
+    }
+    (:typecheck(false)) function loadPendingFeed() as Boolean {
+        if(pendingLoader==null){return true;}
+        try{pendingLoader.reloadFeed();return true;}catch(e){feedReloadFailed();return false;}
+    }
+    function feedReloadFailed() as Void {
+        if(lifecycle.mode()==LOW){lowNeedsLoader=true;}
+        else{_resumePending=lifecycle.permitsActive();}
     }
     function queueResumeAfterFrame() as Void {
         if(lifecycle.permitsActive() && _resumePending && _resumeTimer==null){
             _resumePending=false;
             try{
-                var delivery=new ViewTimerDelivery(method(:resumeAfterFrame),false);
+                _resumeSerial+=1;
+                var delivery=new ViewTimerDelivery(self,false);
                 _resumeDelivery=delivery;
                 _resumeTimer=newViewTimer();
                 _resumeTimer.start(delivery.method(:fire),50,false);
@@ -131,7 +168,7 @@ class SpaceFoxView extends WatchUi.WatchFace {
     (:extendedCode)
     function refreshFitness() as Void {refreshFitnessIfDue(false);}
     function refreshFitnessIfDue(drawing as Boolean) as Void {
-        syncDisplayMode(deviceMode());if(!lifecycle.permitsActive()||admissionPending){return;}
+        if(!observeDeviceDisplay()){return;}if(!lifecycle.permitsActive()||admissionPending){return;}
         if(!lifecycle.takeFitness(_clock.utcSeconds().toLong())){return;}
         try{refreshFitnessWork();if(!drawing){requestVisibleFrame();}}catch(e){}
     }
@@ -145,9 +182,9 @@ class SpaceFoxView extends WatchUi.WatchFace {
     function fieldsChanged(id as Complications.Id) as Void {
         // Never tear down subscriptions inside their notification stack.
         // A subsequent OS display event or LOW frame owns the transition.
-        if(deviceMode()!=System.DISPLAY_MODE_HIGH_POWER){return;}
+        try{if(deviceMode()!=System.DISPLAY_MODE_HIGH_POWER){return;}
         if(!lifecycle.permitsActive()||admissionPending){return;}
-        try{if(!selectedFields.includes(id)){return;}selectedFields.readChanged(settings.language,id);
+        if(!selectedFields.includes(id)){return;}selectedFields.readChanged(settings.language,id);
         if(id.getType()==2&&settings.slots.indexOf("steps")>=0){values["steps"]=fitness.sampleSteps();}
         var roles=["energy","heart","stress"];var kinds=[23,18,22];for(var i=0;i<roles.size();i+=1){var role=roles[i];if(id.getType()==kinds[i]&&settings.slots.indexOf(role)>=0){values[role]=selectedFields.healthValue(role);fitness.status[role]=selectedFields.healthState(role);fitness.reason[role]=selectedFields.healthReason(role);}}requestVisibleFrame();}catch(e){}
     }
@@ -181,7 +218,7 @@ class SpaceFoxView extends WatchUi.WatchFace {
         // Successors are checkpointed while the parser owns the heap. At a
         // rollover, cancel that candidate so the accepted queue can be
         // restored instead of losing the next selection or keeping it stale.
-        if(admissionPending){if(cancelAdmission!=null){cancelAdmission.invoke();resumeAfterAdmission();}return;}
+        if(admissionPending){return;}
         resolveSelection(now);
     }
     (:extendedCode,:typecheck(false)) function resolveSelection(now as Number or Long) as Void {
@@ -255,7 +292,7 @@ class SpaceFoxView extends WatchUi.WatchFace {
     }
     (:extendedCode, :typecheck(false))
     function prepareVisual() as Void {
-        syncDisplayMode(deviceMode());if (!lifecycle.permitsActive() || admissionPending || assetCache == null || !assetCache.ready || packet == null || packet.bridge == null) { return; }
+        if(!observeDeviceDisplay()){return;}if (!lifecycle.permitsActive() || admissionPending || assetCache == null || !assetCache.ready || packet == null || packet.bridge == null) { return; }
         if (sceneLifecycle.pending()) { startSfrTimer(); return; }
         var selection=packet.bridge["selection"];
         if (selection == null) { return; }
@@ -288,10 +325,15 @@ class SpaceFoxView extends WatchUi.WatchFace {
     }
     function createSceneRenderer() as SceneRenderer {return new SceneRenderer(presentation);}
     function prepareRenderer() as Void {presentation.restore(settings.language);LocaleGraphemes.load();renderer=createSceneRenderer();renderer.mapDecision=mapDecision;renderer.selectedFields=selectedFields;renderer.prepare(context,settings);(renderer as SceneRenderer).useDownloaded(downloaded);mapDecision.restored();if(lifecycle.mode()==LOW){(renderer as SceneRenderer).prepareAod();}}
-    function prepareOptionalAod() as Void {if(renderer!=null&&sfrBuild==null&&!sfrFallbackPrepared){try{(renderer as SceneRenderer).prepareAod();}catch(e){renderer=null;layoutReady=false;}}}
+    function releaseAod() as Void {
+        if(renderer!=null){(renderer as SceneRenderer).releaseAod();}
+        // Partial preparation can outlive a renderer that failed preflight.
+        presentation.aodContextFont=null;presentation.aodBatteryFont=null;
+    }
+    function prepareOptionalAod() as Void {if(renderer!=null&&sfrBuild==null&&!sfrFallbackPrepared){try{(renderer as SceneRenderer).prepareAod();}catch(e){releaseAod();renderer=null;layoutReady=false;}}}
     function releaseRenderer() as Void {renderer=null;layoutReady=false;}
     function onLayout(dc as Graphics.Dc) as Void {
-        syncDisplayMode(deviceMode());if(!lifecycle.permitsFrame()){return;}
+        if(!observeDeviceDisplay()){return;}if(!lifecycle.permitsFrame()){return;}
         try{if(renderer==null){prepareRenderer();}}catch(e){renderer=null;return;}
         // Render the complete 390px design into one canvas before scaling:
         // map, points, dynamic raster, foreground, fonts and maintenance stay
@@ -303,7 +345,11 @@ class SpaceFoxView extends WatchUi.WatchFace {
         if(seconds<0 && seconds%60!=0){minute-=1;}
         return minute;
     }
-    function onUpdate(dc as Graphics.Dc) as Void {updateForDisplayMode(dc,deviceMode());}
+    function onUpdate(dc as Graphics.Dc) as Void {
+        if(!lifecycle.shown()){return;}
+        try{updateForDisplayMode(dc,deviceMode());}
+        catch(e){mapDecision.failure();releaseRenderer();lifecycle.invalidateFrame();}
+    }
     // LOW can interrupt a long foreground admission. Keep the accepted
     // context and draw the normal AOD using only temporary LOW resources;
     // they are released again before the parser resumes in HIGH.
@@ -313,7 +359,7 @@ class SpaceFoxView extends WatchUi.WatchFace {
         var current=snapshotAt(now);current.countdown=current.lowCountdown;
         var pin=mapDecision.pointVisible(true)&&mapDecision.matched;var pinX=mapDecision.x;var pinY=mapDecision.y;
         var worldPoint=mapDecision.pointVisible(true)?mapDecision.point:null;
-        var map=null;if(mapDecision.worldPoint(true)==null){try{map=WatchUi.loadResource(mapDecision.lowResource()) as Graphics.BitmapType;}catch(e){}}var font=WatchUi.loadResource(Rez.Fonts.Aod40) as Graphics.FontType;
+        var map=null;if(mapDecision.worldPoint(true)==null){try{map=viewResource(mapDecision.lowResource()) as Graphics.BitmapType;}catch(e){}}var font=viewResource(Rez.Fonts.Aod40) as Graphics.FontType;
         var oldContext=presentation.aodContextFont;var oldBattery=presentation.aodBatteryFont;var oldLocale=presentation.locale;presentation.locale=settings.language;
         var started=false;var direct=true;
         try{presentation.prepareAodFonts();
@@ -321,7 +367,7 @@ class SpaceFoxView extends WatchUi.WatchFace {
             if(dc.getWidth()!=390||dc.getHeight()!=390){canvas=Graphics.createBufferedBitmap({:width=>390,:height=>390,:colorDepth=>16}).get();target=canvas.getDc();}
             direct=canvas==null;started=true;
             SceneAod.draw(target,current,minute,presentation,font,settings,map,pin,pinX,pinY,worldPoint);
-            var mask=WatchUi.loadResource(Rez.Drawables.AodRestMask) as Graphics.BitmapType;var phase=((minute%4+4)%4).toNumber();target.drawBitmap(-(phase%2),-(phase/2),mask);
+            var mask=viewResource(Rez.Drawables.AodRestMask) as Graphics.BitmapType;var phase=((minute%4+4)%4).toNumber();target.drawBitmap(-(phase%2),-(phase/2),mask);
             if(canvas!=null){var transform=new Graphics.AffineTransform();transform.scale(side.toFloat()/390.0,side.toFloat()/390.0);dc.setColor(Graphics.COLOR_BLACK,Graphics.COLOR_BLACK);dc.clear();dc.drawBitmap2((dc.getWidth()-side)/2,(dc.getHeight()-side)/2,canvas,{:transform=>transform,:filterMode=>Graphics.FILTER_MODE_POINT});}lifecycle.framePainted(minute);
         }catch(e){if(started&&direct){dc.setColor(Graphics.COLOR_BLACK,Graphics.COLOR_BLACK);dc.clear();}throw e;}
         finally{presentation.aodContextFont=oldContext;presentation.aodBatteryFont=oldBattery;presentation.locale=oldLocale;}
@@ -335,7 +381,7 @@ class SpaceFoxView extends WatchUi.WatchFace {
             try{readFitnessSnapshot(_clock.utcSeconds());}catch(e){}finally{stopFitness();}
             lifecycle.invalidateFrame();requestVisibleFrame();
         }
-        if(bootstrapPending||lowNeedsLoader){bootstrapPending=false;lowNeedsLoader=false;if(pendingLoader!=null){try{pendingLoader.invoke();}catch(e){}}}
+        if(bootstrapPending||lowNeedsLoader){bootstrapPending=false;lowNeedsLoader=!loadPendingFeed();}
     }
     (:typecheck(false)) function updateForDisplayMode(dc as Graphics.Dc, displayMode as System.DisplayMode) as Void {
         // An OS draw queued before hide must not recreate LOW resources or
@@ -370,7 +416,7 @@ class SpaceFoxView extends WatchUi.WatchFace {
     }
     function applyPixelRest(dc as Graphics.Dc) as Void {
         if(lifecycle.mode() == NOT_LOW){return;}
-        if(restMask==null){try{restMask=WatchUi.loadResource(Rez.Drawables.AodRestMask) as Graphics.BitmapType;}catch(e){return;}}
+        if(restMask==null){try{restMask=viewResource(Rez.Drawables.AodRestMask) as Graphics.BitmapType;}catch(e){return;}}
         var minute=utcMinute(_clock.utcSeconds());var phase=((minute%4+4)%4).toNumber();
         dc.drawBitmap(-(phase%2),-(phase/2),restMask as Graphics.BitmapType);
     }
@@ -390,9 +436,9 @@ class SpaceFoxView extends WatchUi.WatchFace {
         finally{if(sfrFallbackPrepared||sfrBuild!=null){LocaleGraphemes.data=null;}}
         return true;
     }
-    function onEnterSleep() as Void {syncDisplayMode(deviceMode());}
-    function onExitSleep() as Void {syncDisplayMode(deviceMode());}
-    function onHide() as Void {if(!lifecycle.hide()){return;}_resumePending=false;lowNeedsLoader=false;stopResume();cancelSfrBuild();stopFitness();if(cancelAdmission!=null){cancelAdmission.invoke();}releaseVisualForSettings();}
+    function onEnterSleep() as Void {observeDeviceDisplay();}
+    function onExitSleep() as Void {observeDeviceDisplay();}
+    function onHide() as Void {if(!lifecycle.hide()){return;}_resumePending=false;lowNeedsLoader=false;stopResume();cancelSfrBuild();stopFitness();releaseVisualForSettings();}
     // Settings must not retain the decoded scene while its picker is open.
     // The accepted packet and source remain; onLayout/onShow rebuild the view.
     function releaseVisualForSettings() as Void {downloaded=null;renderer=null;restMask=null;sceneBuffer=null;sceneScaleOptions=null;layoutReady=false;sceneLifecycle.replace();presentation.suspend();}
@@ -400,10 +446,10 @@ class SpaceFoxView extends WatchUi.WatchFace {
     (:typecheck(false))
     // Fixed SDK-minimum cadence; repeated preparation cannot postpone a pending
     // slice. Each decoder slice still has its existing18ms/16row work budget.
-    function startSfrTimer() as Void {syncDisplayMode(deviceMode());if(!lifecycle.permitsActive()||(!layoutReady&&sfrBuild==null&&!sfrFallbackPrepared)){return;}if(sfrTimer==null){armSfrTimer(50);}}
+    function startSfrTimer() as Void {if(!observeDeviceDisplay()){return;}if(!lifecycle.permitsActive()||(!layoutReady&&sfrBuild==null&&!sfrFallbackPrepared)){return;}if(sfrTimer==null){armSfrTimer(50);}}
     function armSfrTimer(period as Number) as Void {
         try{
-            var delivery=new ViewTimerDelivery(method(:sfrStep),true);
+            var delivery=new ViewTimerDelivery(self,true);
             sfrDelivery=delivery;
             sfrTimer=newViewTimer();
             sfrTimer.start(delivery.method(:fire),period,true);
@@ -438,7 +484,7 @@ class SpaceFoxView extends WatchUi.WatchFace {
     (:typecheck(false))
     function sfrStep() as Void {
 
-        syncDisplayMode(deviceMode());
+        if(!observeDeviceDisplay()){stopSfrTimer();return;}
         if (!lifecycle.permitsActive() || packet==null || packet.bridge==null || !sceneLifecycle.pending()) { stopSfrTimer(); return; }
         try {
             if (sfrBuild==null) {

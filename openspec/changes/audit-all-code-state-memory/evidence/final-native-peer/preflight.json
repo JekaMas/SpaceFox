@@ -1,0 +1,78 @@
+{
+  "timestamp": "2026-12-03T07:00:21.410469+00:00",
+  "worker": "final_native_peer",
+  "personal_hook_receipt": "/Users/jekamas/.codex/instruction-preflight/receipts/71c39a93-329d-4c2e-a38c-476dd60a60aa.json",
+  "instructions": [
+    {
+      "source": "/Users/jekamas/.codex/AGENTS.md",
+      "resolved": "/Users/jekamas/.local/share/agent-workflow/releases/084d3a432d288ad29a0b79ce8cc0c506fa368709/defaults/personal.md",
+      "bytes": 6893,
+      "sha256": "4f8284c1fb3f06d2efaa5bb1c0b26a1641e9db6c03853e7f46353d2b254482b7"
+    },
+    {
+      "source": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/AGENTS.md",
+      "resolved": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/AGENTS.md",
+      "bytes": 794,
+      "sha256": "0683e117f44624af3ef9a532acd1d4049a9fa5983e2b2a3c2d37a1cbbb7d3eee"
+    },
+    {
+      "source": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/README.md",
+      "resolved": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/README.md",
+      "bytes": 6369,
+      "sha256": "eeed888ad2f8c66557ecc95b652ed332d9c593d0e309fb59f67a3e3ba1601572"
+    },
+    {
+      "source": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/docs/SDD_WORKFLOW.md",
+      "resolved": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/docs/SDD_WORKFLOW.md",
+      "bytes": 7765,
+      "sha256": "c8934b0026a0f3749a7b42275275c67c687afb1da3bf80f5554f688cd2be8be4"
+    },
+    {
+      "source": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/audit-all-code-state-memory/spec.md",
+      "resolved": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/audit-all-code-state-memory/spec.md",
+      "bytes": 8422,
+      "sha256": "d25a3d274ed5a21671cbf7400f1467f2bb7905ec47e734426aad707de3504644"
+    },
+    {
+      "source": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/audit-all-code-state-memory/tasks.md",
+      "resolved": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/audit-all-code-state-memory/tasks.md",
+      "bytes": 1430,
+      "sha256": "88c16bfa9c147059c493953dd721a611b962c788a510d512c61cbb6990326659"
+    },
+    {
+      "source": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/audit-all-code-state-memory/PLAN.md",
+      "resolved": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/audit-all-code-state-memory/PLAN.md",
+      "bytes": 6249,
+      "sha256": "8fcabb7bd56cc8d6afad5116fa9fc30dc4548c37e1f5b730a1410d35e391bb78"
+    },
+    {
+      "source": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/audit-all-code-state-memory/RESUME.md",
+      "resolved": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/audit-all-code-state-memory/RESUME.md",
+      "bytes": 5073,
+      "sha256": "35dcbf444fccd33aba3ee38bc5a7d160126fde29209874ae6433e1555fe1a7d7"
+    },
+    {
+      "source": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/TESTING.md",
+      "resolved": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/TESTING.md",
+      "bytes": 5191,
+      "sha256": "aec7d318d92c59b76796b45d80d22b883282ab95dd7b0051133778efafaea18b"
+    }
+  ],
+  "model": {
+    "requested_model": "gpt-6.1-sol",
+    "requested_reasoning_effort": "high",
+    "fork_turns": "none",
+    "source": "root report of actual spawn tool arguments, user authorized selection",
+    "effective_backend_model_context": "not exposed in current callable runtime metadata"
+  },
+  "constraints": [
+    "one retained peer; no subagents",
+    "no local or paid external model/API calls",
+    "SpaceFox reliability only",
+    "numbered source fragments with complete raw files retained; effective display limits remain",
+    "no other-chat access",
+    "no publication or merge"
+  ],
+  "scope": "native source/resource/lifecycle/PBT/fuzz and final normal-entry FR165+FR165Music",
+  "spend": "unknown; no model/API tools launched"
+}

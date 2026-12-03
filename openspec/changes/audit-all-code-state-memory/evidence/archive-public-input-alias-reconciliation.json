@@ -1,0 +1,35 @@
+{
+  "discoveredBy": "Exact denominator union assertion in archive_path_dispositions.py failed before matrix write. Initialdedup assertion wronglyassumed rowsidentical, failedbeforewrite; actualonly original_live_path differed. Allrawsourcebinding rows preserved.",
+  "sourceBindings": 72,
+  "uniqueSourcePaths": 71,
+  "aliasPath": "tests/fixtures/public-proof-inputs/dbef385eee10b0181e21a17cb8ef3ea59bbaceddba37cc5d1f43df8278cdfd2f.txt",
+  "reason": "Manifest exports fixture source and separately named historicalsource using identical container. Ledger nowonephysicalpath with bothsourcealiases. Allsourcealiases/digests retained, no sourcebytes deleted.",
+  "additiveUniqueSourcePaths": 230,
+  "duplicateLedgerRows": [
+    {
+      "path": "tests/fixtures/public-proof-inputs/dbef385eee10b0181e21a17cb8ef3ea59bbaceddba37cc5d1f43df8278cdfd2f.txt",
+      "first": {
+        "path": "tests/fixtures/public-proof-inputs/dbef385eee10b0181e21a17cb8ef3ea59bbaceddba37cc5d1f43df8278cdfd2f.txt",
+        "baseline_denominator": "ADDITIVE_PUBLIC_SOURCE_CAPTURE_OUTSIDE1438_BASELINE",
+        "original_live_path": "tests/fixtures/watch_refresh_cache/AdditionalAssertions.mc",
+        "sha256": "dbef385eee10b0181e21a17cb8ef3ea59bbaceddba37cc5d1f43df8278cdfd2f",
+        "status": "PARTIAL",
+        "body_status": "SOURCE_REVIEW_REUSED_EXACT_BYTES",
+        "execution_status": "CURRENT_HISTORICAL_BYTES_OR_AST_READ:tests/public_proof_inputs.py:27\u201358; tests/test_public_proof_portability.py:41\u201346",
+        "evidence": "archive-review-notes.json#279",
+        "remaining": "All72code captured containers bound by original manifest source@digest and current broker own read; broker performs no exec/import/compile. ConsumerAST/method/source/log bridges retain current-only-proof and removedowner applicability gaps. Perconsumer currentbehavior proof OPEN; no historical tests relabeled current."
+      },
+      "duplicate": {
+        "path": "tests/fixtures/public-proof-inputs/dbef385eee10b0181e21a17cb8ef3ea59bbaceddba37cc5d1f43df8278cdfd2f.txt",
+        "baseline_denominator": "ADDITIVE_PUBLIC_SOURCE_CAPTURE_OUTSIDE1438_BASELINE",
+        "original_live_path": "openspec/changes/spacefox-watchface/evidence/canonical-current-convergence/historical/AdditionalAssertions.mc.txt",
+        "sha256": "dbef385eee10b0181e21a17cb8ef3ea59bbaceddba37cc5d1f43df8278cdfd2f",
+        "status": "PARTIAL",
+        "body_status": "SOURCE_REVIEW_REUSED_EXACT_BYTES",
+        "execution_status": "CURRENT_HISTORICAL_BYTES_OR_AST_READ:tests/public_proof_inputs.py:27\u201358; tests/test_public_proof_portability.py:41\u201346",
+        "evidence": "archive-review-notes.json#279",
+        "remaining": "All72code captured containers bound by original manifest source@digest and current broker own read; broker performs no exec/import/compile. ConsumerAST/method/source/log bridges retain current-only-proof and removedowner applicability gaps. Perconsumer currentbehavior proof OPEN; no historical tests relabeled current."
+      }
+    }
+  ]
+}

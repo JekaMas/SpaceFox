@@ -1,0 +1,18 @@
+------------------------------------------------------------------------------
+Executing test campaignPilot...
+DEBUG (21:16): PBT_CAMPAIGN_BEGIN worker=0 owner=18 first=1 version=0.2.22 native_id=21a95ff7 budget_ms=606000
+DEBUG (21:17): PBT_CAMPAIGN_PROGRESS owner=18 next=889 events=46161 productive_ms=60184
+
+Error: Too Many Objects Error
+Details: Failed invoking <symbol>
+Stack: 
+  -  at 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                               Status:
+campaignPilot                       ERROR
+Ran 1 test
+
+FAILED (passed=0, failed=0, errors=1)

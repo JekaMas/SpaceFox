@@ -1,4 +1,4 @@
-"""MIT. Audit bounded, actual browser evidence; no native/human claims."""
+"""MIT. Recheck retained browser rows with explicit original-source applicability."""
 import hashlib
 import json
 import math
@@ -11,6 +11,29 @@ EVIDENCE = ROOT / 'openspec/changes/enlarge-relay-fields/evidence/browser.json'
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def qualify_recorded_sources(data):
+    """Bind retained rows to their original bytes and report current source drift."""
+    manifest = ROOT / 'openspec/changes/audit-all-code-state-memory/evidence/browser-resources/historical-source-bindings.json'
+    preserved = json.loads(manifest.read_text())['sources']
+    sources, drift = {}, {}
+    for name, expected in data['sourceSHA256'].items():
+        current = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+        container = name
+        if current != expected:
+            binding = preserved.get(name)
+            require(binding and binding['recordedSha256'] == expected,
+                    'unqualified historical browser source: ' + name)
+            container = binding['container']
+            drift[name] = current
+        require(hashlib.sha256((ROOT / container).read_bytes()).hexdigest() == expected,
+                'historical browser source changed: ' + name)
+        sources[name] = {'container': container, 'recordedSha256': expected}
+    data['sourceApplicability'] = {
+        'kind': 'recorded-browser-source-epoch', 'currentRuntimeEvidence': False,
+        'currentSourceDrift': drift, 'sources': sources,
+    }
 
 
 def overlap(a, b, gap=4):
@@ -70,8 +93,7 @@ def geography(row):
 
 def load_bound():
     data = json.loads(EVIDENCE.read_text())
-    for path, digest in data['sourceSHA256'].items():
-        require(hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, 'source drift: ' + path)
+    qualify_recorded_sources(data)
     scenes = [*json.loads((ROOT / 'prototype/composition/scenes.json').read_text()),
               *json.loads((ROOT / 'prototype/composition/additional-scenes.json').read_text())]
     require(data['sourceScenes'] == scenes, 'source scenes drift')
@@ -106,5 +128,6 @@ if __name__ == '__main__':
                'clock_ink': sorted(set(r['observation']['clockInk'] for r in data['rows'])),
                'minimum_marker_gap': min(r['observation']['marker']['gap'] for r in data['rows'] if r['observation']['marker']),
                'minimum_text_contrast': min(t['contrast'] for r in data['rows'] for t in r['observation']['text']),
-               'scope': 'Actual browser diagnostics and self-review; no human/native/independent/power acceptance.'}
+               'scope': 'Recorded browser diagnostics with original source applicability.',
+               'sourceApplicability': data['sourceApplicability']}
     print(json.dumps(summary, indent=2))

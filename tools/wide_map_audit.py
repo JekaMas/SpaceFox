@@ -4,7 +4,7 @@ import json
 import math
 import re
 
-from tools.focus_audit import ROOT, geography as marker_contract, overlap, require
+from tools.focus_audit import ROOT, qualify_recorded_sources, geography as marker_contract, overlap, require
 
 EVIDENCE = ROOT / 'openspec/changes/expand-map-without-clock-panel/evidence/browser.json'
 
@@ -114,8 +114,7 @@ def outline(row):
 
 def load_bound():
     data = json.loads(EVIDENCE.read_text())
-    for path, digest in data['sourceSHA256'].items():
-        require(hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, 'source drift: ' + path)
+    qualify_recorded_sources(data)
     scenes = [*json.loads((ROOT / 'prototype/composition/scenes.json').read_text()),
               *json.loads((ROOT / 'prototype/composition/additional-scenes.json').read_text())]
     require(data['sourceScenes'] == scenes, 'source scenes drift')
@@ -158,4 +157,4 @@ if __name__ == '__main__':
                        'visible_area_hero': rows[0]['exposure']['visibleAreaFraction'],
                        'raw_contrast_min': min(t['contrast'] for r in rows for t in r['exposure']['rawTextMapContrast'])})
     print(json.dumps({'variants': report, 'control_exposure': data['retainedControl']['controlExposure'],
-                      'scope': data['scope']}, indent=2))
+                      'scope': data['scope'], 'sourceApplicability': data['sourceApplicability']}, indent=2))

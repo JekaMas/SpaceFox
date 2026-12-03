@@ -1,0 +1,1 @@
+Per-immutable checksum reuse completed20000full closures, but retained growth about35bytes/cycle. Compare one synchronous checksum owner per process, allocation-free numeric Char validation, and their combination. Real checksum, equality, bounds, pins and index semantics stay enabled. Copies remain diagnostic until bounded-memory and functional proof.

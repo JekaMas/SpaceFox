@@ -1,0 +1,29 @@
+### Result
+{"files":[{"file":"openspec/changes/audit-all-code-state-memory/evidence/browser-resources/marker-browser-0.json.gz","name":"marker-campaign.json.gz"},{"file":"openspec/changes/audit-all-code-state-memory/evidence/browser-resources/marker-browser-1.json.gz","name":"marker-campaign.json.gz"}],"resources":{"created":2,"revoked":2,"active":0}}
+### Ran Playwright code
+```js
+await (async (page) => {
+  await page.evaluate(() => {
+    const create=URL.createObjectURL.bind(URL),revoke=URL.revokeObjectURL.bind(URL);
+    window.resourceAudit={created:0,revoked:0,active:new Set()};
+    URL.createObjectURL=blob=>{const url=create(blob);resourceAudit.created++;resourceAudit.active.add(url);return url;};
+    URL.revokeObjectURL=url=>{resourceAudit.revoked++;resourceAudit.active.delete(url);return revoke(url);};
+  });
+  const files=[];
+  for(let i=0;i<2;i++){
+    const pending=page.waitForEvent('download',{timeout:0});
+    await page.locator('#export').click();
+    const download=await pending;
+    if(await download.failure())throw Error('Download failed');
+    const file='openspec/changes/audit-all-code-state-memory/evidence/browser-resources/marker-browser-'+i+'.json.gz';
+    await download.saveAs(file);files.push({file,name:download.suggestedFilename()});
+  }
+  await page.waitForTimeout(5100);
+  return {files,resources:await page.evaluate(()=>({...resourceAudit,active:resourceAudit.active.size}))};
+})(page);
+```
+### Events
+- Downloading file marker-campaign.json.gz ...
+- Downloaded file marker-campaign.json.gz to "openspec/changes/audit-all-code-state-memory/evidence/browser-resources/playwright/marker-campaign-json.gz"
+- Downloading file marker-campaign.json.gz ...
+- Downloaded file marker-campaign.json.gz to "openspec/changes/audit-all-code-state-memory/evidence/browser-resources/playwright/marker-campaign-json-1.gz"

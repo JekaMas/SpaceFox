@@ -1,0 +1,20 @@
+Compiler internal exceptions: 1
+    Code generation could not process a phi node.
+    
+com.garmin.monkeybrains.compiler2.CompilerException: Code generation could not process a phi node.
+	at com.garmin.monkeybrains.compiler2.codegen.FunctionCodeGenerator.process(FunctionCodeGenerator.java:479)
+	at com.garmin.monkeybrains.compiler2.codegen.FunctionCodeGenerator.process(FunctionCodeGenerator.java:214)
+	at com.garmin.monkeybrains.compiler2.CodeGenerator.generateCode(CodeGenerator.java:378)
+	at com.garmin.monkeybrains.compiler2.project.ProjectBuilder.runCodeGeneration(ProjectBuilder.java:889)
+	at com.garmin.monkeybrains.compiler2.Compiler2.build(Compiler2.java:1905)
+	at com.garmin.monkeybrains.compiler2.Compiler2.buildProject(Compiler2.java:1040)
+	at com.garmin.monkeybrains.Monkeybrains.runCompiler2(Monkeybrains.java:1888)
+	at com.garmin.monkeybrains.Monkeybrains.compileApplication(Monkeybrains.java:1866)
+	at com.garmin.monkeybrains.Monkeybrains.run(Monkeybrains.java:2547)
+	at com.garmin.monkeybrains.Monkeybrains.simpleMain(Monkeybrains.java:362)
+	at com.garmin.monkeybrains.Monkeybrains.main(Monkeybrains.java:391)
+Compiler Errors: 1
+    ERROR: fr165m: A critical error has occurred.
+Compiler Warnings: 2
+    WARNING: fr165m: The entry point '$.PbtApp' was implicitly added to the background process since the app contains declarations annotated with (:background).
+    WARNING: fr165m: /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/source/SpaceFoxView.mc:36: Member variable '_schedule' is not used.

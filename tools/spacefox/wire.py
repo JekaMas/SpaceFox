@@ -4,8 +4,8 @@ from decimal import Decimal, InvalidOperation
 
 from .catalog import validate_catalog
 from .feed import encode_feed
-from .schedule import (ScheduleState, advance_schedule, cadence_seconds, select_next,
-                       DEFAULT_POLICY)
+from .schedule import (AcceptedLaunch, LaunchRecord, LaunchStatus, ScheduleState,
+                       advance_schedule, cadence_seconds, select_next, DEFAULT_POLICY)
 
 
 def identity_text(identity):
@@ -120,10 +120,41 @@ def _validate_publisher(value, now=None):
         raise ValueError('invalid publisher selection validation UTC')
 
 
+def _decode_launch(value, *, selection_epoch, now) -> LaunchRecord:
+    """Normalize one selected/upcoming row before using its typed facts."""
+    from .publisher import _launch_record
+    required = {'launch_id', 'configuration_id', 'operator_id', 'site_id', 'country_id',
+                'source_validated_utc', 'rescheduled', 'stale', 'country_code', 'site_location_name'}
+    if type(value) is not dict or not required <= value.keys():
+        raise ValueError('launch lacks required identity, validation or footer fields')
+    record = dict(value)
+    flags = {key: record.pop(key) for key in ('rescheduled', 'stale')}
+    for key in ('launch_id', 'configuration_id', 'operator_id', 'site_id', 'country_id'):
+        identity = record[key]
+        if identity is not None:
+            if type(identity) is not str:
+                raise ValueError('feed identity must be text')
+            namespace, kind, token = identity.split(':', 2)
+            record[key] = dict(kind=kind, namespace=namespace, value=token)
+    normalized = _launch_record(record)
+    entry = AcceptedLaunch(normalized, **flags)
+    evaluation = now
+    if evaluation is None:
+        # Shape-only callers have no trusted clock. Both epochs are typed here.
+        evaluation = normalized.source_validated_utc
+        if normalized.ascent_end is not None:
+            evaluation = max(evaluation, normalized.ascent_end['reviewed_utc'])
+    ScheduleState((entry,), evaluation)
+    if selection_epoch is None:
+        raise ValueError('launch lacks traversal validation')
+    if normalized.status in (LaunchStatus.COMPLETED, LaunchStatus.CANCELLED):
+        raise ValueError('launch is no longer upcoming')
+    return normalized
+
+
 def validate_current_feed(raw, *, now=None):
     """Strict versioned publisher schema boundary; native admission is separate."""
     from .provider import bounded_json
-    from .publisher import _schedule
     if type(raw) is not bytes or len(raw) > 8192:
         raise ValueError('feed exceeds decoded8192byte bound')
     doc = bounded_json(raw)
@@ -185,36 +216,10 @@ def validate_current_feed(raw, *, now=None):
     if doc['launch'] is None and state is not TimingState.NO_SCHEDULE:
         raise ValueError('timing state lacks selected launch')
     if doc['launch'] is not None:
-        if type(doc['launch']) is not dict:
-            raise ValueError('selected launch must be an object')
-        record = dict(doc['launch'])
-        if not {'country_code', 'site_location_name'} <= record.keys():
-            raise ValueError('selected launch lacks explicit footer context')
-        flags = {key: record.pop(key) for key in ('rescheduled', 'stale')}
-        for key in ('launch_id', 'configuration_id', 'operator_id', 'site_id', 'country_id'):
-            value = record[key]
-            if value is not None:
-                if type(value) is not str:
-                    raise ValueError('feed identity must be text')
-                namespace, kind, identity = value.split(':', 2)
-                record[key] = dict(kind=kind, namespace=namespace, value=identity)
-        evaluation = now
-        if evaluation is None:
-            # Shape-only callers have no trusted clock. Publisher selection and
-            # native admission separately enforce the review-time boundary.
-            review = record.get('ascent_end')
-            reviewed = review.get('reviewed_utc') if isinstance(review, dict) else None
-            evaluation = max(record['source_validated_utc'], reviewed) if type(reviewed) is int else record['source_validated_utc']
-        normalized = _schedule({'entries': [dict(record=record, **flags)],
-                   'evaluated_at_utc': evaluation}).entries[0].record
-        selection_epoch = doc['publisher']['selectionValidatedUtc']
+        normalized = _decode_launch(doc['launch'], now=now,
+                                    selection_epoch=doc['publisher']['selectionValidatedUtc'])
         # The traversal epoch is the oldest observation across its pages;
         # an individual selected record can have an independently newer age.
-        if selection_epoch is None:
-            raise ValueError('selected launch lacks traversal validation')
-        from .schedule import LaunchStatus
-        if normalized.status in (LaunchStatus.COMPLETED, LaunchStatus.CANCELLED):
-            raise ValueError('selected launch is no longer upcoming')
         if (state is TimingState.NO_SCHEDULE or (normalized.timing.exact_utc is None) != (state is TimingState.UNCERTAIN)):
             raise ValueError('selected precision and timing state disagree')
     if 'upcoming' in doc:
@@ -255,20 +260,10 @@ def validate_current_feed(raw, *, now=None):
                 validate_ref(item['siteSource'], prefix='sources', maximum=1048576)
             if item['sitePosition'] is not None and item['siteSource'] is None:
                 raise ValueError('upcoming position lacks source')
-            # Reuse the full current-launch validator, including source status,
-            # identity, precision, ascent and validation-epoch checks.
-            single = dict(doc)
-            single.pop('upcoming')
-            single['launch'] = {k: v for k, v in item.items() if k not in ('sitePosition', 'siteSource')}
-            # Per-record observations can be newer than the traversal's
-            # minimum selection epoch, without changing that epoch.
-            source_epoch = item['source_validated_utc']
-            if doc['publisher']['selectionValidatedUtc'] is None or type(source_epoch) is not int:
-                raise ValueError('upcoming launch lacks publisher or record epoch')
-            single['timingState'] = ('uncertain' if item['timing']['exact_utc'] is None else 'countdown')
-            single['selection'] = dict(selection, includedRecords=1)
-            validate_current_feed(encode_feed(single), now=now)
-            identity = item['launch_id']
+            record = _decode_launch({key: value for key, value in item.items()
+                                     if key not in ('sitePosition', 'siteSource')},
+                                    now=now, selection_epoch=doc['publisher']['selectionValidatedUtc'])
+            identity = identity_text(record.launch_id)
             if identity in identities:
                 raise ValueError('duplicate upcoming identity')
             identities.add(identity)

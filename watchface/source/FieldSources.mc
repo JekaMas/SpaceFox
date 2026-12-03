@@ -166,6 +166,7 @@ class SelectedFields {
     function initialize(){}
     var subscriptionEpoch=0;
     var acquiring=false;
+    var pendingReleases=[];var callbackReleasePending=false;var releasing=false;
     function bindClock(clock){healthClock=clock;}
     function savedField(slot){return FieldCatalog.saved(slot);}
     function iconSource(slot){return previousSources!=null&&previousSources.size()>=slot?previousSources[slot-1]:savedField(slot);}
@@ -206,6 +207,7 @@ class SelectedFields {
     // bounded metric refresh. Already subscribed IDs are never duplicated.
     function ensureSubscriptions(){
         if(stopping||acquiring){return;}
+        if(!retryReleases()){return;}
         var hasComplication=false;for(var i=0;i<selected.size();i+=1){if(selected[i] instanceof Complications.Id){hasComplication=true;break;}}
         if(!hasComplication){return;}
         acquiring=true;
@@ -213,10 +215,10 @@ class SelectedFields {
         try{
             if(!callbackRegistered){
                 try{if(api==null){Complications.registerComplicationChangeCallback(changeCallback);}else{api.register(changeCallback);}}
-                catch(e){releaseCallback();return;}
+                catch(e){callbackReleasePending=true;retryReleases();return;}
                 // A synchronous stop cancels this acquisition. A nested start
                 // cannot register its replacement until this effect returns.
-                if(epoch!=subscriptionEpoch){releaseCallback();return;}
+                if(epoch!=subscriptionEpoch){callbackReleasePending=true;retryReleases();return;}
                 callbackRegistered=true;
             }
             var attempted=[];
@@ -227,17 +229,36 @@ class SelectedFields {
                 if(duplicate){continue;}
                 attempted.add(id);
                 var accepted=false;
-                try{accepted=api==null?Complications.subscribeToUpdates(id):api.subscribe(id);}catch(e){}
-                if(epoch!=subscriptionEpoch){if(accepted){releaseSubscription(id);}return;}
+                try{accepted=api==null?Complications.subscribeToUpdates(id):api.subscribe(id);}catch(e){rememberRelease(id);if(!retryReleases()){return;}}
+                if(epoch!=subscriptionEpoch){if(accepted){rememberRelease(id);retryReleases();}return;}
                 if(accepted){subscribed.add(id);}
             }
         }finally{acquiring=false;}
     }
     function releaseSubscription(id){
-        try{if(api==null){Complications.unsubscribeFromUpdates(id);}else{api.unsubscribe(id);}}catch(e){}
+        try{if(api==null){Complications.unsubscribeFromUpdates(id);}else{api.unsubscribe(id);}return true;}catch(e){return false;}
     }
     function releaseCallback(){
-        try{if(api==null){Complications.registerComplicationChangeCallback(null);}else{api.register(null);}}catch(e){}
+        try{if(api==null){Complications.registerComplicationChangeCallback(null);}else{api.register(null);}return true;}catch(e){return false;}
+    }
+    function rememberRelease(id){
+        for(var i=0;i<pendingReleases.size();i+=1){if(id.equals(pendingReleases[i])){return;}}
+        pendingReleases.add(id);
+    }
+    // Failed releases stay owned here. Stop or the existing bounded refresh
+    // retries them before registering a replacement callback/subscription.
+    function retryReleases(){
+        if(releasing){return false;}
+        releasing=true;
+        // Detach the in-flight list before a provider can synchronously stop
+        // this owner. Any new cleanup stays queued for the next transition.
+        var pending=pendingReleases;pendingReleases=[];
+        try{
+            for(var i=0;i<pending.size();i+=1){var id=pending[i];if(!releaseSubscription(id)){rememberRelease(id);}}
+            var callbackPending=callbackReleasePending;callbackReleasePending=false;
+            if(callbackPending&&!releaseCallback()){callbackReleasePending=true;}
+            return pendingReleases.size()==0&&!callbackReleasePending;
+        }finally{releasing=false;}
     }
     function stop(){
         if(stopping){return;}stopping=true;subscriptionEpoch+=1;
@@ -245,8 +266,9 @@ class SelectedFields {
         var oldSubscriptions=subscribed;var wasRegistered=callbackRegistered;
         subscribed=[];selected=[];icons={};callbackRegistered=false;firstSubscriptionRead=false;changeCallback=null;
         try{
-            for(var i=0;i<oldSubscriptions.size();i+=1){releaseSubscription(oldSubscriptions[i]);}
-            if(wasRegistered){releaseCallback();}
+            for(var i=0;i<oldSubscriptions.size();i+=1){rememberRelease(oldSubscriptions[i]);}
+            if(wasRegistered){callbackReleasePending=true;}
+            retryReleases();
         }finally{stopping=false;}
     }
     // Selection/settings changes start a new snapshot; OS suspension does not.

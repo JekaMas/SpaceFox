@@ -1,0 +1,949 @@
+{
+  "newReviewedBodies": 11,
+  "sourceBinding": [
+    {
+      "path": "tests/fixtures/public-proof-inputs/95d83aa0df920020e13dfccb12b204ebe79c00d535b67a43f3f2df017fcf1f48.txt",
+      "sha256": "95d83aa0df920020e13dfccb12b204ebe79c00d535b67a43f3f2df017fcf1f48",
+      "source": "watchface/source/NativeFeed.mc",
+      "provenance": {
+        "kind": "original-git-source",
+        "commit": "b9dbfd269838abd345e79fd1c8f4c1b2176fad3d"
+      },
+      "key": "watchface/source/NativeFeed.mc@95d83aa0df920020e13dfccb12b204ebe79c00d535b67a43f3f2df017fcf1f48",
+      "reviewedExactBody": 414,
+      "bytes": 23276,
+      "observedSHA256": "95d83aa0df920020e13dfccb12b204ebe79c00d535b67a43f3f2df017fcf1f48"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/6a708556c0035ed5cf49e3d6214b8d3df5c90d7bcdb60448022c857a71866f86.txt",
+      "sha256": "6a708556c0035ed5cf49e3d6214b8d3df5c90d7bcdb60448022c857a71866f86",
+      "source": "watchface/source/NativeCache.mc",
+      "provenance": {
+        "kind": "original-git-source",
+        "commit": "b9dbfd269838abd345e79fd1c8f4c1b2176fad3d"
+      },
+      "key": "watchface/source/NativeCache.mc@6a708556c0035ed5cf49e3d6214b8d3df5c90d7bcdb60448022c857a71866f86",
+      "reviewedExactBody": 413,
+      "bytes": 17905,
+      "observedSHA256": "6a708556c0035ed5cf49e3d6214b8d3df5c90d7bcdb60448022c857a71866f86"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/106c3649836c7b82f4ad47dc88df036224987ce50d014d2011019e88d1a54523.txt",
+      "sha256": "106c3649836c7b82f4ad47dc88df036224987ce50d014d2011019e88d1a54523",
+      "source": "watchface/source/NativeForegroundCache.mc",
+      "provenance": {
+        "kind": "original-git-source",
+        "commit": "b9dbfd269838abd345e79fd1c8f4c1b2176fad3d"
+      },
+      "key": "watchface/source/NativeForegroundCache.mc@106c3649836c7b82f4ad47dc88df036224987ce50d014d2011019e88d1a54523",
+      "reviewedExactBody": 416,
+      "bytes": 5479,
+      "observedSHA256": "106c3649836c7b82f4ad47dc88df036224987ce50d014d2011019e88d1a54523"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/c64bf9a0f2260efa4dec8d8b84dfb0ac896d43239a485b23ef5631742ff9f1a5.txt",
+      "sha256": "c64bf9a0f2260efa4dec8d8b84dfb0ac896d43239a485b23ef5631742ff9f1a5",
+      "source": "watchface/source/NativeBridgeFeed.mc",
+      "provenance": {
+        "kind": "original-git-source",
+        "commit": "b9dbfd269838abd345e79fd1c8f4c1b2176fad3d"
+      },
+      "key": "watchface/source/NativeBridgeFeed.mc@c64bf9a0f2260efa4dec8d8b84dfb0ac896d43239a485b23ef5631742ff9f1a5",
+      "reviewedExactBody": 412,
+      "bytes": 5794,
+      "observedSHA256": "c64bf9a0f2260efa4dec8d8b84dfb0ac896d43239a485b23ef5631742ff9f1a5"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/145df47e02753324bff7c2151c0500b712f123f608e2ca01997b46757fcc4a0a.txt",
+      "sha256": "145df47e02753324bff7c2151c0500b712f123f608e2ca01997b46757fcc4a0a",
+      "source": "watchface/source/NativeJson.mc",
+      "provenance": {
+        "kind": "original-git-source",
+        "commit": "b9dbfd269838abd345e79fd1c8f4c1b2176fad3d"
+      },
+      "key": "watchface/source/NativeJson.mc@145df47e02753324bff7c2151c0500b712f123f608e2ca01997b46757fcc4a0a",
+      "reviewedExactBody": 417,
+      "bytes": 14540,
+      "observedSHA256": "145df47e02753324bff7c2151c0500b712f123f608e2ca01997b46757fcc4a0a"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/18c19e8f3306976161ff6da2f189317827fb88e3d56b9a18a8f933af420474fa.txt",
+      "sha256": "18c19e8f3306976161ff6da2f189317827fb88e3d56b9a18a8f933af420474fa",
+      "source": "tools/spacefox/schedule.py",
+      "provenance": {
+        "kind": "original-git-source",
+        "commit": "e01977ded66db79f8dde61f42a6f6302d2de69c2"
+      },
+      "key": "tools/spacefox/schedule.py@18c19e8f3306976161ff6da2f189317827fb88e3d56b9a18a8f933af420474fa",
+      "reviewedExactBody": null,
+      "bytes": 29409,
+      "observedSHA256": "18c19e8f3306976161ff6da2f189317827fb88e3d56b9a18a8f933af420474fa"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/5b3a1e491bd75e97545c7901037af2d2e4c5b9ab93474a6202fab1ed345873cb.txt",
+      "sha256": "5b3a1e491bd75e97545c7901037af2d2e4c5b9ab93474a6202fab1ed345873cb",
+      "source": "tools/spacefox/wire.py",
+      "provenance": {
+        "kind": "original-git-source",
+        "commit": "e01977ded66db79f8dde61f42a6f6302d2de69c2"
+      },
+      "key": "tools/spacefox/wire.py@5b3a1e491bd75e97545c7901037af2d2e4c5b9ab93474a6202fab1ed345873cb",
+      "reviewedExactBody": null,
+      "bytes": 11080,
+      "observedSHA256": "5b3a1e491bd75e97545c7901037af2d2e4c5b9ab93474a6202fab1ed345873cb"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/cee4b3c33506f5898d2e0ecd35c721b2db04cefad462124ad235222248721344.txt",
+      "sha256": "cee4b3c33506f5898d2e0ecd35c721b2db04cefad462124ad235222248721344",
+      "source": "tools/update_feed.py",
+      "provenance": {
+        "kind": "original-git-source",
+        "commit": "e01977ded66db79f8dde61f42a6f6302d2de69c2"
+      },
+      "key": "tools/update_feed.py@cee4b3c33506f5898d2e0ecd35c721b2db04cefad462124ad235222248721344",
+      "reviewedExactBody": 709,
+      "bytes": 15609,
+      "observedSHA256": "cee4b3c33506f5898d2e0ecd35c721b2db04cefad462124ad235222248721344"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/0c665e64138d5324b82f64f8c4f2c060cf46aa011ac06334146292caf334027a.txt",
+      "sha256": "0c665e64138d5324b82f64f8c4f2c060cf46aa011ac06334146292caf334027a",
+      "source": "tests/test_schedule_producer_whole.py",
+      "provenance": {
+        "kind": "original-git-source",
+        "commit": "e01977ded66db79f8dde61f42a6f6302d2de69c2"
+      },
+      "key": "tests/test_schedule_producer_whole.py@0c665e64138d5324b82f64f8c4f2c060cf46aa011ac06334146292caf334027a",
+      "reviewedExactBody": null,
+      "bytes": 33698,
+      "observedSHA256": "0c665e64138d5324b82f64f8c4f2c060cf46aa011ac06334146292caf334027a"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/6c4fa7e067a94b90a3461b9a69a8a512ee519a8c2b45df6f16b474ae5e213737.txt",
+      "sha256": "6c4fa7e067a94b90a3461b9a69a8a512ee519a8c2b45df6f16b474ae5e213737",
+      "source": "watchface/source/NativeImmutable.mc",
+      "provenance": {
+        "kind": "original-git-source",
+        "commit": "82420ee26bc465c7e3f23428e35044a4f565f40e"
+      },
+      "key": "watchface/source/NativeImmutable.mc@6c4fa7e067a94b90a3461b9a69a8a512ee519a8c2b45df6f16b474ae5e213737",
+      "reviewedExactBody": 254,
+      "bytes": 9009,
+      "observedSHA256": "6c4fa7e067a94b90a3461b9a69a8a512ee519a8c2b45df6f16b474ae5e213737"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/d13c2401eb91a8c85544181f1914c91d663605983ce5dfdf31e8d7b805f62b9b.txt",
+      "sha256": "d13c2401eb91a8c85544181f1914c91d663605983ce5dfdf31e8d7b805f62b9b",
+      "source": "watchface/source/FeedService.mc",
+      "provenance": {
+        "kind": "original-git-source",
+        "commit": "9fe21b28f49564655ab05e8e3f4434141cf31c05"
+      },
+      "key": "watchface/source/FeedService.mc@d13c2401eb91a8c85544181f1914c91d663605983ce5dfdf31e8d7b805f62b9b",
+      "reviewedExactBody": 369,
+      "bytes": 5764,
+      "observedSHA256": "d13c2401eb91a8c85544181f1914c91d663605983ce5dfdf31e8d7b805f62b9b"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/a09c6bffc11392b2ca5b2d41c8e8020401ccae169068917893cfcd26d0664b2c.txt",
+      "sha256": "a09c6bffc11392b2ca5b2d41c8e8020401ccae169068917893cfcd26d0664b2c",
+      "source": "watchface/source/NativeTransfer.mc",
+      "provenance": {
+        "kind": "original-git-source",
+        "commit": "9fe21b28f49564655ab05e8e3f4434141cf31c05"
+      },
+      "key": "watchface/source/NativeTransfer.mc@a09c6bffc11392b2ca5b2d41c8e8020401ccae169068917893cfcd26d0664b2c",
+      "reviewedExactBody": 877,
+      "bytes": 4996,
+      "observedSHA256": "a09c6bffc11392b2ca5b2d41c8e8020401ccae169068917893cfcd26d0664b2c"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/9e057314adb88757e37009945bc8c6e99f6fcd8508daeff7c1154bcc9252c6a9.txt",
+      "sha256": "9e057314adb88757e37009945bc8c6e99f6fcd8508daeff7c1154bcc9252c6a9",
+      "source": "watchface/source/NativeImmutable.mc",
+      "provenance": {
+        "kind": "original-git-source",
+        "commit": "9fe21b28f49564655ab05e8e3f4434141cf31c05"
+      },
+      "key": "watchface/source/NativeImmutable.mc@9e057314adb88757e37009945bc8c6e99f6fcd8508daeff7c1154bcc9252c6a9",
+      "reviewedExactBody": 381,
+      "bytes": 9304,
+      "observedSHA256": "9e057314adb88757e37009945bc8c6e99f6fcd8508daeff7c1154bcc9252c6a9"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/439b20f3d8139dfe8b0af0c8f475b0c870f674e8b799ac76c75ed899fc613a5b.txt",
+      "sha256": "439b20f3d8139dfe8b0af0c8f475b0c870f674e8b799ac76c75ed899fc613a5b",
+      "source": "watchface/source/LocalePresentation.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/display02/prior/watchface/source/LocalePresentation.mc"
+      },
+      "key": "watchface/source/LocalePresentation.mc@439b20f3d8139dfe8b0af0c8f475b0c870f674e8b799ac76c75ed899fc613a5b",
+      "reviewedExactBody": 411,
+      "bytes": 12379,
+      "observedSHA256": "439b20f3d8139dfe8b0af0c8f475b0c870f674e8b799ac76c75ed899fc613a5b"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/8ff78dc50e27265b151f7128103b95808ebadb21972f639d2412343f000b8a19.txt",
+      "sha256": "8ff78dc50e27265b151f7128103b95808ebadb21972f639d2412343f000b8a19",
+      "source": "watchface/source/LocalePresentation.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/ux02/prior/watchface__source__LocalePresentation.mc"
+      },
+      "key": "watchface/source/LocalePresentation.mc@8ff78dc50e27265b151f7128103b95808ebadb21972f639d2412343f000b8a19",
+      "reviewedExactBody": 876,
+      "bytes": 11950,
+      "observedSHA256": "8ff78dc50e27265b151f7128103b95808ebadb21972f639d2412343f000b8a19"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/3add06e638f7a3cd66e09346b1796313d9c9b8ff08d5b09db99ca2d6ad53c6a4.txt",
+      "sha256": "3add06e638f7a3cd66e09346b1796313d9c9b8ff08d5b09db99ca2d6ad53c6a4",
+      "source": "watchface/source/SettingsMenuText.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/integration13/prior/watchface/source/SettingsMenuText.mc"
+      },
+      "key": "watchface/source/SettingsMenuText.mc@3add06e638f7a3cd66e09346b1796313d9c9b8ff08d5b09db99ca2d6ad53c6a4",
+      "reviewedExactBody": 449,
+      "bytes": 2605,
+      "observedSHA256": "3add06e638f7a3cd66e09346b1796313d9c9b8ff08d5b09db99ca2d6ad53c6a4"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/20d03ace03827092fa6bfc1615c3a76badc8c9114693dc0ce4a6f942b4f5ae0d.txt",
+      "sha256": "20d03ace03827092fa6bfc1615c3a76badc8c9114693dc0ce4a6f942b4f5ae0d",
+      "source": "watchface/source/NativeRenderSource.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/basic-selected-scene-whole/public/network/production-snapshot/watchface/source/NativeRenderSource.mc.txt"
+      },
+      "key": "watchface/source/NativeRenderSource.mc@20d03ace03827092fa6bfc1615c3a76badc8c9114693dc0ce4a6f942b4f5ae0d",
+      "reviewedExactBody": 258,
+      "bytes": 150,
+      "observedSHA256": "20d03ace03827092fa6bfc1615c3a76badc8c9114693dc0ce4a6f942b4f5ae0d"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/e2673d6f37dce4f13712425d9c68daa8393a28c72fb09e15462c56c3da71c0c7.txt",
+      "sha256": "e2673d6f37dce4f13712425d9c68daa8393a28c72fb09e15462c56c3da71c0c7",
+      "source": "watchface/source/NativeRenderSource.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "tests/fixtures/retained-pre-display03/watchface/source/NativeRenderSource.mc"
+      },
+      "key": "watchface/source/NativeRenderSource.mc@e2673d6f37dce4f13712425d9c68daa8393a28c72fb09e15462c56c3da71c0c7",
+      "reviewedExactBody": 439,
+      "bytes": 1178,
+      "observedSHA256": "e2673d6f37dce4f13712425d9c68daa8393a28c72fb09e15462c56c3da71c0c7"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/ce16926b98ccab287dbb3416893e40280826caf5196df6fcf446b8fcca1dc3b7.txt",
+      "sha256": "ce16926b98ccab287dbb3416893e40280826caf5196df6fcf446b8fcca1dc3b7",
+      "source": "watchface/source/NativeIncoming.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/display02/prior/watchface/source/NativeIncoming.mc"
+      },
+      "key": "watchface/source/NativeIncoming.mc@ce16926b98ccab287dbb3416893e40280826caf5196df6fcf446b8fcca1dc3b7",
+      "reviewedExactBody": 371,
+      "bytes": 4286,
+      "observedSHA256": "ce16926b98ccab287dbb3416893e40280826caf5196df6fcf446b8fcca1dc3b7"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/29ab2fd0464476d0b0ed98735da44fa4b8bffc2bed597c0ca7f6cbd48d5487fc.txt",
+      "sha256": "29ab2fd0464476d0b0ed98735da44fa4b8bffc2bed597c0ca7f6cbd48d5487fc",
+      "source": "watchface/source/SceneRenderer.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/ux02/prior/watchface__source__SceneRenderer.mc"
+      },
+      "key": "watchface/source/SceneRenderer.mc@29ab2fd0464476d0b0ed98735da44fa4b8bffc2bed597c0ca7f6cbd48d5487fc",
+      "reviewedExactBody": 878,
+      "bytes": 14043,
+      "observedSHA256": "29ab2fd0464476d0b0ed98735da44fa4b8bffc2bed597c0ca7f6cbd48d5487fc"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/d460ec37e9c91def9f68c2bf8ec32dd8f9bb0c038fc1791c12966d8117fe373e.txt",
+      "sha256": "d460ec37e9c91def9f68c2bf8ec32dd8f9bb0c038fc1791c12966d8117fe373e",
+      "source": "watchface/source/SceneRenderer.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "tests/fixtures/retained-pre-display03/watchface/source/SceneRenderer.mc"
+      },
+      "key": "watchface/source/SceneRenderer.mc@d460ec37e9c91def9f68c2bf8ec32dd8f9bb0c038fc1791c12966d8117fe373e",
+      "reviewedExactBody": 441,
+      "bytes": 14527,
+      "observedSHA256": "d460ec37e9c91def9f68c2bf8ec32dd8f9bb0c038fc1791c12966d8117fe373e"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/d2cef3cee760dd19becc15db1958c1612367fdbe370f1851fb37f03c5a6ec0c3.txt",
+      "sha256": "d2cef3cee760dd19becc15db1958c1612367fdbe370f1851fb37f03c5a6ec0c3",
+      "source": "watchface/source/SceneRenderer.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/display02/prior/watchface/source/SceneRenderer.mc"
+      },
+      "key": "watchface/source/SceneRenderer.mc@d2cef3cee760dd19becc15db1958c1612367fdbe370f1851fb37f03c5a6ec0c3",
+      "reviewedExactBody": 419,
+      "bytes": 15127,
+      "observedSHA256": "d2cef3cee760dd19becc15db1958c1612367fdbe370f1851fb37f03c5a6ec0c3"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/05c58bd6da1993554f571c2515e5d346a88085184ff0d25cfbfa641da272e189.txt",
+      "sha256": "05c58bd6da1993554f571c2515e5d346a88085184ff0d25cfbfa641da272e189",
+      "source": "watchface/source/SpaceFoxApp.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/display02/prior/watchface/source/SpaceFoxApp.mc"
+      },
+      "key": "watchface/source/SpaceFoxApp.mc@05c58bd6da1993554f571c2515e5d346a88085184ff0d25cfbfa641da272e189",
+      "reviewedExactBody": 421,
+      "bytes": 2787,
+      "observedSHA256": "05c58bd6da1993554f571c2515e5d346a88085184ff0d25cfbfa641da272e189"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/3139361d58c878d546c696f010579d813e808325b1e69ab4a539ba5c2196c21b.txt",
+      "sha256": "3139361d58c878d546c696f010579d813e808325b1e69ab4a539ba5c2196c21b",
+      "source": "watchface/source/SpaceFoxApp.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "tests/fixtures/retained-pre-display03/watchface/source/SpaceFoxApp.mc"
+      },
+      "key": "watchface/source/SpaceFoxApp.mc@3139361d58c878d546c696f010579d813e808325b1e69ab4a539ba5c2196c21b",
+      "reviewedExactBody": 443,
+      "bytes": 2494,
+      "observedSHA256": "3139361d58c878d546c696f010579d813e808325b1e69ab4a539ba5c2196c21b"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/9ee0e141e8537584c5ee26281c2ad155d2615913e7907c35c999aca8c4f63860.txt",
+      "sha256": "9ee0e141e8537584c5ee26281c2ad155d2615913e7907c35c999aca8c4f63860",
+      "source": "watchface/source/SpaceFoxApp.mc",
+      "provenance": {
+        "kind": "original-git-source",
+        "commit": "272c98ef16222c59b8e1d86630fb968efc06119c"
+      },
+      "key": "watchface/source/SpaceFoxApp.mc@9ee0e141e8537584c5ee26281c2ad155d2615913e7907c35c999aca8c4f63860",
+      "reviewedExactBody": null,
+      "bytes": 2667,
+      "observedSHA256": "9ee0e141e8537584c5ee26281c2ad155d2615913e7907c35c999aca8c4f63860"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/e572b125816a8e57290cd52de5fccbcca8579c0f1edc17286edb38fbd8e24b2f.txt",
+      "sha256": "e572b125816a8e57290cd52de5fccbcca8579c0f1edc17286edb38fbd8e24b2f",
+      "source": "watchface/source/SettingsMenu.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/integration13/prior/watchface/source/SettingsMenu.mc"
+      },
+      "key": "watchface/source/SettingsMenu.mc@e572b125816a8e57290cd52de5fccbcca8579c0f1edc17286edb38fbd8e24b2f",
+      "reviewedExactBody": 448,
+      "bytes": 3230,
+      "observedSHA256": "e572b125816a8e57290cd52de5fccbcca8579c0f1edc17286edb38fbd8e24b2f"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/5f2d87d0dee00ea9fd425ae9ddea4e076f33857ce5b3148d0da8c9799e6b96c3.txt",
+      "sha256": "5f2d87d0dee00ea9fd425ae9ddea4e076f33857ce5b3148d0da8c9799e6b96c3",
+      "source": "watchface/source/SettingsMenu.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/delivery01/prior/SettingsMenu.mc.txt"
+      },
+      "key": "watchface/source/SettingsMenu.mc@5f2d87d0dee00ea9fd425ae9ddea4e076f33857ce5b3148d0da8c9799e6b96c3",
+      "reviewedExactBody": 373,
+      "bytes": 3209,
+      "observedSHA256": "5f2d87d0dee00ea9fd425ae9ddea4e076f33857ce5b3148d0da8c9799e6b96c3"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/94164ebef3b3e53bc2e2d08fe4caef4014aeaf9574750028a005264e80ceb994.txt",
+      "sha256": "94164ebef3b3e53bc2e2d08fe4caef4014aeaf9574750028a005264e80ceb994",
+      "source": "watchface/source/NativeFeed.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/release-cache-port/prior/NativeFeed.mc"
+      },
+      "key": "watchface/source/NativeFeed.mc@94164ebef3b3e53bc2e2d08fe4caef4014aeaf9574750028a005264e80ceb994",
+      "reviewedExactBody": 778,
+      "bytes": 22506,
+      "observedSHA256": "94164ebef3b3e53bc2e2d08fe4caef4014aeaf9574750028a005264e80ceb994"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/8e16ac99b9958a459d7b93d4403c8be2c24d99dd7b53fa18f0b76e6911e6b79c.txt",
+      "sha256": "8e16ac99b9958a459d7b93d4403c8be2c24d99dd7b53fa18f0b76e6911e6b79c",
+      "source": "watchface/source/NativeMetrics.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "tests/fixtures/native/NativeMetrics.mc"
+      },
+      "key": "watchface/source/NativeMetrics.mc@8e16ac99b9958a459d7b93d4403c8be2c24d99dd7b53fa18f0b76e6911e6b79c",
+      "reviewedExactBody": 257,
+      "bytes": 1086,
+      "observedSHA256": "8e16ac99b9958a459d7b93d4403c8be2c24d99dd7b53fa18f0b76e6911e6b79c"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/936fb4646ae26b1d95ea491eb2e7d4e3d3ba49988cfdd0602a32714fa53c828b.txt",
+      "sha256": "936fb4646ae26b1d95ea491eb2e7d4e3d3ba49988cfdd0602a32714fa53c828b",
+      "source": "watchface/source/FeedService.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/display02/prior/watchface/source/FeedService.mc"
+      },
+      "key": "watchface/source/FeedService.mc@936fb4646ae26b1d95ea491eb2e7d4e3d3ba49988cfdd0602a32714fa53c828b",
+      "reviewedExactBody": 410,
+      "bytes": 7777,
+      "observedSHA256": "936fb4646ae26b1d95ea491eb2e7d4e3d3ba49988cfdd0602a32714fa53c828b"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/df4fe63556691734e561ccdcb8e499c97cbe40504db35567c03168f8646b621d.txt",
+      "sha256": "df4fe63556691734e561ccdcb8e499c97cbe40504db35567c03168f8646b621d",
+      "source": "watchface/source/NativeCache.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/release-cache-port/prior/NativeCache.mc"
+      },
+      "key": "watchface/source/NativeCache.mc@df4fe63556691734e561ccdcb8e499c97cbe40504db35567c03168f8646b621d",
+      "reviewedExactBody": 777,
+      "bytes": 17600,
+      "observedSHA256": "df4fe63556691734e561ccdcb8e499c97cbe40504db35567c03168f8646b621d"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/0197c7f8f1ff2f2a43f69e95d87d8fd4fe270f235e6f23cef0f880dd731a746c.txt",
+      "sha256": "0197c7f8f1ff2f2a43f69e95d87d8fd4fe270f235e6f23cef0f880dd731a746c",
+      "source": "watchface/source/SpaceFoxView.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "tests/fixtures/retained-pre-display03/watchface/source/SpaceFoxView.mc"
+      },
+      "key": "watchface/source/SpaceFoxView.mc@0197c7f8f1ff2f2a43f69e95d87d8fd4fe270f235e6f23cef0f880dd731a746c",
+      "reviewedExactBody": 444,
+      "bytes": 13942,
+      "observedSHA256": "0197c7f8f1ff2f2a43f69e95d87d8fd4fe270f235e6f23cef0f880dd731a746c"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/e0ea12a0f93ae2f8f3a7d1096232eae7689eb674b270bb152413a96bc5818300.txt",
+      "sha256": "e0ea12a0f93ae2f8f3a7d1096232eae7689eb674b270bb152413a96bc5818300",
+      "source": "watchface/source/SpaceFoxView.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/ux02/prior/watchface__source__SpaceFoxView.mc"
+      },
+      "key": "watchface/source/SpaceFoxView.mc@e0ea12a0f93ae2f8f3a7d1096232eae7689eb674b270bb152413a96bc5818300",
+      "reviewedExactBody": 879,
+      "bytes": 16147,
+      "observedSHA256": "e0ea12a0f93ae2f8f3a7d1096232eae7689eb674b270bb152413a96bc5818300"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/69f7283d1d128cf04bae2509ba3d5cc5b606fe6150dbe8ffe1e677880a43c1d6.txt",
+      "sha256": "69f7283d1d128cf04bae2509ba3d5cc5b606fe6150dbe8ffe1e677880a43c1d6",
+      "source": "watchface/source/SpaceFoxView.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/display02/prior/watchface/source/SpaceFoxView.mc"
+      },
+      "key": "watchface/source/SpaceFoxView.mc@69f7283d1d128cf04bae2509ba3d5cc5b606fe6150dbe8ffe1e677880a43c1d6",
+      "reviewedExactBody": 422,
+      "bytes": 14151,
+      "observedSHA256": "69f7283d1d128cf04bae2509ba3d5cc5b606fe6150dbe8ffe1e677880a43c1d6"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/21ffb9b3ca37012aae096d21fa4ccdd16eca751848e66f6b82e6159c400d1133.txt",
+      "sha256": "21ffb9b3ca37012aae096d21fa4ccdd16eca751848e66f6b82e6159c400d1133",
+      "source": "watchface/source/FeedScene.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/current-native-ui/visual-applicability/FeedScene.mc"
+      },
+      "key": "watchface/source/FeedScene.mc@21ffb9b3ca37012aae096d21fa4ccdd16eca751848e66f6b82e6159c400d1133",
+      "reviewedExactBody": 319,
+      "bytes": 2741,
+      "observedSHA256": "21ffb9b3ca37012aae096d21fa4ccdd16eca751848e66f6b82e6159c400d1133"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/fe31363910efecf655182b36ca75518f5609f2bc34d941dafc42570b8608f7d5.txt",
+      "sha256": "fe31363910efecf655182b36ca75518f5609f2bc34d941dafc42570b8608f7d5",
+      "source": "watchface/source/NativeSfr.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "tests/fixtures/retained-pre-display03/watchface/source/NativeSfr.mc"
+      },
+      "key": "watchface/source/NativeSfr.mc@fe31363910efecf655182b36ca75518f5609f2bc34d941dafc42570b8608f7d5",
+      "reviewedExactBody": 440,
+      "bytes": 19891,
+      "observedSHA256": "fe31363910efecf655182b36ca75518f5609f2bc34d941dafc42570b8608f7d5"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/7977e06d11a735cc09ff4ae8fb563c8432b57d383c2ba285bba4ded2c714a1de.txt",
+      "sha256": "7977e06d11a735cc09ff4ae8fb563c8432b57d383c2ba285bba4ded2c714a1de",
+      "source": "watchface/source/NativeSfr.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/current-native-ui/visual-applicability/NativeSfr.mc"
+      },
+      "key": "watchface/source/NativeSfr.mc@7977e06d11a735cc09ff4ae8fb563c8432b57d383c2ba285bba4ded2c714a1de",
+      "reviewedExactBody": 322,
+      "bytes": 20491,
+      "observedSHA256": "7977e06d11a735cc09ff4ae8fb563c8432b57d383c2ba285bba4ded2c714a1de"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/d5857978f498406678d212e420c88f6fc3cafa64efad3e9ac46dcacb26faccd8.txt",
+      "sha256": "d5857978f498406678d212e420c88f6fc3cafa64efad3e9ac46dcacb26faccd8",
+      "source": "watchface/source/ScheduleState.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "tests/fixtures/retained-pre-display03/watchface/source/ScheduleState.mc"
+      },
+      "key": "watchface/source/ScheduleState.mc@d5857978f498406678d212e420c88f6fc3cafa64efad3e9ac46dcacb26faccd8",
+      "reviewedExactBody": 442,
+      "bytes": 1671,
+      "observedSHA256": "d5857978f498406678d212e420c88f6fc3cafa64efad3e9ac46dcacb26faccd8"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/c3683799087e404557be7f40dc953fb277140e01819d594f812985098ff82617.txt",
+      "sha256": "c3683799087e404557be7f40dc953fb277140e01819d594f812985098ff82617",
+      "source": "watchface/source/ScheduleState.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/native-all-site-maps/native-zero-retained/ScheduleState.mc.txt"
+      },
+      "key": "watchface/source/ScheduleState.mc@c3683799087e404557be7f40dc953fb277140e01819d594f812985098ff82617",
+      "reviewedExactBody": 420,
+      "bytes": 1760,
+      "observedSHA256": "c3683799087e404557be7f40dc953fb277140e01819d594f812985098ff82617"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/7157002fb07e238fd2a168917f891fe0dd29b5aec7c1dd536c21de3516e5ed91.txt",
+      "sha256": "7157002fb07e238fd2a168917f891fe0dd29b5aec7c1dd536c21de3516e5ed91",
+      "source": "watchface/source/NativeForegroundApp.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/display02/prior/watchface/source/NativeForegroundApp.mc"
+      },
+      "key": "watchface/source/NativeForegroundApp.mc@7157002fb07e238fd2a168917f891fe0dd29b5aec7c1dd536c21de3516e5ed91",
+      "reviewedExactBody": 415,
+      "bytes": 9854,
+      "observedSHA256": "7157002fb07e238fd2a168917f891fe0dd29b5aec7c1dd536c21de3516e5ed91"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/e45bf81cebb89da46be678ae00d67046fdbaefcd4b3691c70f782211fb4f446f.txt",
+      "sha256": "e45bf81cebb89da46be678ae00d67046fdbaefcd4b3691c70f782211fb4f446f",
+      "source": "watchface/source/NativeForegroundApp.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/delivery01/prior/main-cache-port/watchface__source__NativeForegroundApp.mc.txt"
+      },
+      "key": "watchface/source/NativeForegroundApp.mc@e45bf81cebb89da46be678ae00d67046fdbaefcd4b3691c70f782211fb4f446f",
+      "reviewedExactBody": 380,
+      "bytes": 7439,
+      "observedSHA256": "e45bf81cebb89da46be678ae00d67046fdbaefcd4b3691c70f782211fb4f446f"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/1a03f71384de226b9d5bba0ec75f33555ae1610df2fc8d3d90dcd99e3bd9b243.txt",
+      "sha256": "1a03f71384de226b9d5bba0ec75f33555ae1610df2fc8d3d90dcd99e3bd9b243",
+      "source": "watchface/source/NativeForegroundApp.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/release-cache-port/prior/NativeForegroundApp.mc"
+      },
+      "key": "watchface/source/NativeForegroundApp.mc@1a03f71384de226b9d5bba0ec75f33555ae1610df2fc8d3d90dcd99e3bd9b243",
+      "reviewedExactBody": 370,
+      "bytes": 7425,
+      "observedSHA256": "1a03f71384de226b9d5bba0ec75f33555ae1610df2fc8d3d90dcd99e3bd9b243"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/5dfca544fe217c09e5ee11a80eb11d6216ce423a2895672a029e4c3e4b9eea4a.txt",
+      "sha256": "5dfca544fe217c09e5ee11a80eb11d6216ce423a2895672a029e4c3e4b9eea4a",
+      "source": "watchface/source/WatchClock.mc",
+      "provenance": {
+        "kind": "original-git-source",
+        "commit": "aacd7a0fc8eb916df3efea1f26256f37ffa284bb"
+      },
+      "key": "watchface/source/WatchClock.mc@5dfca544fe217c09e5ee11a80eb11d6216ce423a2895672a029e4c3e4b9eea4a",
+      "reviewedExactBody": null,
+      "bytes": 1026,
+      "observedSHA256": "5dfca544fe217c09e5ee11a80eb11d6216ce423a2895672a029e4c3e4b9eea4a"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/5ffb4c30b79525a39d8d858f1b2d65acfc0f7c1d4bbf0eb8cf87c658c9b1f1a4.txt",
+      "sha256": "5ffb4c30b79525a39d8d858f1b2d65acfc0f7c1d4bbf0eb8cf87c658c9b1f1a4",
+      "source": "watchface/source/NativeImmutable.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/native-cache-budget-whole/sourcefault/NativeImmutable.mc.txt"
+      },
+      "key": "watchface/source/NativeImmutable.mc@5ffb4c30b79525a39d8d858f1b2d65acfc0f7c1d4bbf0eb8cf87c658c9b1f1a4",
+      "reviewedExactBody": 686,
+      "bytes": 9264,
+      "observedSHA256": "5ffb4c30b79525a39d8d858f1b2d65acfc0f7c1d4bbf0eb8cf87c658c9b1f1a4"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/0ceb2a65a26d6d9b0924134a97aabe71515369bde0f004bd9df3ba0c17c28746.txt",
+      "sha256": "0ceb2a65a26d6d9b0924134a97aabe71515369bde0f004bd9df3ba0c17c28746",
+      "source": "watchface/source/NativeForegroundCache.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/basic-selected-scene-whole/public/network/production-snapshot/watchface/source/NativeForegroundCache.mc.txt"
+      },
+      "key": "watchface/source/NativeForegroundCache.mc@0ceb2a65a26d6d9b0924134a97aabe71515369bde0f004bd9df3ba0c17c28746",
+      "reviewedExactBody": 253,
+      "bytes": 4981,
+      "observedSHA256": "0ceb2a65a26d6d9b0924134a97aabe71515369bde0f004bd9df3ba0c17c28746"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/82d7ff2dcddcb011ed7651230a060f26512661419030ec96e03132f431c7a3c7.txt",
+      "sha256": "82d7ff2dcddcb011ed7651230a060f26512661419030ec96e03132f431c7a3c7",
+      "source": "watchface/source/generated/NativeAssets.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/current-native-ui/visual-applicability/NativeAssets.mc"
+      },
+      "key": "watchface/source/generated/NativeAssets.mc@82d7ff2dcddcb011ed7651230a060f26512661419030ec96e03132f431c7a3c7",
+      "reviewedExactBody": 321,
+      "bytes": 1162,
+      "observedSHA256": "82d7ff2dcddcb011ed7651230a060f26512661419030ec96e03132f431c7a3c7"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/8c9f597bc889f5f9e15d58ac55a3f4c87b66338993cb3ffa30d1a2e776e00ea2.txt",
+      "sha256": "8c9f597bc889f5f9e15d58ac55a3f4c87b66338993cb3ffa30d1a2e776e00ea2",
+      "source": "watchface/source/generated/NativeAssets.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "tests/fixtures/retained-pre-display03/watchface/source/generated/NativeAssets.mc"
+      },
+      "key": "watchface/source/generated/NativeAssets.mc@8c9f597bc889f5f9e15d58ac55a3f4c87b66338993cb3ffa30d1a2e776e00ea2",
+      "reviewedExactBody": 445,
+      "bytes": 4032,
+      "observedSHA256": "8c9f597bc889f5f9e15d58ac55a3f4c87b66338993cb3ffa30d1a2e776e00ea2"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/4796f8f9567d7eec90cb9adb3e4c693614c72ad457ab50e9a73d6ef72addee97.txt",
+      "sha256": "4796f8f9567d7eec90cb9adb3e4c693614c72ad457ab50e9a73d6ef72addee97",
+      "source": "watchface/source/generated/NativeVersion.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/integration13/historical/timing/watchface/source/generated/NativeVersion.mc"
+      },
+      "key": "watchface/source/generated/NativeVersion.mc@4796f8f9567d7eec90cb9adb3e4c693614c72ad457ab50e9a73d6ef72addee97",
+      "reviewedExactBody": 329,
+      "bytes": 181,
+      "observedSHA256": "4796f8f9567d7eec90cb9adb3e4c693614c72ad457ab50e9a73d6ef72addee97"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/1252e9985f556153f1eaf9f3ceb3417f3a982630911688f159eada156711c9a6.txt",
+      "sha256": "1252e9985f556153f1eaf9f3ceb3417f3a982630911688f159eada156711c9a6",
+      "source": "watchface/source/generated/NativeVersion.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/release-cache-port/prior/NativeVersion.mc"
+      },
+      "key": "watchface/source/generated/NativeVersion.mc@1252e9985f556153f1eaf9f3ceb3417f3a982630911688f159eada156711c9a6",
+      "reviewedExactBody": 372,
+      "bytes": 160,
+      "observedSHA256": "1252e9985f556153f1eaf9f3ceb3417f3a982630911688f159eada156711c9a6"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/d137b004d6d0ee16d613c7d71f9454b9cc66112c4ef006093114c0e349763b01.txt",
+      "sha256": "d137b004d6d0ee16d613c7d71f9454b9cc66112c4ef006093114c0e349763b01",
+      "source": "watchface/source/generated/NativeVersion.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/display02/prior/watchface/source/generated/NativeVersion.mc"
+      },
+      "key": "watchface/source/generated/NativeVersion.mc@d137b004d6d0ee16d613c7d71f9454b9cc66112c4ef006093114c0e349763b01",
+      "reviewedExactBody": 423,
+      "bytes": 180,
+      "observedSHA256": "d137b004d6d0ee16d613c7d71f9454b9cc66112c4ef006093114c0e349763b01"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/e9ef453f333a525bcf5b04c6fd16f109c19c561b5c98970e1285098a27efbcd4.txt",
+      "sha256": "e9ef453f333a525bcf5b04c6fd16f109c19c561b5c98970e1285098a27efbcd4",
+      "source": "tests/fixtures/watch_refresh_cache/AdditionalAssertions.mc",
+      "provenance": {
+        "kind": "original-git-source",
+        "commit": "9a5de861940773528ac88e34bd66e5b3ab4e1a82"
+      },
+      "key": "tests/fixtures/watch_refresh_cache/AdditionalAssertions.mc@e9ef453f333a525bcf5b04c6fd16f109c19c561b5c98970e1285098a27efbcd4",
+      "reviewedExactBody": null,
+      "bytes": 21055,
+      "observedSHA256": "e9ef453f333a525bcf5b04c6fd16f109c19c561b5c98970e1285098a27efbcd4"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/dbef385eee10b0181e21a17cb8ef3ea59bbaceddba37cc5d1f43df8278cdfd2f.txt",
+      "sha256": "dbef385eee10b0181e21a17cb8ef3ea59bbaceddba37cc5d1f43df8278cdfd2f",
+      "source": "tests/fixtures/watch_refresh_cache/AdditionalAssertions.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/canonical-current-convergence/historical/AdditionalAssertions.mc.txt"
+      },
+      "key": "tests/fixtures/watch_refresh_cache/AdditionalAssertions.mc@dbef385eee10b0181e21a17cb8ef3ea59bbaceddba37cc5d1f43df8278cdfd2f",
+      "reviewedExactBody": 279,
+      "bytes": 24160,
+      "observedSHA256": "dbef385eee10b0181e21a17cb8ef3ea59bbaceddba37cc5d1f43df8278cdfd2f"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/44a3626100816c0094b01a5ad5ffa13323a09b97c1e5a986cba9080d81685a8e.txt",
+      "sha256": "44a3626100816c0094b01a5ad5ffa13323a09b97c1e5a986cba9080d81685a8e",
+      "source": "tools/watch_integrity_probe.py",
+      "provenance": {
+        "kind": "original-git-source",
+        "commit": "9a5de861940773528ac88e34bd66e5b3ab4e1a82"
+      },
+      "key": "tools/watch_integrity_probe.py@44a3626100816c0094b01a5ad5ffa13323a09b97c1e5a986cba9080d81685a8e",
+      "reviewedExactBody": null,
+      "bytes": 2347,
+      "observedSHA256": "44a3626100816c0094b01a5ad5ffa13323a09b97c1e5a986cba9080d81685a8e"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/5c3432793dc87ec78469f5feb4323be13782dba1292934bd5a2de22e7465a5a8.txt",
+      "sha256": "5c3432793dc87ec78469f5feb4323be13782dba1292934bd5a2de22e7465a5a8",
+      "source": "tests/fixtures/watch_refresh_cache/TimingAssertions.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/display02/prior/tests/fixtures/watch_refresh_cache/TimingAssertions.mc"
+      },
+      "key": "tests/fixtures/watch_refresh_cache/TimingAssertions.mc@5c3432793dc87ec78469f5feb4323be13782dba1292934bd5a2de22e7465a5a8",
+      "reviewedExactBody": 399,
+      "bytes": 7754,
+      "observedSHA256": "5c3432793dc87ec78469f5feb4323be13782dba1292934bd5a2de22e7465a5a8"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/3509a9e9b99aacd040d94a4bf4f5f91293bee1f34551df4e50ec8a9948bfe668.txt",
+      "sha256": "3509a9e9b99aacd040d94a4bf4f5f91293bee1f34551df4e50ec8a9948bfe668",
+      "source": "watchface/tests/NativeClockTests.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/display02/prior/watchface/tests/NativeClockTests.mc"
+      },
+      "key": "watchface/tests/NativeClockTests.mc@3509a9e9b99aacd040d94a4bf4f5f91293bee1f34551df4e50ec8a9948bfe668",
+      "reviewedExactBody": 424,
+      "bytes": 7595,
+      "observedSHA256": "3509a9e9b99aacd040d94a4bf4f5f91293bee1f34551df4e50ec8a9948bfe668"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/6b5d9d336f2d04c6b273e30c29e9701ac9a532b91256c0630320e752173f5132.txt",
+      "sha256": "6b5d9d336f2d04c6b273e30c29e9701ac9a532b91256c0630320e752173f5132",
+      "source": "tools/watch_timing_current_probe.py",
+      "provenance": {
+        "kind": "original-git-source",
+        "commit": "9a5de861940773528ac88e34bd66e5b3ab4e1a82"
+      },
+      "key": "tools/watch_timing_current_probe.py@6b5d9d336f2d04c6b273e30c29e9701ac9a532b91256c0630320e752173f5132",
+      "reviewedExactBody": null,
+      "bytes": 2768,
+      "observedSHA256": "6b5d9d336f2d04c6b273e30c29e9701ac9a532b91256c0630320e752173f5132"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/21bab07f4a6bb7a8c14dd3a0c280b0f4a83e994bba678818718d0476560687c6.txt",
+      "sha256": "21bab07f4a6bb7a8c14dd3a0c280b0f4a83e994bba678818718d0476560687c6",
+      "source": "tests/fixtures/basic_reschedule/BasicReschedule.mc",
+      "provenance": {
+        "kind": "original-git-source",
+        "commit": "9a5de861940773528ac88e34bd66e5b3ab4e1a82"
+      },
+      "key": "tests/fixtures/basic_reschedule/BasicReschedule.mc@21bab07f4a6bb7a8c14dd3a0c280b0f4a83e994bba678818718d0476560687c6",
+      "reviewedExactBody": null,
+      "bytes": 3985,
+      "observedSHA256": "21bab07f4a6bb7a8c14dd3a0c280b0f4a83e994bba678818718d0476560687c6"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/13d61f7fe3f373867bfcc77c6b05822039109de69ddbd2ab5ae92949307c7a9b.txt",
+      "sha256": "13d61f7fe3f373867bfcc77c6b05822039109de69ddbd2ab5ae92949307c7a9b",
+      "source": "tests/test_basic_reschedule.py",
+      "provenance": {
+        "kind": "original-git-source",
+        "commit": "9a5de861940773528ac88e34bd66e5b3ab4e1a82"
+      },
+      "key": "tests/test_basic_reschedule.py@13d61f7fe3f373867bfcc77c6b05822039109de69ddbd2ab5ae92949307c7a9b",
+      "reviewedExactBody": null,
+      "bytes": 16247,
+      "observedSHA256": "13d61f7fe3f373867bfcc77c6b05822039109de69ddbd2ab5ae92949307c7a9b"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/f694f9560e8e699184a8057ed5fa1e106ca2eeaabf5234cab891e4f3ffa93aea.txt",
+      "sha256": "f694f9560e8e699184a8057ed5fa1e106ca2eeaabf5234cab891e4f3ffa93aea",
+      "source": "watchface/source/SceneLifecycle.mc",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/display02/prior/watchface/source/SceneLifecycle.mc"
+      },
+      "key": "watchface/source/SceneLifecycle.mc@f694f9560e8e699184a8057ed5fa1e106ca2eeaabf5234cab891e4f3ffa93aea",
+      "reviewedExactBody": 418,
+      "bytes": 1919,
+      "observedSHA256": "f694f9560e8e699184a8057ed5fa1e106ca2eeaabf5234cab891e4f3ffa93aea"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/ea384b8a5e3aa19196f79e8e13ad4a94a177dc95e3ffd77a2108cf5eb9e2957f.txt",
+      "sha256": "ea384b8a5e3aa19196f79e8e13ad4a94a177dc95e3ffd77a2108cf5eb9e2957f",
+      "source": "openspec/changes/spacefox-watchface/evidence/canonical-current-convergence/historical/Assertions.mc.txt",
+      "provenance": {
+        "kind": "canonical-retained-snapshot",
+        "sourceRevision": "c6b72aba344d0b462ec6b0a25d59e280bedc6230"
+      },
+      "key": "openspec/changes/spacefox-watchface/evidence/canonical-current-convergence/historical/Assertions.mc.txt@ea384b8a5e3aa19196f79e8e13ad4a94a177dc95e3ffd77a2108cf5eb9e2957f",
+      "reviewedExactBody": 398,
+      "bytes": 22530,
+      "observedSHA256": "ea384b8a5e3aa19196f79e8e13ad4a94a177dc95e3ffd77a2108cf5eb9e2957f"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/dbef385eee10b0181e21a17cb8ef3ea59bbaceddba37cc5d1f43df8278cdfd2f.txt",
+      "sha256": "dbef385eee10b0181e21a17cb8ef3ea59bbaceddba37cc5d1f43df8278cdfd2f",
+      "source": "openspec/changes/spacefox-watchface/evidence/canonical-current-convergence/historical/AdditionalAssertions.mc.txt",
+      "provenance": {
+        "kind": "canonical-retained-snapshot",
+        "sourceRevision": "c6b72aba344d0b462ec6b0a25d59e280bedc6230"
+      },
+      "key": "openspec/changes/spacefox-watchface/evidence/canonical-current-convergence/historical/AdditionalAssertions.mc.txt@dbef385eee10b0181e21a17cb8ef3ea59bbaceddba37cc5d1f43df8278cdfd2f",
+      "reviewedExactBody": 279,
+      "bytes": 24160,
+      "observedSHA256": "dbef385eee10b0181e21a17cb8ef3ea59bbaceddba37cc5d1f43df8278cdfd2f"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/86f6a332a79fffa2385f6005c00821cda71b82ef962c1acf28110ef29518a363.txt",
+      "source": "watchface/source/FeedService.mc",
+      "sha256": "86f6a332a79fffa2385f6005c00821cda71b82ef962c1acf28110ef29518a363",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/basic-selected-scene-whole/public/network/production-snapshot/watchface/source/FeedService.mc.txt"
+      },
+      "key": "watchface/source/FeedService.mc@86f6a332a79fffa2385f6005c00821cda71b82ef962c1acf28110ef29518a363",
+      "reviewedExactBody": 244,
+      "bytes": 4573,
+      "observedSHA256": "86f6a332a79fffa2385f6005c00821cda71b82ef962c1acf28110ef29518a363"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/a92b19324c560c492896757d960163b1cafb2fb4c3eca39a30a98f90cb965d8d.txt",
+      "source": "watchface/source/LocalePresentation.mc",
+      "sha256": "a92b19324c560c492896757d960163b1cafb2fb4c3eca39a30a98f90cb965d8d",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/current-native-ui/visual-applicability/LocalePresentation.mc"
+      },
+      "key": "watchface/source/LocalePresentation.mc@a92b19324c560c492896757d960163b1cafb2fb4c3eca39a30a98f90cb965d8d",
+      "reviewedExactBody": 320,
+      "bytes": 7992,
+      "observedSHA256": "a92b19324c560c492896757d960163b1cafb2fb4c3eca39a30a98f90cb965d8d"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/0cbd6852aa1dad19e9ebadcb4fd4f8b43138b9bbefaf21bfb3dd160270d21fcb.txt",
+      "source": "watchface/source/NativeCache.mc",
+      "sha256": "0cbd6852aa1dad19e9ebadcb4fd4f8b43138b9bbefaf21bfb3dd160270d21fcb",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/first-install-incident/prior/watchface__source__NativeCache.mc"
+      },
+      "key": "watchface/source/NativeCache.mc@0cbd6852aa1dad19e9ebadcb4fd4f8b43138b9bbefaf21bfb3dd160270d21fcb",
+      "reviewedExactBody": 250,
+      "bytes": 16965,
+      "observedSHA256": "0cbd6852aa1dad19e9ebadcb4fd4f8b43138b9bbefaf21bfb3dd160270d21fcb"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/9a039b28753859df30bf973bb36d158a0a0ad15df444839afcd1bc3dc3410c40.txt",
+      "source": "watchface/source/NativeForegroundApp.mc",
+      "sha256": "9a039b28753859df30bf973bb36d158a0a0ad15df444839afcd1bc3dc3410c40",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/first-install-incident/prior/watchface__source__NativeForegroundApp.mc"
+      },
+      "key": "watchface/source/NativeForegroundApp.mc@9a039b28753859df30bf973bb36d158a0a0ad15df444839afcd1bc3dc3410c40",
+      "reviewedExactBody": 252,
+      "bytes": 5308,
+      "observedSHA256": "9a039b28753859df30bf973bb36d158a0a0ad15df444839afcd1bc3dc3410c40"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/539ba27c83398920565dfab2951ab019bf4eb1befe835f16daf3c7272f3e18d3.txt",
+      "source": "watchface/source/NativeIncoming.mc",
+      "sha256": "539ba27c83398920565dfab2951ab019bf4eb1befe835f16daf3c7272f3e18d3",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/first-install-incident/prior/watchface__source__NativeIncoming.mc"
+      },
+      "key": "watchface/source/NativeIncoming.mc@539ba27c83398920565dfab2951ab019bf4eb1befe835f16daf3c7272f3e18d3",
+      "reviewedExactBody": 255,
+      "bytes": 4083,
+      "observedSHA256": "539ba27c83398920565dfab2951ab019bf4eb1befe835f16daf3c7272f3e18d3"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/e75e70cdcc0d6f4982f05d4a89dd1ecbbf9995472b670ad89d975f4162741d70.txt",
+      "source": "watchface/source/NativeTransfer.mc",
+      "sha256": "e75e70cdcc0d6f4982f05d4a89dd1ecbbf9995472b670ad89d975f4162741d70",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/first-install-incident/prior/watchface__source__NativeTransfer.mc"
+      },
+      "key": "watchface/source/NativeTransfer.mc@e75e70cdcc0d6f4982f05d4a89dd1ecbbf9995472b670ad89d975f4162741d70",
+      "reviewedExactBody": 260,
+      "bytes": 4658,
+      "observedSHA256": "e75e70cdcc0d6f4982f05d4a89dd1ecbbf9995472b670ad89d975f4162741d70"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/f7e07b9fe890d26b4bcfd7d49e801337642f39338f759ffc49bb57c6f4159720.txt",
+      "source": "watchface/source/SceneRenderer.mc",
+      "sha256": "f7e07b9fe890d26b4bcfd7d49e801337642f39338f759ffc49bb57c6f4159720",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/current-native-ui/visual-applicability/SceneRenderer.mc"
+      },
+      "key": "watchface/source/SceneRenderer.mc@f7e07b9fe890d26b4bcfd7d49e801337642f39338f759ffc49bb57c6f4159720",
+      "reviewedExactBody": 324,
+      "bytes": 11845,
+      "observedSHA256": "f7e07b9fe890d26b4bcfd7d49e801337642f39338f759ffc49bb57c6f4159720"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/112b5c7928115f629aee4294191465c4a65b03794a829e5ffc7bb0b36f80fddb.txt",
+      "source": "watchface/source/SettingsMenu.mc",
+      "sha256": "112b5c7928115f629aee4294191465c4a65b03794a829e5ffc7bb0b36f80fddb",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/current-native-ui/visual-applicability/SettingsMenu.mc"
+      },
+      "key": "watchface/source/SettingsMenu.mc@112b5c7928115f629aee4294191465c4a65b03794a829e5ffc7bb0b36f80fddb",
+      "reviewedExactBody": 326,
+      "bytes": 3188,
+      "observedSHA256": "112b5c7928115f629aee4294191465c4a65b03794a829e5ffc7bb0b36f80fddb"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/992233533fb7e9c65265fa8e75e4dc997200c0f9c7825afa5b0d888cb37dfae1.txt",
+      "source": "watchface/source/SpaceFoxApp.mc",
+      "sha256": "992233533fb7e9c65265fa8e75e4dc997200c0f9c7825afa5b0d888cb37dfae1",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/current-native-ui/visual-applicability/SpaceFoxApp.mc"
+      },
+      "key": "watchface/source/SpaceFoxApp.mc@992233533fb7e9c65265fa8e75e4dc997200c0f9c7825afa5b0d888cb37dfae1",
+      "reviewedExactBody": 327,
+      "bytes": 2520,
+      "observedSHA256": "992233533fb7e9c65265fa8e75e4dc997200c0f9c7825afa5b0d888cb37dfae1"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/5e088bbf2f593a267d8cb73c36519be3d7dc310091e89e1cbcb4ad459598c95e.txt",
+      "source": "watchface/source/SpaceFoxView.mc",
+      "sha256": "5e088bbf2f593a267d8cb73c36519be3d7dc310091e89e1cbcb4ad459598c95e",
+      "provenance": {
+        "kind": "original-git-source",
+        "commit": "270c3281b8bcb9b1d741f74f2537049f03293dba"
+      },
+      "key": "watchface/source/SpaceFoxView.mc@5e088bbf2f593a267d8cb73c36519be3d7dc310091e89e1cbcb4ad459598c95e",
+      "reviewedExactBody": null,
+      "bytes": 14913,
+      "observedSHA256": "5e088bbf2f593a267d8cb73c36519be3d7dc310091e89e1cbcb4ad459598c95e"
+    },
+    {
+      "path": "tests/fixtures/public-proof-inputs/4d10bbb5390dae13e9eac291b627da64c9dcaddf9b58e1c23488d591fcc177cd.txt",
+      "source": "watchface/display02-tests/Display02Tests.mc",
+      "sha256": "4d10bbb5390dae13e9eac291b627da64c9dcaddf9b58e1c23488d591fcc177cd",
+      "provenance": {
+        "kind": "retained-public-snapshot",
+        "path": "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/prior/watchface/display02-tests/Display02Tests.mc"
+      },
+      "key": "watchface/display02-tests/Display02Tests.mc@4d10bbb5390dae13e9eac291b627da64c9dcaddf9b58e1c23488d591fcc177cd",
+      "reviewedExactBody": 447,
+      "bytes": 11906,
+      "observedSHA256": "4d10bbb5390dae13e9eac291b627da64c9dcaddf9b58e1c23488d591fcc177cd"
+    }
+  ],
+  "currentBroker": "tests/public_proof_inputs.py full own read, contains no exec/import/build of supplied source",
+  "callers": "tests/test_current_format_acceptance.py:135\u2013183/250\u2013315 uses AST/method equality and currentnamedseams; tests/test_public_proof_portability.py:41\u201346 all103 original input digest checks; tests/test_native_cache_budget_whole.py:30\u201375 exact historical raw/batch method equality; other direct recorded_input consumers discovered complete exactsymbol scan. No recipe executed.",
+  "sourceBindings": 72,
+  "uniqueSourcePaths": 71,
+  "resourceBindingsRootOwned": 31,
+  "uniqueResourcePathsRootOwned": 31,
+  "exactReviewedBodyBindings": 61,
+  "exactReviewedUniqueSourcePaths": 60
+}

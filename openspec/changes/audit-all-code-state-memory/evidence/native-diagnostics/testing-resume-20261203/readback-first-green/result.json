@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "raw_exit_code": 1,
+  "expected_tests": [
+    "assetReadbackRejectsSilentMutation",
+    "generatedAssetBatch",
+    "assetIndexRetainsActiveAndPendingClosures",
+    "fixedStoreFourObjects"
+  ],
+  "observed_tests": {
+    "assetReadbackRejectsSilentMutation": "PASS",
+    "generatedAssetBatch": "PASS",
+    "assetIndexRetainsActiveAndPendingClosures": "PASS",
+    "fixedStoreFourObjects": "PASS"
+  },
+  "observed_count": 4,
+  "launcher_nonzero_framework_pass": true,
+  "elapsedSeconds": 51.08140487479977,
+  "sourceStable": true
+}

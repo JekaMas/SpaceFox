@@ -165,3 +165,7 @@ The full live denominator currently contains761paths after adding the two peer s
 The actual output restriction remains unchanged. The user expressly authorized continued complete numbered fragments with entire source and logs retained on disk. A later oversized inventory response, chunk bad0ee, contained a truncation marker. No semantic source review or denominator completion is inferred from that listing. Current counts were recomputed from complete files with compact output. Actual model spend is unknown.
 
 Detailed bounded host repairs and retained observations are in peer-host-recovery/HOST-REPAIR.md and self-green.json.
+
+## Maintained route and image boundary checkpoint
+
+N07, N11 inventory, N12 retained negative routes, H18 radial dimensions, H19 shared PNG boundary and H20 gzip image references have the scoped observations and remaining obligations recorded in peer-maintained-routes/ROUTE-REPAIRS.md. Original REDs and retained unsupported bodies remain. Full audit and actual new language route remain OPEN.

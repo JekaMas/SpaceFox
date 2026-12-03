@@ -1,0 +1,155 @@
+{
+  "parents": {
+    "prototype/features/review.js": {
+      "parent": 50,
+      "parentPath": "openspec/changes/compose-brighter-geography/evidence/relay-refinement/first-source/review.js",
+      "ratio": 0.07407407407407407,
+      "currentLines": 14,
+      "newLineCount": 13
+    },
+    "tests/native_historical_binding.py": {
+      "parent": 893,
+      "parentPath": "openspec/changes/spacefox-watchface/evidence/version-014/prior/tests/native_historical_binding.py",
+      "ratio": 0.5869565217391305,
+      "currentLines": 63,
+      "newLineCount": 36
+    },
+    "tests/test_current_data_convergence.py": {
+      "parent": 451,
+      "parentPath": "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/integration13/prior/tests/test_current_data_convergence.py",
+      "ratio": 0.9274193548387096,
+      "currentLines": 119,
+      "newLineCount": 4
+    },
+    "tests/test_delivery_admission.py": {
+      "parent": 400,
+      "parentPath": "openspec/changes/spacefox-watchface/evidence/display02/prior/tests/test_delivery_admission.py",
+      "ratio": 0.7586206896551724,
+      "currentLines": 71,
+      "newLineCount": 27
+    },
+    "tests/test_geographic_context_r4.py": {
+      "parent": 724,
+      "parentPath": "openspec/changes/spacefox-watchface/evidence/performance021/c/prior/tests/test_geographic_context_r4.py",
+      "ratio": 0.9962264150943396,
+      "currentLines": 265,
+      "newLineCount": 1
+    },
+    "tests/test_performance021_c.py": {
+      "parent": 27,
+      "parentPath": "openspec/changes/close-static-runtime-audit/evidence/prior/tests/test_performance021_c.py.txt",
+      "ratio": 0.8695652173913043,
+      "currentLines": 161,
+      "newLineCount": 1
+    },
+    "tests/test_release_update_native.py": {
+      "parent": 803,
+      "parentPath": "openspec/changes/spacefox-watchface/evidence/settings-readable-013/prior/tests/test_release_update_native.py",
+      "ratio": 0.8712871287128713,
+      "currentLines": 167,
+      "newLineCount": 35
+    },
+    "tools/native_display04_ready_asset_trace.py": {
+      "parent": 113,
+      "parentPath": "openspec/changes/fix-device-watchdog/evidence/release-020/prior/tools/native_display04_ready_asset_trace.py",
+      "ratio": 0.9767441860465116,
+      "currentLines": 43,
+      "newLineCount": 1
+    },
+    "tools/native_display04_ready_low_trace.py": {
+      "parent": 114,
+      "parentPath": "openspec/changes/fix-device-watchdog/evidence/release-020/prior/tools/native_display04_ready_low_trace.py",
+      "ratio": 0.9795918367346939,
+      "currentLines": 49,
+      "newLineCount": 1
+    },
+    "tools/native_incident_requalification.py": {
+      "parent": 767,
+      "parentPath": "openspec/changes/spacefox-watchface/evidence/phone-mime-readability-015/prior/tools__native_incident_requalification.py",
+      "ratio": 0.773841961852861,
+      "currentLines": 223,
+      "newLineCount": 81
+    },
+    "tools/native_release_version_requalification.py": {
+      "parent": 457,
+      "parentPath": "openspec/changes/spacefox-watchface/evidence/display03-active-tick-wake/integration13/prior/tools/native_release_version_requalification.py",
+      "ratio": 0.865979381443299,
+      "currentLines": 51,
+      "newLineCount": 9
+    },
+    "tools/verify_current_ui_batch.py": {
+      "parent": 897,
+      "parentPath": "openspec/changes/spacefox-watchface/evidence/version-014/prior/tools/verify_current_ui_batch.py",
+      "ratio": 0.99375,
+      "currentLines": 483,
+      "newLineCount": 6
+    }
+  },
+  "noParent": [
+    "tests/native_all_sites_support.py",
+    "tests/public_ui_binding.py",
+    "tests/retained_scene_reader.py",
+    "tests/test_basic_launch_logic.py",
+    "tests/test_basic_platform_metrics.py",
+    "tests/test_basic_publisher_clock.py",
+    "tests/test_basic_reschedule.py",
+    "tests/test_basic_selected_scene.py",
+    "tests/test_basic_time_fields.py",
+    "tests/test_catalog_activation_whole.py",
+    "tests/test_cross_vm_persistence.py",
+    "tests/test_current_format_acceptance.py",
+    "tests/test_current_native_scene_whole.py",
+    "tests/test_current_native_ui.py",
+    "tests/test_current_ui_batch.py",
+    "tests/test_devices020_admission.py",
+    "tests/test_display03_receipt_binding.py",
+    "tests/test_display04_low_geometry.py",
+    "tests/test_display04_native_mask_pixels.py",
+    "tests/test_feature_research.py",
+    "tests/test_fields018_graph_receipts.py",
+    "tests/test_final_site_flag.py",
+    "tests/test_language_settings_evidence.py",
+    "tests/test_native_cache_budget_whole.py",
+    "tests/test_native_feed_bounds.py",
+    "tests/test_native_geography.py",
+    "tests/test_performance021_d_receipts.py",
+    "tests/test_public_proof_portability.py",
+    "tests/test_runtime_audit_preview.js",
+    "tests/test_sfr1m_current_receipts.py",
+    "tests/test_site_metadata_enrichment.py",
+    "tests/test_ux016_pixels.py",
+    "tests/test_ux016_reuse.py",
+    "tests/test_ux016_transport_contract.py",
+    "tests/test_ux02_battery_grid.py",
+    "tests/test_ux02_geometry.py",
+    "tests/test_ux02_independent_p3.py",
+    "tests/test_ux02_pixel_rest.py",
+    "tests/test_ux03_pixels.py",
+    "tools/audit_site_flag_visuals.py",
+    "tools/build_sourced_ascent_probe.py",
+    "tools/check_b2_evidence.py",
+    "tools/check_b3_evidence.py",
+    "tools/composition_audit.py",
+    "tools/extend_site_flag_audit.py",
+    "tools/generate_native_display04_proof.py",
+    "tools/native_b1_021_qualification.py",
+    "tools/native_b2_022_qualification.py",
+    "tools/native_decoder_stream_qualification.py",
+    "tools/native_delivery_identity.py",
+    "tools/native_delivery_requalification.py",
+    "tools/native_display04_requalification.py",
+    "tools/native_integrated016_qualification.py",
+    "tools/native_integration022_qualification.py",
+    "tools/native_rollover017_qualification.py",
+    "tools/native_settings_readability.py",
+    "tools/native_site_flag_tests.py",
+    "tools/native_timing_settings.py",
+    "tools/native_ux02_record.py",
+    "tools/native_ux02_requalification.py",
+    "tools/native_ux03_requalification.py",
+    "tools/native_ux_requalification.py",
+    "tools/native_version14_qualification.py",
+    "tools/native_watchdog_release_qualification.py",
+    "tools/reconcile_composition.js"
+  ]
+}

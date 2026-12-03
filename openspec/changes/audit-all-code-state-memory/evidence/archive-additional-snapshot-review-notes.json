@@ -1,0 +1,328 @@
+{
+  "0": {
+    "sha256": "f60c3c71327f5657ed9e3d8aa88a6899663398767ae351a2997618f6b776c0d9",
+    "paths": [
+      "openspec/changes/spacefox-watchface/evidence/current-integration-022/export-typefix/SpaceFoxView.mc.snapshot"
+    ],
+    "parentArchiveGroup": 39,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "Existing view/context with untyped decoding fields and estimated ~ countdown formatting in ACTIVE and LOW. Complete parent39 plus all4 changed lines read.",
+    "errors_recovery": "Inherited failure and lifecycle paths unchanged by these four deltas.",
+    "memory_ownership": "Existing view owns decoding input/text and renderer. Fields widened for export typing only.",
+    "pbt_fuzz": "Exact countdown formatting controls in old snapshot epoch. Current owner proof remains separate.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  },
+  "1": {
+    "sha256": "1213a3d6de8280fb62896b5f4182ea9784a59e7b9f6e1784c7e65d433c49ed67",
+    "paths": [
+      "openspec/changes/fix-device-watchdog/evidence/physical-020-followup/peer-ru-observer.mc.snapshot"
+    ],
+    "parentArchiveGroup": null,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "Russian observer proxies real view lifecycle. At ten seconds manually enters sleep and logs optional render readiness/memory.",
+    "errors_recovery": "No assert or timeout. Settings Language=1 is not restored. Manual sleep call cannot establish OS delivery.",
+    "memory_ownership": "Proxy retains wrapped view and app, native bitmap/font ownership delegated. No new timer.",
+    "pbt_fuzz": "23-line complete diagnostic source, observations require original build/log and physical context.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  },
+  "2": {
+    "sha256": "c38661006c65157c1ce64aeffa72a0ad0098371200dc8987041221a8164770fa",
+    "paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-023/prior/tools/build_fallback_world.py.snapshot",
+      "openspec/changes/fix-device-watchdog/evidence/release-0.2.0/prior/tools/build_fallback_world.py.snapshot"
+    ],
+    "parentArchiveGroup": null,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "Host catalog/world.json \u2192 round194\u00d797 equirectangular points \u2192 recursive RDP \u2192 longest40 lines \u2192 generated Monkey C FallbackWorld.",
+    "errors_recovery": "Unbounded recursion for adversarial geometry can raise RecursionError. --check compares bytes. Write is non-atomic and parent directory must exist.",
+    "memory_ownership": "Finite current catalog arrays and generated strings retained locally. No native raster allocation.",
+    "pbt_fuzz": "48 lines complete, every numeric tolerance/filter/read/write inspected. Input-domain geometry/fuzz and caller binding remain separate.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  },
+  "3": {
+    "sha256": "ae8eadd9ad34a116933828874eb10cc6f3f922f3a89a0728944a7d39716f3d30",
+    "paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-023/prior/tools/b1_cold_probe.py.snapshot",
+      "openspec/changes/fix-device-watchdog/evidence/release-0.2.0/prior/tools/b1_cold_probe.py.snapshot"
+    ],
+    "parentArchiveGroup": null,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "Host captured responses \u2192 asserted feed/catalog bindings \u2192 typed immutable resource JSON \u2192 Responses.mc, manifest and jungle under supplied output.",
+    "errors_recovery": "Asserts disabled with -O. Multiple writes can leave partial output. Captured raw paths joined without confinement. Response status200/MIME/plain/source hashes enforced by assertions.",
+    "memory_ownership": "Whole captured response/resource sets in memory. Output tree persists, no cleanup transaction.",
+    "pbt_fuzz": "79 lines complete, exact captured source time/profile A/B. Does not execute SDK itself. Build must reconstruct same native/test/resource owners.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  },
+  "4": {
+    "sha256": "510e3347b58fa475bd65d1d74b62d78aa4b37ee92650a465a0d184a553d5701d",
+    "paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-023/prior/watchface/runtime-b1-tests/ClockFirst021.mc.snapshot",
+      "openspec/changes/fix-device-watchdog/evidence/release-0.2.0/prior/watchface/runtime-b1-tests/ClockFirst021.mc.snapshot"
+    ],
+    "parentArchiveGroup": 204,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "ClockFirst021 expected estimated ~ countdown in ACTIVE and LOW at three controlled instants. Parent204 plus3 changed lines read.",
+    "errors_recovery": "Test asserts fail on mismatch, failure teardown inherited.",
+    "memory_ownership": "Inherited view/render/timer lifetimes unchanged.",
+    "pbt_fuzz": "Finite nominal clock fixtures, complete production transition/error model still separate.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  },
+  "5": {
+    "sha256": "e44e6b5e2861e7fc87d378253e8c15bfcc7734b9166a77d160029e8f97cbed7e",
+    "paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-023/prior/watchface/runtime-b1-tests/IntegrationAdmission021.mc.snapshot",
+      "openspec/changes/fix-device-watchdog/evidence/release-0.2.0/prior/watchface/runtime-b1-tests/IntegrationAdmission021.mc.snapshot"
+    ],
+    "parentArchiveGroup": null,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "Two selectors exercise superseded staged marker during admission, then chunk/commit write failures and old seal/age restoration. Marker copied before sequence increment.",
+    "errors_recovery": "B1FailingStore throws before mutation on one key. Steps bounded 2000/40/3000. No failed readback/partial-write/post-acquisition exception matrix.",
+    "memory_ownership": "Superseded view onHide only normal completion. Fault mode uses fake in-memory store, local object graphs.",
+    "pbt_fuzz": "40 lines complete. Removed NativePreparedBridgeFeed/NativeFeedPromotion/NativeRestoreJob APIs require original source epoch.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  },
+  "6": {
+    "sha256": "6b1b922b1d2a8e10f041c6c4f4be2efb0442d3d1c6a714a1cddf668f36c396ae",
+    "paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-023/prior/watchface/runtime-b1-tests/DecodePending.mc.snapshot",
+      "openspec/changes/fix-device-watchdog/evidence/release-0.2.0/prior/watchface/runtime-b1-tests/DecodePending.mc.snapshot"
+    ],
+    "parentArchiveGroup": 205,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "DecodePending expected estimated ~ ACTIVE/LOW strings at initial and delayed decode frames. Parent205 plus6 changed lines read.",
+    "errors_recovery": "Assertions report formatting deviation. All original decoder failure/lifecycle edges retained in parent.",
+    "memory_ownership": "Same fake clock/raster buffers/view owners as reviewed parent.",
+    "pbt_fuzz": "Finite delayed-art countdown checks, historical source-bound SDK receipt only.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  },
+  "7": {
+    "sha256": "8f7ce04dab8e2b1f80508c36c9f09a828951d7c259462af6fea496164652e677",
+    "paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-023/prior/watchface/runtime-b1-tests/ColdAcquisition.mc.snapshot",
+      "openspec/changes/fix-device-watchdog/evidence/release-0.2.0/prior/watchface/runtime-b1-tests/ColdAcquisition.mc.snapshot"
+    ],
+    "parentArchiveGroup": null,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "Cold feed stage\u2192catalog-first parse\u2192incremental prepare\u2192promotion\u2192immutable closure\u2192strict sliced reopen\u2192actual art decode. Additional selectors cover cancellation, LOW/wake, corrupt prefix, cooldown, missing catalog arrival, duplicate, warm/prestart replacement and abandon/retry. B1MeasuredFeed supplies synchronous oracle using inherited production validation.",
+    "errors_recovery": "Some loops assert bounds 16/27/30/2000/3000/4000, but malformed parser, exact preparer and duplicate promotion loops have no work bound. Storage seeds clear only test UUID. Substring retention logs memory without asserting a bound. Assertions before onHide skip cleanup on failure.",
+    "memory_ownership": "Parser cancellation explicitly checks rowOwner/nodeOwner detachment and empty source. Fake B1MemoryStore aliases dictionary values. Real NativeStore/bitmap operations in selected cases require original VM. Local parser in malformed-input catch is not explicitly disposed. Seed tests deliberately retain durable state across VMs.",
+    "pbt_fuzz": "Complete246 lines in4 accounted fragments 1\u201365,66\u2013125,126\u2013185,186\u2013246. Known four JSON refusal literals only. Old API and source graph required. Timing logs characterize old simulator, no physical watchdog proof.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  },
+  "8": {
+    "sha256": "84f7db126c12649aa9b5d78a5e3b7abf0135f441122f07e1038ba8fb398bdd88",
+    "paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-023/prior/watchface/runtime-b2-tests/B2Tests.mc.snapshot",
+      "openspec/changes/fix-device-watchdog/evidence/release-0.2.0/prior/watchface/runtime-b2-tests/B2Tests.mc.snapshot"
+    ],
+    "parentArchiveGroup": null,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "B2 eleven selectors cover literal countdown/zero/coarse time, retention/sourced ascent, catalog-only facts, failed/interrupted replacement, reschedule/new ID, missing/unmatched point LOW and cross-VM old commit recovery.",
+    "errors_recovery": "Chunk/commit injected faults are pre-write. Several prepare/promotion/restore loops have no bound. Draw-completion marker has no independent pixel oracle. Assertions may leave durable test state and view/resource cleanup undone.",
+    "memory_ownership": "Fake B1MemoryStore aliases data. Some selectors real NativeStore and bitmap/frame allocations. No explicit view hide for most local views, no disposal finally. Cross-VM seed intentionally retains commit.",
+    "pbt_fuzz": "146 lines complete. Finite canned/profile mutation controls, independent literal arithmetic plus source facts. Historical removed APIs, no current source applicability inferred.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  },
+  "9": {
+    "sha256": "9bd182174cf34b30e12c7bab1df1621e485cd0ecd3f37fd24e2de58b5b45cbfc",
+    "paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-023/prior/watchface/source/LocalePresentation.mc.snapshot",
+      "openspec/changes/fix-device-watchdog/evidence/release-0.2.0/prior/watchface/source/LocalePresentation.mc.snapshot"
+    ],
+    "parentArchiveGroup": 129,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "Presentation suspend clears dictionaries/fonts/global LocaleGraphemes. Restore rebuilds fonts and locale. Standalone fit explicitly loads graphemes. Parent129 plus all10 lines read.",
+    "errors_recovery": "Inherited font failure handling. Shared module grapheme reset by one presentation may affect another concurrent presentation.",
+    "memory_ownership": "Presentation owns font refs, but LocaleGraphemes.data global lifetime shared. Suspend clears both.",
+    "pbt_fuzz": "No multi-presentation ownership/failure PBT in these deltas. Historical renderer lifecycle must bind original callers.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  },
+  "10": {
+    "sha256": "b4f779360be8755cf2290b547ab60931ca9256d0307ab31de12ab501a32a14ea",
+    "paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-023/prior/watchface/source/SpaceFoxView.mc.snapshot",
+      "openspec/changes/fix-device-watchdog/evidence/release-0.2.0/prior/watchface/source/SpaceFoxView.mc.snapshot"
+    ],
+    "parentArchiveGroup": 207,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "View snapshot and fallback draw mark minute precision estimates with ~. Fallback world and source point optionally drawn after clock/facts. Parent207 plus all6 added lines read.",
+    "errors_recovery": "Clock/facts and optional geography each silently catch draw exceptions. No signal to distinguish unavailable optional art from failure.",
+    "memory_ownership": "No new dynamic resource; existing view references and DC delegated.",
+    "pbt_fuzz": "Fallback/estimate finite tests exist in captured B2/ClockFirst inputs. Current native entry ownership independent.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  },
+  "11": {
+    "sha256": "2f0e675ce8260889d2027dc742766a0c8804db5303cc5f0b2e36e6b241d2aa82",
+    "paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-023/prior/watchface/source/NativeImmutable.mc.snapshot",
+      "openspec/changes/fix-device-watchdog/evidence/release-0.2.0/prior/watchface/source/NativeImmutable.mc.snapshot"
+    ],
+    "parentArchiveGroup": 135,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "NativeBatch memoizes verified immutable ref hash\u2192size, resets per begin. New final closure freshly hashes catalog/transfer/all objects and re-requests corruption. Parent135 plus21 lines read.",
+    "errors_recovery": "Incomplete/corrupt raw removes memo; writes may partially commit. Completion mutates pending/serial only as needed.",
+    "memory_ownership": "Memo lifetime per batch input graph and resets with new feed. Size bounded by validated ref graph, no global arbitrary cache quota.",
+    "pbt_fuzz": "Captured B1 corruption selector checks prefix invalidation. Full fault/readback/reentrant interleave matrix open for original owner.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  },
+  "12": {
+    "sha256": "d8920ad5bfa8364e1c68bb24d6948ec8876038aa0bbd97e4655e037a752cefa5",
+    "paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-023/prior/watchface/source/NativeForegroundCache.mc.snapshot",
+      "openspec/changes/fix-device-watchdog/evidence/release-0.2.0/prior/watchface/source/NativeForegroundCache.mc.snapshot"
+    ],
+    "parentArchiveGroup": 134,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "Foreground promotion phases validate prepared packet/publisher\u2192prepare marker\u2192512char chunks/readback\u2192compact scene\u2192upcoming\u2192publisher\u2192recovery\u2192final commit/readback. Restore candidates commit/recovery with sliced64char UTF8\u2192hash\u2192prepare\u2192inverse witness\u2192publisher\u2192latest-seal\u2192bind.",
+    "errors_recovery": "Promotion catch terminal with retry/reject classification. RememberPublisher precedes final commit. Restore rejection disposes packet, clears buffers, tries second marker. Changed latest marker restarts from first, allowing indefinite supersession. dispose only disposes packet and does not clear all job buffers.",
+    "memory_ownership": "8192 UTF8 raw bound,16chunks,512char piece,2048 piece bytes. Prepared object compact releases raw/spans. Jobs retain cache/view/candidate until owner drops job. Restore.initialize drops old cache packet/commit before successful bind.",
+    "pbt_fuzz": "Complete81 lines read after failed combined delivery. Fake store faults do not cover every phase/side-effect-after-throw/readback race. Old APIs absent from current store architecture.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  },
+  "13": {
+    "sha256": "7efff018c73bbf22cf388dfc047bd8aa7e9c76ee14954451b9df706e08935b07",
+    "paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-023/prior/watchface/source/SceneRenderer.mc.snapshot",
+      "openspec/changes/fix-device-watchdog/evidence/release-0.2.0/prior/watchface/source/SceneRenderer.mc.snapshot"
+    ],
+    "parentArchiveGroup": 206,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "Renderer unmatched point selects equirectangular FallbackWorld, draws uncertainty ?, and uses aodWorldPoint only when neither bundled nor selected outline. Parent206 plus all37 lines read.",
+    "errors_recovery": "Point validation assumed upstream. DC failures propagate through renderer. Coordinates use+180 /360 and90-lat /180.",
+    "memory_ownership": "Fallback static draw only, existing bitmap handles retained. worldFallback reset on release.",
+    "pbt_fuzz": "Captured B2 southern-point draw test asserts branch state/completion, no pixel placement check. Current source receipt independent.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  },
+  "14": {
+    "sha256": "58d600662c831714bbec123b72bd1c8f931720fc3b1efa6d59d265b3507c26e1",
+    "paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-023/prior/watchface/source/SpaceFoxApp.mc.snapshot",
+      "openspec/changes/fix-device-watchdog/evidence/release-0.2.0/prior/watchface/source/SpaceFoxApp.mc.snapshot"
+    ],
+    "parentArchiveGroup": 139,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "App adds deferred restore/admission timers. cancel/abandon stops timers, disposes prepared packet/restore, records deferred seal, preserves old view and clears jobs. Later reload explicitly retries.",
+    "errors_recovery": "Some System.getDisplayMode/canForegroundWork checks precede try, permitting errors to escape. Timer stop catches swallow. Dispose failure in abandon may skip later cleanup. Admission/restore callback loops \u22644 and12ms, start failures abandon.",
+    "memory_ownership": "Method timer callbacks hold app self until stop/drop. Abandon clears timer/job refs, attempts packet cycle release. Mode exit stops timers, deferred state survives owner lifecycle.",
+    "pbt_fuzz": "Complete parent139 plus31 new lines read. Captured tests cover directed abandon and short wake, no full fault-in-every-cleanup matrix. Root current entry repairs tracked separately.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  },
+  "15": {
+    "sha256": "555eb854780fe5c86c267541d434c41e36c8644d20971745f3540c3e89b52a98",
+    "paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-023/prior/watchface/source/NativeSfr.mc.snapshot",
+      "openspec/changes/fix-device-watchdog/evidence/release-0.2.0/prior/watchface/source/NativeSfr.mc.snapshot"
+    ],
+    "parentArchiveGroup": 137,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "SFR build reads root/role/closure descriptors via incremental hash/parser NativeSfrReadJob, then raster decode and bounded closure checks. Parent137 plus27 new lines read.",
+    "errors_recovery": "Raw must String\u22644096, digest/byte count exact, transfer\u226440objects and114688bytes. ReadJob initialize/step failures propagate. Parser failure needs build-owner dispose, which only clears pendingRead.",
+    "memory_ownership": "ReadJob retains owner/raw/hash/parser. Successful parse disposes parser and clears owner/raw; dispose clears parser/owner/raw/hash but result/ref retained. Build dispose does not dispose decoder/result in new function.",
+    "pbt_fuzz": "No exhaustive read constructor/step/dispose fault and partial raster lease proof from this snapshot. Historical exact input SDK receipt only.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  },
+  "16": {
+    "sha256": "87084065d73d3d4e40b5634c6563d10f976564ba61dcde0eb3efd45f2ac73d93",
+    "paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-0.2.0/prior/tools/release.py.snapshot"
+    ],
+    "parentArchiveGroup": 211,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "Release admission closure additionally includes B3 proof, prior snapshots, SDK logs and currentOwners. Parent211 plus8 lines read.",
+    "errors_recovery": "Requires B3 proof tracked, but referenced file schema/closure checks inherited. Missing nested keys raise.",
+    "memory_ownership": "Finite admitted path set, local JSON and archive ownership inherited.",
+    "pbt_fuzz": "Source-export closure only, no B3 runtime replay merely by admitting paths.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  },
+  "17": {
+    "sha256": "a1c357d60cfd955c47b34b5dd51269793b8dd4fb78a42b051ee33328ddfc04f4",
+    "paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-0.2.0/prior/tools/native_language_policy.py.snapshot"
+    ],
+    "parentArchiveGroup": 210,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "Language dispatcher recognizes b3Runtime023Proof and calls tools.native_b3_023_qualification.validate. Parent210 plus3 lines read.",
+    "errors_recovery": "Normal import uses active tools path/module cache, so restored catalog does not select old dependency implementations.",
+    "memory_ownership": "Retained module imports process lifetime.",
+    "pbt_fuzz": "This historical dispatcher is not current software_locales entry, which selects currentProof only.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  },
+  "18": {
+    "sha256": "1398ef6a66e7bbabc18782aa6acfc447033eefcd2ba96f01ecf4cc4900498d0a",
+    "paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-0.2.0/prior/watchface/runtime-b3-tests/B3Tests.mc.snapshot"
+    ],
+    "parentArchiveGroup": null,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "B3 reminder sink/store fixtures cover queue rollover, duplicate/no catchup, admission/unknown/stale, quiet API boolean, cross-VM consume, A\u2192B\u2192A reschedule, ordinary hide/show reopen and retained selected display queue.",
+    "errors_recovery": "Method(:post) sink callbacks use old signature. No throwing post or unsubscribe/provider error matrix. Properties reset only after passing assertions. Several parse loops unbounded. Quiet provider test only asserts Boolean.",
+    "memory_ownership": "Real Application.Storage deliberately seeded across VMs; fake store aliases dictionaries. App views hidden in reopen success. b3DisplayRetainedSelection leaves created app/view unhidden. No final cleanup on assertions.",
+    "pbt_fuzz": "82 lines complete, fixed scenarios and sink observations. Original Method invocation bug in current SDK requires root direct-post repair, no old source certified current.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  },
+  "19": {
+    "sha256": "64c0b8488ec8215e7d0f3ab9ed3e688aec537d9537654489054c9b0071eb6b2b",
+    "paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-0.2.0/prior/watchface/source/NativeForegroundApp.mc.snapshot"
+    ],
+    "parentArchiveGroup": 215,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "NativeForegroundApp.display always publishes reminder queue after selected retained cache merge/art-cache setup. Parent215 plus1 changed line read.",
+    "errors_recovery": "Saved queue merge catch swallowed, reminder publish after try can throw. Existing app/view eligibility guards inherited.",
+    "memory_ownership": "New NativeRenderSource assigned to view; reminder queue durable owner.",
+    "pbt_fuzz": "Captured B3 retained-selection test checks exact identity/target/age and successor. Current owner full matrix separate.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  },
+  "20": {
+    "sha256": "d671aa9369c0ebee73d7c6b8221c5a7f1014c009763ff532c395a8f8ef426d32",
+    "paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-0.2.0/prior/watchface/source/NativeUpcomingCache.mc.snapshot"
+    ],
+    "parentArchiveGroup": 216,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "Upcoming cache accepts optional reminderEligible only, checks Boolean and true requires non-null exact/minute target. Parent216 plus2 lines read.",
+    "errors_recovery": "Invalid rows refused by false. Key count/required key loop permits only declared optional shape.",
+    "memory_ownership": "No new allocations beyond inherited rows/cache.",
+    "pbt_fuzz": "Absent eligibility remains backward compatible. All malformed shape/type variants not enumerated here.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  },
+  "21": {
+    "sha256": "25f39d3b149b19943151dad4efc7d67c49019e572f6ee8686b6c77485509c35b",
+    "paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-0.2.0/prior/watchface/source/SceneContext.mc.snapshot"
+    ],
+    "parentArchiveGroup": 38,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "SceneContext cacheRow removes point field path and retains explicit reminderEligible with timing/source metadata. Parent38 plus1 changed line and2 deletions read.",
+    "errors_recovery": "Inherited validation; shape transition requires old cache reader compatibility.",
+    "memory_ownership": "Snapshot dictionary values share scalar/string refs, no new handle.",
+    "pbt_fuzz": "B3 retained queue cases exercise eligibility; no blanket current schema proof.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  },
+  "22": {
+    "sha256": "10dab104fb5643327fdfb8372c1c3214428c3777dc5b6f5b684b923937357d2c",
+    "paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-0.2.0/prior/watchface/source/FeedScene.mc.snapshot"
+    ],
+    "parentArchiveGroup": 212,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "feedSceneRow derives reminder eligibility pending status plus target within optional window bounds, stores it in SceneContext. Parent212 plus4 lines read.",
+    "errors_recovery": "Short-circuit prevents target arithmetic without valid deadline. Upstream timing scalar validation required.",
+    "memory_ownership": "No persistent resources added, local context.",
+    "pbt_fuzz": "B3 directly mutates status/window/precision and checks rejection. Exact/current reminder freshness and quiet ownership separate.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  },
+  "23": {
+    "sha256": "5ab1e0edeee4ef057e2f699d4838ca366b5a4c590c95c4fceccf92abde0b67fc",
+    "paths": [
+      "openspec/changes/fix-device-watchdog/evidence/release-0.2.0/prior/watchface/source/generated/NativeVersion.mc.snapshot"
+    ],
+    "parentArchiveGroup": 13,
+    "reading": "Complete new body or complete previously-reviewed exact parent plus every added/replaced/deleted line. No output-failed attempt credited.",
+    "states": "Generated NativeVersion build0.1.23 ID47d8d5a5. Parent13 plus literal line3 read.",
+    "errors_recovery": "No failure/recovery code.",
+    "memory_ownership": "Static literals only.",
+    "pbt_fuzz": "Version witness requires original signed package and symbol binding, no runtime behavior proof.",
+    "applicability": "OPEN per path; captured snapshot bytes preserved"
+  }
+}

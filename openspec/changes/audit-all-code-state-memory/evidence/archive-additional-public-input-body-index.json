@@ -1,0 +1,578 @@
+[
+  {
+    "path": "tests/fixtures/public-proof-inputs/18c19e8f3306976161ff6da2f189317827fb88e3d56b9a18a8f933af420474fa.txt",
+    "sha256": "18c19e8f3306976161ff6da2f189317827fb88e3d56b9a18a8f933af420474fa",
+    "source": "tools/spacefox/schedule.py",
+    "provenance": {
+      "kind": "original-git-source",
+      "commit": "e01977ded66db79f8dde61f42a6f6302d2de69c2"
+    },
+    "key": "tools/spacefox/schedule.py@18c19e8f3306976161ff6da2f189317827fb88e3d56b9a18a8f933af420474fa",
+    "reviewedExactBody": null,
+    "bytes": 29409,
+    "id": 0,
+    "lines": 577,
+    "parentSimilarity": 0.9896013864818024,
+    "parentGroup": 840,
+    "parentPath": "openspec/changes/spacefox-watchface/evidence/site-flag-visual-batch/source-before/tools/spacefox/schedule.py",
+    "changes": [
+      {
+        "kind": "insert",
+        "oldRange": [
+          210,
+          209
+        ],
+        "newRange": [
+          210,
+          210
+        ],
+        "newLines": [
+          "    operator_abbrev: str | None = None"
+        ]
+      },
+      {
+        "kind": "replace",
+        "oldRange": [
+          248,
+          248
+        ],
+        "newRange": [
+          249,
+          249
+        ],
+        "newLines": [
+          "        for field in ('configuration_name', 'operator_name', 'operator_abbrev', 'mission_name', 'mission_purpose', 'source_status_name', 'site_name', 'country_name', 'site_location_name'):"
+        ]
+      },
+      {
+        "kind": "replace",
+        "oldRange": [
+          295,
+          295
+        ],
+        "newRange": [
+          296,
+          296
+        ],
+        "newLines": [
+          "        for field in ('source_updated_utc', 'source_updated_iso', 'source_status_id', 'source_status_name', 'site_name', 'country_name', 'country_code', 'site_location_name', 'operator_abbrev'):"
+        ]
+      },
+      {
+        "kind": "replace",
+        "oldRange": [
+          485,
+          488
+        ],
+        "newRange": [
+          486,
+          488
+        ],
+        "newLines": [
+          "            for field in ('country_code', 'site_location_name', 'operator_abbrev'):",
+          "                if getattr(old, field) is None:",
+          "                    comparable.pop(field, None)"
+        ]
+      }
+    ],
+    "status": "REVIEWED"
+  },
+  {
+    "path": "tests/fixtures/public-proof-inputs/5b3a1e491bd75e97545c7901037af2d2e4c5b9ab93474a6202fab1ed345873cb.txt",
+    "sha256": "5b3a1e491bd75e97545c7901037af2d2e4c5b9ab93474a6202fab1ed345873cb",
+    "source": "tools/spacefox/wire.py",
+    "provenance": {
+      "kind": "original-git-source",
+      "commit": "e01977ded66db79f8dde61f42a6f6302d2de69c2"
+    },
+    "key": "tools/spacefox/wire.py@5b3a1e491bd75e97545c7901037af2d2e4c5b9ab93474a6202fab1ed345873cb",
+    "reviewedExactBody": null,
+    "bytes": 11080,
+    "id": 1,
+    "lines": 177,
+    "parentSimilarity": 0,
+    "parentGroup": null,
+    "parentPath": null,
+    "changes": null,
+    "status": "REVIEWED"
+  },
+  {
+    "path": "tests/fixtures/public-proof-inputs/0c665e64138d5324b82f64f8c4f2c060cf46aa011ac06334146292caf334027a.txt",
+    "sha256": "0c665e64138d5324b82f64f8c4f2c060cf46aa011ac06334146292caf334027a",
+    "source": "tests/test_schedule_producer_whole.py",
+    "provenance": {
+      "kind": "original-git-source",
+      "commit": "e01977ded66db79f8dde61f42a6f6302d2de69c2"
+    },
+    "key": "tests/test_schedule_producer_whole.py@0c665e64138d5324b82f64f8c4f2c060cf46aa011ac06334146292caf334027a",
+    "reviewedExactBody": null,
+    "bytes": 33698,
+    "id": 2,
+    "lines": 500,
+    "parentSimilarity": 0,
+    "parentGroup": null,
+    "parentPath": null,
+    "changes": null,
+    "status": "REVIEWED"
+  },
+  {
+    "path": "tests/fixtures/public-proof-inputs/9ee0e141e8537584c5ee26281c2ad155d2615913e7907c35c999aca8c4f63860.txt",
+    "sha256": "9ee0e141e8537584c5ee26281c2ad155d2615913e7907c35c999aca8c4f63860",
+    "source": "watchface/source/SpaceFoxApp.mc",
+    "provenance": {
+      "kind": "original-git-source",
+      "commit": "272c98ef16222c59b8e1d86630fb968efc06119c"
+    },
+    "key": "watchface/source/SpaceFoxApp.mc@9ee0e141e8537584c5ee26281c2ad155d2615913e7907c35c999aca8c4f63860",
+    "reviewedExactBody": null,
+    "bytes": 2667,
+    "id": 3,
+    "lines": 40,
+    "parentSimilarity": 0.9873417721518988,
+    "parentGroup": 327,
+    "parentPath": "openspec/changes/spacefox-watchface/evidence/current-native-ui/visual-applicability/SpaceFoxApp.mc",
+    "changes": [
+      {
+        "kind": "insert",
+        "oldRange": [
+          24,
+          23
+        ],
+        "newRange": [
+          24,
+          24
+        ],
+        "newLines": [
+          "    (:typecheck(disableBackgroundCheck)) function refreshSyncStatus() as Void {if(view!=null&&feed!=null){NativeForegroundApp.status(self,feed);}}"
+        ]
+      }
+    ],
+    "status": "REVIEWED"
+  },
+  {
+    "path": "tests/fixtures/public-proof-inputs/5dfca544fe217c09e5ee11a80eb11d6216ce423a2895672a029e4c3e4b9eea4a.txt",
+    "sha256": "5dfca544fe217c09e5ee11a80eb11d6216ce423a2895672a029e4c3e4b9eea4a",
+    "source": "watchface/source/WatchClock.mc",
+    "provenance": {
+      "kind": "original-git-source",
+      "commit": "aacd7a0fc8eb916df3efea1f26256f37ffa284bb"
+    },
+    "key": "watchface/source/WatchClock.mc@5dfca544fe217c09e5ee11a80eb11d6216ce423a2895672a029e4c3e4b9eea4a",
+    "reviewedExactBody": null,
+    "bytes": 1026,
+    "id": 4,
+    "lines": 30,
+    "parentSimilarity": 0.896551724137931,
+    "parentGroup": 523,
+    "parentPath": "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/WatchClock.mc",
+    "changes": [
+      {
+        "kind": "insert",
+        "oldRange": [
+          20,
+          19
+        ],
+        "newRange": [
+          20,
+          21
+        ],
+        "newLines": [
+          "    // Gregorian.info resolves the current Moment in the watch's local time.",
+          "    // Numeric short format avoids SDK locale text and preserves one layout."
+        ]
+      },
+      {
+        "kind": "replace",
+        "oldRange": [
+          21,
+          22
+        ],
+        "newRange": [
+          23,
+          24
+        ],
+        "newLines": [
+          "        var local = Gregorian.info(Time.now(), Time.FORMAT_SHORT);",
+          "        return [local.day_of_week as Number, local.day, local.month as Number];"
+        ]
+      }
+    ],
+    "status": "REVIEWED"
+  },
+  {
+    "path": "tests/fixtures/public-proof-inputs/e9ef453f333a525bcf5b04c6fd16f109c19c561b5c98970e1285098a27efbcd4.txt",
+    "sha256": "e9ef453f333a525bcf5b04c6fd16f109c19c561b5c98970e1285098a27efbcd4",
+    "source": "tests/fixtures/watch_refresh_cache/AdditionalAssertions.mc",
+    "provenance": {
+      "kind": "original-git-source",
+      "commit": "9a5de861940773528ac88e34bd66e5b3ab4e1a82"
+    },
+    "key": "tests/fixtures/watch_refresh_cache/AdditionalAssertions.mc@e9ef453f333a525bcf5b04c6fd16f109c19c561b5c98970e1285098a27efbcd4",
+    "reviewedExactBody": null,
+    "bytes": 21055,
+    "id": 5,
+    "lines": 230,
+    "parentSimilarity": 0.9311740890688259,
+    "parentGroup": 279,
+    "parentPath": "openspec/changes/spacefox-watchface/evidence/canonical-current-convergence/historical/AdditionalAssertions.mc.txt",
+    "changes": [
+      {
+        "kind": "delete",
+        "oldRange": [
+          231,
+          264
+        ],
+        "newRange": [
+          231,
+          230
+        ],
+        "newLines": []
+      }
+    ],
+    "status": "REVIEWED"
+  },
+  {
+    "path": "tests/fixtures/public-proof-inputs/44a3626100816c0094b01a5ad5ffa13323a09b97c1e5a986cba9080d81685a8e.txt",
+    "sha256": "44a3626100816c0094b01a5ad5ffa13323a09b97c1e5a986cba9080d81685a8e",
+    "source": "tools/watch_integrity_probe.py",
+    "provenance": {
+      "kind": "original-git-source",
+      "commit": "9a5de861940773528ac88e34bd66e5b3ab4e1a82"
+    },
+    "key": "tools/watch_integrity_probe.py@44a3626100816c0094b01a5ad5ffa13323a09b97c1e5a986cba9080d81685a8e",
+    "reviewedExactBody": null,
+    "bytes": 2347,
+    "id": 6,
+    "lines": 27,
+    "parentSimilarity": 0.6666666666666666,
+    "parentGroup": 34,
+    "parentPath": "openspec/changes/close-static-runtime-audit/evidence/prior/tools/watch_integrity_probe.py.txt",
+    "changes": [
+      {
+        "kind": "replace",
+        "oldRange": [
+          9,
+          9
+        ],
+        "newRange": [
+          9,
+          9
+        ],
+        "newLines": [
+          "NAMES=('moreServiceAcceptAndReplay','moreCurrentIntegrity','moreWidePolicy','moreCorruptRecovery','moreTypedMetadata','moreNearLatchReopen','moreOmissionPreservesAge','moreOfflineEmpty','moreCurrentIsoLiterals','moreCanonicalCurrent','morePublisherFloor','moreSourceIdentity','moreRescheduledStale','moreSdkThreeSlots','moreSourcedAscent','moreSourceOnlyReuse','moreGenericRenderer','moreNonfinitePosition','moreStorageFull')"
+        ]
+      },
+      {
+        "kind": "delete",
+        "oldRange": [
+          18,
+          41
+        ],
+        "newRange": [
+          18,
+          17
+        ],
+        "newLines": []
+      }
+    ],
+    "status": "REVIEWED"
+  },
+  {
+    "path": "tests/fixtures/public-proof-inputs/6b5d9d336f2d04c6b273e30c29e9701ac9a532b91256c0630320e752173f5132.txt",
+    "sha256": "6b5d9d336f2d04c6b273e30c29e9701ac9a532b91256c0630320e752173f5132",
+    "source": "tools/watch_timing_current_probe.py",
+    "provenance": {
+      "kind": "original-git-source",
+      "commit": "9a5de861940773528ac88e34bd66e5b3ab4e1a82"
+    },
+    "key": "tools/watch_timing_current_probe.py@6b5d9d336f2d04c6b273e30c29e9701ac9a532b91256c0630320e752173f5132",
+    "reviewedExactBody": null,
+    "bytes": 2768,
+    "id": 7,
+    "lines": 44,
+    "parentSimilarity": 0,
+    "parentGroup": null,
+    "parentPath": null,
+    "changes": null,
+    "status": "REVIEWED"
+  },
+  {
+    "path": "tests/fixtures/public-proof-inputs/21bab07f4a6bb7a8c14dd3a0c280b0f4a83e994bba678818718d0476560687c6.txt",
+    "sha256": "21bab07f4a6bb7a8c14dd3a0c280b0f4a83e994bba678818718d0476560687c6",
+    "source": "tests/fixtures/basic_reschedule/BasicReschedule.mc",
+    "provenance": {
+      "kind": "original-git-source",
+      "commit": "9a5de861940773528ac88e34bd66e5b3ab4e1a82"
+    },
+    "key": "tests/fixtures/basic_reschedule/BasicReschedule.mc@21bab07f4a6bb7a8c14dd3a0c280b0f4a83e994bba678818718d0476560687c6",
+    "reviewedExactBody": null,
+    "bytes": 3985,
+    "id": 8,
+    "lines": 64,
+    "parentSimilarity": 0.9375,
+    "parentGroup": 76,
+    "parentPath": "openspec/changes/fix-device-watchdog/evidence/release-020/prior/tests/fixtures/basic_reschedule/BasicReschedule.mc",
+    "changes": [
+      {
+        "kind": "replace",
+        "oldRange": [
+          7,
+          7
+        ],
+        "newRange": [
+          7,
+          7
+        ],
+        "newLines": [
+          "        return ReschedulePackets.catalog(key);"
+        ]
+      },
+      {
+        "kind": "replace",
+        "oldRange": [
+          30,
+          30
+        ],
+        "newRange": [
+          30,
+          30
+        ],
+        "newLines": [
+          "        before.countdown.equals(\"T- 16:18:18\")&&after.countdown.equals(\"T- 16:38:18\")&&"
+        ]
+      },
+      {
+        "kind": "replace",
+        "oldRange": [
+          42,
+          42
+        ],
+        "newRange": [
+          42,
+          42
+        ],
+        "newLines": [
+          "        v.snapshot().remaining==59898&&v.snapshot().countdown.equals(\"T- 16:38:18\");"
+        ]
+      },
+      {
+        "kind": "replace",
+        "oldRange": [
+          63,
+          63
+        ],
+        "newRange": [
+          63,
+          63
+        ],
+        "newLines": [
+          "        v.snapshot().remaining==58698&&v.snapshot().countdown.equals(\"T- 16:18:18\");"
+        ]
+      }
+    ],
+    "status": "REVIEWED"
+  },
+  {
+    "path": "tests/fixtures/public-proof-inputs/13d61f7fe3f373867bfcc77c6b05822039109de69ddbd2ab5ae92949307c7a9b.txt",
+    "sha256": "13d61f7fe3f373867bfcc77c6b05822039109de69ddbd2ab5ae92949307c7a9b",
+    "source": "tests/test_basic_reschedule.py",
+    "provenance": {
+      "kind": "original-git-source",
+      "commit": "9a5de861940773528ac88e34bd66e5b3ab4e1a82"
+    },
+    "key": "tests/test_basic_reschedule.py@13d61f7fe3f373867bfcc77c6b05822039109de69ddbd2ab5ae92949307c7a9b",
+    "reviewedExactBody": null,
+    "bytes": 16247,
+    "id": 9,
+    "lines": 401,
+    "parentSimilarity": 0.9175891758917589,
+    "parentGroup": "OWN_CURRENT_FULL_READ",
+    "parentPath": "tests/test_basic_reschedule.py",
+    "changes": [
+      {
+        "kind": "replace",
+        "oldRange": [
+          50,
+          50
+        ],
+        "newRange": [
+          50,
+          50
+        ],
+        "newLines": [
+          "def captured_states():"
+        ]
+      },
+      {
+        "kind": "replace",
+        "oldRange": [
+          105,
+          123
+        ],
+        "newRange": [
+          105,
+          121
+        ],
+        "newLines": [
+          "    return records, states",
+          "",
+          "",
+          "def inputs():",
+          "    records, states = captured_states()",
+          "    # These packets and immutable catalogs were produced together by the actual",
+          "    # current motion producer from the same captured states. Never splice a",
+          "    # current projected revision into an unrelated retained catalog.",
+          "    bundle = json.loads((ROOT / 'tests/fixtures/watch_refresh_cache/packets.json').read_bytes())",
+          "    feeds = {name: validate_current_feed(raw.encode('utf-8'), now=CLOCK)",
+          "             for name, raw in bundle['packets'].items()}",
+          "    for name, feed in feeds.items():",
+          "        row = bundle['catalogs'][name]",
+          "        catalog = row['catalog'].encode('utf-8')",
+          "        if (hashlib.sha256(catalog).hexdigest() != feed['catalogDigest'] or",
+          "            json.loads(catalog)['catalogVersion'] != feed['catalogRevision']):",
+          "            raise AssertionError('producer feed/catalog mismatch: ' + name)"
+        ]
+      },
+      {
+        "kind": "replace",
+        "oldRange": [
+          139,
+          149
+        ],
+        "newRange": [
+          137,
+          138
+        ],
+        "newLines": [
+          "        bundle = json.loads((ROOT / 'tests/fixtures/watch_refresh_cache/packets.json').read_bytes())",
+          "        catalogs = {row['catalogDigest']: row['catalog'] for row in bundle['catalogs'].values()}"
+        ]
+      },
+      {
+        "kind": "replace",
+        "oldRange": [
+          151,
+          157
+        ],
+        "newRange": [
+          140,
+          145
+        ],
+        "newLines": [
+          "            \"function \" + key + \"() as String {return \"",
+          "            + json.dumps(canonical_bytes(value).decode(), ensure_ascii=True) + \";}\"",
+          "            for key, value in cls.feeds.items()",
+          "        )",
+          "        lookup = ''.join('if(key.equals(' + json.dumps('sf.obj.'+digest) + ')){return '",
+          "                         + json.dumps(raw, ensure_ascii=True) + ';}' for digest, raw in catalogs.items())"
+        ]
+      },
+      {
+        "kind": "replace",
+        "oldRange": [
+          159,
+          159
+        ],
+        "newRange": [
+          147,
+          148
+        ],
+        "newLines": [
+          "            \"import Toybox.Lang;\\nmodule ReschedulePackets {\\n\" + methods +",
+          "            \"\\nfunction catalog(key as String) as String or Null {\" + lookup + \"return null;}\\n}\\n\""
+        ]
+      }
+    ],
+    "status": "REVIEWED"
+  },
+  {
+    "path": "tests/fixtures/public-proof-inputs/5e088bbf2f593a267d8cb73c36519be3d7dc310091e89e1cbcb4ad459598c95e.txt",
+    "source": "watchface/source/SpaceFoxView.mc",
+    "sha256": "5e088bbf2f593a267d8cb73c36519be3d7dc310091e89e1cbcb4ad459598c95e",
+    "provenance": {
+      "kind": "original-git-source",
+      "commit": "270c3281b8bcb9b1d741f74f2537049f03293dba"
+    },
+    "key": "watchface/source/SpaceFoxView.mc@5e088bbf2f593a267d8cb73c36519be3d7dc310091e89e1cbcb4ad459598c95e",
+    "reviewedExactBody": null,
+    "bytes": 14913,
+    "id": 10,
+    "lines": 146,
+    "parentSimilarity": 0.9724137931034482,
+    "parentGroup": 634,
+    "parentPath": "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/cold/production-snapshot/watchface/source/SpaceFoxView.mc.txt",
+    "changes": [
+      {
+        "kind": "insert",
+        "oldRange": [
+          12,
+          11
+        ],
+        "newRange": [
+          12,
+          12
+        ],
+        "newLines": [
+          "    var localCalendar as Array<Number> or Null=null;"
+        ]
+      },
+      {
+        "kind": "replace",
+        "oldRange": [
+          54,
+          54
+        ],
+        "newRange": [
+          55,
+          55
+        ],
+        "newLines": [
+          "    function snapshot() as ClockSnapshot {var now=_clock.utcSeconds();var current=new ClockSnapshot(_clock.localTimeText(),_schedule.display(now,_active));current.remaining=_schedule.remainingSeconds(now);current.date=context==null?null:context.date;if(_active){current.localCalendar=_clock.localCalendar();}return current;}"
+        ]
+      },
+      {
+        "kind": "replace",
+        "oldRange": [
+          92,
+          92
+        ],
+        "newRange": [
+          93,
+          93
+        ],
+        "newLines": [
+          "        var current=new ClockSnapshot(_clock.localTimeText(),_schedule.display(now,_active));current.remaining=_schedule.remainingSeconds(now);current.date=context==null?null:context.date;if(_active){current.localCalendar=_clock.localCalendar();}"
+        ]
+      },
+      {
+        "kind": "replace",
+        "oldRange": [
+          102,
+          102
+        ],
+        "newRange": [
+          103,
+          103
+        ],
+        "newLines": [
+          "        var now=_clock.utcSeconds();var current=context;var selected=packet;var stale=restoreStatus?restoreStale:current!=null&&current.stale;var rescheduled=restoreStatus?restoreRescheduled:current!=null&&current.rescheduled;if(selected!=null){selected.advance(now);stale=selected.stale;rescheduled=selected.rescheduled;}var remaining=_schedule.remainingSeconds(now);var snapshot=new ClockSnapshot(_clock.localTimeText(),_schedule.display(now,_active));snapshot.remaining=remaining;snapshot.date=context==null?null:context.date;if(_active){snapshot.localCalendar=_clock.localCalendar();}snapshot.stale=stale as Boolean;snapshot.rescheduled=rescheduled as Boolean;"
+        ]
+      },
+      {
+        "kind": "insert",
+        "oldRange": [
+          109,
+          108
+        ],
+        "newRange": [
+          110,
+          110
+        ],
+        "newLines": [
+          "        if(snapshot.localCalendar!=null){dc.setColor(0xD4DFEB,Graphics.COLOR_TRANSPARENT);dc.drawText(195,107,presentation.calendarFont as Graphics.FontType,presentation.calendar(snapshot.localCalendar as Array<Number>),Graphics.TEXT_JUSTIFY_CENTER);}"
+        ]
+      }
+    ],
+    "status": "REVIEWED"
+  }
+]

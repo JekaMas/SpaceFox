@@ -1,0 +1,26 @@
+{
+  "status": "failed",
+  "raw_exit_code": 1,
+  "expected_tests": [
+    "digestLexicalScanPreservesCanonicalIdentity",
+    "assetReadbackRejectsSilentMutation",
+    "generatedAssetBatch",
+    "assetIndexRetainsActiveAndPendingClosures",
+    "assetIndexFuzzAndRecovery",
+    "assetBatchMalformedIndexStateRecovers",
+    "freshStoredCleared"
+  ],
+  "observed_tests": {
+    "digestLexicalScanPreservesCanonicalIdentity": "PASS",
+    "assetReadbackRejectsSilentMutation": "PASS",
+    "generatedAssetBatch": "PASS",
+    "assetIndexRetainsActiveAndPendingClosures": "PASS",
+    "assetIndexFuzzAndRecovery": "PASS",
+    "assetBatchMalformedIndexStateRecovers": "PASS",
+    "freshStoredCleared": "ERROR"
+  },
+  "observed_count": 7,
+  "launcher_nonzero_framework_pass": false,
+  "elapsedSeconds": 62.12178604211658,
+  "sourceStable": true
+}

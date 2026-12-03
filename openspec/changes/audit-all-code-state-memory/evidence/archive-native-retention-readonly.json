@@ -1,0 +1,124 @@
+{
+  "status": "READ_ONLY_HYPOTHESES_SENT_TO_ROOT_NO_NATIVE_EXECUTION",
+  "at": "2026-12-02T22:37:18.300330+00:00",
+  "preflight": {
+    "delivery": "25a593",
+    "fullRead": true,
+    "sources": [
+      {
+        "path": "/Users/jekamas/.codex/AGENTS.md",
+        "resolved": "/Users/jekamas/.local/share/agent-workflow/releases/ec086c0f09a1143c03c6b7a5ddf464c07739aa75/defaults/personal.md",
+        "bytes": 6389,
+        "sha256": "9d356b840566490827038fbde51765a5e9171bfc93ecf501b6662ff19abc7443"
+      },
+      {
+        "path": "AGENTS.md",
+        "resolved": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/AGENTS.md",
+        "bytes": 794,
+        "sha256": "0683e117f44624af3ef9a532acd1d4049a9fa5983e2b2a3c2d37a1cbbb7d3eee"
+      }
+    ]
+  },
+  "completeReads": [
+    {
+      "path": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/source/NativeImmutable.mc",
+      "sha256": "d8602066b246d058ada8a5f14b62bf3b75b98fa67051c750cdb91440ff0f400c",
+      "bytes": 12149,
+      "lines": 111
+    },
+    {
+      "path": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/source/NativeJson.mc",
+      "sha256": "719cd6b3636e240f6225a41c841ee2924cc9c786ab86e3c1fbb23bc7545c8821",
+      "bytes": 6500,
+      "lines": 80
+    },
+    {
+      "path": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/AssetBatchPbt.mc",
+      "sha256": "5fe4924f20211f091d2d034292b9ba6785d5b1a50a51a8ff37da91a15ba2d663",
+      "bytes": 13292,
+      "lines": 130
+    },
+    {
+      "path": "/Users/jekamas/.codex/tmp/spacefox-store31-immutable-write-isolation/Isolate.mc",
+      "sha256": "209213217e473d8535b484a565e38af0a357eb6e7ddea888dceedb4c3f2a0cbd",
+      "bytes": 1307,
+      "lines": 5
+    },
+    {
+      "path": "/Users/jekamas/.codex/tmp/spacefox-store31-immutable-write-isolation/native.log",
+      "sha256": "a6a15fd40e3870bc3318b4ec47ca48a0402bc6b4955b5c4458bc5064824e1211",
+      "bytes": 1542,
+      "lines": 47
+    },
+    {
+      "path": "/Users/jekamas/.codex/tmp/spacefox-store31-fresh-store-isolation/Isolate.mc",
+      "sha256": "6ab4acae958e55d169ef0747893b6448162f3403049ba210473abbf71f2f0b77",
+      "bytes": 1551,
+      "lines": 5
+    },
+    {
+      "path": "/Users/jekamas/.codex/tmp/spacefox-store31-fresh-store-isolation/native.log",
+      "sha256": "78aa4875d88aea64e5c8fe27672d074331d85ad8cd51826dfffb4d1b852274dc",
+      "bytes": 2447,
+      "lines": 64
+    },
+    {
+      "path": "/Users/jekamas/.codex/tmp/spacefox-store31-weak-store-isolation/Isolate.mc",
+      "sha256": "e4f9f16d1dab2d74a22ad8b5fa60bc900d464eb3c5c5ddc4c0230419843f29ab",
+      "bytes": 1508,
+      "lines": 4
+    },
+    {
+      "path": "/Users/jekamas/.codex/tmp/spacefox-store31-weak-store-isolation/native.log",
+      "sha256": "d1f8675a76b44bf7528fafec99044f7108e458adbff001b8d984e0237fb684aa",
+      "bytes": 2871,
+      "lines": 61
+    },
+    {
+      "path": "/Users/jekamas/.codex/tmp/spacefox-store31-hex-scan-isolation/Isolate.mc",
+      "sha256": "6ab4acae958e55d169ef0747893b6448162f3403049ba210473abbf71f2f0b77",
+      "bytes": 1551,
+      "lines": 5
+    },
+    {
+      "path": "/Users/jekamas/.codex/tmp/spacefox-store31-hex-scan-isolation/native.log",
+      "sha256": "0bda48f448921984dec091ae139a8313588da9e1604012c4d6c40a3815bbbdc6",
+      "bytes": 1256,
+      "lines": 35
+    },
+    {
+      "path": "/Users/jekamas/.codex/tmp/spacefox-store31-dictionary-isolation/Isolate.mc",
+      "sha256": "9be81642d828b8a5495c020530bdb5a453b2aed5b3dd6a352a871b99bf2db8b9",
+      "bytes": 1295,
+      "lines": 4
+    },
+    {
+      "path": "/Users/jekamas/.codex/tmp/spacefox-store31-dictionary-isolation/native.log",
+      "sha256": "77064a689e07f5b3a22979c4b45120238b2e7f4de6fc9f12336a79f02b65dbd1",
+      "bytes": 1964,
+      "lines": 46
+    }
+  ],
+  "delivery": [
+    "726ae3 completeNativeImmutable and2logs",
+    "d7a508 completeNativeJson/AssetBatch1-63/weak+hexlogs",
+    "4f876b AssetBatch64-end/private4Isolate sources",
+    "70b90f dictionaryIsolate/log"
+  ],
+  "observations": [
+    "FreshTraceOnly20k passes withusedMemory303200at0\u2192327168at18000. FreshStorePuts20kpasses while306776\u21921149288, about60.9B/iteration between6000and18000. Completion isnotzero-growth evidence.",
+    "freshStoredCleared failsTooManyObjects near10000 evenaftergraphdetach; hexscanvariant alsofails near8000.",
+    "Weakrefs for explicitly named run/store/data/batch/immutable/refs/values/head/parsed/durable/present/coverage/trace allfalse afterhelperreturn. String/ByteArray leaves/internalVM retention werenotmeasured bythoseweakrefs.",
+    "ManualLongStringDictionary andManualStoredIndex20kstable307800/308088. They execute longdynamicobjectkeys/packed concatenation, butmanualindex usesliteral0003 anddoesnotdecodeexistingrows.",
+    "RepeatedValidPuts50kpasses butlogdoesnotmeasureusedMemory. It traversesoneexistingindexrow on everyput. Fresh4puts perstore traverses0+1+2+3=6rows periteration. Thus50kPASSdoesnotruleout anindexdecodeallocation slope thatmanifestsat120kdecodes.",
+    "RootreportsO0samefailure, Dictionary.clear unavailablefixturefailurepreserved, andcrypto-longpayload/removeeachkey controls underway. Thosereportedresults were not executed here."
+  ],
+  "withdrawnHypothesis": "Dictionarykeydestructionretention. Actualmanualdynamiclongkey/packedindex control isstable, so privatefreshdictionary alone doesnotexplain actualput growth.",
+  "minimalNewDiscriminator": {
+    "owner": "NativeImmutable.indexSize(row), lines44-47; productionwriteRaw lines56-57 callsperexistingrow. hash.count.format(%04d) isline67.",
+    "input": "row=64lowercasehexcharacters+0003, precomputed once. Sameowner reused. Outer20000\u00d7inner6calls replicates120000decodeoperations of20kfour-objectstores. SampleusedMemory every2000outeriterations andassertresult==3. NoCrypto/write/NativeBatch/traceconstruction.",
+    "interpretation": "Ifgrowth persists, subdivide into token.toNumber() and fourdigit substring/find. Ifstable, focushash.count.format(%04d)4calls/outeriteration becausemanualpackedcontrol bypassesformat too. Compare exactoperation counts ratherthanPASS-onlycounts.",
+    "alternative": "Onefixedref/fixedpayload andnewstorewith1,2,3,4distinctprecomputedrefs provides linear/quadratic operation-scaling, but indexSize standalone is smaller firstdiscriminator."
+  },
+  "boundary": "Read-onlysource/log review. No new SDK/simulator/process/test/install/API invocation. Rootretainsexclusive nativewrites/execution. Userauthorizedaccountedfragments; effectiveoutputcapunchanged; modelspendunknown."
+}

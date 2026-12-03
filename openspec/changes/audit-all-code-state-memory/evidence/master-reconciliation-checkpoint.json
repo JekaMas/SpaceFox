@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-03T07:34:19.401932+00:00",
+  "inventory_rows": 25049,
+  "current_git_inventory": 25041,
+  "current_paths_missing": [],
+  "retained_removed_paths": [
+    "tests/test_b1_021_admission.py",
+    "tests/test_canonical_sdk_export.py",
+    "tests/test_launch_reminders.py",
+    "tests/test_native_finite_evidence.py",
+    "tests/test_postpublication_predecessor.py",
+    "tests/test_published_release_history.py",
+    "tests/test_release_update_native.py",
+    "tests/test_watchdog_release_qualification.py"
+  ],
+  "statuses": {
+    "REVIEWED_GAPS": 387,
+    "CONTENT_VALIDATED_DEPENDENCY_RECONCILIATION_OPEN": 20798,
+    "NEW_PENDING": 921,
+    "BODY_REVIEWED_PROOF_RECONCILIATION_OPEN": 2553,
+    "ADDED_BODY_REVIEW_OPEN": 293,
+    "HISTORICAL_COMPILED_PROVENANCE_QUALIFIED": 44,
+    "RETIRED_CURRENT_ROUTE_HISTORICAL_WITNESS_BOUND": 8,
+    "REVIEWED": 3,
+    "SOURCE_REVIEWED_COVERAGE_OPEN": 40,
+    "REVIEWED_BASE_OR_DIFF_FINAL_VERIFY_OPEN": 2
+  },
+  "body_statuses": {
+    "BODY_REVIEW_BASELINE_UNCHANGED": 526,
+    "NO_BODY_RECEIPT": 21763,
+    "BODY_REVIEW_EXACT_BYTES": 1722,
+    "REVIEWED_BASE_PLUS_COMPLETE_DELTA": 26,
+    "EXACT_BODY_REUSE": 519,
+    "BODY_RECEIPT_LOOKUP_OPEN": 293,
+    "BODY_REVIEW_REPAIR_RECEIPT_BOUND": 52,
+    "BODY_REVIEW_BASE_AND_REPAIR_RECEIPT_BOUND": 18,
+    "BODY_REVIEW_BASE_AND_INDEPENDENT_DELTA": 59,
+    "COMPLETE_CURRENT_BODY_READ": 9,
+    "BODY_REVIEW_BASE_AND_CURRENT_DELTA_READ": 21,
+    "RETIRED_PATH_RETAINED": 8,
+    "BODY_REVIEW_BASE_CURRENT_DELTA_OPEN": 33
+  },
+  "content_statuses": {
+    "NO_CONTENT_RECEIPT": 4041,
+    "TEXT_READ_DEPENDENCY_REVIEW_OPEN": 6321,
+    "STRUCTURAL_DATA_VALIDATED": 7342,
+    "BINARY_READ_DECODE_OR_PROVENANCE_OPEN": 3855,
+    "COMPLETE_GZIP_CRC_VALIDATED": 288,
+    "FORMAT_OR_OWNERSHIP_REVIEW_REQUIRED": 53,
+    "TABLE_SYNTAX_VALIDATED_SCHEMA_OPEN": 11,
+    "COMPLETE_ZIP_CRC_VALIDATED": 7,
+    "SFR_HEADER_BASE64_VALIDATED_DESCRIPTOR_OPEN": 3131
+  },
+  "proof_boundary": "Orthogonal source-body and content/format receipt reconciliation. Runtime, provenance, dependency and independent final acceptance gaps remain open. No GREEN result is inferred from this merge.",
+  "checkpoint_scope": "Current master snapshot after body/data receipt merge. New peer artifacts and source changes will be reconciled at stable native handoff. This is not a final current-tree closure."
+}

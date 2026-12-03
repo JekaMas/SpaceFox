@@ -20,3 +20,43 @@
 ## Coverage limits that remain visible
 
 Finite PBT/fuzz campaigns establish the recorded properties over their executed inputs. Firmware behavior, native VM internals and physical-watch acceptance require their own observations. An absent physical report or an unreachable installed PRG remains an explicit evidence gap.
+
+The machine-readable verification plan is [verification.json](verification.json). The matching delta requirements are in [the complete-audit specification](specs/complete-audit/spec.md). Planned full-scope nodes remain incomplete until their actual evidence exists.
+
+## Current software verification checkpoint on 2026-12-03
+
+The active scope is SpaceFox reliability testing. Cybersecurity observations remain journal-only. Version0.2.23 has native identity60ab14d1. The exact102selector set on each FR165 profile is reconciled from retained source-bound observations and directly affected current SDK checks. Nineteen owner campaigns retain their separately recorded600second productive runs and original source domains.
+
+The retained peer repaired partial AOD font retention, controlled null bitmap allocation refusal, typed snapshot admission and optional point projection. Current JSON/raster/stored-cell and rocket-animation grammar controls passed on both profiles. Short generated aliases preserve all selected tests and SDK per-test boundaries after the original long command was truncated. Original whole-batch failures remain retained.
+
+The full file ledger separates body reading, content/format evidence and final source/property/provenance dispositions. The verification DAG binds actual native, host, inspection and external cases. A01-A11 software acceptance is checked by tools.complete_audit_acceptance. A12 requires actual signed export/public delivery and separately observed physical attribution. Physical corrected-watch behavior remains unobserved.
+
+Both custody qualifications remain explicit. An earlier dictionary diagnostic lost its original generated source/program while logs survive. The prior typed-shape compressed source container was replaced during the animation extension. All539decoded prior input members were reconstructed and independently verified against original build hashes, with zero mismatches. Original SDK programs and raw results remain retained. Frozen current540and reconstructed539archives have distinct identities.
+
+## Atomic checksum ownership under A04 and A07
+
+NativeImmutable uses one synchronous checksum workspace owned by the application VM. It lives across view, menu and display transitions. Each completed digest resets the native hash. Checksum update/digest failure clears the workspace, and the next valid measurement acquires a clean workspace. Application stop releases it after view teardown. A measurement completes before the immutable owner invokes storage.
+
+Asset identity fixtures are computed independently from their contents with Python hashlib. Fresh digest, path and transfer Strings preserve decoded-input ownership coverage. The event oracle retains its independently maintained present/missing closure and per-event checks.
+
+Permanent regression selectors are assetClosuresStayWithinWatchHeap, immutableChecksumFailureRecovers and immutableChecksumReleasedOnAppStop. The resource selector executes1024warmup and8192complete fixture lifetimes and refuses accumulated memory equal to an entire131072byte FR165 watchface heap. This relative SDK regression bound leaves the accepted asset-data limits unchanged.
+
+The current targeted11selector SDK batches passed on both FR165 and FR165Music. The memory selector held its baseline/final/peak at307760bytes and307776bytes respectively. An allocating mutation is refused by the exact memory assertion at cycle1792. The measured candidate also passed20000full closure lifetimes with a stable307040byte plateau. The source-owned600second asset campaign completed606211productive milliseconds with408318events and1297738assertions. The ordinary real-Storage profile completed16000closures/800frames with a stable73992byte observed peak against its131072byte budget. The final current native software set is GREEN. Full-audit software reconciliation and external delivery retain their separately recorded current status.
+
+## Retained implementation and evidence checkpoints
+
+The canonical progress log and per-file ledgers retain original failures and exact observation scopes. Final current source and evidence reconciliation remains required.
+
+Eighteen state-owner families completed separate600second productive campaigns. Fields and fitness initially failed because generated fixtures retained active callback leases at trace end. Corrected generators explicitly stop, assert subscription/callback release and passed their long runs. Added field-lease and cache-retention owners also passed. Completed unchanged owners retain their source boundaries. At that earlier checkpoint the nineteenth asset-batch owner was RED with TooManyObjects under composite repeated storage lifetimes. The later checksum ownership repair and completed nineteenth campaign are recorded above.
+
+The native batch represents storage failure explicitly as FAILED with owner-driven retry. Asset read/write failures are contained. The compact immutable index supports simultaneous active and pending closures. An ordinary FR165Music watchface probe passed84writes and84reads with real Storage at82984bytes observed peak against its131072byte budget. Unit-test memory results and physical-device observations remain qualified separately.
+
+Confirmed retained repair witnesses include callback teardown reentry, stale timer delivery, settings/menu effect failure, cache publisher-floor release/restart ordering, failed default-loader retry, provider/feed shape boundaries, browser resource cleanup and host child-process ownership. Current final SDK admission, independent peer acceptance, checklist reconciliation and release remain required.
+
+## Typed schedule boundaries and necessary refusals
+
+Selected and upcoming feed rows use one checked conversion to the existing immutable LaunchRecord, Timing, StableId and AcceptedLaunch types. The durable schedule reader shares the same record decoder. Epoch comparisons and countdown precision checks operate on normalized types. All17retained malformed shape cases refuse through the documented ValueError family. A combined malformed source-UTC/ascent record is rejected before epoch arithmetic. Valid explicit null fields remain accepted.
+
+A complete feed is decoded once. Upcoming rows are validated directly without reconstructing, encoding or recursively validating synthetic feeds. Accepted documents retain their original canonical representation and8KiB feed bound. JSON finite numeric conversion is enforced by the parser callback, with standard finite float types and values preserved. Optional malformed provider details preserve the valid primary observation and prior accepted source.
+
+The pin iterator uses an explicit stack and retains a visited set. JSON decoder recursion failure disables the no-work optimization and continues through the ordinary publisher path. Tests distinguish a real decoder failure from traversal over a controlled deep decoded tree and verify both valid and mismatched pins. Traversal page epochs may precede a newer individual launch observation. A missing traversal epoch and a record newer than the supplied clock remain invalid. See evidence/error-contract-review/REPORT.md and self-green.json.

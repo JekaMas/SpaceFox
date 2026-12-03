@@ -1,0 +1,25 @@
+{
+  "scope": "Ordinary watchface128KiB compact fixture, same84objects and actual stored active/pending metadata; no unit-test heap",
+  "command": [
+    "/opt/homebrew/Cellar/openjdk@11/11.0.21/libexec/openjdk.jdk/Contents/Home/bin/java",
+    "-Dfile.encoding=UTF-8",
+    "-jar",
+    "/Users/jekamas/Library/Application Support/Garmin/ConnectIQ/Sdks/connectiq-sdk-mac-9.3.0-2026-10-20-95888f262/bin/monkeybrains.jar",
+    "-f",
+    "/Users/jekamas/.codex/tmp/spacefox-store31-normal-asset-budget/compact-fixture/budget.jungle",
+    "-d",
+    "fr165m",
+    "-o",
+    "/Users/jekamas/.codex/tmp/spacefox-store31-normal-asset-budget/compact-fixture/Budget.prg",
+    "-y",
+    "/Users/jekamas/.codex/tmp/spacefox-cleanup-native-20261117/test.der",
+    "-l",
+    "3",
+    "-O",
+    "2",
+    "-w"
+  ],
+  "exit": 0,
+  "probeSha256": "d3bce0e58a6530a98b5b35731361dc75543f9f83a20dde897e7936eaef5c983c",
+  "programSha256": "6eb5e967e9229172ad3aa9c8cdea947a2a9e3bf5c651d3416d02514307993886"
+}

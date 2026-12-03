@@ -1,0 +1,31 @@
+------------------------------------------------------------------------------
+Executing test assetReadbackRejectsSilentMutation...
+PASS
+------------------------------------------------------------------------------
+Executing test generatedAssetBatch...
+DEBUG (08:05): GENERATED_ASSET_BATCH seeds=64 events=3372 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test assetIndexRetainsActiveAndPendingClosures...
+DEBUG (08:05): ASSET_INDEX entries=84 packedChars=5712 observedUsedPeak=363968
+PASS
+------------------------------------------------------------------------------
+Executing test fixedStoreFourObjects...
+DEBUG (08:05): FIXED_FOUR 0 used=309328
+DEBUG (08:05): FIXED_FOUR 1000 used=309456
+DEBUG (08:05): FIXED_FOUR 2000 used=311056
+DEBUG (08:05): FIXED_FOUR 3000 used=316000
+DEBUG (08:05): FIXED_FOUR 4000 used=320912
+DEBUG (08:05): FIXED_FOUR 5000 used=329856
+PASS
+
+==============================================================================
+RESULTS
+Test:                                     Status:
+assetReadbackRejectsSilentMutation        PASS
+generatedAssetBatch                       PASS
+assetIndexRetainsActiveAndPendingClosures PASS
+fixedStoreFourObjects                     PASS
+Ran 4 tests
+
+PASSED (passed=4, failed=0, errors=0)

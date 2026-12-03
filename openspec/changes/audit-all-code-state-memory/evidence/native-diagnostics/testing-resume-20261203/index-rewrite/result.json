@@ -1,0 +1,18 @@
+{
+  "status": "failed",
+  "raw_exit_code": 1,
+  "expected_tests": [
+    "substringIndexRewrites",
+    "indexedStringReferencesRelease",
+    "fixedStoreFourObjects"
+  ],
+  "observed_tests": {
+    "substringIndexRewrites": "PASS",
+    "indexedStringReferencesRelease": "ERROR",
+    "fixedStoreFourObjects": "PASS"
+  },
+  "observed_count": 3,
+  "launcher_nonzero_framework_pass": false,
+  "elapsedSeconds": 49.663612958043814,
+  "sourceStable": true
+}

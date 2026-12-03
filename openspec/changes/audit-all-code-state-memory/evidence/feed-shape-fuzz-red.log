@@ -1,0 +1,36 @@
+F
+======================================================================
+FAIL: test_feed_shape_fuzz_refuses_without_runtime_exceptions (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_feed_shape_fuzz_refuses_without_runtime_exceptions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 145, in test_feed_shape_fuzz_refuses_without_runtime_exceptions
+    self.assertEqual(failures, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: Lists differ: [(('launch', 'configuration_id'), 'delete'[563 chars]e'")] != []
+
+First list contains 8 additional elements.
+First extra element 0:
+(('launch', 'configuration_id'), 'delete', 'None', 'KeyError', "'configuration_id'")
+
++ []
+- [(('launch', 'configuration_id'),
+-   'delete',
+-   'None',
+-   'KeyError',
+-   "'configuration_id'"),
+-  (('launch', 'country_id'), 'delete', 'None', 'KeyError', "'country_id'"),
+-  (('launch', 'launch_id'), 'delete', 'None', 'KeyError', "'launch_id'"),
+-  (('launch', 'operator_id'), 'delete', 'None', 'KeyError', "'operator_id'"),
+-  (('launch', 'rescheduled'), 'delete', 'None', 'KeyError', "'rescheduled'"),
+-  (('launch', 'site_id'), 'delete', 'None', 'KeyError', "'site_id'"),
+-  (('launch', 'source_validated_utc'),
+-   'delete',
+-   'None',
+-   'KeyError',
+-   "'source_validated_utc'"),
+-  (('launch', 'stale'), 'delete', 'None', 'KeyError', "'stale'")]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.142s
+
+FAILED (failures=1)

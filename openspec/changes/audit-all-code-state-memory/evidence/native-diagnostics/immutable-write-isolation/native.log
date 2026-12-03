@@ -1,0 +1,47 @@
+------------------------------------------------------------------------------
+Executing test freshWriteFaultOwners...
+DEBUG (02:17): FRESH_WRITE_FAULT 0
+DEBUG (02:17): FRESH_WRITE_FAULT 5000
+DEBUG (02:17): FRESH_WRITE_FAULT 10000
+DEBUG (02:17): FRESH_WRITE_FAULT 15000
+PASS
+------------------------------------------------------------------------------
+Executing test repeatedValidPuts...
+DEBUG (02:17): VALID_PUT 0
+DEBUG (02:17): VALID_PUT 10000
+DEBUG (02:17): VALID_PUT 20000
+DEBUG (02:17): VALID_PUT 30000
+DEBUG (02:17): VALID_PUT 40000
+PASS
+------------------------------------------------------------------------------
+Executing test repeatedInvalidPuts...
+DEBUG (02:17): INVALID_PUT 0
+DEBUG (02:17): INVALID_PUT 10000
+DEBUG (02:17): INVALID_PUT 20000
+DEBUG (02:17): INVALID_PUT 30000
+DEBUG (02:17): INVALID_PUT 40000
+PASS
+------------------------------------------------------------------------------
+Executing test freshStoredOwners...
+DEBUG (02:17): FRESH_STORED 0
+DEBUG (02:17): FRESH_STORED 2000
+DEBUG (02:17): FRESH_STORED 4000
+DEBUG (02:17): FRESH_STORED 6000
+DEBUG (02:18): FRESH_STORED 8000
+
+Error: Too Many Objects Error
+Details: Failed invoking <symbol>
+Stack: 
+  -  at 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                               Status:
+freshWriteFaultOwners               PASS
+repeatedValidPuts                   PASS
+repeatedInvalidPuts                 PASS
+freshStoredOwners                   ERROR
+Ran 4 tests
+
+FAILED (passed=3, failed=0, errors=1)

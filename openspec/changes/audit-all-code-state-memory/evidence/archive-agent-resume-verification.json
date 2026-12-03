@@ -1,0 +1,66 @@
+{
+  "agent": "/root/complete_archive_code_audit",
+  "at": "2026-12-02T17:46:13.927871+00:00",
+  "preflight": [
+    {
+      "path": "/Users/jekamas/.codex/AGENTS.md",
+      "resolvedPath": "/Users/jekamas/.local/share/agent-workflow/releases/2950448aac4b9447442882ab7a2cb2e11f456977/defaults/personal.md",
+      "bytes": 9625,
+      "sha256": "4620789aa20c4d1518d8ec4663cd10fc9ceefcad4e7f7d09166ca2c6f86ca8e1",
+      "completeOwnToolRead": true
+    },
+    {
+      "path": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/AGENTS.md",
+      "resolvedPath": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/AGENTS.md",
+      "bytes": 794,
+      "sha256": "0683e117f44624af3ef9a532acd1d4049a9fa5983e2b2a3c2d37a1cbbb7d3eee",
+      "completeOwnToolRead": true
+    }
+  ],
+  "currentConfigLayers": [
+    {
+      "path": "/Users/jekamas/.codex/config.toml",
+      "resolvedPath": "/Users/jekamas/.codex/config.toml",
+      "relevantEffectiveFileValues": [
+        {
+          "key": "tool_output_token_limit",
+          "value": 1000000
+        }
+      ]
+    },
+    {
+      "path": "/Users/jekamas/.codex/config.toml",
+      "resolvedPath": "/Users/jekamas/.codex/config.toml",
+      "relevantEffectiveFileValues": [
+        {
+          "key": "tool_output_token_limit",
+          "value": 1000000
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "entryPoint": "functions.exec -> exec_command -> python3 reads complete saved raw file and prints begin/full body/end",
+    "requestedOuterMaxOutputTokens": 1000000,
+    "requestedInnerMaxOutputTokens": 1000000,
+    "savedLog": "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/openspec/changes/audit-all-code-state-memory/evidence/browser-resources/resource-red-config-verification.log",
+    "savedBytes": 48439,
+    "savedSHA256": "25bba3428ca0d39053f980595575f0e08874e2148872e5ef69c388cbc126d1bd",
+    "beginMarker": "BEGIN-SAVED-48439-BYTE-RED-LOG",
+    "endMarker": "END-SAVED-48439-BYTE-RED-LOG",
+    "bothMarkersModelVisible": true,
+    "reportedOriginalTokenCount": 12125,
+    "modelVisibleMissingMiddleMarker": "\u2026337 tokens truncated\u2026",
+    "result": "FAILED_MODEL_VISIBLE_COMPLETENESS",
+    "sourceConfigReadbackEstablishesLiveApplication": false
+  },
+  "action": "Affected full-output verification/read route held, root notified. No model/path switch, new agent or additional test rerun. Current browser source unchanged by this agent.",
+  "spend": "No paid API call invoked. Provider agent token billing visibility unknown.",
+  "explicitUserException": {
+    "at": "2026-12-02T17:47:22.461457+00:00",
+    "authority": "Root relayed explicit user answer authorizing continuation",
+    "route": "Full raw source/log files remain on disk. Complete numbered fragments are read and accounted in ledger.",
+    "outputLimit": "Observed outer truncation unchanged and declared. No cap-removal claim. No further configuration retries.",
+    "next": "Resume exclusively owned current browser resource/proof repairs through self-GREEN, then all1438archive source audit."
+  }
+}

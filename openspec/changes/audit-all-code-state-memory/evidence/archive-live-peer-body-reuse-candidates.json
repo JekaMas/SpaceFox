@@ -1,0 +1,2716 @@
+{
+  "scope": "Every currently PENDING path in live peer host/test ledgers, exact current bytes matched only against actual completed body receipts. Similarity is not reuse. Independent per-live-path execution/error/resource/PBT applicability remains peer responsibility.",
+  "counts": {
+    "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS": 255,
+    "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE": 23,
+    "EXACT_COMPLETE_ARCHIVE_BODY_REUSE": 5
+  },
+  "paths": [
+    {
+      "livePath": "corpus/real-schedule-20261113/review-r2/audit.py",
+      "bytes": 6915,
+      "sha256": "4b8494511d69622d2c3ef7abbc5fcde30ccfdaf7e55ceaaeaeb9ed22bfa59de7",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/features/bounds-probe.html",
+      "bytes": 1323,
+      "sha256": "cb63e4bea73acc4a3cd464cf6f2877638dc765280cc98f676cbe4b6a49eb802a",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": {
+        "receipt": "browser-resources/fonts-self-green.json",
+        "reading": "Full original current JS body or exact archived HTML plus all font deltas and new tests/helper code read. Current body/source matrix independently reviewed by author, no independent current-caller claim."
+      },
+      "disposition": "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE"
+    },
+    {
+      "livePath": "prototype/features/bounds-probe.js",
+      "bytes": 2068,
+      "sha256": "b9d507e060dcd1c6a2ddc2ed26012ca05921f50a0aeb81d0a28d4bd4c2250c50",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": {
+        "receipt": "browser-resources/fonts-self-green.json",
+        "reading": "Full original current JS body or exact archived HTML plus all font deltas and new tests/helper code read. Current body/source matrix independently reviewed by author, no independent current-caller claim."
+      },
+      "disposition": "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE"
+    },
+    {
+      "livePath": "prototype/features/core.js",
+      "bytes": 13756,
+      "sha256": "67a0ad5206755c4fd5854460a6477c2d2d8a78ba09ce9a4015abc06f899d5153",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/features/data.js",
+      "bytes": 10855,
+      "sha256": "80480c78551740ed22c9b77ef1fcdecbeb9e2067b8b95318d016e9a879fff057",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/features/index.html",
+      "bytes": 4039,
+      "sha256": "3e4bd59b3f50c077244a29a9f4c0dc0b7adf9abb91f5f74ba3c182cc95ddbb47",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": {
+        "receipt": "browser-resources/fonts-self-green.json",
+        "reading": "Full original current JS body or exact archived HTML plus all font deltas and new tests/helper code read. Current body/source matrix independently reviewed by author, no independent current-caller claim."
+      },
+      "disposition": "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE"
+    },
+    {
+      "livePath": "prototype/features/lab.js",
+      "bytes": 15571,
+      "sha256": "837a36ce18bb5e92a2aecc45ff79d96c0ff5088db54b2bd46d126fdcad5d69f7",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": {
+        "receipt": "browser-resources/fonts-self-green.json",
+        "reading": "Full original current JS body or exact archived HTML plus all font deltas and new tests/helper code read. Current body/source matrix independently reviewed by author, no independent current-caller claim."
+      },
+      "disposition": "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE"
+    },
+    {
+      "livePath": "prototype/features/renderer.js",
+      "bytes": 23832,
+      "sha256": "e88c1d67bccbdc186291a4d766b9929707fc3e071d3b4a97e354d2c5f3ac5f8b",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/features/review.html",
+      "bytes": 2509,
+      "sha256": "4241d26a313faf54e91215c9d9bf8a80f6354cc51e62da18a6c34fed74ea2d19",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": {
+        "receipt": "browser-resources/fonts-self-green.json",
+        "reading": "Full original current JS body or exact archived HTML plus all font deltas and new tests/helper code read. Current body/source matrix independently reviewed by author, no independent current-caller claim."
+      },
+      "disposition": "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE"
+    },
+    {
+      "livePath": "prototype/features/review.js",
+      "bytes": 3769,
+      "sha256": "6ce3483bc42d779ecdb045d6e88670ab2a066be120598c9287a350c2d9a5600f",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": {
+        "receipt": "browser-resources/fonts-self-green.json",
+        "reading": "Full original current JS body or exact archived HTML plus all font deltas and new tests/helper code read. Current body/source matrix independently reviewed by author, no independent current-caller claim."
+      },
+      "disposition": "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE"
+    },
+    {
+      "livePath": "prototype/features/sheet.html",
+      "bytes": 2120,
+      "sha256": "ab38946954905a427c6e3670f4e685adce7d873217a176145e9bdb9eef84c6ef",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": {
+        "receipt": "browser-resources/fonts-self-green.json",
+        "reading": "Full original current JS body or exact archived HTML plus all font deltas and new tests/helper code read. Current body/source matrix independently reviewed by author, no independent current-caller claim."
+      },
+      "disposition": "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE"
+    },
+    {
+      "livePath": "prototype/features/sheet.js",
+      "bytes": 1587,
+      "sha256": "d136a80382a368c1fc9d080071c4a1d2631cfa99defae5366cd5e8569e4967c9",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": {
+        "receipt": "browser-resources/fonts-self-green.json",
+        "reading": "Full original current JS body or exact archived HTML plus all font deltas and new tests/helper code read. Current body/source matrix independently reviewed by author, no independent current-caller claim."
+      },
+      "disposition": "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE"
+    },
+    {
+      "livePath": "prototype/features/style.css",
+      "bytes": 2604,
+      "sha256": "88395ffd2053e113b12789e5f96eb8d64c7a637083fbdcaf59372d6379260c4f",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/features/text-bounds.js",
+      "bytes": 1706,
+      "sha256": "1ca596873af87ebf5a3b10d244ee0ec64d84416afa762f9391dad7d2ad5a97db",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/focus/index.html",
+      "bytes": 2935,
+      "sha256": "d9d1899998d3a343c9c41dfb3fb757aa49efaf3230ca66def17431dbbeff0aa7",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": {
+        "receipt": "browser-resources/fonts-self-green.json",
+        "reading": "Full original current JS body or exact archived HTML plus all font deltas and new tests/helper code read. Current body/source matrix independently reviewed by author, no independent current-caller claim."
+      },
+      "disposition": "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE"
+    },
+    {
+      "livePath": "prototype/focus/style.css",
+      "bytes": 1405,
+      "sha256": "f7ec1a757b592e6645fc7e4908e6779d53619120fb9508ee9a316c998b717701",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/layout-data.js",
+      "bytes": 114254,
+      "sha256": "6029a0754fedf7e8c9960df1e86e3649999137b659ef042524e4fd442d65f166",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/marker/compare.html",
+      "bytes": 3175,
+      "sha256": "9de96c58719823ac0040caf693b00ae2028a01b79574b9a2d17676e5524caaf5",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": {
+        "receipt": "browser-resources/fonts-self-green.json",
+        "reading": "Full original current JS body or exact archived HTML plus all font deltas and new tests/helper code read. Current body/source matrix independently reviewed by author, no independent current-caller claim."
+      },
+      "disposition": "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE"
+    },
+    {
+      "livePath": "prototype/marker/compare.js",
+      "bytes": 4992,
+      "sha256": "0f1874fef451bf3bdd4cf9ef6a8cf5f82131676ec64c2d42c36971f6a1f030dd",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": {
+        "receipt": "browser-resources/fonts-self-green.json",
+        "reading": "Full original current JS body or exact archived HTML plus all font deltas and new tests/helper code read. Current body/source matrix independently reviewed by author, no independent current-caller claim."
+      },
+      "disposition": "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE"
+    },
+    {
+      "livePath": "prototype/marker/core.js",
+      "bytes": 10236,
+      "sha256": "e987f425cdadf21be72a34612df67a58236773d581e6c5c76970db210d51eb04",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/marker/data.js",
+      "bytes": 28916,
+      "sha256": "f8378d2c69407c5e33debe5bb22bce3156b39480430d1077ab3dc02c19a8febb",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/marker/index.html",
+      "bytes": 3485,
+      "sha256": "167bab24fac69c07af9808a2b91add08a8fe50dbc32a22d51d6dba6e56c69e72",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": {
+        "receipt": "browser-resources/fonts-self-green.json",
+        "reading": "Full original current JS body or exact archived HTML plus all font deltas and new tests/helper code read. Current body/source matrix independently reviewed by author, no independent current-caller claim."
+      },
+      "disposition": "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE"
+    },
+    {
+      "livePath": "prototype/marker/lab.js",
+      "bytes": 6737,
+      "sha256": "7ebffff3df696979ecd37d4ae0b1c23812080381082f9f51be2ae3eefca3c599",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": {
+        "receipt": "browser-resources/fonts-self-green.json",
+        "reading": "Full original current JS body or exact archived HTML plus all font deltas and new tests/helper code read. Current body/source matrix independently reviewed by author, no independent current-caller claim."
+      },
+      "disposition": "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE"
+    },
+    {
+      "livePath": "prototype/marker/renderer.js",
+      "bytes": 11847,
+      "sha256": "c6d5137378364251c9a3d5bebeb0ebd4f16bad2e8447c06d1b463602a7947709",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/marker/review.html",
+      "bytes": 2989,
+      "sha256": "60f82c6ffbc8da66afd03b2e473755f376107f44824894e433cf641561d212b6",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/marker/review.js",
+      "bytes": 2365,
+      "sha256": "45b6f57e74b11aeff1bbf4ae2407e57abfe6e3c21301633ee1d1ec4bde5da326",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/qualification/core.js",
+      "bytes": 8800,
+      "sha256": "70eea010f9ce4a19b782d77defdb048f3eddd2261f0be8d16730006f739c80dc",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/qualification/index.html",
+      "bytes": 2290,
+      "sha256": "0dda6d625e8a320e4e3460701e07ed264936533713e0bf363bd7dc0a77359510",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": {
+        "receipt": "browser-resources/fonts-self-green.json",
+        "reading": "Full original current JS body or exact archived HTML plus all font deltas and new tests/helper code read. Current body/source matrix independently reviewed by author, no independent current-caller claim."
+      },
+      "disposition": "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE"
+    },
+    {
+      "livePath": "prototype/qualification/lab.js",
+      "bytes": 11557,
+      "sha256": "844f00fc56ba310c707dbe35944ab9f4d9772cd60beeeff59aeba4258476712a",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": {
+        "receipt": "browser-resources/fonts-self-green.json",
+        "reading": "Full original current JS body or exact archived HTML plus all font deltas and new tests/helper code read. Current body/source matrix independently reviewed by author, no independent current-caller claim."
+      },
+      "disposition": "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE"
+    },
+    {
+      "livePath": "prototype/qualification/renderer.js",
+      "bytes": 10982,
+      "sha256": "9044f7a25a8ec8c454d1620a9f3a12ddb7f8dfb3d75d8390199224c5fa7df417",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/qualification/review.html",
+      "bytes": 1831,
+      "sha256": "8e05acd05f1da20d9049d4dcf395f7528a6cb6e3e35b11d7c7cefe1534d2b1cc",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": {
+        "receipt": "browser-resources/fonts-self-green.json",
+        "reading": "Full original current JS body or exact archived HTML plus all font deltas and new tests/helper code read. Current body/source matrix independently reviewed by author, no independent current-caller claim."
+      },
+      "disposition": "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE"
+    },
+    {
+      "livePath": "prototype/qualification/review.js",
+      "bytes": 3535,
+      "sha256": "495a20c1052c37af33705be96f050bce885a0f24cc7904ba4257b22f7e362df6",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": {
+        "receipt": "browser-resources/fonts-self-green.json",
+        "reading": "Full original current JS body or exact archived HTML plus all font deltas and new tests/helper code read. Current body/source matrix independently reviewed by author, no independent current-caller claim."
+      },
+      "disposition": "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE"
+    },
+    {
+      "livePath": "prototype/qualification/style.css",
+      "bytes": 3972,
+      "sha256": "e749ecf2454dfe90dfffb33abd44ec9d311dd9ce40d27ab5c13181613c0ac836",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/research/fixtures.js",
+      "bytes": 1799,
+      "sha256": "58435578fbf2bf0e10b909b5f66bb524faa94d8d477535c8f759531829ac40ed",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/research/generator.js",
+      "bytes": 15125,
+      "sha256": "04461ff44a782ca93d13050b6257bf7add7433a5c9f73f75a785ce57f3e9df73",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/research/index.html",
+      "bytes": 6633,
+      "sha256": "0f58643da499c127726d51399f75cdff0e32ac9dad8709278867668223a394e1",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": {
+        "receipt": "browser-resources/fonts-self-green.json",
+        "reading": "Full original current JS body or exact archived HTML plus all font deltas and new tests/helper code read. Current body/source matrix independently reviewed by author, no independent current-caller claim."
+      },
+      "disposition": "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE"
+    },
+    {
+      "livePath": "prototype/research/lab.js",
+      "bytes": 20673,
+      "sha256": "f90d332c41641a61ab7218ab8ea706427c14c50f5339cc0bc11e3ac6e1ac2074",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": {
+        "receipt": "browser-resources/fonts-self-green.json",
+        "reading": "Full original current JS body or exact archived HTML plus all font deltas and new tests/helper code read. Current body/source matrix independently reviewed by author, no independent current-caller claim."
+      },
+      "disposition": "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE"
+    },
+    {
+      "livePath": "prototype/research/metrics.js",
+      "bytes": 7109,
+      "sha256": "809b0fa2c2a45b32325d80a14233337e481549d1805a6172842110ea892ec3ce",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/research/renderer.js",
+      "bytes": 10668,
+      "sha256": "416b99485ad87cffe6bf68a26c28efa8d02866374c609f6c70675430f1f0d99c",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/research/research.css",
+      "bytes": 8549,
+      "sha256": "75557a1776b783887ac6cc0b2f6806ce333550f5d40aaa9d0f95896d564cf632",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/rocket-models/core.js",
+      "bytes": 2142,
+      "sha256": "e04a6515d2ae44a4d39a0e1f75e973030a7cc82307f5fcd44f79d0cb6609f8fb",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/rocket-models/index.html",
+      "bytes": 3488,
+      "sha256": "f5e6f16a162dd293931b4632c2d6ccd4df4afcb144794cea145599c03df8a093",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": {
+        "receipt": "browser-resources/fonts-self-green.json",
+        "reading": "Full original current JS body or exact archived HTML plus all font deltas and new tests/helper code read. Current body/source matrix independently reviewed by author, no independent current-caller claim."
+      },
+      "disposition": "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE"
+    },
+    {
+      "livePath": "prototype/rocket-models/renderer.js",
+      "bytes": 2594,
+      "sha256": "2218a59f009b5e5f1c889a9dd5b3edf2b7b17b49c2818d495789ae07fc6fed74",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/rocket-models/review.js",
+      "bytes": 9672,
+      "sha256": "f7a825d625b27f0d98c3d7172392a53a647577b257a41aed09829711cd34501e",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": {
+        "receipt": "browser-resources/fonts-self-green.json",
+        "reading": "Full original current JS body or exact archived HTML plus all font deltas and new tests/helper code read. Current body/source matrix independently reviewed by author, no independent current-caller claim."
+      },
+      "disposition": "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE"
+    },
+    {
+      "livePath": "prototype/rocket-models/style.css",
+      "bytes": 856,
+      "sha256": "f3e52bbde64579b07d0aad900782e7d7488176d6478369969181ce9a57592daf",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/vendor/d3-7.9.0.min.js",
+      "bytes": 279706,
+      "sha256": "f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/wide-map/exposure.js",
+      "bytes": 3609,
+      "sha256": "bf33d0b51007db9bf5c5bf1256a2937480d3f10f13f22e3faf3ae79c1949fa48",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/wide-map/index.html",
+      "bytes": 2761,
+      "sha256": "74c1c0c1b5ef73d085361558e97ba688aba99adff5cb46a91e8b7c8369d7495c",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": {
+        "receipt": "browser-resources/fonts-self-green.json",
+        "reading": "Full original current JS body or exact archived HTML plus all font deltas and new tests/helper code read. Current body/source matrix independently reviewed by author, no independent current-caller claim."
+      },
+      "disposition": "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE"
+    },
+    {
+      "livePath": "prototype/wide-map/renderer.js",
+      "bytes": 4731,
+      "sha256": "e0b22f02839087019874daaec25bfd8ff3cc194036f3dc6fb813887b9b83b5ab",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "prototype/wide-map/review.js",
+      "bytes": 10198,
+      "sha256": "21555498dddb4c7b6e7cf613a2d5b4dbc1ea01f69d409c0389ece0d5d6fc96ff",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": {
+        "receipt": "browser-resources/fonts-self-green.json",
+        "reading": "Full original current JS body or exact archived HTML plus all font deltas and new tests/helper code read. Current body/source matrix independently reviewed by author, no independent current-caller claim."
+      },
+      "disposition": "AUTHOR_CURRENT_BODY_REVIEW_AVAILABLE"
+    },
+    {
+      "livePath": "prototype/wide-map/style.css",
+      "bytes": 408,
+      "sha256": "bc96e3223d88243b21b16a60ed43c67ee180ed1eac83073c8b46bf58f8f3b9e2",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tools/audit_marker_native.js",
+      "bytes": 5835,
+      "sha256": "377219564004bb83e0413a49efc54ca6b476846f14c527dfd9fc8b65194c79ab",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tools/generate_native_display04_proof.py",
+      "bytes": 3534,
+      "sha256": "1a926aeca22e69f8476367b535d1f21085b2e3e772779ded005375462086240e",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tools/native_delivery_observer.py",
+      "bytes": 6535,
+      "sha256": "930dceae696001bc861fe98498c784fa0274e0efd6b432ec1092bd2651093cb1",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tools/native_display02_probe.py",
+      "bytes": 4442,
+      "sha256": "88f81357cfb68c4040599d65687aae6b932f58ef143ae8f093aec99965695f1c",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tools/native_display03_probe.py",
+      "bytes": 9899,
+      "sha256": "ae5d0e4ca4100a0c9780fe3df969fd3f2d82a9fb987359b1e2b95e4f6b3c0d2d",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tools/native_full_visual_faults.py",
+      "bytes": 9655,
+      "sha256": "2aeded169ff417a9b579b084f60744ccef040c5a2d6d0c7650b0319c24f3fec9",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tools/native_full_visual_lifecycle.py",
+      "bytes": 4124,
+      "sha256": "53789206c9c0be917df5b54b7e07e85fcf293b0838f24e7d863c86cd39fec1fb",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tools/native_full_visual_quota.py",
+      "bytes": 4282,
+      "sha256": "cc611483e6de14e0d7dba194b5d467d1fa23fc081859fe98db6508a082f1bb81",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tools/native_full_visual_timing.py",
+      "bytes": 4805,
+      "sha256": "5459242f8bdf92a04bd730bed1511fa648677c7fe615877a1c6a520d7db58a1a",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tools/native_language_settings_observation.py",
+      "bytes": 4650,
+      "sha256": "8acf9a9db378a3b46400d658df2bec588b63a2b1982d6c31b582c3907b5d7ba8",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tools/native_selected_scene_observation.py",
+      "bytes": 6155,
+      "sha256": "d68ddc3b81b5d3d20dd2724cdcf35dc82b2b9b4114745fc9fd5417044e4f1910",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tools/native_settings_readability.py",
+      "bytes": 8060,
+      "sha256": "1963c607ab360dfe23c406ad290645461022bdfca158594eb22258577e80da45",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tools/native_site_flag_observer.py",
+      "bytes": 2126,
+      "sha256": "90a91333f68062ed6c5b395fe44d3fdd186029d4c477b8d97c5ef970cb0d9c2e",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tools/native_site_flag_tests.py",
+      "bytes": 13176,
+      "sha256": "5f92e89963299e1eb1ea73fa160eb3671aa3a80d856ad80120da7254906c88bd",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tools/native_timing_settings.py",
+      "bytes": 22658,
+      "sha256": "e31ae26dd77796843d89024a9246a130516fb46ac27d342fdb71def8ec9d15ad",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tools/vendor/d3-7.9.0.min.js",
+      "bytes": 279706,
+      "sha256": "f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539",
+      "sourceLedger": "host-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/basic_launch_logic/LaunchLogic.mc",
+      "bytes": 3128,
+      "sha256": "9ec7e547310618617923d7d45b3d9e9a58fd052834a769b3c691753a30ffd3bb",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/basic_platform_metrics/MetricBoundary.mc",
+      "bytes": 5861,
+      "sha256": "12e77f41046593eaf4ffafb1e129d6cb45835c0ed212c684e50b77202dd5fc24",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/basic_reschedule/BasicReschedule.mc",
+      "bytes": 4105,
+      "sha256": "588de3a6aa00e7301fc7e97cbc368532dad6b153edff7ff93541ad4e2d1aaaac",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/basic_selected_scene/SelectedPackets.mc",
+      "bytes": 15746,
+      "sha256": "f208b9b2b70471418d9a020afe4a6879b266e14511c346fdd9472177a22e119c",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/basic_selected_scene/SelectedScene.mc",
+      "bytes": 7884,
+      "sha256": "49524c52e4fa2607c69289c41f043f9ba555d70ca4756975b1d22b8115d8875f",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/basic_sparse_status/SparseStatus.mc",
+      "bytes": 1648,
+      "sha256": "7801cdbd8744c75b7d22a5cb6a3727652f0111be3075e29648f2c404cec6421f",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/basic_time_fields/BasicTimeFields.mc",
+      "bytes": 6602,
+      "sha256": "e5ca841eebff3e21692166b57c1d76236e51ac3eeb77ccfd5c4829e495536376",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/build/Api6Only.mc",
+      "bytes": 475,
+      "sha256": "55a18260fa9ecbb6b8ee65792a247d0cac5ec5e3111003b80c250145b0002876",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/current_clock_convergence/ClockTests.mc",
+      "bytes": 4706,
+      "sha256": "81f52d0e6a675ecb7459bb61bc1f5e3f0be919f5d5377e0bbeaadadc5ccf0cdf",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/current_clock_convergence/ExactPacketTests.mc",
+      "bytes": 1838,
+      "sha256": "8a5822adc16d5c05f57b7b1a8df9be89d3ff81683de8d051deb7d630214c4ec2",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/current_clock_convergence/linux_runner.py",
+      "bytes": 533,
+      "sha256": "242f587184974046ea82902909a6611fe818668e67850fae16f9fbf56e768b31",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/current_clock_convergence/linux_runner_exact.py",
+      "bytes": 551,
+      "sha256": "f3634b8e35f6f116b314055ee32798a8d1b903cd41794d2a14889b932b461272",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/current_clock_convergence/probe.py",
+      "bytes": 4168,
+      "sha256": "25def0809349a426f68f0b39a2c181bc0df0b4607039a9bdb9a00735aba6f5dd",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/current_clock_convergence/probe_exact.py",
+      "bytes": 4509,
+      "sha256": "2c54a0f9cdc069f1b89e23b6194f781238e0494ff8717ea754a434fc296bf447",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/display04_bitmap_trace/TraceBitmap.mc",
+      "bytes": 2311,
+      "sha256": "ceef289608b2e6ed5400f63364311effd052f6ae34907cc7a473bcce89980960",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/display04_font_trace/TraceFonts.mc",
+      "bytes": 1706,
+      "sha256": "3c13fb3b8ccabceab48d37a6f8cad5d66b220d2972f1df3a6ab02e134e698a19",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/display04_operation_trace/Trace.mc",
+      "bytes": 2891,
+      "sha256": "edd83bea60f90ec40264445f53471f6164c0ab98696e31d46e8ef7c5b9973539",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/display04_ready_asset_trace/ReadyAssetTrace.mc",
+      "bytes": 3548,
+      "sha256": "15c3774008966d7a43bd2d64e39479c503bda32736980497383837534eb6946f",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/display04_ready_low_trace/ReadyLowDimensions.mc",
+      "bytes": 6287,
+      "sha256": "8d0ca5a622e1464a64daeb85336beae2e648eb79523980ed53e368a6a9140f21",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/display04_ready_low_trace/ReadyLowTrace.mc",
+      "bytes": 4784,
+      "sha256": "d8a07dadde65325abb99738dd493fa421d89b0271af92ddb8600194866e407cb",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/display04_ready_mask/ReadyObserver.mc",
+      "bytes": 4507,
+      "sha256": "57c3c1bbbb406ea108d20bc11189e3809a5840432bcdf537d8395d1201a298a1",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/display04_ready_operation_trace/ReadyTrace.mc",
+      "bytes": 2902,
+      "sha256": "6c7d1dc5786d4d767ab01b27d9c047a1519fd99376713836bc028644c0f9fd9c",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/display04_scale_trace/TraceScale.mc",
+      "bytes": 1599,
+      "sha256": "23d65203f7e890829dc0a59f3af22a41320d780d95d07aabc7384936251ae1b2",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/final_design/AodGallery.mc",
+      "bytes": 1405,
+      "sha256": "1d95877920501199d6437978e25222e586f99c9465dfc7f9c13b1faeec558afe",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/final_design/LifecycleProbe.mc",
+      "bytes": 4904,
+      "sha256": "055213e474c56399138760dcde6660a3682b3cfc8bc7de618eee7e43a3190d64",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": {
+        "archiveGroup": 922,
+        "representative": "openspec/changes/spacefox-watchface/evidence/watch-refresh-cache-whole/linux-runtime/lifecycle/Probe.mc",
+        "paths": [
+          "openspec/changes/spacefox-watchface/evidence/watch-refresh-cache-whole/linux-runtime/lifecycle/Probe.mc"
+        ],
+        "notes": {
+          "body_status": "REVIEWED",
+          "execution_status": "HISTORICAL_APPLICABILITY_TRACE_OPEN",
+          "states": "Complete827 parent plus73line lifecycle selectors. Actual animation wake/settings/sleep/hide reset,2000/3000inclusive bounds, LOW minute guard uses substituted maintenance counter, five locale weekdays/midnight and actual Gregorian smoke.",
+          "errors_recovery": "Broad validator catches may count unrelated exception, cleanup onHide success only. onShow/wake real callbacks can fail in old SDK.",
+          "memory_ownership": "Real buffer+view/fonts/animations with fake clock; maintenance override deliberately bypasses graphics in minute guard, separate local calendar no packet/network.",
+          "pbt_fuzz": "Finite lifecycle properties, no actual LOW drawing/pixel/memory in substituted-maintenance test, actual OS Gregorian only smoke. Current root models/ports separate."
+        },
+        "receipt": "archive-source-index.json + archive-review-notes.json + archive-fragment-ledger.jsonl"
+      },
+      "authorCurrentFontBodyReview": null,
+      "disposition": "EXACT_COMPLETE_ARCHIVE_BODY_REUSE"
+    },
+    {
+      "livePath": "tests/fixtures/final_design/LocalMidnightProbe.mc",
+      "bytes": 1195,
+      "sha256": "c164004368727f166bab6198be9d336b48158a210e8a5cbf25ea0943f8498e62",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/final_design/NaturalAnimationProbe.mc",
+      "bytes": 1509,
+      "sha256": "441b5f5bf65195785ce71e934c030dd4783ec5bd501418f602ad4bdc319c737d",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/final_native_timing_settings/Assertions.mc",
+      "bytes": 6946,
+      "sha256": "27988221d3fb637fbc43692dba72a020979e86121d9926ca79ebd7bf8f88af10",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/native/NativeMetrics.mc",
+      "bytes": 1086,
+      "sha256": "8e16ac99b9958a459d7b93d4403c8be2c24d99dd7b53fa18f0b76e6911e6b79c",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": {
+        "archiveGroup": 257,
+        "representative": "openspec/changes/spacefox-watchface/evidence/basic-selected-scene-whole/public/network/production-snapshot/watchface/source/NativeMetrics.mc.txt",
+        "paths": [
+          "openspec/changes/spacefox-watchface/evidence/basic-selected-scene-whole/public/network/production-snapshot/watchface/source/NativeMetrics.mc.txt",
+          "openspec/changes/spacefox-watchface/evidence/display02/prior/watchface/source/NativeMetrics.mc",
+          "openspec/changes/spacefox-watchface/evidence/final-local-review-20261115/historical-low-recovery/sources/watchface/source/NativeMetrics.mc.txt",
+          "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/cold/production-snapshot/watchface/source/NativeMetrics.mc.txt",
+          "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/english/production-snapshot/watchface/source/NativeMetrics.mc.txt",
+          "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/observer/production-snapshot/watchface/source/NativeMetrics.mc.txt",
+          "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/unit/production-snapshot/watchface/source/NativeMetrics.mc.txt",
+          "tests/fixtures/retained-pre-display03/tests/fixtures/native/NativeMetrics.mc"
+        ],
+        "notes": {
+          "body_status": "REVIEWED",
+          "execution_status": "HISTORICAL_APPLICABILITY_TRACE_OPEN",
+          "states": "Complete18line NativeMetrics module. Disabledbydefault, sampletrackshighestusedmemory andprintsused/free/total/time/owner, writes/failurelogs onlyenabled.",
+          "errors_recovery": "System.getSystemStats/Time.now/System.println errorspropagate, evenfromdiagnosticcatch calls, nofallibleloggingcontainment.",
+          "memory_ownership": "Onlyglobals enabled/traceStores/ownerTag/highest, finiteplainstrings andtransientlogconcat. sampledHigh isendpointmaximum notcontinuousheap/graphicspeak.",
+          "pbt_fuzz": "Instrumentationownerstatementoffinproductionmustbeverifiedatentrypoint, notcommentalone. Eightcopiesexactbody, externalSDKstatssemantics/sourceID boundariesOPEN."
+        },
+        "receipt": "archive-source-index.json + archive-review-notes.json + archive-fragment-ledger.jsonl"
+      },
+      "authorCurrentFontBodyReview": null,
+      "disposition": "EXACT_COMPLETE_ARCHIVE_BODY_REUSE"
+    },
+    {
+      "livePath": "tests/fixtures/native_timing/TimingCases.mc",
+      "bytes": 3573,
+      "sha256": "906a7de4df8510add6f1b65e798f0aebf36f71aa29346c53bd10d34940b571c2",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/native_timing/TimingFixtures.mc",
+      "bytes": 13106,
+      "sha256": "7f665bda61b5a5e5f7d20f4be5c49bd0a21ac9d699dfd860b681055ea6de3d26",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/sfr1m-current/regenerate.py",
+      "bytes": 1635,
+      "sha256": "5d7ee072e20e6b3273cd17a2486a0f0c250b30e9cc558501a064cb5915370e90",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/sourced_ascent_end/Assertions.mc",
+      "bytes": 2024,
+      "sha256": "c31364985b487e2a6ff8b54ecd3946a5cd6ddba5756872b88a5f7a31857982df",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/watch_refresh_cache/AdditionalAssertions.mc",
+      "bytes": 24291,
+      "sha256": "94eed9cda4cee00ee1dbcd5c7880736a97b66a7e4984f4b1abd07bb89f4c7d9c",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/watch_refresh_cache/Assertions.mc",
+      "bytes": 22552,
+      "sha256": "7ac443a23d5a3fa45b7de8eadba9a14c124aca6006f0538e15fcf646540814c9",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/watch_refresh_cache/ComposedBatteryAssertions.mc",
+      "bytes": 1686,
+      "sha256": "33064433cf783f846acd601fc52a755997eaa9c939eae409526e7515337b6381",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/watch_refresh_cache/ComposedFieldsAssertions.mc",
+      "bytes": 4215,
+      "sha256": "a3de5f34bc615908d4012899357f9fdc2d45a7f752e3e6633213e5a3ea14d010",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/watch_refresh_cache/CrossVmApp.mc",
+      "bytes": 6426,
+      "sha256": "0f864602845e13e9da53715617d817ecc9b550b91cfcef2a5b4f4f0fa4b39e0a",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/watch_refresh_cache/IdentityAssertions.mc",
+      "bytes": 1642,
+      "sha256": "fffbea26526a006f0d01389070170165ea95dc38c8bce5201b6e82cd45f595e3",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/watch_refresh_cache/NativeSourceTimes.mc",
+      "bytes": 6640,
+      "sha256": "86abcd251ed68f88055279e0d98ca3adc7f017a86d7fa2bd14f91c44cb6bb4dc",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": {
+        "archiveGroup": 37,
+        "representative": "openspec/changes/close-static-runtime-audit/evidence/prior/watchface/source/NativeSourceTimes.mc.txt",
+        "paths": [
+          "openspec/changes/close-static-runtime-audit/evidence/prior/watchface/source/NativeSourceTimes.mc.txt",
+          "openspec/changes/spacefox-watchface/evidence/basic-selected-scene-whole/public/network/production-snapshot/watchface/source/NativeSourceTimes.mc.txt",
+          "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/mask-active-ru454/precompile-generated/source/NativeSourceTimes.mc",
+          "openspec/changes/spacefox-watchface/evidence/final-local-review-20261115/historical-low-recovery/sources/watchface/source/NativeSourceTimes.mc.txt",
+          "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/cold/production-snapshot/watchface/source/NativeSourceTimes.mc.txt",
+          "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/english/production-snapshot/watchface/source/NativeSourceTimes.mc.txt",
+          "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/observer/production-snapshot/watchface/source/NativeSourceTimes.mc.txt",
+          "openspec/changes/spacefox-watchface/evidence/final-native-timing-settings/unit/production-snapshot/watchface/source/NativeSourceTimes.mc.txt",
+          "tests/fixtures/retained-pre-display03/watchface/source/NativeSourceTimes.mc"
+        ],
+        "notes": {
+          "body_status": "REVIEWED",
+          "execution_status": "REFERENCE_TRACE_PENDING",
+          "states": "Complete62line ISO source-time parser read, shared by9exact paths. Calendar/basic/week dates, bounded year range, lexical time/offset/fraction parsing, global Z expansion and UTC-second/subsecond comparison reviewed.",
+          "errors_recovery": "Malformed digits/date/week/time/offset throws internally, nativeSourceIso catches and returns false. Null lexical timestamp accepted as optional. Python3.12 lexical quirks are explicit historical contract.",
+          "memory_ownership": "String substrings/character arrays and small units/result arrays are local, scans bound by input string length. No retained resource or recursion.",
+          "pbt_fuzz": "Exact producer-version lexical parity corpus, malformed/overflow fuzz and current native receipt applicability need per-copy tracing."
+        },
+        "receipt": "archive-source-index.json + archive-review-notes.json + archive-fragment-ledger.jsonl"
+      },
+      "authorCurrentFontBodyReview": null,
+      "disposition": "EXACT_COMPLETE_ARCHIVE_BODY_REUSE"
+    },
+    {
+      "livePath": "tests/fixtures/watch_refresh_cache/TimingAssertions.mc",
+      "bytes": 7678,
+      "sha256": "fd60ac1490798f1aede8aafa77cc4fd7c6f7c86b1dcd69cdb23a7c502038164d",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/watch_refresh_cache/build_integrity.py",
+      "bytes": 5108,
+      "sha256": "24c2e8c4ffee5dd03cdb682dc6d9f7190f271dbfeb9beb00e24a27bc395db56b",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/watch_refresh_cache/build_omission.py",
+      "bytes": 2060,
+      "sha256": "317ea87b6297b503592a5687f3b893b65b138e793d7643584a2da7958b70ebd4",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/watch_refresh_cache/build_packets.py",
+      "bytes": 3943,
+      "sha256": "72efa7a0a8c9b69d21c445eb4382a0815c3990aeb86cfabfc4a1a21d0293adab",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/fixtures/watch_refresh_cache/build_unresolved.py",
+      "bytes": 5893,
+      "sha256": "cce4b083234e672a6333c52a099a8630755d525257e9ded9ed61394f8ce958b1",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/geography_artifact_helpers.py",
+      "bytes": 1653,
+      "sha256": "2f05cae32605aad68db7cab8214f20aea9dbb954d93e767d98d2b43ceb5de56b",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/model_pixel_support.py",
+      "bytes": 1090,
+      "sha256": "8bc716cf0042ce17f6101803b06c05ac598788fdefddf32883224f129d529082",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/batch-current/Probe.mc",
+      "bytes": 5717,
+      "sha256": "0c326d2790abb3db5b2a9c23992c0cbc770e85ade61096be31545c4b48fc8bdb",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/batch-source-age/Probe.mc",
+      "bytes": 6403,
+      "sha256": "62e7d37ee28f28ac6ef1b78676825101e124789412cf2421cbe834897d33aab1",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_304_callback.py",
+      "bytes": 2656,
+      "sha256": "09b71cbfa13ae266f8111b1e315ab868f0e07af6c809b2988a43609530f68e54",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_batch_age.py",
+      "bytes": 5143,
+      "sha256": "b4b347c55055a7a616ccc236824df73171ed8c3cc54a994fd1d90b08d71238bc",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_batch_current.py",
+      "bytes": 4561,
+      "sha256": "d965833d19d909c6c7908482bd13a79d124343c2c6aa71b6d87be2d07734c39f",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_batch_marker_fault.py",
+      "bytes": 5064,
+      "sha256": "a287ad184722358105fc245024cd6ab424007afd17ff3b67b1d62578b6029b10",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_callback.py",
+      "bytes": 7931,
+      "sha256": "c32f27f55a81f2201ff0cca25e4451f77d50d1a545f52159feec17412861da4a",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_context_header.py",
+      "bytes": 3277,
+      "sha256": "13f54b17b03cb7c5e83dd2a0aeaa1c8e3849dd370bf715811c447b9a502654c0",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_core_fault_roles.py",
+      "bytes": 4773,
+      "sha256": "91901bb16270a327381010924dc212cb258b35568e54f49028249660f496f5bd",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_fallback.py",
+      "bytes": 7149,
+      "sha256": "16d170484a046f07ea7c57148a405462332aa48e671dd392a056eb8f27aa2d44",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_feed_bounds.py",
+      "bytes": 4243,
+      "sha256": "d5ad7c95c6fe17a392ffb23a9b71d5048cce5ae2f843395f9f8460e117f77523",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_feed_bounds_ordinary.py",
+      "bytes": 3984,
+      "sha256": "a4af1377c579a8abf8b60a148f1f9ede5136770a7f145d5d60ffa119105cc97c",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_feed_controls.py",
+      "bytes": 1297,
+      "sha256": "8aea031e8c37b82df57c082a4717e8832e07b6da8eb88074b4bbce4e82bf4cee",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_fresh_crossvm.py",
+      "bytes": 4904,
+      "sha256": "31c6cce3456aed0bae35d5446964a5443c27ae1f1fe17600cf231e39ccf75f4f",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_fresh_retained.py",
+      "bytes": 3679,
+      "sha256": "a29549b8f8c20ed180f4564fb1862fdf3de6c13ed5d62a864b016a6c635c26cb",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_fullpositive.py",
+      "bytes": 2469,
+      "sha256": "5950d734e7edb59200b7c65b2c84726dd2028c320fd0fb684f42ef3884369783",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_fullreject2.py",
+      "bytes": 2645,
+      "sha256": "794d90a7abd7cd495d464ed35df6c671f43b1048b07f49d3874e1a75887d651f",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_fullstore.py",
+      "bytes": 2442,
+      "sha256": "4fde10420f189ffda6cb23feef64d31f650d5faf1308bf1961c7d2a5b60a922f",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_grammar.py",
+      "bytes": 1253,
+      "sha256": "00a1e567926527352ab9a908ff0488b449f9c081c112d34714c92acf9d3a4ef6",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_late.py",
+      "bytes": 2749,
+      "sha256": "eaddc072e4b6f6799e68bb5cb6a9782c54d3d85be739621d718a956ef027e5da",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_map_only.py",
+      "bytes": 3355,
+      "sha256": "1260b92d7d00397e81d6157ca17825eb90c2f79affb153ef595f043df918d540",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_phases.py",
+      "bytes": 5693,
+      "sha256": "f0b1be4d64a0172f94e2adb097fa8ad2148e3f4cc8690d3f1b2e678be2f9cbbe",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_race.py",
+      "bytes": 3661,
+      "sha256": "63635dff335546b840f3c5d12501643d8894605a1864b6aa8b2a4397e7915aae",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_raster_fault.py",
+      "bytes": 7329,
+      "sha256": "2749b3e8d962e893e2427b1b623430aa8ce4bea682c9b48124b269b97f03cd3f",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_realview.py",
+      "bytes": 6417,
+      "sha256": "22aec8ec704f44d7b8ceaa90209973a9db2da871123f740197a600f5b377d4c7",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_release_cache.py",
+      "bytes": 5601,
+      "sha256": "d2f7dd518c9b70f70e65257c45955c41f83088ca50b75f75975f9a7f3bbce2a4",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_reschedule_view.py",
+      "bytes": 3459,
+      "sha256": "51a1cd1b254f50bd3699be178aaacdcc8eab61f5f5d2bb9664c2591f1445de78",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_ru_draw.py",
+      "bytes": 2314,
+      "sha256": "f25765d57d16ddc2d5e29469fc319e414c5fef7bbdddcd0227385a2d3c8bb518",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_ru_draw_hide.py",
+      "bytes": 2757,
+      "sha256": "8ad1590d098b7169c4996533eb21e6a77dc4bcbe5ac359a6bb7d284e16127360",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_ru_draw_io.py",
+      "bytes": 2399,
+      "sha256": "7fd54f91927680b3ed68e3dd8915e4b2c323e040dcf9f0a81c5d0fc1b9ff7c90",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_site_independence.py",
+      "bytes": 2643,
+      "sha256": "a7315bf388b81d417f820f3b3c36019f378e4939c776477c1848a2dc82d9c6a7",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/build_unresolved.py",
+      "bytes": 1301,
+      "sha256": "b3f677569732601d0a7baabb8d2b0e44f418e0c3d35c3bd1cc443ff4f3c1754d",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/callback-skew/Probe.mc",
+      "bytes": 5684,
+      "sha256": "c400a17e491fdefcceaffef7e7fa4e42f58f1ff0f0ef9df7c3fa15bf810bd264",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/current-508/CurrentSettingsReopen.mc",
+      "bytes": 2225,
+      "sha256": "a013da66ea9a483eb796c2fb7319ebbf0a346e89998b87926276732f08b29113",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/current-508/CurrentUiFrames.mc",
+      "bytes": 3209,
+      "sha256": "7c59e2dd7235bfdae2aaa355e727e37315ca516af477916311e6dc97c7097d77",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/current-508/build_batch_age.py",
+      "bytes": 5121,
+      "sha256": "ad12909b0438afc6178ae5975d980886678fb9b6752ed2e67e8929d73655672d",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/current-508/build_current_map.py",
+      "bytes": 7101,
+      "sha256": "bb35cfa37f0d200a86309f4c539ee372087b9d703c11ed712959796314077892",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/current-508/build_current_ru.py",
+      "bytes": 7118,
+      "sha256": "e2f9b44174313c64b5a1c96a33981dce213515f66a70745651b258da71812ed0",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/current-508/build_current_settings_reopen.py",
+      "bytes": 1182,
+      "sha256": "cdc962a1c5c66be3e7ee2b486ed33b559cc3b66486a03fb9086fdd141eb26ccb",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/current-508/build_current_ui_frames.py",
+      "bytes": 1179,
+      "sha256": "0116434c514782ca575708469d5829252f2290fd067196e513657e320734dac7",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/current-508/build_fallback.py",
+      "bytes": 7127,
+      "sha256": "0f97cb7d295c77d8ad10c6c758cbbaddd61b2965b095de9ff29aecd2dc3153ab",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/current-508/build_realview.py",
+      "bytes": 6395,
+      "sha256": "3da03ae9e18ff8d265bfea37209fd47f047ce775d854e9076a54ae1db792ae27",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/current-508/build_reopen_diagnostic.py",
+      "bytes": 2215,
+      "sha256": "894a80dcdae4f290de5e284439aef4c37a439d3f5839df78a1eb76f338255808",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/fallback-draw/Probe.mc",
+      "bytes": 4803,
+      "sha256": "1ee92048b009e7e3d1123b7653651759955770c74ede5373e9d09fc4b7861a95",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/feed-controls/Probe.mc",
+      "bytes": 99903,
+      "sha256": "b63243efa1c204b398daa29889ac3046a346a672a612aa600215cf25888a84a3",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/full-clean/Probe.mc",
+      "bytes": 3622,
+      "sha256": "afc530af7bd8e661393a952f4a110967fc0d9aeaf811113925af0b353b68f361",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": {
+        "archiveGroup": 308,
+        "representative": "openspec/changes/spacefox-watchface/evidence/current-native-scene-whole/full-clean/Probe.mc",
+        "paths": [
+          "openspec/changes/spacefox-watchface/evidence/current-native-scene-whole/full-clean/Probe.mc"
+        ],
+        "notes": {
+          "body_status": "REVIEWED",
+          "execution_status": "HISTORICAL_APPLICABILITY_TRACE_OPEN",
+          "states": "Complete22line quota parent/deltas. phase=clean first deletes up to4096owned sf.control.fill keys32per8ms slice, snapshots accepted seal/floor; fill tries32000/4096/512/64/1byte tiers4writesper8ms until StorageFull each tier.",
+          "errors_recovery": "Unexpected exception or4096bound only logs FAILED thenreturns, timer remains referenced and no terminalassert. snapshot assumes nonnullcommit/pins. Timer.start/stop and snapshot failures unhandled. Exact storagefull type required.",
+          "memory_ownership": "At mostonepaddingarray retained,32KBlargest, persistedfiller bounded4096keys. On complete timerstop/null, fillpaddingnull afterlasttier; no onHide/OnStop cleanup. Other accepted keys intendedread-only but externalnamespace uniqueness mustbind.",
+          "pbt_fuzz": "Finite actualSDKquota precondition/cleanup owner, source alone not actual capacity/full condition. Logs distinct failed/completed labels need driverassertions, all prior accepted hashes mustmatch; no hostfake quota substitute."
+        },
+        "receipt": "archive-source-index.json + archive-review-notes.json + archive-fragment-ledger.jsonl"
+      },
+      "authorCurrentFontBodyReview": null,
+      "disposition": "EXACT_COMPLETE_ARCHIVE_BODY_REUSE"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/full-fill/Probe.mc",
+      "bytes": 3620,
+      "sha256": "eaee46a5ebf640f714e15b3880857323040cc64119cffdcfb134999732dee03e",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": {
+        "archiveGroup": 309,
+        "representative": "openspec/changes/spacefox-watchface/evidence/current-native-scene-whole/full-fill/Probe.mc",
+        "paths": [
+          "openspec/changes/spacefox-watchface/evidence/current-native-scene-whole/full-fill/Probe.mc"
+        ],
+        "notes": {
+          "body_status": "REVIEWED",
+          "execution_status": "HISTORICAL_APPLICABILITY_TRACE_OPEN",
+          "states": "Complete22line quota parent/deltas. phase=fill first deletes up to4096owned sf.control.fill keys32per8ms slice, snapshots accepted seal/floor; fill tries32000/4096/512/64/1byte tiers4writesper8ms until StorageFull each tier.",
+          "errors_recovery": "Unexpected exception or4096bound only logs FAILED thenreturns, timer remains referenced and no terminalassert. snapshot assumes nonnullcommit/pins. Timer.start/stop and snapshot failures unhandled. Exact storagefull type required.",
+          "memory_ownership": "At mostonepaddingarray retained,32KBlargest, persistedfiller bounded4096keys. On complete timerstop/null, fillpaddingnull afterlasttier; no onHide/OnStop cleanup. Other accepted keys intendedread-only but externalnamespace uniqueness mustbind.",
+          "pbt_fuzz": "Finite actualSDKquota precondition/cleanup owner, source alone not actual capacity/full condition. Logs distinct failed/completed labels need driverassertions, all prior accepted hashes mustmatch; no hostfake quota substitute."
+        },
+        "receipt": "archive-source-index.json + archive-review-notes.json + archive-fragment-ledger.jsonl"
+      },
+      "authorCurrentFontBodyReview": null,
+      "disposition": "EXACT_COMPLETE_ARCHIVE_BODY_REUSE"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/full-positive/Probe.mc",
+      "bytes": 4112,
+      "sha256": "ada8b47c35107fb2d0ade328260a4a33a4cc00b459e5636c50bd3fda342bcd55",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/full-prefill/Probe.mc",
+      "bytes": 55850,
+      "sha256": "5dbaf7e0b14b2898e3e0d6e88395cf3df95d9e11ab03af0bb67f4b0f11d4a31b",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/full-reject/Probe.mc",
+      "bytes": 4288,
+      "sha256": "a9cfe20a85940850469dbd6cf98cf35591f9f503537f1c250204682f002dfc5a",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/grammar/Probe.mc",
+      "bytes": 99891,
+      "sha256": "5f28b0356e5630af64d47783edcfde3c7fde5b87a4f7228ddf457c965de9c233",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/late-current/Probe.mc",
+      "bytes": 111493,
+      "sha256": "33c257a9058ee46f27cf174bd4dcecbeaaacca032230cb31da3f2ea7ca34e689",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/life-observe/Probe.mc",
+      "bytes": 3313,
+      "sha256": "92be432505f6261d45086d0d5211614ec0f5def1cfcb2d95b1c0ca17f8f4f28f",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/map-only/Probe.mc",
+      "bytes": 2141,
+      "sha256": "843c9b4ad7e39d26b35bed782eff45bb1d94f6b79f55c33a07cb7f98a51b26ee",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/phases-r2/Probe.mc",
+      "bytes": 4243,
+      "sha256": "3675a3a6d78db1bafcad471784175fbd306f0e17dd88c4b0fd658e910a723e72",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/race-current/Probe.mc",
+      "bytes": 2348,
+      "sha256": "783e5b6527dcec06ca1e1333308c7e293dfbfced97a127f48cbef38dd8c15ce7",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/raster-fault/Probe.mc",
+      "bytes": 5008,
+      "sha256": "9dcb83456363a3611c18a72dca1281a4510d787d33f4d9ba5db83a6f5fb9c5d1",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/real-view/Probe.mc",
+      "bytes": 4454,
+      "sha256": "9056413a301c8b9ba7b7e7579b1c5bcd59d83c259df96a7c58a3b3c14b9e3b2f",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/ru-draw-hide/Probe.mc",
+      "bytes": 4741,
+      "sha256": "d77a5a40334254bb43782f9fb0748ed5adc8412d655a356b49461856b869f92a",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/ru-draw-io/Probe.mc",
+      "bytes": 4383,
+      "sha256": "692172e972c5f0a07d40d7baf5c4aa072a7206dda5b2c381a6f36a5bdc4c0dda",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/ru-draw/Probe.mc",
+      "bytes": 4298,
+      "sha256": "01e2bfd788de608e84fd3511dac79191eb5e794439ff2d9fcb3d9072a6d8e45d",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/unresolved/Probe.mc",
+      "bytes": 23704,
+      "sha256": "b9cdabd195be8167ad34e86d3a7e4fe59a3ce79981d040bc11b6573c002ef680",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/verify_draw_intervals.py",
+      "bytes": 1695,
+      "sha256": "e84a92b39b124b28601ccce63aa65e9c0b868a2801c81daa2637551df831db7c",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/native_scene_diagnostics/verify_pixels.py",
+      "bytes": 5519,
+      "sha256": "1eade1792a9749412d5e55aab227a555ef51937f58d994ae08588728e6d88968",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/source_pack_helpers.py",
+      "bytes": 1037,
+      "sha256": "a09fb2b4a9e0fecd2f24b8a127b57a688b5fbbcb3579f41e5a6ee20d4926d15b",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_b1_021_admission.py",
+      "bytes": 5082,
+      "sha256": "622b46415a13618e1ebe394b216707f8dec3aa9765dfad06a8af30207569479f",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_basic_platform_metrics.py",
+      "bytes": 17268,
+      "sha256": "148139534eac7e5b0fc89086f9761b147d3d500f2502de4f12a0b167967b57e4",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_basic_publisher_clock.py",
+      "bytes": 24437,
+      "sha256": "a543484728a2cbba4f4283177db4cd63eed72832efd1f3c02970a2c425c7118c",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_basic_selected_scene.py",
+      "bytes": 27033,
+      "sha256": "90343c88317e6a07026b7f809c9b12377a8dc155eb0826834e76417fe3c699d5",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_canonical_sdk_export.py",
+      "bytes": 4568,
+      "sha256": "ed005585f3b1097f409e3c9bb2eb18cf26611f15d57b343a17d3dd80f3ba4719",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_catalog.py",
+      "bytes": 28095,
+      "sha256": "0970bea4834165f15a503b06b7ab28bae20b67a42b73a55ae661167c3aca0edb",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_catalog_activation_whole.py",
+      "bytes": 34186,
+      "sha256": "8e2f94b54f3ced23eff3b9672ea137be5fe2d8af1028cc201d00e14e75af74b5",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_catalog_core.py",
+      "bytes": 21016,
+      "sha256": "07d729430ed1c19beb272b33c068cfa1b81cd6eadb1e7597b429c63fce4d09c3",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_catalog_coverage_budget.py",
+      "bytes": 21659,
+      "sha256": "256a0393d2c2297a3a206a42ddd972b1066ca0e858c8e1fbadc9bf9fd62af1df",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_catalog_editing_whole.py",
+      "bytes": 23847,
+      "sha256": "2265e80e37068383aaabea03c3268270482bb0917ad335b2015759ab695d9c9d",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_cloud_geography_inputs.py",
+      "bytes": 11133,
+      "sha256": "33bb11e97293275098fad914f3af6e4826be2f07bafa4c6a3d6221c58510d9d2",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_countdown_lineage.py",
+      "bytes": 7283,
+      "sha256": "839ec719dfbb7c4229e83cb52f403294938e2bd22383732d19f1f6fd0cb00453",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_cross_vm_persistence.py",
+      "bytes": 7909,
+      "sha256": "159aa332d00f26b7f0516ac73f5cfe55147ae7a56109bd50ac027a4046349945",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_current_catalog_closure.py",
+      "bytes": 12969,
+      "sha256": "540cadf2cc1b9a508a85db29f21216e23351e933768c5e9ddf0c26aa95f3a56d",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_current_format_acceptance.py",
+      "bytes": 30614,
+      "sha256": "3ef254ec14d85c8d3a149c5b6811408d4b89a201e452841dab8f5e4f7fc52771",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_current_geography_durable.py",
+      "bytes": 5488,
+      "sha256": "0699598d6a9e944d226ed50e35de877709ae19459b0a5433bb38ff2be556e288",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_current_geography_whole.py",
+      "bytes": 20234,
+      "sha256": "a151dd624d07219e508645e822be5c441e68875cf000f4bc597715ee1129114c",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_current_global_context.py",
+      "bytes": 26219,
+      "sha256": "b0667489432538863aa744d0e504d5a2cc6d5b34860a8ab565e54b4344b62c0e",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_current_language_admission.py",
+      "bytes": 14454,
+      "sha256": "1d23699ecee26503bc06a2b303021456887656967f3143d618533613ce20d45a",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_current_metadata_publisher.py",
+      "bytes": 13628,
+      "sha256": "6380a2dc1bbd59815fbbf122cc1c6c4542c8a011767fce686ee3b0919eb2cb52",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_current_motion_publisher.py",
+      "bytes": 26652,
+      "sha256": "7b2fe38c7799407d250d0ad02e26f8df87f5aadf17e7d7e5b23a2909c18f94e3",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_current_native_scene_whole.py",
+      "bytes": 8561,
+      "sha256": "d372be40a73f91be6eb3ec0115bfc4773c1fa1b0636948112e16cb5c34768d47",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_current_role_convergence.py",
+      "bytes": 5858,
+      "sha256": "f960521f5486d6f5078a1a5b231eab971fb61c7505717c5f7dd8c5fa0636b315",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_current_selected_metadata.py",
+      "bytes": 5554,
+      "sha256": "861cd81d1a281659e3575cd6c7e858243ecdba35a439c2f457c07e8afaa6ef1f",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_current_source_reader.py",
+      "bytes": 4488,
+      "sha256": "b439dc2b167b7dcedf9172c6f23efc1717f9475854d0f38caf1ec92edc10e4d9",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_delivery_admission.py",
+      "bytes": 4364,
+      "sha256": "7054dbe19c344171ba2f9a12d6b3188cada7746b0636b57fb802acefc9d3fad5",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_devices020_admission.py",
+      "bytes": 9805,
+      "sha256": "30086716bd2fe0462381a8b1e43b28dfcd23d8d152330fdac06bc9051e4f5235",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_display03_receipt_binding.py",
+      "bytes": 42010,
+      "sha256": "0326d854da95ab3f99fbe200110630b13893a40870c0d965f61b1ae028119a58",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_display04_conditional_pixels.py",
+      "bytes": 8219,
+      "sha256": "32e7c97f13636e5732686ab3f5618c96b574c25e02fe1e009f8ac9a69f8fd605",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_display04_low_geometry.py",
+      "bytes": 7878,
+      "sha256": "e21caac52772d6fc74efce1695ad82e73c5ee900129da85d419b8025ca952adf",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_display04_native_mask_pixels.py",
+      "bytes": 11627,
+      "sha256": "da4fca93df528a14fbdc2c6d27d52f95b5e02179f5c943c1428c4d505b217702",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_display04_operation_trace.py",
+      "bytes": 13798,
+      "sha256": "0da5d713bb8742c5b5f2f992aad651784e15b2b82b2c453a2cbcba7d893a0ed5",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_display04_pending_pixels.py",
+      "bytes": 11429,
+      "sha256": "5fd011c67642d9f51ac2d2ba9a759780f9528e843443effa61a1b97713e8c4ff",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_display04_preclip_evidence.py",
+      "bytes": 8262,
+      "sha256": "fa2ddf77b39148dc9e4b20c40b3d2757d5f2249682fa86335c17c44915e230da",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_display04_ready_mask_pixels.py",
+      "bytes": 17297,
+      "sha256": "cf1b68e8f38ad05ba31f3256ec95dd6dcadb0fa8dd03d8ccba933beae55e01b6",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_durable_delivery_whole.py",
+      "bytes": 38638,
+      "sha256": "31d97e16be7e88f4cc0659a59760c9471211f624a90bb5f2b9325f0c40d8944f",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_durable_publisher_whole.py",
+      "bytes": 26871,
+      "sha256": "a667449a1701dd17066f8c8b9d2e70739c252183f4cee028b02f02b39d6b5486",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_feature_research.py",
+      "bytes": 13885,
+      "sha256": "bbd3b9c58c068f92c12b7586cf12f5c8ce9b2c28251e73f4a9eb25ee0906b044",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_fields018_graph_receipts.py",
+      "bytes": 5809,
+      "sha256": "4b5181c96e616326220776eba2e2fafd563be24c9ee6fc84916d8215029755e8",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_final_native_timing_settings.py",
+      "bytes": 8083,
+      "sha256": "d6787bdf913e4ec72ed1f2454bda65599d3c7ba5196fd7d7da94d21634293263",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_final_site_flag.py",
+      "bytes": 9577,
+      "sha256": "ad4ba9459dd412b773920dd030559cd0267f6485ccd82056cd8963dc169088a4",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_foundation.py",
+      "bytes": 4902,
+      "sha256": "35c83a91d9ee68d9ac4a946ae6e2360ebc8a49bf8468328696ed7c8aeb08cddc",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_further_art_r2.py",
+      "bytes": 13418,
+      "sha256": "0b1f6be1fe871de4d6d9203891b396675d3c6e29a04c8544a73c70bd6671a305",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_geographic_context.py",
+      "bytes": 15431,
+      "sha256": "6fa4e733137878fb0bcc283d7e53f5bc3e1c4db0568ec7aef5ea047e8cbd76e1",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_geographic_context_r2.py",
+      "bytes": 12446,
+      "sha256": "2144578e7de6b27615012a10d70b0f3c15bea271317b3d6360c6a905a73faea7",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_geographic_context_r3.py",
+      "bytes": 9696,
+      "sha256": "390504554be823fb3bf825fc61d631d50ef3fe7c28e922c03f994b0bffd392eb",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_geographic_context_r4.py",
+      "bytes": 13875,
+      "sha256": "3f244f6826af1b02d707453949d8ce73ad9d17b5802e436e4ef8f386a88ae2df",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_global_content.py",
+      "bytes": 15714,
+      "sha256": "a45e5eb73a5e74d23b532bec0b681851a49eaef2b35481ab0491056e387832b3",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_global_content_creation_r3.py",
+      "bytes": 10430,
+      "sha256": "b930749651bdc5be119cdd239ff1677f5b808196c2f124270c9bd47166959b51",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_global_content_identity.py",
+      "bytes": 4481,
+      "sha256": "1e413a6dd110c0d13870187f04033f19ef55f04eb5349a31d12d49211ab47d0d",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_global_content_retained_unknown.py",
+      "bytes": 7037,
+      "sha256": "1ece058d8c84aac6809febe044ad323c686116059bde6781c1d08d95ee196e58",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_global_content_unknown_country.py",
+      "bytes": 5555,
+      "sha256": "26f5f9a15e6efc48e8da98db01de2debc380ca0aac3cd75e51ba559be4560f6f",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_global_map.py",
+      "bytes": 4718,
+      "sha256": "850f183c7ac2f222b85b1ee450ac93cc64aa6415683c0ff19348192484072380",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_hosted_delivery_controls.py",
+      "bytes": 27318,
+      "sha256": "c64e31ac5d8490dc30243e06f057c41bb6332b4972ec80d87826d51b01c6ed0b",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_hosted_durable_controls.py",
+      "bytes": 9162,
+      "sha256": "0addeb13d36fec78ef83ae76a635d0e708de9a3ed44bf149ef353a16547d004a",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_hosted_rocket_controls.py",
+      "bytes": 6768,
+      "sha256": "dc008d2c305a65aaf6631e5167f5ff56ca01471164fc434fffea3dc4491986b9",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_language_support.py",
+      "bytes": 4629,
+      "sha256": "3ec725b4213ca62ed127eaa7cb329b31c6710163e01f0f61675cfd14046a399b",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_launch_reminders.py",
+      "bytes": 4494,
+      "sha256": "4f25ccc6db675c213e49e7ef039044cbc1b37329e26d94ccc36f8199fc0ee97f",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_native_cache_budget_whole.py",
+      "bytes": 7224,
+      "sha256": "53154b0a0d7eaa2e92d5ace61dd1d2498a188847d3644286f1af4526d2df729f",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_native_finite_evidence.py",
+      "bytes": 7944,
+      "sha256": "2882a06898886641c89bb893e4ad50bf29bd4bc3d908fd2c5ca672a40e2734ec",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_native_geography.py",
+      "bytes": 6537,
+      "sha256": "9f5eb3d43f68cd7d32f8a3bf54e7c959dd6912d46ebf98939c2945c6707569ee",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_native_global_geography.py",
+      "bytes": 10761,
+      "sha256": "2b7c5a59a75382d006db120e14d836d75684cd0d7c28bf0444bdc3e019d29518",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_native_map_detail.py",
+      "bytes": 4626,
+      "sha256": "5f15bda9da67255b9a7280e61c0ffc1b0ce797f6e63747c48113fc3eb4f5b4d5",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_pages_readback_freshness.py",
+      "bytes": 7191,
+      "sha256": "f139dec8b715bc2edaf4c743bd3f9aa8c7f9c6ff862b29245ecf8dd56df0c5fd",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_pages_stale_prepost.py",
+      "bytes": 8478,
+      "sha256": "61e7ccb0d0098bea1f72243b61d1f445c28195f727f2d4180b8e04c6d0ac7471",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_performance021_a.py",
+      "bytes": 28778,
+      "sha256": "d0bd23a81466418a6bb885ae22014103426645c0afe201af1349466492b0522f",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_performance021_b.py",
+      "bytes": 40571,
+      "sha256": "c43c956f68fc9ca30ca5f2ac6882af626e46ad2ea36653eea66482df5637364f",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_performance021_b_cloud.py",
+      "bytes": 11782,
+      "sha256": "efd74d100f4eaed13eab6e423b43683b8224a5d041a346eadf6cc366541bc132",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_performance021_b_peer.py",
+      "bytes": 6317,
+      "sha256": "6262a265c0e58d2784318e1e0dda16d19a25e0f1e6cc18f05223bf82e80408cb",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_performance021_c.py",
+      "bytes": 11237,
+      "sha256": "0898c25ee87e6a3af8785d929697a9a1bd46ebb4600a0080a86bc3d74869a180",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_performance021_d_receipts.py",
+      "bytes": 10242,
+      "sha256": "3a32efe898910ed32c36433993a1cfc32382dfaec07af1ffc971e76ec7233db7",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_performance021_factory.py",
+      "bytes": 4151,
+      "sha256": "b738dbe3b483f114eb2d308cd9ea1645477183264db39c5729cc7d7861247ff3",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_phone_text_transport.py",
+      "bytes": 12430,
+      "sha256": "82aacbf2226a4a7dab50cd8c0ad9f60642b40fdd2a719bfc9f7d85ccac4b6de4",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_physical_model_resources.py",
+      "bytes": 4792,
+      "sha256": "b0dc85e5cacde2982a447d599a77c37717fcfcb037995ebf87b40817a98662f7",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_postpublication_predecessor.py",
+      "bytes": 8714,
+      "sha256": "869af01782aab46768a9ea7c45f013a0369b7c115cfdafe39239a96c6c7900bd",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_public_case_mappings.py",
+      "bytes": 13039,
+      "sha256": "c3854b0b20b15829444b73567478aaf6560c9eb78dae8b5e0a5baf6289e0a69d",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_public_metadata_faults.py",
+      "bytes": 10298,
+      "sha256": "8545b9d5c7a96a00177fcb93f95718a1b97f01cfaa3b21f3fe57cb3630b48feb",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_public_proof_portability.py",
+      "bytes": 9401,
+      "sha256": "61265312eb208412c39c17c84f516f7e34935bca4fa575393b5491502913269e",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_published_release_history.py",
+      "bytes": 6391,
+      "sha256": "efb93c862cf891d4a791ca99945589c155ae56e63c26472a2d5f7d3bc63ccd2a",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_publisher_content_integration.py",
+      "bytes": 9125,
+      "sha256": "d7590a8987e9f399596932118d4e6fd21d6d3432dcdf0518b1bca901429985b1",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_release_content_rollback.py",
+      "bytes": 9318,
+      "sha256": "f84686d0e6eafc01682143007d8ea7a7393c7311d1f50a5b47d0c7a80e8341df",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_release_identity.py",
+      "bytes": 8633,
+      "sha256": "e7401d2655455bcdc172c980a2089b2b3bfd083b5d29ed5ef7b7dea9c9f2ab3b",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_release_update_native.py",
+      "bytes": 9355,
+      "sha256": "178ec2595cfa50c387de5db57e411387806cf15ed28e65127619899421cf0cb4",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_remaining_art.py",
+      "bytes": 13564,
+      "sha256": "1572263f7b1cce0dbda2b7309d6d76bacea197f0e6c35a9f8feb2f16d5d52b5d",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_remaining_art_r3.py",
+      "bytes": 20383,
+      "sha256": "8f7a1e0a6b9626f38fbeb59a267d9c5f9dc9ddf370774e9cd2d009bea1ef9620",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_remaining_art_verify_r1.py",
+      "bytes": 10546,
+      "sha256": "76c65cabb91f23446b80129748e5101d2d453c9595eba97867bb8a256c4bd1f7",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_reviewed_model_bindings.py",
+      "bytes": 6295,
+      "sha256": "b3b2734423c4324ff0b5242277f65afcb5fda38d9e91ff813d5829f25cd6f6cf",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_rocket_generation85_reopen.py",
+      "bytes": 10742,
+      "sha256": "93a11e4b82e6315cc3a22dd6118531a373c92ec6141149b378ea4c22684b2fa7",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_rocket_source_proportions.py",
+      "bytes": 5081,
+      "sha256": "612734038e615eae703b2e7fa570b24708eb3a54620b352fd1a2d9b216d1a90d",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_rollover017_hosted_delivery.py",
+      "bytes": 7276,
+      "sha256": "57ed88c89b5025b1194288ba39a10e562fdba4d896fdee270dfb1573e13f0d9b",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_schedule_prepost_recovery.py",
+      "bytes": 6944,
+      "sha256": "1eb83040783e68d59b91b1f56230671a34cbcf4523726bad64c024c8d27dedd4",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_sfr1m_current_receipts.py",
+      "bytes": 4984,
+      "sha256": "4b4d0b6db0f6c4207b6f614d827b33b6e4a61c39f3a1d5957b7f85b3d529dfb8",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_sfr1m_offline_current.py",
+      "bytes": 12688,
+      "sha256": "151fff51d5207f995b028b19317e96d7095f2675c31bd67da1ebd6dd4a223ffd",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_site_metadata_enrichment.py",
+      "bytes": 8661,
+      "sha256": "dbe593dcb9b7c884b0b0082ad2a80cc1d155cd133da307ad013e72d424a3b871",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_sourced_ascent_end.py",
+      "bytes": 14947,
+      "sha256": "8ea886702e830dabe7c716f525006474a2bd3d31eafcc116df62e9936d398fe9",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_typed_dictionaries_whole.py",
+      "bytes": 6866,
+      "sha256": "035184d888d957ca2cf83d5f09ddd37c9e7dac068e9abbfe5f70bf0c814a61a9",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_ux02_geometry.py",
+      "bytes": 4521,
+      "sha256": "0656444d63ad886ae9bea1bd749e0a70054bf6272f8494a75f1b4dd7105f3871",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_visual_protocol.py",
+      "bytes": 19966,
+      "sha256": "2a52180f117cca7362e5baf28fbd447dfe8137fc7b57979692dde5f5ff90349e",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_watchdog_release_qualification.py",
+      "bytes": 5780,
+      "sha256": "364c856787ccb60bd61c9b6bec09d5efb0ee01b907eff7d5b50018381dce82f4",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_wide_map.py",
+      "bytes": 4722,
+      "sha256": "90b9c4c1be35d89427e30acec497f92225610c2cbf249383d71a3b9e911f6454",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "watchface/incident-tests/DeliveryContinuityTests.mc",
+      "bytes": 38785,
+      "sha256": "678760302005f448ea4423f75371ac432aa9113aab8b7a9e7f93f645a9c0f1d2",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "tests/test_complete_boundary_audit.py",
+      "bytes": 12384,
+      "sha256": "72d28e2eb1d1bd252f6a689f45187884b93ba2b8ecf8639fb28470744ef222d3",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    },
+    {
+      "livePath": "watchface/stm-property-tests/ResourceEffects.mc",
+      "bytes": 10747,
+      "sha256": "54e46c37817b6469e0e09cca31e3ab94d89ee1873c5aab064477a092e0c14aa0",
+      "sourceLedger": "test-code-ledger.tsv",
+      "exactReviewedBody": null,
+      "authorCurrentFontBodyReview": null,
+      "disposition": "NO_COMPLETE_EXACT_MATCH_IN_OWN_ARCHIVE_RECEIPTS"
+    }
+  ]
+}

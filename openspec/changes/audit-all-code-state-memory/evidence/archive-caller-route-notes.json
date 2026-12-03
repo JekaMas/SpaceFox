@@ -1,0 +1,90 @@
+{
+  "active-language-admission": {
+    "source": "tools/native_language_policy.py:81\u201385",
+    "observedCurrentCatalog": "locales/catalog.json supportPolicy.softwareQualificationProof only currentProof, fr165m-store30-crash/current-language-admission.json",
+    "semantics": "Explicit current validator imported and called. None of historical language delta dispatch reached from software_locales. Legacy tools can still be explicitly imported/called by retained tests or CLI, traced separately.",
+    "bodyEvidence": "Own full current supportPolicy/read81\u201385, exact code above, no runtime invocation."
+  },
+  "historical-import-identity": {
+    "source": "tools/native_incident_requalification.py:34 and133\u2013149, tools/native_display02_requalification.py:85\u201398",
+    "semantics": "Incident imports prior_validate before reconstructing temp tree, so copied old Python module cannot become that function implementation. Display02 loads restored primary module via spec_from_file_location, while its ordinary tools imports still resolve active sys.modules/sys.path. Replayed source tree and loaded helper code identity are distinct.",
+    "counterexampleProposal": "Use temporary nonproduct validator A with child module B differing admission condition, imported prior A then restore B and call existing A. Assert module.__file__/function.__code__.co_filename remains A, whereas explicit module loader after restore gives B. No remote/native operations.",
+    "status": "Source-confirmed identity mismatch, proof applicability open, original captured modules preserved."
+  },
+  "retained-render-source-reader": {
+    "source": "tools/native_all_site_qualification.py:179\u2013205",
+    "paths": "tests/fixtures/retained-pre-display03/watchface/source/{NativeSfr,NativeImmutable,NativeVisualRenderer,SceneRenderer,SceneContext,SceneSettings,LocalePresentation,Fitness,generated/NativeAssets}.mc",
+    "semantics": "Reads exact9 historical rendering source bytes against common.productionSources and current integration13 nativeInputs, plus marker resource. Function itself performs no compile/native execution. It requires integration13DeltaProof, absent from active currentProof-only catalog.",
+    "remaining": "Full method entry/current-callers, other25 retained fixtures and all historical proof input maps need explicit linkage."
+  },
+  "native-historical-input-reader": {
+    "source": "tests/native_historical_binding.py:11\u201363",
+    "semantics": "Reads current native owner and requires proof.nativeInputs/extraCurrentInputs, then supplies expected old bytes from historical timing/raw b64(strict), pinned priorSnapshot candidate, parent_input or public recorded_input. It never executes returned native source. Final requested expected digest relies caller verification for direct timing path.",
+    "remaining": "Every caller expected digest/receipt route mapping. CurrentProof-only catalog has no old latest ref, so integration13 proof remains current-source comparison input and drift must fail honestly."
+  },
+  "retained-scene-reader": {
+    "source": "tests/retained_scene_reader.py:38\u201373",
+    "fullBody": "73lines model-visible complete own tool",
+    "semantics": "Only four named selected identity/header selectors permitted. Pinned old manifest/log/receipt and every recorded nativeinput byte checked. Cached bymtime/size/inode. CurrentDataConvergenceTest source-stamp cache independently checks current seam and named parser/site/freshness/refusal method invoked. No native compile/VM during retained scene read.",
+    "archiveTargets": "canonical-current-convergence/retained-selected-scene-inputs manifest entries, basic-selected-scene-whole/native scene receipt/log",
+    "remaining": "Expand manifest every archived source copy/path; current seam body/coverage under live peer."
+  },
+  "public-ui-reader": {
+    "source": "tests/public_ui_binding.py:25\u2013123",
+    "fullBody": "123lines model-visible complete own tool",
+    "semantics": "Pinned original UIBatch closure via public_proof_inputs manifest, eachoriginalrecorded_input digest checked, named old framework results, naturalanimation2000..3000, actual4maskpixel disjointness and installedpre/postdata/PRG hashes. Current display03/version14 source-specific composition methods invoked separately. No fresh native run or oldnumbersrelabeled.",
+    "archiveTargets": "current-native-ui build maps/source probe files via recorded_input, display03 composition source maps",
+    "remaining": "Followpublic_proof_inputs recorded_input and verify_current_closure, expand all targetpathmanifest inputs."
+  },
+  "native-all-sites-test-reader": {
+    "source": "tests/native_all_sites_support.py:11\u201317",
+    "fullBody": "17lines model-visible complete own tool",
+    "semantics": "One-entry LRU of evidence path from explicit environment or retained native-all-site-maps, currentbuild_catalog plus producerrows and qualify reader. No native compilation by this adapter, environment target owner configurable. Cache no invalidation on source/environment change inprocess.",
+    "remaining": "Qualify source/read binding and explicit environment/default route classification."
+  },
+  "basic-time-fields-caller": {
+    "source": "tests/test_basic_time_fields.py:27\u201343,104\u2013164,170\u2013236",
+    "fullBody": "246lines full model-visible in tool output after otherfile gap, BEGIN/END complete",
+    "semantics": "Retained clock/map/main UI require exact current native source set exceptexplicit regenerated locale available expression. Native sevenproperty setup defaults compile/run currentsource+basic_time_fields, reuseenv verifies source/toolchain/result. Existing oldframe figures fail whenowners drift, no silent hash repins. Historical appsource .mc readasbytes notcompiled here unlesspresentcurrentwatchface source.",
+    "remaining": "Alloldreceipt source_sha256 maps,targetinputmanifest and precise changedcurrent owner coverage; no SDK recipe executed by audit."
+  },
+  "basic-launch-logic-caller": {
+    "source": "tests/test_basic_launch_logic.py:1\u2013757",
+    "fullBody": "Original combined delivery lost237+; recovery237\u2013335/336\u2013462/463\u2013635/636\u2013757 complete. Originalfailurepreserved.",
+    "semantics": "Current provider/schedule/wire finite captured rows. exact_feed_native generates current four fixture packets and source then default compiles currentwatchface+basic_launch_logic. Reuse requires exact current native/toolchain/packet binding. Scene delegates four retained_scene_reader selectors. Historical clock uses exact old source/toolchain receipt. No archive native source compiled merely by reading receipt.",
+    "remaining": "Expand every historical target manifest and old/current owner exact diff. No SDK executed by this audit."
+  },
+  "basic-reschedule-caller": {
+    "source": "tests/test_basic_reschedule.py:1\u2013412",
+    "fullBody": "Originalcombineddeliverylost1\u2013248; recovered1\u2013128/129\u2013248,249\u2013412alreadycomplete.",
+    "semantics": "Current captured Starship input hash/raw assertions and pure merge seven states. Writes generated packet sources/resources, default compiles currentwatchface+basic_reschedule. Reuse requires exact source/toolchain/generated packets and four named results. Old receipt sources retained witness only.",
+    "remaining": "Each historical receipt input map and all mutation/fault classes. No SDK recipe executed."
+  },
+  "public-source-broker": {
+    "source": "tests/public_proof_inputs.py:1\u201396",
+    "fullBody": "Complete own model-visible read",
+    "semantics": "103manifest bindings export102physicalcontainers including72codebindings71sourcepaths and31resourcepaths. Manifest SHA constant and source@digest identity checked, absolute/.. and resolved symlink escapes refused. Exactinput digest required. original_source consults explicit gitObjects then recorded_input. No compiler/import/exec/subprocess in this broker. Current format producer() only parses AST/method/text comparisons and invokes separately named currentseams. CurrentProof-only latest catalog lacks older refs used by verify_current_closure, so current proof migration gap remains fail-closed.",
+    "remaining": "Current-only closure helper must migrate legitimately via live peer/root, preserve original rawreader and canonicalproofepochs."
+  },
+  "metadata-copy-import-identity": {
+    "source": "tests/test_site_metadata_enrichment.py:39\u201383/85\u2013129",
+    "semantics": "software_locales imported before temp overlay/copy of oldnative_language_policy/native_profile. Alreadyimportedcurrent function called onoldcatalog, copiedoldpolicy neverselected. Comments originalwitness do not establish originalimplementation. No oldPythonexecution fromthiscall.",
+    "status": "H07 source-confirmed import identity mismatch reportedroot; no testexecutedbyarchiveaudit."
+  },
+  "default-native-source-discovery": {
+    "source": "tools/build_watchface.py:243\u2013269;watchface/monkey.jungle:1\u20133;tools/native_full_visual_runtime.py:27\u201346",
+    "semantics": "Normal compiler path watchface/source plus namedcurrent test/preview dirs andtaskoutput. Fullvisual optionalsource_files copies exactexplicit .mc into selectedproduction/taskoutput. Captured .txt/.snapshot and openspec directories absent fromdefaultdiscovery. Snapshotbytes beside outputs explicitly use.txt toavoid repeatcompile. An explicit historicalobserver string branch can stillbe includedinnew generatedprobe, tracedseparately.",
+    "remaining": "Root owns actual42PRG/2class build/installprovenance,17textMIRbodycomplete."
+  },
+  "current-retained-asset-branch-compilation": {
+    "source": "tools/native_display04_ready_asset_trace.py:19\u201325;tools/native_display04_ready_low_trace.py:21\u201327",
+    "semantics": "Bothread historicalready-mask-en390/precompile-generated/observer/PointObserver.mc andcopy codebetween exactstringmarkers into actualcurrent ReadyAssetTrace/Low template beforecompile. This is currentgeneratedcode dependency onoldsourcebody. OldCurrentJobs/newnativeAPI mismatch already livepeerN05/H09. Preserve validliteral/resourcehash mappings while replacingoldnative-owner dependencies.",
+    "archiveTarget": "openspec/changes/spacefox-watchface/evidence/display04-whole-quality/ready-mask-en390/precompile-generated/observer/PointObserver.mc",
+    "remaining": "Livepeer currenttool migration, source/hash completeness and real currentdrawing/provider evidence OPEN."
+  },
+  "explicit-restored-python-execution": {
+    "source": "tools/native_display02_requalification.py:85\u201398; tools/native_display04_requalification.py:194\u2013214;tools/native_integrated016_qualification.py:183\u2013198;tools/native_integration13_requalification.py:68\u201394;tools/native_watchdog_release_qualification.py:122\u2013147;tools/native_integration022_qualification.py:280\u2013310;tools/native_rollover017_qualification.py:82\u2013108",
+    "semantics": "Display02 loads restored primarymodule after copyingexacthistoricalSnapshots, ordinarytoolsimports remain active process modules. Display04/integration13/integrated016/watchdog/integration022/rollover spawn python with tempcwd/PYTHONPATH, selecting restored destinationmodules overcopiedcurrent files where supplied. Every archivePython snapshot is source-reviewed. Sparse restoredmaps can formmixed old/current modulegraphs. Sourcecopyalone cannot establish originaldependency closure. Active software_locales onlycurrentProof, thesechains require explicitolder proof/catalog entry.",
+    "remaining": "Perproofmap module identity/transitive dependencies must be qualified before anyoriginalvalidator-replayclaim;99affected archivePythonpaths enumerated exactJSONpointers inper-path applicability ledger. No historical recipesexecuted."
+  }
+}

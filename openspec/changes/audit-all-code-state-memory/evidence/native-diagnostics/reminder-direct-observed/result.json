@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "raw_exit_code": 1,
+  "expected_tests": [
+    "reminderPostFailureIsContained",
+    "generatedReminderOwners"
+  ],
+  "observed_tests": {
+    "reminderPostFailureIsContained": "PASS",
+    "generatedReminderOwners": "PASS"
+  },
+  "observed_count": 2,
+  "launcher_nonzero_framework_pass": true
+}

@@ -1,0 +1,48 @@
+{
+  "complete102parent36literalsReused": true,
+  "newJSONOccurrenceCount": 4,
+  "allStrictNoDuplicateJSON": true,
+  "newLiteralQA": [
+    {
+      "bytes": 1362,
+      "sha256": "4fcd9c3b7ff88a52581174a3718ad80e5fe11226f5ab0da23c74b67456eb331a",
+      "kind": "catalog",
+      "schemaVersion": 3,
+      "renderer": null,
+      "generation": null,
+      "catalog": null,
+      "sourceValidation": null
+    },
+    {
+      "bytes": 2493,
+      "sha256": "bd77f303a7e9dfcf4c03e420140fd1466800051e71efec5bdfe16c61be20be18",
+      "kind": "feed",
+      "schemaVersion": 3,
+      "renderer": "SFR1M",
+      "generation": 2,
+      "catalog": "d49da8ac54926e64f9eb7b8599920f7e4aa779b843fe77018dec104385f61a7b",
+      "sourceValidation": 1794551193
+    },
+    {
+      "bytes": 2504,
+      "sha256": "0c1708d6736e36806fb7b7866d5f129dc645db480645ee645a11906c2839c7fc",
+      "kind": "feed",
+      "schemaVersion": 3,
+      "renderer": "SFR-unsupported",
+      "generation": 1,
+      "catalog": "d49da8ac54926e64f9eb7b8599920f7e4aa779b843fe77018dec104385f61a7b",
+      "sourceValidation": 1794551192
+    },
+    {
+      "bytes": 2493,
+      "sha256": "bd77f303a7e9dfcf4c03e420140fd1466800051e71efec5bdfe16c61be20be18",
+      "kind": "feed",
+      "schemaVersion": 3,
+      "renderer": "SFR1M",
+      "generation": 2,
+      "catalog": "d49da8ac54926e64f9eb7b8599920f7e4aa779b843fe77018dec104385f61a7b",
+      "sourceValidation": 1794551193
+    }
+  ],
+  "note": "Every new full literal field delivered in source delta, schema4 and unsupported renderer intentionally malformed witnesses"
+}

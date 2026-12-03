@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "raw_exit_code": 1,
+  "expected_tests": [
+    "singleFirstRasterWriteLifetimes",
+    "singleSecondRasterWriteLifetimes",
+    "threeObjectWriteLifetimes"
+  ],
+  "observed_tests": {
+    "singleFirstRasterWriteLifetimes": "PASS",
+    "singleSecondRasterWriteLifetimes": "PASS",
+    "threeObjectWriteLifetimes": "PASS"
+  },
+  "observed_count": 3,
+  "launcher_nonzero_framework_pass": true,
+  "elapsedSeconds": 47.04893995798193,
+  "sourceStable": true
+}

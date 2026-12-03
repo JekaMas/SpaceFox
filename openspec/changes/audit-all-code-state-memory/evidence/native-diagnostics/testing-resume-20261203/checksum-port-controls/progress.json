@@ -1,0 +1,50 @@
+[
+  {
+    "status": "passed",
+    "raw_exit_code": 1,
+    "expected_tests": [
+      "freshStoredCleared"
+    ],
+    "observed_tests": {
+      "freshStoredCleared": "PASS"
+    },
+    "observed_count": 1,
+    "launcher_nonzero_framework_pass": true,
+    "name": "read-port",
+    "elapsedSeconds": 78.45926250005141,
+    "sourceStable": true,
+    "diagnosticSourceStable": true
+  },
+  {
+    "status": "failed",
+    "raw_exit_code": 1,
+    "expected_tests": [
+      "freshStoredCleared"
+    ],
+    "observed_tests": {
+      "freshStoredCleared": "ERROR"
+    },
+    "observed_count": 1,
+    "launcher_nonzero_framework_pass": false,
+    "name": "write-port",
+    "elapsedSeconds": 70.85335062490776,
+    "sourceStable": true,
+    "diagnosticSourceStable": true
+  },
+  {
+    "status": "passed",
+    "raw_exit_code": 1,
+    "expected_tests": [
+      "freshStoredCleared"
+    ],
+    "observed_tests": {
+      "freshStoredCleared": "PASS"
+    },
+    "observed_count": 1,
+    "launcher_nonzero_framework_pass": true,
+    "name": "both-ports",
+    "elapsedSeconds": 75.31952358293347,
+    "sourceStable": true,
+    "diagnosticSourceStable": true
+  }
+]

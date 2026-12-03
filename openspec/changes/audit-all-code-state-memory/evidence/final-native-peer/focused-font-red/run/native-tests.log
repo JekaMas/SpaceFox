@@ -1,0 +1,29 @@
+------------------------------------------------------------------------------
+Executing test realLowFontFailureReleasesAndRecovers...
+
+Error: Unhandled Exception
+Exception: ASSERTION FAILED: OFF releases partial LOW font acquisition after renderer failure
+Stack: 
+  - API code 0x30000203 
+  - realLowFontFailureReleasesAndRecovers() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/NativeResourceEffects.mc:55 0x1000378f 
+  - evaluate_test_entries_150_to_180() at /Users/jekamas/.codex/tmp/spacefox-native-peer-red-20261203/gen/006-B4433-00/source/UnitTests.mcgen:608 0x100260be 
+  - runTest() at /Users/jekamas/.codex/tmp/spacefox-native-peer-red-20261203/gen/006-B4433-00/source/UnitTests.mcgen:740 0x10027254 
+ERROR
+------------------------------------------------------------------------------
+Executing test realViewFieldCallbacksAndStop...
+DEBUG (11:08): REAL_VIEW_FIELDS slots=4 callback_menu_LOW_OFF_wake_stop=true native_fonts_bitmaps=true
+PASS
+------------------------------------------------------------------------------
+Executing test realAssetBuildReadFaultsAndRecovery...
+DEBUG (11:09): REAL_ASSET_BUILD native_bitmap_roles=3 objects=9 control_steps=144 read_boundaries=15 faults=45 recovery=true
+PASS
+
+==============================================================================
+RESULTS
+Test:                                 Status:
+realLowFontFailureReleasesAndRecovers ERROR
+realViewFieldCallbacksAndStop         PASS
+realAssetBuildReadFaultsAndRecovery   PASS
+Ran 3 tests
+
+FAILED (passed=2, failed=0, errors=1)

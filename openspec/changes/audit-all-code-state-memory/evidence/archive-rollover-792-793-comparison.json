@@ -1,0 +1,46 @@
+{
+  "parent": 792,
+  "group": 793,
+  "opcodes": [
+    [
+      "equal",
+      0,
+      8,
+      0,
+      8
+    ],
+    [
+      "replace",
+      8,
+      9,
+      8,
+      9
+    ],
+    [
+      "equal",
+      9,
+      21,
+      9,
+      21
+    ]
+  ],
+  "literalQA": {
+    "minute": {
+      "bytes": 2718,
+      "sha256": "e33f21ffe9b183c4846a7cc727071aa9915a8fa9f5539fcf8cad352e1c222731"
+    },
+    "catalog": {
+      "bytes": 1572,
+      "sha256": "09d14343e538fc1e6abcbdd1add8f5a2883e77a9d99169218f91f53a569d891b"
+    },
+    "exact": {
+      "bytes": 2461,
+      "sha256": "ca5874e4a2f8399b249fb7cc337b0c416349f0f24c58386c365c66cd1b9fa012"
+    },
+    "unknown": {
+      "bytes": 2385,
+      "sha256": "b62b98a47bc82d62c8b656ab67585e9fb3f7f9bd13fe577f83fb545a2998021f"
+    }
+  },
+  "allFeedDigestConstantsAndCatalogPinsMatch": true
+}

@@ -1,0 +1,26 @@
+F
+======================================================================
+FAIL: test_historical_boundary_reports_current_source_drift (tests.test_composition.CompositionTest.test_historical_boundary_reports_current_source_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_composition.py", line 127, in test_historical_boundary_reports_current_source_drift
+    self.assertEqual(drift,{'prototype/features/lab.js','prototype/marker/lab.js','prototype/layout-data.js'})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'prototype/marker/index.html'
+'prototype/features/sheet.js'
+'prototype/qualification/review.html'
+'prototype/features/index.html'
+'prototype/features/bounds-probe.js'
+'prototype/qualification/index.html'
+'prototype/features/bounds-probe.html'
+'prototype/qualification/lab.js'
+'prototype/qualification/review.js'
+'prototype/features/sheet.html'
+'prototype/features/review.js'
+'prototype/features/review.html'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (failures=1)

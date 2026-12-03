@@ -1,0 +1,59 @@
+------------------------------------------------------------------------------
+Executing test viewEntryFaultsAreContained...
+DEBUG (23:37): ENTRY_FAULT escaped=[]
+PASS
+------------------------------------------------------------------------------
+Executing test appEntryModeFaultsAreContained...
+DEBUG (23:37): APP_ENTRY_FAULT escaped=[]
+PASS
+------------------------------------------------------------------------------
+Executing test terminalExitFaultDoesNotEscapeAndNextSessionRecovers...
+PASS
+------------------------------------------------------------------------------
+Executing test modeFailureQueuesVolatileUntilNextObservedFrame...
+PASS
+------------------------------------------------------------------------------
+Executing test generatedLifecycleEffects...
+DEBUG (23:37): GENERATED_LIFECYCLE_EFFECTS seeds=64 events=4652 after_each=true end=true external_timer=fake independent_effects=true
+PASS
+------------------------------------------------------------------------------
+Executing test lifecycleEffectOracleRejectsMissingSchedule...
+PASS
+------------------------------------------------------------------------------
+Executing test generatedForegroundDelivery...
+DEBUG (23:37): GENERATED_FOREGROUNDDELIVERY seeds=32 events=1494 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test generatedSourceSwitch...
+DEBUG (23:37): GENERATED_SOURCESWITCH seeds=32 events=1174 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test generatedServiceFailure...
+DEBUG (23:37): GENERATED_SERVICE_FAILURE seeds=16 events=1209 fake_ports=true after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test menuGeneratedComposition...
+DEBUG (23:37): MENU_GENERATED seeds=8 events=280 checks=2064 independent_art=true per_seed_effects=true after_each=true
+PASS
+------------------------------------------------------------------------------
+Executing test generatedViewLifecycle...
+DEBUG (23:37): GENERATED_VIEWLIFECYCLE seeds=32 events=1974 after_each=true end=true assertions=2780 skipped=0 coverage={hide_no=>90, low_paint=>75, sleep_applied=>110, hidden_wake_no=>47, timer_applied=>32, wake_applied=>196, timer_no=>121, hidden_frame_no=>96, wake_reconciles_low=>35, os_context_change=>375, same_minute_no=>35, sleep_no=>78, first_wake_without_sleep=>67, wake_no=>90, hide_applied=>134, show_no=>68, show_applied=>149}
+PASS
+
+==============================================================================
+RESULTS
+Test:                                                Status:
+viewEntryFaultsAreContained                          PASS
+appEntryModeFaultsAreContained                       PASS
+terminalExitFaultDoesNotEscapeAndNextSessionRecovers PASS
+modeFailureQueuesVolatileUntilNextObservedFrame      PASS
+generatedLifecycleEffects                            PASS
+lifecycleEffectOracleRejectsMissingSchedule          PASS
+generatedForegroundDelivery                          PASS
+generatedSourceSwitch                                PASS
+generatedServiceFailure                              PASS
+menuGeneratedComposition                             PASS
+generatedViewLifecycle                               PASS
+Ran 11 tests
+
+PASSED (passed=11, failed=0, errors=0)

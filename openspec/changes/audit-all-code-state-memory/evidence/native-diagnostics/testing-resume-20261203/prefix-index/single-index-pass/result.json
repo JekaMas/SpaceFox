@@ -1,0 +1,20 @@
+{
+  "status": "failed",
+  "raw_exit_code": 1,
+  "expected_tests": [
+    "assetReadbackRejectsSilentMutation",
+    "assetIndexRetainsActiveAndPendingClosures",
+    "assetIndexCompactsInstalledRowsAndRetriesWrite",
+    "freshStoredCleared"
+  ],
+  "observed_tests": {
+    "assetReadbackRejectsSilentMutation": "PASS",
+    "assetIndexRetainsActiveAndPendingClosures": "PASS",
+    "assetIndexCompactsInstalledRowsAndRetriesWrite": "PASS",
+    "freshStoredCleared": "ERROR"
+  },
+  "observed_count": 4,
+  "launcher_nonzero_framework_pass": false,
+  "elapsedSeconds": 74.64224533294328,
+  "sourceStable": true
+}

@@ -2,6 +2,7 @@
 
 import hashlib
 import subprocess
+import tempfile
 from pathlib import Path
 
 
@@ -49,11 +50,23 @@ def validate_cohort(output, record, current_inputs, current_generated=None):
 
 
 def compile_program(command, output):
-    log = Path(output) / 'compile.log'
+    output = Path(output)
+    package = Path(command[command.index('-o') + 1])
+    previous = [path for path in (package, package.with_suffix('.prg.debug.xml'))
+                if path.exists() or path.is_symlink()]
+    if previous:
+        history = output / 'previous-compilations'
+        history.mkdir(exist_ok=True)
+        saved = Path(tempfile.mkdtemp(prefix='attempt-', dir=history))
+        for path in previous:
+            path.rename(saved / path.name)
+    log = output / 'compile.log'
     try:
-        result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
+        result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=None)
     except subprocess.TimeoutExpired as error:
         log.write_bytes(error.output or b'')
         raise
     log.write_bytes(result.stdout)
+    if result.returncode == 0 and (not package.is_file() or package.stat().st_size == 0):
+        raise RuntimeError('Compiler succeeded without a fresh compiled program')
     return result

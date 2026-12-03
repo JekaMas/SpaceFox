@@ -1,0 +1,180 @@
+[
+  {
+    "paths": [
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/cache-lease-red/Counterexamples.mc"
+    ],
+    "sha256": "5501abbacab912ff94d6e2f342a88e8cd4039a81246ec750aec9413e9a77aee6",
+    "start": 2,
+    "end": 35
+  },
+  {
+    "paths": [
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/entry-faults-red/expanded-EntryFaults.mc"
+    ],
+    "sha256": "a6ecd378c451fd97991a543bbd1bd3e134ba45bf0aed280b34aee987ef619595",
+    "start": 37,
+    "end": 80
+  },
+  {
+    "paths": [
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/fresh-store-isolation/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/both-resident/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/bounded-checksum/chararray-only/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/bounded-checksum/module-pool/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/bounded-checksum/pool-chararray/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/checksum-port-controls/both-ports/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/checksum-port-controls/read-port/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/checksum-port-controls/write-port/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/hash-composition/owner-hash-reuse/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/independent-assets/current-owner/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/independent-assets/pooled-owner/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/index-representation/binary-index/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/index-representation/no-index-control/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/loop-local-release/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/optimizer-configuration-error/O0/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/optimizer-configuration-error/O1/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/optimizer-levels/O0/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/optimizer-levels/O1/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/paging-and-frames/resident-unit/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/prefix-index/single-index-pass/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/read-hash-release/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/return-control/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/write-lifetime-current/Isolate.mc"
+    ],
+    "sha256": "6ab4acae958e55d169ef0747893b6448162f3403049ba210473abbf71f2f0b77",
+    "start": 82,
+    "end": 86
+  },
+  {
+    "paths": [
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/immutable-write-isolation/Isolate.mc"
+    ],
+    "sha256": "209213217e473d8535b484a565e38af0a357eb6e7ddea888dceedb4c3f2a0cbd",
+    "start": 88,
+    "end": 92
+  },
+  {
+    "paths": [
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/normal-asset-budget-compact/Budget.mc"
+    ],
+    "sha256": "d3bce0e58a6530a98b5b35731361dc75543f9f83a20dde897e7936eaef5c983c",
+    "start": 94,
+    "end": 115
+  },
+  {
+    "paths": [
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/Isolate.mc"
+    ],
+    "sha256": "eacef2da2ec3948f70cfb6db9b164d2a4d73897a971d75b0006a367bd3ae4e7f",
+    "start": 117,
+    "end": 123
+  },
+  {
+    "paths": [
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/campaign-600-checksum/asset-batch-PbtConfig.mc"
+    ],
+    "sha256": "6f12cb064240157a53b2617be8d086bbf69769e112b6cdd7712346af67ade5f0",
+    "start": 125,
+    "end": 125
+  },
+  {
+    "paths": [
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/checksum-repair/allocation-mutant/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/checksum-repair/fr165/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/checksum-repair/fr165m/Isolate.mc"
+    ],
+    "sha256": "f93493d695ab87fe8e3f1283ef78d36a7f24d4246e7b1d4d9567b442bde80c8b",
+    "start": 127,
+    "end": 127
+  },
+  {
+    "paths": [
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/composition-ports/Isolate.mc"
+    ],
+    "sha256": "67a68efae29ba2344c9f870923c8232bdc3c4b40062d75a6a76e03e3e0de4d71",
+    "start": 129,
+    "end": 132
+  },
+  {
+    "paths": [
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/framed-checksum/Budget.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/paging-and-frames/framed-watchface/Budget.mc"
+    ],
+    "sha256": "10084564728c072d6553d4978d1d5a9de06a02c7d66790a94d0191a60881e447",
+    "start": 134,
+    "end": 144
+  },
+  {
+    "paths": [
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/fresh-string-ports/Isolate.mc"
+    ],
+    "sha256": "ec9aa01631f5c261f57bf29dd91abe1322666e7b2fee7abde1b9e3a08b2c247d",
+    "start": 146,
+    "end": 149
+  },
+  {
+    "paths": [
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/hash-composition/hash-sequence/Isolate.mc"
+    ],
+    "sha256": "aa936988eb1baf8902a09c3df6c3d55268ba949db7d265f550868af423d261a1",
+    "start": 151,
+    "end": 159
+  },
+  {
+    "paths": [
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/hash-overlap/Isolate.mc"
+    ],
+    "sha256": "6d653bf3e5c40299a0bdd45ef01666d2c75194c5d424873c52f97c107fdf8227",
+    "start": 161,
+    "end": 171
+  },
+  {
+    "paths": [
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/index-rewrite/Isolate.mc",
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/readback-first-green/Isolate.mc"
+    ],
+    "sha256": "a0e6aad52dcd06eac2a58b09e4961426e28fda23d09c87a42acbc9569a9f7208",
+    "start": 173,
+    "end": 185
+  },
+  {
+    "paths": [
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/prefix-index/prefix-three/Isolate.mc"
+    ],
+    "sha256": "e0cc8014a805b469af1abb0e9819b745f7558ad3db3d20b55c4d2bab069f326c",
+    "start": 187,
+    "end": 202
+  },
+  {
+    "paths": [
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/real-storage-retention/Isolate.mc"
+    ],
+    "sha256": "d5cbde910feb596fc74960340ebd0447c848769001055871c80d0a7d127f1f2f",
+    "start": 204,
+    "end": 217
+  },
+  {
+    "paths": [
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/scalar-isolation/Isolate.mc"
+    ],
+    "sha256": "544f9b454c57f2c978da4933061fde744788e17697825d81fb32faf9cba8da74",
+    "start": 219,
+    "end": 222
+  },
+  {
+    "paths": [
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/write-hash-discriminator/Isolate.mc"
+    ],
+    "sha256": "e7b6c98d274cb1c64931b87e97a18c27daf36c593397c0943c59ff8bb76b70ed",
+    "start": 224,
+    "end": 232
+  },
+  {
+    "paths": [
+      "openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/write-prefix/Isolate.mc"
+    ],
+    "sha256": "652613c46d1cb11598ef61151db8b885f860b860791b0f8d98bcce63daa1c777",
+    "start": 234,
+    "end": 254
+  }
+]

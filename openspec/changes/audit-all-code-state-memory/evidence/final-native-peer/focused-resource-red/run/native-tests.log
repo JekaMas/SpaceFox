@@ -1,0 +1,60 @@
+------------------------------------------------------------------------------
+Executing test realLowFontFailureReleasesAndRecovers...
+
+Error: Unhandled Exception
+Exception: ASSERTION FAILED
+Stack: 
+  - API code 0x30000203 
+  - API code 0x30000174 
+  - realLowFontFailureReleasesAndRecovers() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/NativeResourceEffects.mc:63 0x100037de 
+  - evaluate_test_entries_150_to_180() at /Users/jekamas/.codex/tmp/spacefox-native-peer-resources-20261203/gen/006-B4433-00/source/UnitTests.mcgen:608 0x10026827 
+  - runTest() at /Users/jekamas/.codex/tmp/spacefox-native-peer-resources-20261203/gen/006-B4433-00/source/UnitTests.mcgen:746 0x10027904 
+ERROR
+------------------------------------------------------------------------------
+Executing test realFontAndColdLowFailuresRecover...
+
+Error: Unhandled Exception
+Exception: ASSERTION FAILED
+Stack: 
+  - API code 0x30000203 
+  - API code 0x30000174 
+  - realFontAndColdLowFailuresRecover() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/NativeResourceEffects.mc:89 0x100142ef 
+  - evaluate_test_entries_150_to_180() at /Users/jekamas/.codex/tmp/spacefox-native-peer-resources-20261203/gen/006-B4433-00/source/UnitTests.mcgen:610 0x10026843 
+  - runTest() at /Users/jekamas/.codex/tmp/spacefox-native-peer-resources-20261203/gen/006-B4433-00/source/UnitTests.mcgen:746 0x10027904 
+ERROR
+------------------------------------------------------------------------------
+Executing test realViewFieldCallbacksAndStop...
+DEBUG (11:12): REAL_VIEW_FIELDS slots=4 callback_menu_LOW_OFF_wake_stop=true native_fonts_bitmaps=true
+PASS
+------------------------------------------------------------------------------
+Executing test realAssetBuildReadFaultsAndRecovery...
+DEBUG (11:12): REAL_ASSET_BUILD native_bitmap_roles=3 objects=9 control_steps=144 read_boundaries=15 faults=45 recovery=true
+PASS
+------------------------------------------------------------------------------
+Executing test realBitmapAllocationFailuresRecover...
+
+Error: Unexpected Type Error
+Details: Failed invoking <symbol>
+Stack: 
+  - initialize() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/source/NativeSfr.mc:21 0x50013291 
+  - initialize() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/NativeResourceEffects.mc:226 0x100229f4 
+  - createDecoder() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/NativeResourceEffects.mc:238 0x10022bdd 
+  - step() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/source/NativeSfr.mc:209 0x50011c52 
+  - sfrStep() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/source/SpaceFoxView.mc:500 0x100282e1 
+  - resourceFinishBuild() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/NativeResourceEffects.mc:183 0x1001562e 
+  - realBitmapAllocationFailuresRecover() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/NativeResourceEffects.mc:255 0x100039af 
+  - evaluate_test_entries_150_to_180() at /Users/jekamas/.codex/tmp/spacefox-native-peer-resources-20261203/gen/006-B4433-00/source/UnitTests.mcgen:622 0x100268eb 
+  - runTest() at /Users/jekamas/.codex/tmp/spacefox-native-peer-resources-20261203/gen/006-B4433-00/source/UnitTests.mcgen:746 0x10027904 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                                 Status:
+realLowFontFailureReleasesAndRecovers ERROR
+realFontAndColdLowFailuresRecover     ERROR
+realViewFieldCallbacksAndStop         PASS
+realAssetBuildReadFaultsAndRecovery   PASS
+realBitmapAllocationFailuresRecover   ERROR
+Ran 5 tests
+
+FAILED (passed=2, failed=0, errors=3)

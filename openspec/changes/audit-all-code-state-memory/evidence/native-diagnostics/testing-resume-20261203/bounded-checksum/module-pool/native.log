@@ -1,0 +1,39 @@
+------------------------------------------------------------------------------
+Executing test assetReadbackRejectsSilentMutation...
+PASS
+------------------------------------------------------------------------------
+Executing test assetStorageFaultsRecoverRepeatedly...
+DEBUG (09:52): ASSET_STORAGE_FAULTS cycles=2048 recovered=true
+PASS
+------------------------------------------------------------------------------
+Executing test assetBatchMalformedIndexStateRecovers...
+PASS
+------------------------------------------------------------------------------
+Executing test digestLexicalScanPreservesCanonicalIdentity...
+DEBUG (09:52): DIGEST_LEXICAL refusals=960 exact_lowercase_ascii=true
+PASS
+------------------------------------------------------------------------------
+Executing test freshStoredCleared...
+DEBUG (09:52): STORED_CLEARED 0 used=305976
+DEBUG (09:52): STORED_CLEARED 2000 used=307664
+DEBUG (09:52): STORED_CLEARED 4000 used=322304
+DEBUG (09:52): STORED_CLEARED 6000 used=353472
+DEBUG (09:52): STORED_CLEARED 8000 used=399312
+DEBUG (09:53): STORED_CLEARED 10000 used=455504
+DEBUG (09:53): STORED_CLEARED 12000 used=512128
+DEBUG (09:53): STORED_CLEARED 14000 used=572432
+DEBUG (09:53): STORED_CLEARED 16000 used=627568
+DEBUG (09:53): STORED_CLEARED 18000 used=683408
+PASS
+
+==============================================================================
+RESULTS
+Test:                                       Status:
+assetReadbackRejectsSilentMutation          PASS
+assetStorageFaultsRecoverRepeatedly         PASS
+assetBatchMalformedIndexStateRecovers       PASS
+digestLexicalScanPreservesCanonicalIdentity PASS
+freshStoredCleared                          PASS
+Ran 5 tests
+
+PASSED (passed=5, failed=0, errors=0)

@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_provider_record_shape_fuzz_has_only_domain_failures (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_provider_record_shape_fuzz_has_only_domain_failures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 105, in test_provider_record_shape_fuzz_has_only_domain_failures
+    self.assertEqual(str(record.launch_id), 'll2:launch:' + seed['id'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "StableId(kind=<IdKind.LAUNCH: 'launch'>,[59 chars]9b')" != 'll2:launch:0f867f0c-5422-4d44-93b8-d7faaae7019b'
+- StableId(kind=<IdKind.LAUNCH: 'launch'>, namespace='ll2', value='0f867f0c-5422-4d44-93b8-d7faaae7019b')
++ ll2:launch:0f867f0c-5422-4d44-93b8-d7faaae7019b
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+FAILED (failures=1)

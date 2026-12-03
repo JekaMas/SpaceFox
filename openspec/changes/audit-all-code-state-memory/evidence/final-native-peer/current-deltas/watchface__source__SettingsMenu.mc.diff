@@ -1,0 +1,106 @@
+diff --git a/watchface/source/SettingsMenu.mc b/watchface/source/SettingsMenu.mc
+index 5182304d2..65b45991c 100644
+--- a/watchface/source/SettingsMenu.mc
++++ b/watchface/source/SettingsMenu.mc
+@@ -25,39 +25,44 @@ module SettingsMenu {
+         var index=menu.findItemById(:updateRejected);
+         if(index>=0){var help=SettingsMenuText.rejected(locale());var item=menu.getItem(index);item.setLabel(help[0]);item.setSubLabel(help[1]);}
+     }
+-    function apply(app,key,value){Application.Properties.setValue(key,value);app.onSettingsChanged();}
++    function read(key){try{return Application.Properties.getValue(key);}catch(e){return null;}}
++    function close(){try{WatchUi.popView(WatchUi.SLIDE_DOWN);}catch(e){}}
++    function apply(app,key,value){return applyWithPorts(app,key,value,new SettingsPropertyPort());}
++    function applyWithPorts(app,key,value,ports){try{ports.write(key,value);app.onSettingsChanged();return true;}catch(e){return false;}}
+ }
+ (:extendedCode, :typecheck(false))
+ class SettingsRootDelegate extends WatchUi.Menu2InputDelegate {
+     var app;var rootMenu;
+     function initialize(owner,menu){Menu2InputDelegate.initialize();app=owner;rootMenu=menu;}
+-    function onSelect(item){var index=SettingsMenu.ids().indexOf(item.getId());if(index<0){return;}var key=SettingsMenu.keys()[index];
+-        if(index==11){var current=Application.Properties.getValue(key);WatchUi.pushView(new WatchUi.TextPicker(current instanceof String?current:""),new SettingsUrlDelegate(app),WatchUi.SLIDE_UP);return;}
++    function onSelect(item){try{select(item);}catch(e){}}
++    function select(item){var index=SettingsMenu.ids().indexOf(item.getId());if(index<0){return;}var key=SettingsMenu.keys()[index];
++        if(index==11){var current=SettingsMenu.read(key);WatchUi.pushView(new WatchUi.TextPicker(feedUrlValue(current)),new SettingsUrlDelegate(app),WatchUi.SLIDE_UP);return;}
+         var language=SettingsMenu.locale();var title=SettingsMenuText.values(language,0)[index];var names=index==12?SettingsMenuText.reminderChoices(language):SettingsMenuText.values(language,index==0?1:index<=4?2:3);
+         if(index>=1&&index<=4){
+-            var fields=new WatchUi.Menu2({:title=>title});var selected=Application.Properties.getValue(key);var fieldText=FieldText.menu(language);
++            var fields=new WatchUi.Menu2({:title=>title});var selected=SettingsMenu.read(key);var fieldText=FieldText.menu(language);
+             for(var f=0;f<names.size();f+=1){var fieldName=names[f]+(f==2||f==3?" "+fieldText["recent"]:"");fields.addItem(new WatchUi.MenuItem(fieldName,selected==f?"*":null,f,null));}
+             fields.addItem(new WatchUi.MenuItem(fieldText["navigation"][0],null,:more,null));
+             WatchUi.pushView(fields,new SettingsFieldDelegate(app,index),WatchUi.SLIDE_UP);return;
+         }
+-        var menu=new WatchUi.Menu2({:title=>title});var ids=SettingsMenu.ids();var selected=Application.Properties.getValue(key);
++        var menu=new WatchUi.Menu2({:title=>title});var ids=SettingsMenu.ids();var selected=SettingsMenu.read(key);
+         for(var i=0;i<names.size();i+=1){var value=index==0&&i==5?36:i;menu.addItem(new WatchUi.MenuItem(names[i],selected==value?"*":null,ids[i],null));}
+         WatchUi.pushView(menu,new SettingsChoiceDelegate(app,index,rootMenu),WatchUi.SLIDE_UP);
+     }
+-    function onBack(){WatchUi.popView(WatchUi.SLIDE_DOWN);}
++    function onBack(){SettingsMenu.close();}
+ }
+ (:extendedCode, :typecheck(false))
+ class SettingsChoiceDelegate extends WatchUi.Menu2InputDelegate {
+     var app;var index;var rootMenu;
+     function initialize(owner,which,menu){Menu2InputDelegate.initialize();app=owner;index=which;rootMenu=menu;}
+-    function onSelect(item){var i=SettingsMenu.ids().indexOf(item.getId());if(i<0||i>=6||(index==12&&i>=2)){return;}SettingsMenu.apply(app,SettingsMenu.keys()[index],index==0&&i==5?36:i);if(index==0){var labels=SettingsMenu.titles();for(var n=0;n<labels.size();n+=1){rootMenu.getItem(n).setLabel(labels[n]);if(n==12){rootMenu.getItem(n).setSubLabel(SettingsMenuText.reminderHelp(SettingsMenu.locale()));}}SettingsMenu.refreshRejection(rootMenu);}WatchUi.popView(WatchUi.SLIDE_DOWN);}
+-    function onBack(){WatchUi.popView(WatchUi.SLIDE_DOWN);}
++    function onSelect(item){try{select(item);}catch(e){}}
++    function select(item){var i=SettingsMenu.ids().indexOf(item.getId());if(i<0||i>=6||(index==12&&i>=2)){return;}if(!SettingsMenu.apply(app,SettingsMenu.keys()[index],index==0&&i==5?36:i)){return;}if(index==0){var labels=SettingsMenu.titles();for(var n=0;n<labels.size();n+=1){rootMenu.getItem(n).setLabel(labels[n]);if(n==12){rootMenu.getItem(n).setSubLabel(SettingsMenuText.reminderHelp(SettingsMenu.locale()));}}SettingsMenu.refreshRejection(rootMenu);}WatchUi.popView(WatchUi.SLIDE_DOWN);}
++    function onBack(){SettingsMenu.close();}
+ }
+ (:extendedCode, :typecheck(false))
+ class SettingsUrlDelegate extends WatchUi.TextPickerDelegate {
+     var app;
+     function initialize(owner){TextPickerDelegate.initialize();app=owner;}
+-    function onTextEntered(value,changed){if(changed){SettingsMenu.apply(app,"FeedBaseUrl",value);}return true;}
++    function onTextEntered(value,changed){return !changed||SettingsMenu.apply(app,"FeedBaseUrl",value);}
+     function onCancel(){return true;}
+ }
+ 
+@@ -65,20 +70,21 @@ class SettingsUrlDelegate extends WatchUi.TextPickerDelegate {
+ class SettingsFieldDelegate extends WatchUi.Menu2InputDelegate {
+     var app;var slot;
+     function initialize(owner,index){Menu2InputDelegate.initialize();app=owner;slot=index;}
+-    function onSelect(item){var source=item.getId();
++    function onSelect(item){try{select(item);}catch(e){}}
++    function select(item){var source=item.getId();
+         if(source==:more){SettingsFieldPage.show(app,slot,0);return;}
+-        if(source instanceof Number){SettingsMenu.apply(app,"Field"+slot,source);}
+-        else if(source!=null){try{Application.Storage.setValue("sf.field"+slot,source);SettingsMenu.apply(app,"Field"+slot,6);}catch(e){return;}}
++        if(source instanceof Number){if(!SettingsMenu.apply(app,"Field"+slot,source)){return;}}
++        else if(source!=null){try{Application.Storage.setValue("sf.field"+slot,source);if(!SettingsMenu.apply(app,"Field"+slot,6)){return;}}catch(e){return;}}
+         WatchUi.popView(WatchUi.SLIDE_DOWN);
+     }
+-    function onBack(){WatchUi.popView(WatchUi.SLIDE_DOWN);}
++    function onBack(){SettingsMenu.close();}
+ }
+ 
+ (:extendedCode, :typecheck(false))
+ module SettingsFieldPage {
+     function show(app,slot,offset){
+         var locale=SettingsMenu.locale();var words=FieldText.menu(locale)["navigation"];var page=FieldCatalog.page(locale,offset);
+-        var menu=new WatchUi.Menu2({:title=>SettingsMenuText.values(locale,0)[slot]});var selected=Application.Properties.getValue("Field"+slot);var saved=FieldCatalog.saved(slot);
++        var menu=new WatchUi.Menu2({:title=>SettingsMenuText.values(locale,0)[slot]});var selected=SettingsMenu.read("Field"+slot);var saved=FieldCatalog.saved(slot);
+         if(offset>0){menu.addItem(new WatchUi.MenuItem(words[1],null,:previous,null));}
+         for(var i=0;i<page.entries.size();i+=1){var source=page.entries[i][1];var same=selected==6&&saved!=null&&saved.equals(source);menu.addItem(new WatchUi.MenuItem(page.entries[i][0],same?"*":null,source,null));}
+         if(page.more){menu.addItem(new WatchUi.MenuItem(words[2],null,:next,null));}
+@@ -90,12 +96,17 @@ module SettingsFieldPage {
+ class SettingsFieldPageDelegate extends WatchUi.Menu2InputDelegate {
+     var app;var slot;var offset;
+     function initialize(owner,index,start){Menu2InputDelegate.initialize();app=owner;slot=index;offset=start;}
+-    function onSelect(item){var source=item.getId();
++    function onSelect(item){try{select(item);}catch(e){}}
++    function select(item){var source=item.getId();
+         if(source==:previous){SettingsFieldPage.show(app,slot,offset-6);return;}
+         if(source==:next){SettingsFieldPage.show(app,slot,offset+6);return;}
+         if(source==:none||source==null){return;}
+-        try{Application.Storage.setValue("sf.field"+slot,source);SettingsMenu.apply(app,"Field"+slot,6);}catch(e){return;}
++        try{Application.Storage.setValue("sf.field"+slot,source);if(!SettingsMenu.apply(app,"Field"+slot,6)){return;}}catch(e){return;}
+         WatchUi.popView(WatchUi.SLIDE_DOWN);
+     }
+-    function onBack(){WatchUi.popView(WatchUi.SLIDE_DOWN);}
++    function onBack(){SettingsMenu.close();}
++}
++
++(:extendedCode, :typecheck(false)) class SettingsPropertyPort {
++ function write(key,value){Application.Properties.setValue(key,value);}
+ }

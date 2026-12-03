@@ -1,0 +1,58 @@
+[
+  {
+    "path": "openspec/changes/check-low-wake-pbt/evidence/historical-guard.patch",
+    "body_status": "REVIEWED",
+    "states": "Captured native failure mutant replaces wake reconciliation with sleeping-flag early return. Cold LOW without sleep leaves observed mode stale, independent PBT witness must reject. No actual patch execution or native result inferred.",
+    "error_resource_proof_boundary": "Whole hunk read, actual target source caller recipe required.",
+    "execution_status": "HISTORICAL_PATCH_WITNESS_APPLICABILITY_TRACE_OPEN"
+  },
+  {
+    "path": "openspec/changes/check-low-wake-pbt/evidence/peer-classification-red.patch",
+    "body_status": "REVIEWED",
+    "states": "Adds deterministic3event wake-low classification test, independent expected mode/update/coverage counters. ViewTrace parent model dependency remains current-proof obligation.",
+    "error_resource_proof_boundary": "Full hunk read, saved RED source/results preserved.",
+    "execution_status": "HISTORICAL_PATCH_WITNESS_APPLICABILITY_TRACE_OPEN"
+  },
+  {
+    "path": "openspec/changes/repair-activity-menu-frame/evidence/peer-key-sharing-attempt.patch",
+    "body_status": "REVIEWED",
+    "states": "Descriptor key interning attempt changes knownField return to shared schema key and parser assignment, order/duplicate checks preserved. Mutable allowed-array initialization and caller contract need complete paired source.",
+    "error_resource_proof_boundary": "Full two-file hunks read. Memory improvement cannot be inferred without actual heap observation.",
+    "execution_status": "HISTORICAL_PATCH_WITNESS_APPLICABILITY_TRACE_OPEN"
+  },
+  {
+    "path": "openspec/changes/spacefox-watchface/evidence/broad-devices-20261114/delta-build_watchface.py.patch",
+    "body_status": "REVIEWED",
+    "states": "Base64 decoded strict full patch. Adds9profile capability/hash/font/memory/API checks and exactmanifest ordered product cohort. Trustedlock path values, subprocess/profile/source fence dependencies inherited.",
+    "error_resource_proof_boundary": "Alldecoded code hunks read. Compilerprofile equivalence does not prove native runtime/display acceptance.",
+    "execution_status": "HISTORICAL_PATCH_WITNESS_APPLICABILITY_TRACE_OPEN"
+  },
+  {
+    "path": "openspec/changes/spacefox-watchface/evidence/broad-devices-20261114/delta-native_language_policy.py.patch",
+    "body_status": "REVIEWED",
+    "states": "Base64 decoded strict full patch. AddsdeviceDeltaProof dispatch ahead ofbootstrapproof into native_device_requalification.validate. Imports current module tools namespace if oldfile dynamically used.",
+    "error_resource_proof_boundary": "Full decoded source hunk read, exact proof/current import boundary requires qualification.",
+    "execution_status": "HISTORICAL_PATCH_WITNESS_APPLICABILITY_TRACE_OPEN"
+  },
+  {
+    "path": "openspec/changes/spacefox-watchface/evidence/broad-devices-20261114/delta-toolchain-lock.json.patch",
+    "body_status": "REVIEWED",
+    "states": "Base64 decoded strict full patch. Adds9exact device lock profiles/hashsets/version/parts/API/firmware. Everypart/hash/value delivered, no actual SDK privateprofile provenance read here.",
+    "error_resource_proof_boundary": "Configurationdelta fully read, originalencoded bytes retained, rootformat/provenance validation separate.",
+    "execution_status": "HISTORICAL_PATCH_WITNESS_APPLICABILITY_TRACE_OPEN"
+  },
+  {
+    "path": "openspec/changes/spacefox-watchface/evidence/fr165m-store30-crash/view-lifecycle-0222.diff",
+    "body_status": "REVIEWED",
+    "states": "Adds ViewTimerDelivery Method callback detachment, cancel-before-stop and caughtTimerstart failures, fieldsChanged avoids unsubscribing withinnotification stack. next.invoke still nativeUnhandled failure witnessed and repaired byroot currentbatch.",
+    "error_resource_proof_boundary": "Full diff read and old426line0.2.21source646read. Captured0.2.22repair witness, no fresh0.2.22physicalcrash or current invocation GREEN.",
+    "execution_status": "HISTORICAL_PATCH_WITNESS_APPLICABILITY_TRACE_OPEN"
+  },
+  {
+    "path": "openspec/changes/spacefox-watchface/evidence/performance021/b/NATIVE-GENERATION-DIFF.patch",
+    "body_status": "REVIEWED",
+    "states": "Generatedresource drift removes all5reminder UIlabels/defaultproperty/settings entry, manifestnewlineformat shown. Patch header sayswhitespacecontexttrimmed and exactoriginal.patch.gz remains.",
+    "error_resource_proof_boundary": "Full74line diff read, historicalgenerator failure retained. Root must bind compressed original/provenance, do notapply deletion or relabel current.",
+    "execution_status": "HISTORICAL_PATCH_WITNESS_APPLICABILITY_TRACE_OPEN"
+  }
+]

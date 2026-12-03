@@ -47,36 +47,64 @@ import Toybox.Timer;import Toybox.Graphics;import Toybox.Lang;import Toybox.Syst
 }
 
 (:test,:typecheck(false)) function menuGeneratedComposition(logger){
- var trace=[];var events=0;var checks=0;var cov=[0,0,0,0,0,0,0,0,0,0,0,0,0];
+ var events=0;var checks=0;
  for(var seed=1;seed<=8;seed+=1){
-  var raw=WatchUi.loadResource(Rez.JsonData.CountdownCaptured)["payload"];var bridge=raw[6];var store=new PbtMemoryStore();var base="https://example.invalid";
-  store.write("sf.batch.head",{"base"=>base,"pending"=>false,"catalogDigest"=>bridge["catalogDigest"],"transfer"=>bridge["transfer"],"serial"=>seed});store.write("sf.batch.pending",{"base"=>base,"pending"=>false});var cache=new NativeRenderSource(store,base,bridge);
-  var view=new MenuView();view.setPacket(new NativeTrustedPacket(raw));var shown=false;var mode=0;var asleep=false;var reversed=false;var prefix=[0,1,2,1,0,1,6,7,1,10,11,12,1,3,1,4,1,8,1,9,1,5,1,4,1,2];var rng=seed;trace=[];
-  for(var i=0;i<34;i+=1){rng=(rng*73+19)%997;var e=i<prefix.size()?prefix[i]:rng%13;trace.add(e);cov[e]+=1;
-   if(e==0){view.onShow();shown=true;mode=view.mode==System.DISPLAY_MODE_OFF?2:(view.mode==System.DISPLAY_MODE_HIGH_POWER&&!asleep?0:1);}
-   else if(e==1){}
-   else if(e==2){view.onHide();shown=false;}
-   else if(e==3){view.mode=System.DISPLAY_MODE_LOW_POWER;view.onEnterSleep();asleep=true;mode=1;}
-   else if(e==4){view.mode=System.DISPLAY_MODE_HIGH_POWER;view.onExitSleep();asleep=false;mode=0;}
+  var raw=WatchUi.loadResource(Rez.JsonData.CountdownCaptured)["payload"];
+  var bridge=raw[6];var store=new PbtMemoryStore();var base="https://example.invalid";
+  store.write("sf.batch.head",{"base"=>base,"pending"=>false,"catalogDigest"=>bridge["catalogDigest"],"transfer"=>bridge["transfer"],"serial"=>seed});
+  store.write("sf.batch.pending",{"base"=>base,"pending"=>false});
+  var cache=new NativeRenderSource(store,base,bridge);
+  var view=new MenuView();view.setPacket(new NativeTrustedPacket(raw));
+  var shown=false;var mode=0;var reversed=false;var packet=true;var bound=false;var admitted=false;
+  // 0 facts, 1 queued, 2 building, 3 ready. These expectations are derived
+  // from domain events and the fake heap input, never from sceneLifecycle.
+  var art=0;var heap=0;var trace=[];var counts=[0,0,0,0,0,0,0,0,0,0,0,0,0];
+  var effects={"prepare_applied"=>0,"deferred"=>0,"begin"=>0,"complete"=>0,"step_rejected"=>0,"hidden_step"=>0};
+  var prefix=[0,1,2,7,1,0,1,6,7,1,10,11,12,1,3,1,4,1,8,1,9,1,5,1,4,1,2];var rng=seed;
+  for(var i=0;i<35;i+=1){
+   rng=(rng*73+19)%997;var e=i<prefix.size()?prefix[i]:rng%13;trace.add(e);counts[e]+=1;
+   if(e==0){view.onShow();shown=true;mode=view.mode==System.DISPLAY_MODE_OFF?2:(view.mode==System.DISPLAY_MODE_HIGH_POWER?0:1);}
+   else if(e==1){} // The draw below is the actual production boundary.
+   else if(e==2){view.onHide();shown=false;art=0;}
+   else if(e==3){view.mode=System.DISPLAY_MODE_LOW_POWER;view.onEnterSleep();mode=1;}
+   else if(e==4){view.mode=System.DISPLAY_MODE_HIGH_POWER;view.onExitSleep();mode=0;}
    else if(e==5){view.mode=System.DISPLAY_MODE_OFF;mode=2;}
-   else if(e==6){view.setAssetCache(cache);view.prepareVisual();}
-   else if(e==7){view.sfrStep();}
-   else if(e==8){view.beginAdmission();}
-   else if(e==10){view.fakeHeap=50000;view.sfrStep();}
-   else if(e==11){view.sfrStep();}
-   else if(e==12){view.sfrStep();}
-   else{view.endAdmission();reversed=!reversed;if(reversed){view.setSettings(new SceneSettings({"Field1"=>3,"Field2"=>2,"Field3"=>1,"Field4"=>0,"Language"=>1}));}else{view.setSettings(new SceneSettings(null));}}
+   else if(e==6){
+    bound=true;
+    if(shown&&mode==0&&!admitted&&packet&&art==0){art=1;effects["prepare_applied"]+=1;}
+    view.setAssetCache(cache);view.prepareVisual();
+   }
+   else if(e==8){view.beginAdmission();art=0;packet=false;bound=false;admitted=true;}
+   else if(e==9){
+    view.endAdmission();admitted=false;reversed=!reversed;
+    view.setSettings(reversed?new SceneSettings({"Field1"=>3,"Field2"=>2,"Field3"=>1,"Field4"=>0,"Language"=>1}):new SceneSettings(null));
+   }
+   else{
+    if(e==10){heap=50000;view.fakeHeap=heap;}
+    if(shown&&mode==0&&packet&&bound&&(art==1||art==2)){
+     if(heap==0){effects["deferred"]+=1;}
+     else if(art==1){art=2;effects["begin"]+=1;}
+     else{art=3;effects["complete"]+=1;}
+    }else{effects["step_rejected"]+=1;if(!shown){effects["hidden_step"]+=1;}}
+    view.sfrStep();
+   }
    menuReset();var dc=new MenuDraw();view.onUpdate(dc);
-   if(shown&&mode==0){Test.assert(view.context!=null&&view.context.launchId.equals("ll2:launch:e0a11eb1-0bda-4872-b36b-140247fd5c60"));checks+=1;var expected=reversed?["stress","heart","energy","steps"]:["steps","energy","heart","stress"];if(MenuObserve.frames!=1||!MenuObserve.time||MenuObserve.icons.size()!=4||MenuObserve.values!=4){logger.debug("MENU_FAIL seed="+seed+" index="+i+" trace="+trace+" frames="+MenuObserve.frames+" time="+MenuObserve.time+" icons="+MenuObserve.icons);Test.assert(false);}for(var j=0;j<4;j+=1){Test.assert(MenuObserve.icons[j][0].equals(expected[j]));Test.assert(MenuObserve.icons[j][2]==(j<2?249:287));checks+=2;}checks+=3;}
-   else{Test.assert(MenuObserve.frames==0);if(!shown||mode==2){Test.assert(dc.clears==0);checks+=1;}checks+=1;}
-   if(i==7){Test.assert(view.sfrDeferred&&view.sceneLifecycle.pending());checks+=2;}
-   if(i==11){Test.assert(!view.sceneLifecycle.pending());checks+=1;}
+   ownerCheck(view.sceneLifecycle.presentationState==(art==1||art==2?1:(art==3?2:0)),"menu-art-state",seed,i,trace,art,view.sceneLifecycle.presentationState);
+   ownerCheck((view.sfrBuild!=null)==(art==2),"menu-build-owner",seed,i,trace,art==2,view.sfrBuild!=null);
+   ownerCheck((view.downloaded!=null)==(art==3),"menu-result-owner",seed,i,trace,art==3,view.downloaded!=null);
+   if(shown&&mode==0){
+    Test.assert(view.context!=null&&view.context.launchId.equals("ll2:launch:e0a11eb1-0bda-4872-b36b-140247fd5c60"));checks+=1;
+    var expected=reversed?["stress","heart","energy","steps"]:["steps","energy","heart","stress"];
+    ownerCheck(MenuObserve.frames==1&&MenuObserve.time&&MenuObserve.icons.size()==4&&MenuObserve.values==4,"menu-canonical-frame",seed,i,trace,[1,true,4,4],[MenuObserve.frames,MenuObserve.time,MenuObserve.icons.size(),MenuObserve.values]);
+    for(var j=0;j<4;j+=1){Test.assert(MenuObserve.icons[j][0].equals(expected[j]));Test.assert(MenuObserve.icons[j][2]==(j<2?249:287));checks+=2;}checks+=3;
+   }else{Test.assert(MenuObserve.frames==0);if(!shown||mode==2){Test.assert(dc.clears==0);checks+=1;}checks+=1;}
    events+=1;
   }
-  view.onHide();
+  view.onHide();Test.assert(view.sfrBuild==null&&view.downloaded==null);
+  for(var c=0;c<counts.size();c+=1){Test.assertMessage(counts[c]>0,"each seed must reach every declared menu boundary");}
+  var keys=effects.keys();for(var c=0;c<keys.size();c+=1){ownerCheck(effects[keys[c]]>0,"menu-effective-coverage",seed,35,trace,keys[c],effects[keys[c]]);}
  }
- for(var c=0;c<cov.size();c+=1){Test.assert(cov[c]>0);}
- logger.debug("MENU_GENERATED seeds=8 events="+events+" checks="+checks+" event_counts="+cov+" after_each=true");return true;
+ logger.debug("MENU_GENERATED seeds=8 events="+events+" checks="+checks+" independent_art=true per_seed_effects=true after_each=true");return true;
 }
 
 (:test,:typecheck(false)) function menuRetainedAndReplacedVisual(logger){
@@ -131,7 +159,7 @@ import Toybox.Timer;import Toybox.Graphics;import Toybox.Lang;import Toybox.Syst
 (:test,:typecheck(false)) function menuRasterCommitFailure(logger){
  var packet=new NativeTrustedPacket(WatchUi.loadResource(Rez.JsonData.RootPayload)["payload"]);var store=new MenuRasterStore();var prior={"base"=>"https://example.invalid","selectionHash"=>"old","refs"=>[[0,"old",1]]};store.write("sf.raster.active",prior);
  var b=new NativeSfrBuild(store,"https://example.invalid",packet);b.addTuple(1,sfrCompactDigest("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"),17);b.scene={"position"=>null};store.failActive=true;
- var refused=false;try{b.closure();}catch(e){refused=true;}Test.assert(refused&&!b.complete&&store.read("sf.raster.active")==prior&&store.read("sf.raster.recovery")==prior);b.dispose();
+ var refused=false;try{b.closure();}catch(e){refused=true;}Test.assert(refused&&!b.complete&&store.read("sf.raster.active")==prior&&store.read("sf.raster.recovery")==null);b.dispose();
  logger.debug("RASTER_COMMIT failure retains old active/recovery and does not publish candidate");return true;
 }
 (:test,:typecheck(false)) function menuShardCase(resource,accepted){

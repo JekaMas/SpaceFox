@@ -1,0 +1,36 @@
+------------------------------------------------------------------------------
+Executing test assetReadbackRejectsSilentMutation...
+PASS
+------------------------------------------------------------------------------
+Executing test assetStorageFaultsRecoverRepeatedly...
+DEBUG (09:12): ASSET_STORAGE_FAULTS cycles=2048 recovered=true
+PASS
+------------------------------------------------------------------------------
+Executing test assetBatchMalformedIndexStateRecovers...
+PASS
+------------------------------------------------------------------------------
+Executing test freshStoredCleared...
+DEBUG (09:12): STORED_CLEARED 0 used=305112
+DEBUG (09:12): STORED_CLEARED 2000 used=503568
+DEBUG (09:12): STORED_CLEARED 4000 used=726528
+DEBUG (09:13): STORED_CLEARED 6000 used=950448
+DEBUG (09:13): STORED_CLEARED 8000 used=1173472
+DEBUG (09:13): STORED_CLEARED 10000 used=1394064
+DEBUG (09:13): STORED_CLEARED 12000 used=1614448
+
+Error: Out Of Memory Error
+Details: Failed invoking <symbol>
+Stack: 
+  -  at 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                                 Status:
+assetReadbackRejectsSilentMutation    PASS
+assetStorageFaultsRecoverRepeatedly   PASS
+assetBatchMalformedIndexStateRecovers PASS
+freshStoredCleared                    ERROR
+Ran 4 tests
+
+FAILED (passed=3, failed=0, errors=1)

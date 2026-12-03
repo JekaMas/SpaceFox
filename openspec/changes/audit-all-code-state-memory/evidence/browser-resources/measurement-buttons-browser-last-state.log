@@ -1,0 +1,15 @@
+### Result
+{
+  "audit": {
+    "calls": 1,
+    "completed": 1,
+    "scene": "compose-falcon-ru"
+  },
+  "status": "Ошибка: Bounded current measurement completed",
+  "downloadDisabled": true,
+  "bedChildren": 0
+}
+### Ran Playwright code
+```js
+await page.evaluate('() => (({audit:window.__currentAudit,status:document.querySelector(\'#status\').textContent,downloadDisabled:document.querySelector(\'#download\').disabled,bedChildren:document.querySelector(\'#bed\').children.length}))');
+```

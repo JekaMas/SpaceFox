@@ -1,0 +1,142 @@
+------------------------------------------------------------------------------
+Executing test generatedAssetBatch...
+DEBUG (11:20): GENERATED_ASSET_BATCH seeds=64 events=3372 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test assetBatchRejectsPrematureCompletion...
+PASS
+------------------------------------------------------------------------------
+Executing test assetIndexFuzzAndRecovery...
+DEBUG (11:20): ASSET_INDEX_FUZZ refusals=89 recovery=true
+PASS
+------------------------------------------------------------------------------
+Executing test assetTraceFixturesAreIsolated...
+PASS
+------------------------------------------------------------------------------
+Executing test assetStorageFaultsRecoverRepeatedly...
+DEBUG (11:20): ASSET_STORAGE_FAULTS cycles=2048 recovered=true
+PASS
+------------------------------------------------------------------------------
+Executing test assetBatchMalformedIndexStateRecovers...
+PASS
+------------------------------------------------------------------------------
+Executing test assetReferenceOracleRejectsPathAndSize...
+PASS
+------------------------------------------------------------------------------
+Executing test assetIndexRetainsActiveAndPendingClosures...
+DEBUG (11:20): ASSET_INDEX entries=84 packedChars=5712 observedUsedPeak=377464
+PASS
+------------------------------------------------------------------------------
+Executing test assetIndexCompactsInstalledRowsAndRetriesWrite...
+PASS
+------------------------------------------------------------------------------
+Executing test assetReadbackRejectsSilentMutation...
+PASS
+------------------------------------------------------------------------------
+Executing test assetClosuresStayWithinWatchHeap...
+DEBUG (11:21): ASSET_CLOSURE_MEMORY cycles=9216 baseline=318832 final=318832 peak=318832 relativeBudget=131072
+PASS
+------------------------------------------------------------------------------
+Executing test immutableChecksumFailureRecovers...
+PASS
+------------------------------------------------------------------------------
+Executing test immutableChecksumReleasedOnAppStop...
+PASS
+------------------------------------------------------------------------------
+Executing test nativePackedIndexStorageBudget...
+DEBUG (11:21): ASSET_INDEX entries=84 packedChars=5712 observedUsedPeak=362016
+PASS
+------------------------------------------------------------------------------
+Executing test nativeReadAndBuildDisposeDropAllReferences...
+PASS
+------------------------------------------------------------------------------
+Executing test settingsEventFailuresAreContainedAndRetryable...
+PASS
+------------------------------------------------------------------------------
+Executing test realLowFontFailureReleasesAndRecovers...
+DEBUG (11:21): REAL_LOW_FONT partial_acquisition OFF_release cold_LOW_retry wake_HIGH facts_retained=true
+PASS
+------------------------------------------------------------------------------
+Executing test realFontAndColdLowFailuresRecover...
+DEBUG (11:21): REAL_FONT_FAILURES null_and_throw=12 cold_LOW_bitmap_font_retry=true all_refs_released=true
+PASS
+------------------------------------------------------------------------------
+Executing test realViewFieldCallbacksAndStop...
+DEBUG (11:21): REAL_VIEW_FIELDS slots=4 callback_menu_LOW_OFF_wake_stop=true native_fonts_bitmaps=true
+PASS
+------------------------------------------------------------------------------
+Executing test realAssetBuildReadFaultsAndRecovery...
+DEBUG (11:21): REAL_ASSET_BUILD native_bitmap_roles=3 objects=9 control_steps=144 read_boundaries=15 faults=45 recovery=true
+PASS
+------------------------------------------------------------------------------
+Executing test realBitmapAllocationFailuresRecover...
+DEBUG (11:21): REAL_BITMAP_ALLOCATION phases=5 null_and_throw=10 view_facts_retry=true native_buffers=true
+PASS
+------------------------------------------------------------------------------
+Executing test realAppResourceEntryAndRecovery...
+DEBUG (11:21): REAL_APP_ENTRY getInitialView menu settings LOW_OFF_wake loader_retry background stop=true native_resources=true
+PASS
+------------------------------------------------------------------------------
+Executing test stopDuringAcquisition...
+PASS
+------------------------------------------------------------------------------
+Executing test timerStopFailureKeepsCleanup...
+PASS
+------------------------------------------------------------------------------
+Executing test staleTimerCannotAffectSuccessor...
+PASS
+------------------------------------------------------------------------------
+Executing test timerStartFailureRecovers...
+PASS
+------------------------------------------------------------------------------
+Executing test generatedLifecycleEffects...
+DEBUG (11:21): GENERATED_LIFECYCLE_EFFECTS seeds=64 events=4652 after_each=true end=true external_timer=fake independent_effects=true
+PASS
+------------------------------------------------------------------------------
+Executing test lifecycleEffectOracleRejectsMissingSchedule...
+PASS
+------------------------------------------------------------------------------
+Executing test rocketDrawFailureRe...
+
+Error: Unhandled Exception
+Exception: ASSERTION FAILED: Could not find 'rocketDrawFailureRe'
+Stack: 
+  - API code 0x30000203 
+  - runTest() at /Users/jekamas/.codex/tmp/spacefox-native-peer-normal-023-20261203/fr165/gen/006-B4432-00/source/UnitTests.mcgen:729 0x10027e87 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                                          Status:
+generatedAssetBatch                            PASS
+assetBatchRejectsPrematureCompletion           PASS
+assetIndexFuzzAndRecovery                      PASS
+assetTraceFixturesAreIsolated                  PASS
+assetStorageFaultsRecoverRepeatedly            PASS
+assetBatchMalformedIndexStateRecovers          PASS
+assetReferenceOracleRejectsPathAndSize         PASS
+assetIndexRetainsActiveAndPendingClosures      PASS
+assetIndexCompactsInstalledRowsAndRetriesWrite PASS
+assetReadbackRejectsSilentMutation             PASS
+assetClosuresStayWithinWatchHeap               PASS
+immutableChecksumFailureRecovers               PASS
+immutableChecksumReleasedOnAppStop             PASS
+nativePackedIndexStorageBudget                 PASS
+nativeReadAndBuildDisposeDropAllReferences     PASS
+settingsEventFailuresAreContainedAndRetryable  PASS
+realLowFontFailureReleasesAndRecovers          PASS
+realFontAndColdLowFailuresRecover              PASS
+realViewFieldCallbacksAndStop                  PASS
+realAssetBuildReadFaultsAndRecovery            PASS
+realBitmapAllocationFailuresRecover            PASS
+realAppResourceEntryAndRecovery                PASS
+stopDuringAcquisition                          PASS
+timerStopFailureKeepsCleanup                   PASS
+staleTimerCannotAffectSuccessor                PASS
+timerStartFailureRecovers                      PASS
+generatedLifecycleEffects                      PASS
+lifecycleEffectOracleRejectsMissingSchedule    PASS
+rocketDrawFailureRe                            ERROR
+Ran 29 tests
+
+FAILED (passed=28, failed=0, errors=1)

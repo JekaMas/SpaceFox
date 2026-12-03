@@ -1,0 +1,42 @@
+------------------------------------------------------------------------------
+Executing test readyClosureReopenLifetimes...
+DEBUG (08:34): READY_REOPEN 0 used=311792
+DEBUG (08:34): READY_REOPEN 2000 used=314016
+DEBUG (08:34): READY_REOPEN 4000 used=322688
+DEBUG (08:34): READY_REOPEN 6000 used=334656
+DEBUG (08:34): READY_REOPEN 8000 used=352400
+DEBUG (08:34): READY_REOPEN 10000 used=372776
+DEBUG (08:34): READY_REOPEN 12000 used=395672
+DEBUG (08:34): READY_REOPEN 14000 used=419976
+PASS
+------------------------------------------------------------------------------
+Executing test missingKeyRemovalLifetimes...
+DEBUG (08:35): ABSENT_REMOVE 0 used=305224
+DEBUG (08:35): ABSENT_REMOVE 20000 used=305232
+DEBUG (08:35): ABSENT_REMOVE 40000 used=305232
+DEBUG (08:35): ABSENT_REMOVE 60000 used=305232
+DEBUG (08:35): ABSENT_REMOVE 80000 used=305232
+PASS
+------------------------------------------------------------------------------
+Executing test freshHashPayloadLifetimes...
+DEBUG (08:35): FRESH_HASH_INPUT 0 used=305320
+DEBUG (08:35): FRESH_HASH_INPUT 10000 used=305352
+DEBUG (08:35): FRESH_HASH_INPUT 20000 used=305368
+DEBUG (08:35): FRESH_HASH_INPUT 30000 used=305400
+DEBUG (08:35): FRESH_HASH_INPUT 40000 used=305416
+DEBUG (08:35): FRESH_HASH_INPUT 50000 used=305416
+DEBUG (08:35): FRESH_HASH_INPUT 60000 used=305432
+DEBUG (08:35): FRESH_HASH_INPUT 70000 used=305480
+DEBUG (08:35): FRESH_HASH_INPUT 80000 used=305528
+DEBUG (08:35): FRESH_HASH_INPUT 90000 used=305720
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+readyClosureReopenLifetimes         PASS
+missingKeyRemovalLifetimes          PASS
+freshHashPayloadLifetimes           PASS
+Ran 3 tests
+
+PASSED (passed=3, failed=0, errors=0)

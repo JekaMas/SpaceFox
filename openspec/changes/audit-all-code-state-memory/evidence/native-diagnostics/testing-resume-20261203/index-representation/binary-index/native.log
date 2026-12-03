@@ -1,0 +1,47 @@
+------------------------------------------------------------------------------
+Executing test generatedAssetBatch...
+DEBUG (09:40): GENERATED_ASSET_BATCH seeds=64 events=3372 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test assetReadbackRejectsSilentMutation...
+PASS
+------------------------------------------------------------------------------
+Executing test assetIndexRetainsActiveAndPendingClosures...
+DEBUG (09:40): ASSET_INDEX entries=84 packedChars=2856 observedUsedPeak=360880
+PASS
+------------------------------------------------------------------------------
+Executing test assetIndexCompactsInstalledRowsAndRetriesWrite...
+PASS
+------------------------------------------------------------------------------
+Executing test assetStorageFaultsRecoverRepeatedly...
+DEBUG (09:40): ASSET_STORAGE_FAULTS cycles=2048 recovered=true
+PASS
+------------------------------------------------------------------------------
+Executing test freshStoredCleared...
+DEBUG (09:40): STORED_CLEARED 0 used=305128
+DEBUG (09:40): STORED_CLEARED 2000 used=446208
+DEBUG (09:40): STORED_CLEARED 4000 used=630720
+DEBUG (09:40): STORED_CLEARED 6000 used=819936
+DEBUG (09:40): STORED_CLEARED 8000 used=1011936
+DEBUG (09:40): STORED_CLEARED 10000 used=1201200
+DEBUG (09:41): STORED_CLEARED 12000 used=1390224
+DEBUG (09:41): STORED_CLEARED 14000 used=1583552
+
+Error: Too Many Objects Error
+Details: Failed invoking <symbol>
+Stack: 
+  -  at 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                                          Status:
+generatedAssetBatch                            PASS
+assetReadbackRejectsSilentMutation             PASS
+assetIndexRetainsActiveAndPendingClosures      PASS
+assetIndexCompactsInstalledRowsAndRetriesWrite PASS
+assetStorageFaultsRecoverRepeatedly            PASS
+freshStoredCleared                             ERROR
+Ran 6 tests
+
+FAILED (passed=5, failed=0, errors=1)

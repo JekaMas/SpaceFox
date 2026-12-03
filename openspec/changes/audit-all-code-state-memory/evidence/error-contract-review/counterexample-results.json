@@ -1,0 +1,273 @@
+{
+  "scope": "Replay of the17retained single-mutation schedule counterexamples against the current public decoder. The original captured logs retain original failure evidence.",
+  "cases": [
+    {
+      "case": "selected.configuration_id.missing",
+      "path": [
+        "launch",
+        "configuration_id"
+      ],
+      "mutation": "delete",
+      "originalError": "KeyError",
+      "necessaryRefusal": true,
+      "reason": "The fixed wire schema requires this explicit identity, epoch or latch.",
+      "outcome": "REFUSED",
+      "currentError": "ValueError",
+      "message": "launch lacks required identity, validation or footer fields"
+    },
+    {
+      "case": "selected.country_id.missing",
+      "path": [
+        "launch",
+        "country_id"
+      ],
+      "mutation": "delete",
+      "originalError": "KeyError",
+      "necessaryRefusal": true,
+      "reason": "The fixed wire schema requires this explicit identity, epoch or latch.",
+      "outcome": "REFUSED",
+      "currentError": "ValueError",
+      "message": "launch lacks required identity, validation or footer fields"
+    },
+    {
+      "case": "selected.launch_id.missing",
+      "path": [
+        "launch",
+        "launch_id"
+      ],
+      "mutation": "delete",
+      "originalError": "KeyError",
+      "necessaryRefusal": true,
+      "reason": "The fixed wire schema requires this explicit identity, epoch or latch.",
+      "outcome": "REFUSED",
+      "currentError": "ValueError",
+      "message": "launch lacks required identity, validation or footer fields"
+    },
+    {
+      "case": "selected.operator_id.missing",
+      "path": [
+        "launch",
+        "operator_id"
+      ],
+      "mutation": "delete",
+      "originalError": "KeyError",
+      "necessaryRefusal": true,
+      "reason": "The fixed wire schema requires this explicit identity, epoch or latch.",
+      "outcome": "REFUSED",
+      "currentError": "ValueError",
+      "message": "launch lacks required identity, validation or footer fields"
+    },
+    {
+      "case": "selected.rescheduled.missing",
+      "path": [
+        "launch",
+        "rescheduled"
+      ],
+      "mutation": "delete",
+      "originalError": "KeyError",
+      "necessaryRefusal": true,
+      "reason": "The fixed wire schema requires this explicit identity, epoch or latch.",
+      "outcome": "REFUSED",
+      "currentError": "ValueError",
+      "message": "launch lacks required identity, validation or footer fields"
+    },
+    {
+      "case": "selected.site_id.missing",
+      "path": [
+        "launch",
+        "site_id"
+      ],
+      "mutation": "delete",
+      "originalError": "KeyError",
+      "necessaryRefusal": true,
+      "reason": "The fixed wire schema requires this explicit identity, epoch or latch.",
+      "outcome": "REFUSED",
+      "currentError": "ValueError",
+      "message": "launch lacks required identity, validation or footer fields"
+    },
+    {
+      "case": "selected.source_validated_utc.missing",
+      "path": [
+        "launch",
+        "source_validated_utc"
+      ],
+      "mutation": "delete",
+      "originalError": "KeyError",
+      "necessaryRefusal": true,
+      "reason": "The fixed wire schema requires this explicit identity, epoch or latch.",
+      "outcome": "REFUSED",
+      "currentError": "ValueError",
+      "message": "launch lacks required identity, validation or footer fields"
+    },
+    {
+      "case": "selected.stale.missing",
+      "path": [
+        "launch",
+        "stale"
+      ],
+      "mutation": "delete",
+      "originalError": "KeyError",
+      "necessaryRefusal": true,
+      "reason": "The fixed wire schema requires this explicit identity, epoch or latch.",
+      "outcome": "REFUSED",
+      "currentError": "ValueError",
+      "message": "launch lacks required identity, validation or footer fields"
+    },
+    {
+      "case": "upcoming.1",
+      "path": [
+        "upcoming",
+        0,
+        "source_validated_utc"
+      ],
+      "mutation": "delete",
+      "replacement": null,
+      "originalError": "KeyError",
+      "necessaryRefusal": true,
+      "reason": "Typed launch decoding requires an explicit epoch and a complete Timing object.",
+      "outcome": "REFUSED",
+      "currentError": "ValueError",
+      "message": "launch lacks required identity, validation or footer fields"
+    },
+    {
+      "case": "upcoming.2",
+      "path": [
+        "upcoming",
+        0,
+        "timing"
+      ],
+      "mutation": "replace",
+      "replacement": null,
+      "originalError": "TypeError",
+      "necessaryRefusal": true,
+      "reason": "Typed launch decoding requires an explicit epoch and a complete Timing object.",
+      "outcome": "REFUSED",
+      "currentError": "StateError",
+      "message": "unexpected or missing state fields"
+    },
+    {
+      "case": "upcoming.3",
+      "path": [
+        "upcoming",
+        0,
+        "timing"
+      ],
+      "mutation": "replace",
+      "replacement": true,
+      "originalError": "TypeError",
+      "necessaryRefusal": true,
+      "reason": "Typed launch decoding requires an explicit epoch and a complete Timing object.",
+      "outcome": "REFUSED",
+      "currentError": "StateError",
+      "message": "unexpected or missing state fields"
+    },
+    {
+      "case": "upcoming.4",
+      "path": [
+        "upcoming",
+        0,
+        "timing"
+      ],
+      "mutation": "replace",
+      "replacement": 0,
+      "originalError": "TypeError",
+      "necessaryRefusal": true,
+      "reason": "Typed launch decoding requires an explicit epoch and a complete Timing object.",
+      "outcome": "REFUSED",
+      "currentError": "StateError",
+      "message": "unexpected or missing state fields"
+    },
+    {
+      "case": "upcoming.5",
+      "path": [
+        "upcoming",
+        0,
+        "timing"
+      ],
+      "mutation": "replace",
+      "replacement": "",
+      "originalError": "TypeError",
+      "necessaryRefusal": true,
+      "reason": "Typed launch decoding requires an explicit epoch and a complete Timing object.",
+      "outcome": "REFUSED",
+      "currentError": "StateError",
+      "message": "unexpected or missing state fields"
+    },
+    {
+      "case": "upcoming.6",
+      "path": [
+        "upcoming",
+        0,
+        "timing"
+      ],
+      "mutation": "replace",
+      "replacement": [],
+      "originalError": "TypeError",
+      "necessaryRefusal": true,
+      "reason": "Typed launch decoding requires an explicit epoch and a complete Timing object.",
+      "outcome": "REFUSED",
+      "currentError": "StateError",
+      "message": "unexpected or missing state fields"
+    },
+    {
+      "case": "upcoming.7",
+      "path": [
+        "upcoming",
+        0,
+        "timing"
+      ],
+      "mutation": "replace",
+      "replacement": {},
+      "originalError": "KeyError",
+      "necessaryRefusal": true,
+      "reason": "Typed launch decoding requires an explicit epoch and a complete Timing object.",
+      "outcome": "REFUSED",
+      "currentError": "StateError",
+      "message": "unexpected or missing state fields"
+    },
+    {
+      "case": "upcoming.8",
+      "path": [
+        "upcoming",
+        0,
+        "timing"
+      ],
+      "mutation": "delete",
+      "replacement": null,
+      "originalError": "KeyError",
+      "necessaryRefusal": true,
+      "reason": "Typed launch decoding requires an explicit epoch and a complete Timing object.",
+      "outcome": "REFUSED",
+      "currentError": "StateError",
+      "message": "unexpected or missing state fields"
+    },
+    {
+      "case": "upcoming.9",
+      "path": [
+        "upcoming",
+        0,
+        "timing",
+        "exact_utc"
+      ],
+      "mutation": "delete",
+      "replacement": null,
+      "originalError": "KeyError",
+      "necessaryRefusal": true,
+      "reason": "Typed launch decoding requires an explicit epoch and a complete Timing object.",
+      "outcome": "REFUSED",
+      "currentError": "StateError",
+      "message": "unexpected or missing state fields"
+    }
+  ],
+  "currentJsonDecodeCount": 1,
+  "retainedBeforeJsonDecodeCount": 3,
+  "beforeCountEvidence": "typed-boundary-red.log",
+  "productionInputs": {
+    "tools/spacefox/provider.py": "df83aa8b6cd98ced2b7c942e8586cc459e25ff1cc47d6bc248ed933557fbaf8e",
+    "tools/spacefox/wire.py": "e0da5763499ca5fb53047a2761e8348808c3c2a9fbc5dccf0427f771a8ee65d0",
+    "tools/spacefox/publisher.py": "8a39405d048991a10237f124cafb4b8dc5e1b721819e6bd02d2b791823177f3d",
+    "tools/update_feed.py": "34ac23f705f182919ab3f1e49e596fa81443d4f57216917d6981a2d3b82a5035"
+  },
+  "hostIntegerConversionLimit": 4300,
+  "additionalRegression": "test_launch_types_are_validated_before_epoch_comparison retains the newly reproduced combined invalid UTC/ascent case."
+}

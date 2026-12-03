@@ -1,0 +1,184 @@
+{
+  "status": "AUTHOR_GREEN",
+  "date": "2026-12-03T08:05:28.231921+00:00",
+  "scope": "Quoted17schedule shape failures, JSON numeric refusal, recursive pin iteration and directly related typed/shared decoder contracts",
+  "sources": [
+    {
+      "path": "tools/spacefox/provider.py",
+      "sha256": "df83aa8b6cd98ced2b7c942e8586cc459e25ff1cc47d6bc248ed933557fbaf8e",
+      "bytes": 23580,
+      "beforeSha256": "5aa3c1333531425573338637de2949d4ecbbe8d49426cd49584855ca177026e9",
+      "delta": "openspec/changes/audit-all-code-state-memory/evidence/error-contract-review/deltas/tools__spacefox__provider.py.diff",
+      "semanticChange": true
+    },
+    {
+      "path": "tools/spacefox/wire.py",
+      "sha256": "e0da5763499ca5fb53047a2761e8348808c3c2a9fbc5dccf0427f771a8ee65d0",
+      "bytes": 16310,
+      "beforeSha256": "7101b2d633984540d410541eb879fb18857e1c2d5ac19798fdda7f6ceae56bd1",
+      "delta": "openspec/changes/audit-all-code-state-memory/evidence/error-contract-review/deltas/tools__spacefox__wire.py.diff",
+      "semanticChange": true
+    },
+    {
+      "path": "tools/spacefox/publisher.py",
+      "sha256": "8a39405d048991a10237f124cafb4b8dc5e1b721819e6bd02d2b791823177f3d",
+      "bytes": 73773,
+      "beforeSha256": "aba1dbc97da8bc8fe6690f8fd428d208a7217b76046fadef9dafe08d0f9e6c56",
+      "delta": "openspec/changes/audit-all-code-state-memory/evidence/error-contract-review/deltas/tools__spacefox__publisher.py.diff",
+      "semanticChange": true
+    },
+    {
+      "path": "tools/update_feed.py",
+      "sha256": "34ac23f705f182919ab3f1e49e596fa81443d4f57216917d6981a2d3b82a5035",
+      "bytes": 18152,
+      "beforeSha256": "34ac23f705f182919ab3f1e49e596fa81443d4f57216917d6981a2d3b82a5035",
+      "delta": "openspec/changes/audit-all-code-state-memory/evidence/error-contract-review/deltas/tools__update_feed.py.diff",
+      "semanticChange": false
+    },
+    {
+      "path": "tests/test_complete_boundary_audit.py",
+      "sha256": "e7dbd65fa1d60426110d96151f5f3f85cd64747453f48ac51fb85b9804eb920e",
+      "bytes": 15465,
+      "beforeSha256": "72d28e2eb1d1bd252f6a689f45187884b93ba2b8ecf8639fb28470744ef222d3",
+      "delta": "openspec/changes/audit-all-code-state-memory/evidence/error-contract-review/deltas/tests__test_complete_boundary_audit.py.diff",
+      "semanticChange": true
+    },
+    {
+      "path": "tests/test_wire_selection_age.py",
+      "sha256": "1b3a2a8e9892aba07a6ba93f5a2d641d16b060472b5d7ec66b928d6c5c001b21",
+      "bytes": 2275,
+      "beforeSha256": "8970306b1b262a5698f3edda39b3e851d134d5294459fef4f969d37cd9b438d3",
+      "delta": "openspec/changes/audit-all-code-state-memory/evidence/error-contract-review/deltas/tests__test_wire_selection_age.py.diff",
+      "semanticChange": true
+    }
+  ],
+  "uniquePassedTests": [
+    {
+      "test": "tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_api_admission_keeps_code_after_url_literals",
+      "rawLog": "boundary-author.log",
+      "status": "passed"
+    },
+    {
+      "test": "tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_closed_fallback_coastline_preserves_its_shape",
+      "rawLog": "boundary-author.log",
+      "status": "passed"
+    },
+    {
+      "test": "tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_deep_descriptor_json_is_refused_consistently",
+      "rawLog": "boundary-author.log",
+      "status": "passed"
+    },
+    {
+      "test": "tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_feed_shape_fuzz_refuses_without_runtime_exceptions",
+      "rawLog": "boundary-author.log",
+      "status": "passed"
+    },
+    {
+      "test": "tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_integer_conversion_failure_is_a_provider_failure",
+      "rawLog": "boundary-author.log",
+      "status": "passed"
+    },
+    {
+      "test": "tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_launch_types_are_validated_before_epoch_comparison",
+      "rawLog": "boundary-author.log",
+      "status": "passed"
+    },
+    {
+      "test": "tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_map_provenance_json_roots_are_refused_consistently",
+      "rawLog": "boundary-author.log",
+      "status": "passed"
+    },
+    {
+      "test": "tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_no_work_source_fence_contains_deep_json",
+      "rawLog": "boundary-author.log",
+      "status": "passed"
+    },
+    {
+      "test": "tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_provider_failure_keeps_its_specific_reason",
+      "rawLog": "boundary-author.log",
+      "status": "passed"
+    },
+    {
+      "test": "tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_provider_numeric_grammar_never_accepts_nonfinite_values",
+      "rawLog": "boundary-author.log",
+      "status": "passed"
+    },
+    {
+      "test": "tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_provider_record_shape_fuzz_has_only_domain_failures",
+      "rawLog": "boundary-author.log",
+      "status": "passed"
+    },
+    {
+      "test": "tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_schedule_position_owns_its_input_and_output",
+      "rawLog": "boundary-author.log",
+      "status": "passed"
+    },
+    {
+      "test": "tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently",
+      "rawLog": "boundary-author.log",
+      "status": "passed"
+    },
+    {
+      "test": "tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_supported_coastline_does_not_exhaust_the_call_stack",
+      "rawLog": "boundary-author.log",
+      "status": "passed"
+    },
+    {
+      "test": "tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_terminal_identity_shapes_are_refused_consistently",
+      "rawLog": "boundary-author.log",
+      "status": "passed"
+    },
+    {
+      "test": "tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_upcoming_records_share_one_json_decode",
+      "rawLog": "boundary-author.log",
+      "status": "passed"
+    },
+    {
+      "test": "tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_source_fence_visits_deep_pins_without_recursive_calls",
+      "rawLog": "affected-integration-author.log",
+      "status": "passed"
+    },
+    {
+      "test": "tests.test_wire_selection_age.SelectionAgeAdmission.test_page_epochs_and_empty_selection_remain_valid",
+      "rawLog": "affected-integration-author.log",
+      "status": "passed"
+    },
+    {
+      "test": "tests.test_wire_selection_age.SelectionAgeAdmission.test_selected_launch_requires_a_traversal_epoch",
+      "rawLog": "affected-integration-author.log",
+      "status": "passed"
+    },
+    {
+      "test": "tests.test_wire_selection_age.SelectionAgeAdmission.test_source_age_uses_the_supplied_clock",
+      "rawLog": "affected-integration-author.log",
+      "status": "passed"
+    },
+    {
+      "test": "tests.test_schedule_producer_transport.ScheduleProducerTransportTest.test_wire_preserves_traversal_epoch_without_admitting_future_records",
+      "rawLog": "affected-integration-author.log",
+      "status": "passed"
+    },
+    {
+      "test": "tests.test_schedule_producer_transport.ScheduleProducerTransportTest.test_optional_failures_preserve_primary_and_old_source",
+      "rawLog": "affected-integration-author.log",
+      "status": "passed"
+    },
+    {
+      "test": "tests.test_rollover017.RolloverPublisherTest.test_generated_source_sequences_independent_model",
+      "rawLog": "schedule-roundtrip-author.log",
+      "status": "passed"
+    }
+  ],
+  "passedCount": 23,
+  "counterexampleReplay": "counterexample-results.json",
+  "retainedRed": [
+    "typed-boundary-red.log",
+    "selection-age-stale-red.log"
+  ],
+  "commandCorrection": {
+    "log": "affected-integration-author.log",
+    "error": "One requested class name RolloverTest was absent, producing unittest loader ERROR. Six executed selected tests passed. The intended RolloverPublisherTest method passed in schedule-roundtrip-author.log. No failed functional test is relabelled GREEN."
+  },
+  "sdkBoundary": "Host publisher/JSON contract only. Native SDK/physical watch remains with retained native peer.",
+  "next": "Same retained peer independently reviews/fixes this frozen batch and incorporates provider semantic delta in current native admission."
+}

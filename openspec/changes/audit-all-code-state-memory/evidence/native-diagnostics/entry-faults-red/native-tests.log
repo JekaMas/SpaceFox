@@ -1,0 +1,20 @@
+------------------------------------------------------------------------------
+Executing test viewEntryFaultsAreContained...
+DEBUG (23:31): ENTRY_FAULT escaped=[0, 1, 2, 3, 4, 6]
+
+Error: Unhandled Exception
+Exception: ASSERTION FAILED: OS entry faults must be contained
+Stack: 
+  - API code 0x30000203 
+  - viewEntryFaultsAreContained() at /Users/jekamas/.codex/tmp/spacefox-store31-native-entry-faults/EntryFaults.mc:15 0x100144a7 
+  - evaluate_test_entries_0_to_30() at /Users/jekamas/.codex/tmp/spacefox-store31-native-entry-faults/gen/006-B4433-00/source/UnitTests.mcgen:84 0x10020571 
+  - runTest() at /Users/jekamas/.codex/tmp/spacefox-store31-native-entry-faults/gen/006-B4433-00/source/UnitTests.mcgen:557 0x10020f7b 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                               Status:
+viewEntryFaultsAreContained         ERROR
+Ran 1 test
+
+FAILED (passed=0, failed=0, errors=1)

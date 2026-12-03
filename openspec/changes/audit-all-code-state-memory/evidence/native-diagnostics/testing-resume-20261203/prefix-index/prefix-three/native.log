@@ -1,0 +1,49 @@
+------------------------------------------------------------------------------
+Executing test singleFirstRasterWriteLifetimes...
+DEBUG (09:33): PREFIX start=2 count=1 cycles=0 used=308288
+DEBUG (09:33): PREFIX start=2 count=1 cycles=2000 used=308296
+DEBUG (09:33): PREFIX start=2 count=1 cycles=4000 used=308296
+DEBUG (09:33): PREFIX start=2 count=1 cycles=6000 used=308296
+DEBUG (09:33): PREFIX start=2 count=1 cycles=8000 used=308376
+DEBUG (09:33): PREFIX start=2 count=1 cycles=10000 used=308376
+DEBUG (09:33): PREFIX start=2 count=1 cycles=12000 used=308472
+DEBUG (09:33): PREFIX start=2 count=1 cycles=14000 used=308472
+DEBUG (09:33): PREFIX start=2 count=1 cycles=16000 used=308648
+DEBUG (09:33): PREFIX start=2 count=1 cycles=18000 used=308744
+PASS
+------------------------------------------------------------------------------
+Executing test singleSecondRasterWriteLifetimes...
+DEBUG (09:33): PREFIX start=3 count=1 cycles=0 used=308296
+DEBUG (09:33): PREFIX start=3 count=1 cycles=2000 used=308304
+DEBUG (09:33): PREFIX start=3 count=1 cycles=4000 used=308336
+DEBUG (09:34): PREFIX start=3 count=1 cycles=6000 used=308336
+DEBUG (09:34): PREFIX start=3 count=1 cycles=8000 used=308368
+DEBUG (09:34): PREFIX start=3 count=1 cycles=10000 used=308368
+DEBUG (09:34): PREFIX start=3 count=1 cycles=12000 used=308464
+DEBUG (09:34): PREFIX start=3 count=1 cycles=14000 used=308464
+DEBUG (09:34): PREFIX start=3 count=1 cycles=16000 used=308464
+DEBUG (09:34): PREFIX start=3 count=1 cycles=18000 used=308464
+PASS
+------------------------------------------------------------------------------
+Executing test threeObjectWriteLifetimes...
+DEBUG (09:34): PREFIX start=0 count=3 cycles=0 used=308288
+DEBUG (09:34): PREFIX start=0 count=3 cycles=2000 used=308568
+DEBUG (09:34): PREFIX start=0 count=3 cycles=4000 used=309624
+DEBUG (09:34): PREFIX start=0 count=3 cycles=6000 used=311128
+DEBUG (09:34): PREFIX start=0 count=3 cycles=8000 used=316488
+DEBUG (09:34): PREFIX start=0 count=3 cycles=10000 used=320200
+DEBUG (09:34): PREFIX start=0 count=3 cycles=12000 used=328648
+DEBUG (09:34): PREFIX start=0 count=3 cycles=14000 used=337176
+DEBUG (09:34): PREFIX start=0 count=3 cycles=16000 used=347992
+DEBUG (09:34): PREFIX start=0 count=3 cycles=18000 used=357544
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+singleFirstRasterWriteLifetimes     PASS
+singleSecondRasterWriteLifetimes    PASS
+threeObjectWriteLifetimes           PASS
+Ran 3 tests
+
+PASSED (passed=3, failed=0, errors=0)

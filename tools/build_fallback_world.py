@@ -2,24 +2,19 @@
 """Generate a bounded, direct-draw Natural Earth fallback (no raster allocation)."""
 import json
 import math
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'watchface/source/generated/FallbackWorld.mc'
+if __package__ in (None, ''):
+    sys.path.insert(0, str(ROOT))
+
+from tools.spacefox.geographic_context import _simplify
 
 
 def simplify(points, tolerance):
-    if len(points) < 3:
-        return points
-    x1, y1 = points[0]
-    x2, y2 = points[-1]
-    scale = math.hypot(x2 - x1, y2 - y1) or 1
-    distance = [abs((y2-y1)*x - (x2-x1)*y + x2*y1 - y2*x1) / scale for x, y in points]
-    furthest = max(distance)
-    index = distance.index(furthest)
-    if furthest <= tolerance:
-        return [points[0], points[-1]]
-    return simplify(points[:index+1], tolerance)[:-1] + simplify(points[index:], tolerance)
+    return _simplify(points, tolerance)
 
 
 def render():

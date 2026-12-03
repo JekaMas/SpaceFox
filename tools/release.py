@@ -85,6 +85,8 @@ def source_state(root: Path) -> dict:
     admission.update(proof["currentInputs"])
     admission.update(proof[key]["path"] for key in
                      ("referencePeer", "referenceGate", "finiteReceipt", "corpus", "historicalToolchainLock", "historicalViewInput", "viewLifecycleDelta"))
+    admission.update(ref["path"] for delta in proof["semanticDeltas"].values()
+                     for ref in delta.values())
     receipt = json.loads((root / proof["finiteReceipt"]["path"]).read_bytes())
     admission.update(receipt["observations"])
     admission.add(proof["currentNativeObservation"]["path"])
@@ -340,7 +342,8 @@ def require_combined_peer(root: Path, supplied: list[dict]) -> None:
     native = (root / "watchface/source/generated/NativeVersion.mc").read_text()
     match = re.search(r'const ID = "([0-9a-f]{8})"', native)
     peers = [item["data"] for item in supplied
-             if item["data"].get("kind") == "low-display-stm-independent-peer"]
+             if item["data"].get("kind") in {"low-display-stm-independent-peer",
+                                              "complete-code-state-memory-independent-peer"}]
     require(len(peers) == 1 and peers[0].get("status") == "GREEN"
             and peers[0].get("version") == app.get("version") and match is not None
             and peers[0].get("native_id") == match.group(1)
@@ -477,12 +480,61 @@ def inspect_iq(iq: Path, prgs: dict[str, Path], public: Path, context: dict, exp
                                'embedded_program_bytes': len(data)}
         require({n for n in members if n.endswith('.prg')} == filenames, 'unexpected IQ PRG inventory')
         result = run([str(context['java']), '--class-path', str(context['compiler']), str(inspector),
-                      str(iq), str(public), *(str(p) for p in prgs.values()), *(str(p) for p in embedded_paths)], iq.parent)
+                      str(iq), str(public), *(str(p) for p in prgs.values()), *(str(p) for p in embedded_paths)], iq.parent, timeout=None)
         require(result.returncode == 0, 'SDK cryptographic IQ/PRG verification failed')
         verified = json.loads(result.stdout.strip().splitlines()[-1])
     return {**verified, 'container': 'SDK native 7z', 'members': members,
             'export_manifest_sha256': hashlib.sha256(member('manifest.xml')).hexdigest(),
             'products': details, 'export_api_version': app.get('apiVersion'), 'signature_profile': 'rsa-4096'}
+
+
+def derive_standalone_programs(iq: Path, prgs: dict[str, Path], context: dict) -> None:
+    """Derive profile packages from one IQ after all variants agree by bytes."""
+    listing = subprocess.run(["/usr/bin/tar", "-tf", str(iq)], cwd=iq.parent,
+                             capture_output=True, text=True, check=False)
+    require(listing.returncode == 0, "IQ derivation listing failed")
+    members = listing.stdout.splitlines()
+    require(len(members) == len(set(members)) and all(not PurePosixPath(name).is_absolute()
+            and ".." not in PurePosixPath(name).parts for name in members),
+            "unsafe/duplicate IQ derivation member")
+
+    def member(name):
+        require(name in members, "missing IQ derivation member " + name)
+        result = subprocess.run(["/usr/bin/tar", "-xOf", str(iq), name],
+                                capture_output=True, check=False)
+        require(result.returncode == 0, "IQ derivation member read failed")
+        return result.stdout
+
+    app = ET.fromstring(member("manifest.xml")).find("iq:application", NS)
+    require(app is not None, "IQ derivation manifest missing")
+    parts = {}
+    for profile, data in context['profiles'].items():
+        for part in data['partNumbers']:
+            require(part['number'] not in parts, "duplicate derivation profile part")
+            parts[part['number']] = profile
+    require(set(prgs) == set(context['profiles']), "derivation profile targets differ")
+    products = app.findall("iq:products/iq:product", NS)
+    numbers = [product.get('partNumber') for product in products]
+    require(len(numbers) == len(set(numbers)) and set(numbers) == set(parts),
+            "IQ derivation products differ from pinned profiles")
+    programs = {}
+    filenames = set()
+    for product in products:
+        filename = product.get('filename', '')
+        require(filename.endswith('.prg') and filename not in filenames,
+                "duplicate or invalid IQ derivation program")
+        filenames.add(filename)
+        profile = parts[product.get('partNumber')]
+        data = member(filename)
+        require(data and (profile not in programs or programs[profile] == data),
+                "IQ variants differ within profile " + profile)
+        programs[profile] = data
+    require(set(programs) == set(prgs), "IQ derivation profile missing")
+    require({name for name in members if name.endswith('.prg')} == filenames,
+            "unexpected IQ derivation program")
+    # Validate the entire variant inventory before publishing any standalone.
+    for profile, path in prgs.items():
+        path.write_bytes(programs[profile])
 
 
 def build_release(output: Path, *, key: Path, root: Path = ROOT, mode: str = "candidate",
@@ -568,24 +620,24 @@ def build_release(output: Path, *, key: Path, root: Path = ROOT, mode: str = "ca
     packages = {**{product: path for product, path in prgs.items()}, "iq": output / "SpaceFox.iq"}
     commands = []
     try:
-        for kind, target in packages.items():
-            validate_build_inputs()
-            args = [str(context["java"]), "-Dfile.encoding=UTF-8", "-jar", str(context["compiler"]),
-                    "-f", "monkey.jungle", "-o", str(target), "-y", str(key.expanduser().resolve()),
-                    *lock["compiler_options"], "-r"]
-            args.extend(["-e"] if kind == "iq" else ["-d", kind])
-            result = run(args, inputs, timeout=240)
-            sanitized = result.stdout.replace(str(key.expanduser().resolve()), "$EXTERNAL_KEY")
-            for path, label in ((str(output), "$OUTPUT"), (str(root), "$SOURCE"),
-                                (str(context["sdk"]), "$SDK"), (str(Path.home()), "$HOME")):
-                sanitized = sanitized.replace(path, label)
-            (output / (kind + "-compile.log")).write_text(sanitized)
-            commands.append({"kind": kind, "exit_code": result.returncode,
-                             "argv": [arg.replace(str(key.expanduser().resolve()), "$EXTERNAL_KEY")
-                                      .replace(str(output), "$OUTPUT").replace(str(context["sdk"]), "$SDK")
-                                      .replace(str(context["java"]), "$JAVA") for arg in args]})
-            require(result.returncode == 0 and target.is_file(), "SDK " + kind + " compilation/export failed")
-            validate_build_inputs()
+        validate_build_inputs()
+        target = packages["iq"]
+        args = [str(context["java"]), "-Dfile.encoding=UTF-8", "-jar", str(context["compiler"]),
+                "-f", "monkey.jungle", "-o", str(target), "-y", str(key.expanduser().resolve()),
+                *lock["compiler_options"], "-r", "-e"]
+        result = run(args, inputs, timeout=None)
+        sanitized = result.stdout.replace(str(key.expanduser().resolve()), "$EXTERNAL_KEY")
+        for path, label in ((str(output), "$OUTPUT"), (str(root), "$SOURCE"),
+                            (str(context["sdk"]), "$SDK"), (str(Path.home()), "$HOME")):
+            sanitized = sanitized.replace(path, label)
+        (output / "iq-compile.log").write_text(sanitized)
+        commands.append({"kind": "iq", "exit_code": result.returncode,
+                         "argv": [arg.replace(str(key.expanduser().resolve()), "$EXTERNAL_KEY")
+                                  .replace(str(output), "$OUTPUT").replace(str(context["sdk"]), "$SDK")
+                                  .replace(str(context["java"]), "$JAVA") for arg in args]})
+        require(result.returncode == 0 and target.is_file(), "SDK iq compilation/export failed")
+        validate_build_inputs()
+        derive_standalone_programs(target, prgs, context)
         inspection = inspect_iq(packages["iq"], prgs, public, context, app,
                                 inputs / "tools/ReleaseInspector.java")
         require(source_state(root) == before, "source inputs changed during release build")

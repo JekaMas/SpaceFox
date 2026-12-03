@@ -1,0 +1,33 @@
+{
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/run_native_stm_campaign.py",
+    "--seconds",
+    "600",
+    "--owners",
+    "18",
+    "--workers",
+    "1",
+    "--sdk-home",
+    "/Users/jekamas/.codex/tmp/spacefox-stm-sdk-20261117/garmin",
+    "--output",
+    "/Users/jekamas/.codex/tmp/spacefox-store31-campaign-600-checksum-sos70cwc/campaign"
+  ],
+  "output": "/Users/jekamas/.codex/tmp/spacefox-store31-campaign-600-checksum-sos70cwc/campaign",
+  "scope": "Only invalidated asset-batch owner. Eighteen prior productive600second family receipts are retained. Current native IDs/admission and normal-profile release verification remain open.",
+  "effectiveLimits": {
+    "nativeProductiveBudgetMs": 606000,
+    "requestedProductiveSeconds": 600,
+    "workers": 1,
+    "sdkProfile": "fr165m",
+    "automaticObservationKill": false,
+    "compilerDeadline": null,
+    "startupBarrierDeadline": null,
+    "dockerManagementTimeoutSeconds": [
+      20,
+      30
+    ]
+  },
+  "pid": 26220,
+  "recovery": "Docker Desktop CLI start completed; same pinned local image ID observed."
+}

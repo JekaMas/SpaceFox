@@ -1,0 +1,20 @@
+{
+  "status": "failed",
+  "raw_exit_code": 1,
+  "expected_tests": [
+    "assetReadbackRejectsSilentMutation",
+    "assetStorageFaultsRecoverRepeatedly",
+    "assetBatchMalformedIndexStateRecovers",
+    "freshStoredCleared"
+  ],
+  "observed_tests": {
+    "assetReadbackRejectsSilentMutation": "PASS",
+    "assetStorageFaultsRecoverRepeatedly": "PASS",
+    "assetBatchMalformedIndexStateRecovers": "PASS",
+    "freshStoredCleared": "ERROR"
+  },
+  "observed_count": 4,
+  "launcher_nonzero_framework_pass": false,
+  "elapsedSeconds": 58.91289949999191,
+  "sourceStable": true
+}

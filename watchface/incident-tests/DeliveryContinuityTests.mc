@@ -211,7 +211,7 @@ import Toybox.Test;
 }
 
 (:test,:typecheck(false)) function deliveryOwnerStopReleasesCycle(logger){
-    var app=new SpaceFoxApp();var view=new SpaceFoxView(new WatchClock(),new ScheduleState(null,"empty"));app.view=view;view.pendingLoader=app.method(:reloadFeed);
+    var app=new SpaceFoxApp();var view=new SpaceFoxView(new WatchClock(),new ScheduleState(null,"empty"));app.view=view;view.pendingLoader=app;
     view.onHide();Test.assert(view.pendingLoader!=null&&app.view==view);
     view.releaseForSettings();Test.assert(view.pendingLoader!=null&&app.view==view);
     app.onStop(null);Test.assert(view.pendingLoader==null&&app.view==null&&app.feed==null&&app.restoreTimer==null);

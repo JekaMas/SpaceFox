@@ -1,0 +1,44 @@
+EEE
+======================================================================
+ERROR: test_historical_browser_rows_report_their_original_source_epoch (tests.test_browser_resources.BrowserResourceTest.test_historical_browser_rows_report_their_original_source_epoch) (owner='tools.focus_audit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 261, in test_historical_browser_rows_report_their_original_source_epoch
+    data = owner.load_bound()
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/focus_audit.py", line 74, in load_bound
+    require(hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, 'source drift: ' + path)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/focus_audit.py", line 13, in require
+    raise ValueError(message)
+ValueError: source drift: prototype/layout-data.js
+
+======================================================================
+ERROR: test_historical_browser_rows_report_their_original_source_epoch (tests.test_browser_resources.BrowserResourceTest.test_historical_browser_rows_report_their_original_source_epoch) (owner='tools.rocket_pack_audit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 261, in test_historical_browser_rows_report_their_original_source_epoch
+    data = owner.load_bound()
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/rocket_pack_audit.py", line 38, in load_bound
+    require(hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, 'browser source drift: ' + path)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/focus_audit.py", line 13, in require
+    raise ValueError(message)
+ValueError: browser source drift: prototype/layout-data.js
+
+======================================================================
+ERROR: test_historical_browser_rows_report_their_original_source_epoch (tests.test_browser_resources.BrowserResourceTest.test_historical_browser_rows_report_their_original_source_epoch) (owner='tools.wide_map_audit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 261, in test_historical_browser_rows_report_their_original_source_epoch
+    data = owner.load_bound()
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/wide_map_audit.py", line 118, in load_bound
+    require(hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, 'source drift: ' + path)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/focus_audit.py", line 13, in require
+    raise ValueError(message)
+ValueError: source drift: prototype/layout-data.js
+
+----------------------------------------------------------------------
+Ran 1 test in 0.059s
+
+FAILED (errors=3)

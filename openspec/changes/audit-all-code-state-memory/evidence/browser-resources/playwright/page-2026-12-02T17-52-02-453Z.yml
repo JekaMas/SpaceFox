@@ -1,0 +1,91 @@
+- main [ref=e2]:
+  - heading "SpaceFox · верхний блок миссии" [level=1] [ref=e3]
+  - paragraph [ref=e4]: "Сравнение исходника и двух вариантов группировки: ракета с задачей или ракета с компанией. Длинные названия переносятся целиком."
+  - generic [ref=e5]:
+    - combobox "Данные" [ref=e6]:
+      - option "США · Канаверал · RU" [selected]
+      - option "USA · Canaveral · EN"
+      - option "Длинные подписи · RU"
+      - option "Длинные подписи · EN"
+      - option "Н. Зеландия · Махия · RU"
+      - option "Fr. Guiana · Kourou · EN"
+      - option "США · Тест Аврора · RU"
+      - option "Site pending · EN"
+      - option "США · Канаверал · RU"
+      - option "USA · Canaveral · EN"
+      - option "Н. Зеландия · Махия · RU"
+      - option "New Zealand · Māhia · EN"
+      - option "Фр. Гвиана · Куру · RU"
+      - option "Fr. Guiana · Kourou · EN"
+    - combobox "Верхний блок" [ref=e7]:
+      - option "Ракета + компания" [selected]
+      - option "Ракета + задача"
+    - button "Только выбранный" [ref=e8] [cursor=pointer]
+    - button "390 / 222 px" [ref=e9] [cursor=pointer]
+    - button "Проверить" [ref=e10] [cursor=pointer]
+    - button "Скачать измерения" [disabled] [ref=e11] [cursor=pointer]
+  - status [ref=e12]: 390×390 · время, карта и нижние поля сохраняют положение; сравнивается верхний блок.
+  - generic [ref=e13]:
+    - article [ref=e14]:
+      - heading "Как сейчас" [level=2] [ref=e15]
+      - generic [ref=e17]:
+        - generic [ref=e29]: 18:38
+        - generic [ref=e30]:
+          - generic [ref=e31]: 6 842
+          - generic [ref=e35]: "68"
+          - generic [ref=e44]: "72"
+          - generic [ref=e48]: 82%
+        - img "falcon" [ref=e58]
+        - generic [ref=e62]:
+          - generic [ref=e63]: Falcon 9
+          - generic [ref=e64]: SpaceX
+          - generic [ref=e65]: Связь
+        - generic [ref=e66]: США · Канаверал
+        - generic [ref=e67]: T−2ч 14м
+        - generic [ref=e69]: "!"
+    - article [ref=e73]:
+      - heading "Ракета + задача" [level=2] [ref=e74]
+      - generic [ref=e76]:
+        - generic [ref=e90]: 18:38
+        - generic [ref=e91]:
+          - generic [ref=e92]: 6 842
+          - generic [ref=e96]: "68"
+          - generic [ref=e105]: "72"
+          - generic [ref=e109]: 82%
+        - img "falcon" [ref=e119]
+        - generic [ref=e123]: США · Канаверал
+        - generic [ref=e124]: T−2ч 14м
+        - generic [ref=e126]: "!"
+        - generic [ref=e130]:
+          - generic [ref=e131]:
+            - generic [ref=e132]: Falcon 9
+            - generic [aria-hidden] [ref=e133]: ·
+            - generic [ref=e134]: Связь
+          - generic [ref=e135]: SpaceX
+    - article [ref=e136]:
+      - heading "Ракета + компания · рекомендованный" [level=2] [ref=e137]
+      - generic [ref=e139]:
+        - generic [ref=e153]: 18:38
+        - generic [ref=e154]:
+          - generic [ref=e155]: 6 842
+          - generic [ref=e159]: "68"
+          - generic [ref=e168]: "72"
+          - generic [ref=e172]: 82%
+        - img "falcon" [ref=e182]
+        - generic [ref=e186]: США · Канаверал
+        - generic [ref=e187]: T−2ч 14м
+        - generic [ref=e189]: "!"
+        - generic [ref=e193]:
+          - generic [ref=e194]:
+            - generic [ref=e195]: Falcon 9
+            - generic [aria-hidden] [ref=e196]: ·
+            - generic [ref=e197]: SpaceX
+          - generic [ref=e198]: Связь
+  - paragraph [ref=e199]:
+    - text: Данные условные. Цвета карты сохранены; большое время и нижние поля остаются на местах.
+    - link "Сравнение и проверка" [ref=e200] [cursor=pointer]:
+      - /url: ../../docs/RELAY_HEADER.md
+    - text: ·
+    - link "Уровни яркости карты" [ref=e201] [cursor=pointer]:
+      - /url: index.html
+    - text: .

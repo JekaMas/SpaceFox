@@ -1,0 +1,1 @@
+Full closure accumulation survives index omission, refuting index metadata as the whole cause. Compare exact16hash payload order alone and full native owner with one reusable hash per immutable owner. Hash.digest reset is documented by Garmin. Clear the reusable port on errors. No production change applied.

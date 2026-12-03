@@ -1,0 +1,45 @@
+EE
+======================================================================
+ERROR: test_no_work_source_fence_contains_deep_json (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_no_work_source_fence_contains_deep_json) (depth=1100)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 164, in test_no_work_source_fence_contains_deep_json
+    result = update_feed._no_work_source_fence(ROOT, revision)
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/update_feed.py", line 237, in _no_work_source_fence
+    for pin in pins(value):
+               ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/update_feed.py", line 222, in pins
+    yield from pins(child)
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/update_feed.py", line 225, in pins
+    yield from pins(child)
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/update_feed.py", line 225, in pins
+    yield from pins(child)
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/update_feed.py", line 225, in pins
+    yield from pins(child)
+  [Previous line repeated 981 more times]
+RecursionError: maximum recursion depth exceeded
+
+======================================================================
+ERROR: test_no_work_source_fence_contains_deep_json (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_no_work_source_fence_contains_deep_json) (depth=5100)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_complete_boundary_audit.py", line 164, in test_no_work_source_fence_contains_deep_json
+    result = update_feed._no_work_source_fence(ROOT, revision)
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/update_feed.py", line 237, in _no_work_source_fence
+    for pin in pins(value):
+               ~~~~^^^^^^^
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/update_feed.py", line 222, in pins
+    yield from pins(child)
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/update_feed.py", line 225, in pins
+    yield from pins(child)
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/update_feed.py", line 225, in pins
+    yield from pins(child)
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tools/update_feed.py", line 225, in pins
+    yield from pins(child)
+  [Previous line repeated 981 more times]
+RecursionError: maximum recursion depth exceeded
+
+----------------------------------------------------------------------
+Ran 1 test in 0.064s
+
+FAILED (errors=2)

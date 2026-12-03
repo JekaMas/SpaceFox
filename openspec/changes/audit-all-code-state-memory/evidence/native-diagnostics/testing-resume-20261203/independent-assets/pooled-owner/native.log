@@ -1,0 +1,34 @@
+------------------------------------------------------------------------------
+Executing test assetTraceFixturesAreIsolated...
+PASS
+------------------------------------------------------------------------------
+Executing test generatedAssetBatch...
+DEBUG (10:00): GENERATED_ASSET_BATCH seeds=64 events=3372 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test assetBatchRejectsPrematureCompletion...
+PASS
+------------------------------------------------------------------------------
+Executing test freshStoredCleared...
+DEBUG (10:00): STORED_CLEARED 0 used=307032
+DEBUG (10:01): STORED_CLEARED 2000 used=307040
+DEBUG (10:01): STORED_CLEARED 4000 used=307040
+DEBUG (10:01): STORED_CLEARED 6000 used=307040
+DEBUG (10:01): STORED_CLEARED 8000 used=307040
+DEBUG (10:01): STORED_CLEARED 10000 used=307040
+DEBUG (10:01): STORED_CLEARED 12000 used=307040
+DEBUG (10:01): STORED_CLEARED 14000 used=307040
+DEBUG (10:02): STORED_CLEARED 16000 used=307040
+DEBUG (10:02): STORED_CLEARED 18000 used=307040
+PASS
+
+==============================================================================
+RESULTS
+Test:                                Status:
+assetTraceFixturesAreIsolated        PASS
+generatedAssetBatch                  PASS
+assetBatchRejectsPrematureCompletion PASS
+freshStoredCleared                   PASS
+Ran 4 tests
+
+PASSED (passed=4, failed=0, errors=0)

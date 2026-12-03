@@ -45,6 +45,11 @@ class SceneLifecycle {
     function fail(token as Number) as Void {
         if(job!=null && job.state==job.BUILDING && token==job.token && token==generation){job.state=job.FAILED;presentationState=FACTS;}
     }
+    // A timer/port can fail before the decoder enters BUILDING. Retain the
+    // failed batch identity so the same publication cannot busy-retry it.
+    function failPending() as Void {
+        if(job!=null && presentationState==ART_PENDING){job.state=job.FAILED;presentationState=FACTS;}
+    }
     function cancel() as Void {generation+=1;job=null;presentationState=FACTS;}
 }
 

@@ -215,14 +215,15 @@ def _no_work_source_fence(root, expected_revision=None):
         asset_seed = recipe['assetSeed']['path']
         curations = {item['path'] for item in recipe.get('curations', [])}
         def pins(value):
-            if isinstance(value, dict):
-                if {'path', 'sha256'} <= value.keys():
-                    yield value
-                for child in value.values():
-                    yield from pins(child)
-            elif isinstance(value, list):
-                for child in value:
-                    yield from pins(child)
+            stack = [value]
+            while stack:
+                item = stack.pop()
+                if isinstance(item, dict):
+                    if {'path', 'sha256'} <= item.keys():
+                        yield item
+                    stack.extend(reversed(item.values()))
+                elif isinstance(item, list):
+                    stack.extend(reversed(item))
         pending = ['catalog/source.json']
         visited = set()
         while pending:
@@ -250,7 +251,7 @@ def _no_work_source_fence(root, expected_revision=None):
         return revision == bounded_git(root, 'rev-parse', 'HEAD').stdout.decode().strip()
     except GitDeadline:
         raise
-    except (KeyError, OSError, TypeError, ValueError, subprocess.SubprocessError):
+    except (KeyError, OSError, TypeError, ValueError, RecursionError, subprocess.SubprocessError):
         return False
 
 

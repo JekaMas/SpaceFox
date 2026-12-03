@@ -1,5 +1,8 @@
 /* SPDX-License-Identifier: MIT. Bounded actual-browser status checks. */
-(async()=>{'use strict';const $=s=>document.querySelector(s),load=async p=>(await fetch(p,{cache:'no-store'})).json();
+(async()=>{
+  'use strict';
+  await window.SpaceFoxFonts.require(["600 80px 'Barlow Semi Condensed'", "600 80px 'Roboto Condensed'", "500 21px 'Noto Sans'"].map(font => [font, 'Россия USA']));
+const $=s=>document.querySelector(s),load=async p=>(await fetch(p,{cache:'no-store'})).json();
 const [config,paints,selection,author,extra,policy]=await Promise.all(['../focus/variants.json','../relay/variants.json','../marker/final-selection.json','../composition/scenes.json','../composition/additional-scenes.json','../composition/policy.json'].map(load)),scenes=[...author,...extra],parent=selection.candidates.find(c=>c.id===paints.baseId),paint=paints.variants.find(p=>p.id==='clear');
 const states=[{id:'normal',name:'По расписанию',rescheduled:false,stale:false},{id:'rescheduled',name:'Время изменилось',rescheduled:true,stale:false},{id:'stale',name:'Данные устарели',rescheduled:false,stale:true},{id:'both',name:'Перенос + устарело',rescheduled:true,stale:true}],roles={source:'Исходное',steps:'Шаги',energy:'Body Battery',heart:'Пульс',stress:'Стресс',calories:'Калории',battery:'Заряд'};let index=0,solo=false,result;
 function fixture(source,state,chosen=['source','source','source','source']){const s=structuredClone(source);s.flags.rescheduled=state.rescheduled;s.flags.stale=state.stale;s.deviceBattery=source.fields.find(f=>f.role==='battery')?.value??null;s.fields=chosen.map((r,i)=>r==='source'?structuredClone(source.fields[i]):structuredClone(source.fields.find(f=>f.role===r)||{role:r,value:null,displayLabel:'—'}));return s;}
@@ -16,5 +19,18 @@ $('#measure').onclick=async()=>{document.querySelectorAll('button,select').forEa
  const sourceSHA256={},paths=[...new Set([...document.scripts].map(e=>e.getAttribute('src')).filter(Boolean).concat(['index.html','status-style.css','../focus/style.css','../focus/variants.json','../relay/variants.json','../marker/final-selection.json','../composition/scenes.json','../composition/additional-scenes.json','../composition/policy.json','../features/style.css','../qualification/style.css','../fonts/fonts.css']))];for(const p of paths)sourceSHA256[new URL(p,location.href).pathname.slice(1)]=await hash(await(await fetch(p,{cache:'no-store'})).arrayBuffer());
  result={rows,sourceSHA256,sourceScenes:scenes,states,observedAt:new Date().toISOString(),scope:'Actual browser status wrapper and unchanged CM v3 geometry diagnostics; no native/human acceptance.'};$('#status').textContent='Готово: '+rows.length+' наблюдений.';
 }catch(e){$('#status').textContent='Ошибка: '+e.message;throw e;}finally{$('#bed').replaceChildren();document.querySelectorAll('button,select').forEach(e=>e.disabled=false);$('#download').disabled=!result;}};
-$('#download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(result)],{type:'application/json'}));a.download='spacefox-countdown-status.json';a.click();};await Promise.all(["600 80px 'Barlow Condensed'","600 80px 'Roboto Condensed'","500 21px 'Noto Sans'"].map(f=>document.fonts.load(f,'Россия USA')));await document.fonts.ready;gallery();
+$('#download').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(result)],{type:'application/json'}));
+  try{
+    const link=document.createElement('a');
+    link.href=url;
+    link.download='spacefox-countdown-status.json';
+    link.click();
+    // Keep the download URL alive until the browser has consumed the click.
+    setTimeout(()=>URL.revokeObjectURL(url),5000);
+  }catch(error){
+    URL.revokeObjectURL(url);
+    throw error;
+  }
+};gallery();
 })();

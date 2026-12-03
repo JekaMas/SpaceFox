@@ -1,0 +1,49 @@
+------------------------------------------------------------------------------
+Executing test freshHexArgumentLifetimes...
+DEBUG (08:26): FRESH_HEX 0 used=304912
+DEBUG (08:26): FRESH_HEX 10000 used=304912
+DEBUG (08:26): FRESH_HEX 20000 used=304912
+DEBUG (08:26): FRESH_HEX 30000 used=304912
+DEBUG (08:26): FRESH_HEX 40000 used=304912
+DEBUG (08:26): FRESH_HEX 50000 used=304912
+DEBUG (08:26): FRESH_HEX 60000 used=304912
+DEBUG (08:26): FRESH_HEX 70000 used=304912
+DEBUG (08:26): FRESH_HEX 80000 used=304912
+DEBUG (08:26): FRESH_HEX 90000 used=304912
+PASS
+------------------------------------------------------------------------------
+Executing test freshIndexArgumentLifetimes...
+DEBUG (08:26): FRESH_INDEX 0 used=305296
+DEBUG (08:26): FRESH_INDEX 10000 used=305296
+DEBUG (08:26): FRESH_INDEX 20000 used=305296
+DEBUG (08:26): FRESH_INDEX 30000 used=305296
+DEBUG (08:26): FRESH_INDEX 40000 used=305296
+DEBUG (08:26): FRESH_INDEX 50000 used=305296
+DEBUG (08:26): FRESH_INDEX 60000 used=305296
+DEBUG (08:26): FRESH_INDEX 70000 used=305296
+DEBUG (08:26): FRESH_INDEX 80000 used=305296
+DEBUG (08:26): FRESH_INDEX 90000 used=305296
+PASS
+------------------------------------------------------------------------------
+Executing test inlineFreshIndexLifetimes...
+DEBUG (08:26): INLINE_INDEX 0 used=304912
+DEBUG (08:26): INLINE_INDEX 10000 used=304920
+DEBUG (08:26): INLINE_INDEX 20000 used=304920
+DEBUG (08:26): INLINE_INDEX 30000 used=304920
+DEBUG (08:26): INLINE_INDEX 40000 used=304920
+DEBUG (08:26): INLINE_INDEX 50000 used=304920
+DEBUG (08:26): INLINE_INDEX 60000 used=304920
+DEBUG (08:26): INLINE_INDEX 70000 used=304920
+DEBUG (08:26): INLINE_INDEX 80000 used=304920
+DEBUG (08:26): INLINE_INDEX 90000 used=304920
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+freshHexArgumentLifetimes           PASS
+freshIndexArgumentLifetimes         PASS
+inlineFreshIndexLifetimes           PASS
+Ran 3 tests
+
+PASSED (passed=3, failed=0, errors=0)

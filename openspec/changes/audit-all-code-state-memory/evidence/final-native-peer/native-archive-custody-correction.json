@@ -1,0 +1,11 @@
+{
+  "scope": "Source archive iteration update",
+  "disclosure": "current-native-inputs.tar.gz was replaced while adding the animation-only selector extension. Original compressed archive bytes were not separately retained. Every previous source member has been reconstructed byte-for-byte and verified against the original539-input SDK build receipt. Original SDK program/generated bindings/raw results remain retained in the exclusive typed-shapes directory.",
+  "priorBuild": "/Users/jekamas/.codex/tmp/spacefox-native-peer-stored-shapes4-023-20261203/fr165/build.json",
+  "reconstructedArchive": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/typed-shapes-inputs-reconstructed.tar.gz",
+  "verifiedPriorInputCount": 539,
+  "mismatches": [],
+  "currentArchive": "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/current-native-inputs.tar.gz",
+  "currentArchiveSha256": "d444f1544463a07ccbc14c7e2ae66422e0670506a5e02e4425b9f3e1f46dafa7",
+  "futureCustody": "Each later source archive receives a new exclusive name. The current alias is retained as this frozen540-input stage."
+}

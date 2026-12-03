@@ -1,0 +1,254 @@
+// FILE openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/cache-lease-red/Counterexamples.mc SHA256 5501abbacab912ff94d6e2f342a88e8cd4039a81246ec750aec9413e9a77aee6
+import Toybox.Lang;import Toybox.Test;import Toybox.Complications;
+(:test,:typecheck(false)) function malformedPublisherStampDoesNotFreezeValidUpdates(logger){
+ for(var mutation=0;mutation<4;mutation+=1){
+  var store=new PbtMemoryStore();var disk=new NativeTrustedStore(store,"https://pbt.invalid");Test.assert(disk.save(pbtSnapshot(10,1795042260l)));
+  var marker=store.values[disk.activeKey()];marker["publisher"]=[42,"invalid",[],{"generation"=>"bad"}][mutation];
+  Test.assertMessage(!disk.save(pbtSnapshot(9,1795042200l)),"recover complete slot floor before accepting stale candidate");
+  Test.assertMessage(disk.save(pbtSnapshot(11,1795042320l)),"malformed summary must not freeze newer valid response");
+  Test.assert(new NativeTrustedStore(store,"https://pbt.invalid").load()[1]["generation"]==11);
+ }
+ return true;
+}
+(:test,:typecheck(false)) function foreignPointerCannotBlockCurrentSource(logger){
+ var store=new PbtMemoryStore();var disk=new NativeTrustedStore(store,"https://pbt.invalid");Test.assert(disk.save(pbtSnapshot(99,1795042260l)));
+ var marker=store.values[disk.activeKey()];marker["base"]="https://foreign.invalid";
+ Test.assertMessage(disk.save(pbtSnapshot(1,1795042320l)),"foreign pointer cannot supply current-source publisher floor");return true;
+}
+(:test,:typecheck(false)) class PartialEffectApi extends PbtComplicationApi {
+ var held=[];var failAcquire=false;var failRelease=false;var callback=null;
+ function register(cb){callback=cb;PbtComplicationApi.register(cb);}
+ function subscribe(id){subscriptions+=1;held.add(id);if(failAcquire){throw new Lang.InvalidValueException("subscribe failed after acquisition");}return true;}
+ function unsubscribe(id){unsubscriptions+=1;if(failRelease){throw new Lang.InvalidValueException("unsubscribe failed before release");}for(var i=held.size()-1;i>=0;i-=1){if(held[i].equals(id)){held=held.slice(0,i).addAll(held.slice(i+1,held.size()));}}}
+}
+(:test,:typecheck(false)) class PartialEffectFields extends PbtSelectedFields {
+ function initialize(){PbtSelectedFields.initialize();fakeApi=new PartialEffectApi();api=fakeApi;}
+}
+(:test,:typecheck(false)) function failedSubscriptionReleasesPossibleAcquisition(logger){
+ var fields=new PartialEffectFields();fields.fakeApi.failAcquire=true;fields.start(["custom1","custom2","custom3","custom4"],fields.method(:callback));fields.stop();
+ Test.assertMessage(fields.fakeApi.held.size()==0,"failed subscribe may acquire before throwing and must release its lease");return true;
+}
+(:test,:typecheck(false)) function failedSubscriptionReleaseRetainsRetryOwnership(logger){
+ var fields=new PartialEffectFields();fields.start(["custom1","custom2","custom3","custom4"],fields.method(:callback));fields.fakeApi.failRelease=true;fields.stop();
+ Test.assert(fields.fakeApi.held.size()==4&&!fields.active());fields.fakeApi.failRelease=false;fields.stop();
+ Test.assertMessage(fields.fakeApi.held.size()==0,"failed release must stay owned for next lifecycle cleanup");return true;
+}
+// FILE openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/entry-faults-red/expanded-EntryFaults.mc SHA256 a6ecd378c451fd97991a543bbd1bd3e134ba45bf0aed280b34aee987ef619595
+import Toybox.Lang;import Toybox.Test;import Toybox.System;import Toybox.Complications;
+(:test,:typecheck(false)) class EntryFaultView extends PbtView {
+ var failMode=false;var failPaint=false;
+ function initialize(){PbtView.initialize();}
+ function deviceMode() as System.DisplayMode {if(failMode){throw new Lang.InvalidValueException("injected mode read");}return fakeMode;}
+ function applyPixelRest(dc) as Void {if(failPaint){throw new Lang.InvalidValueException("injected mask draw");}}
+}
+(:test,:typecheck(false)) class EntryLayoutFaultView extends EntryFaultView {
+ function initialize(){EntryFaultView.initialize();}
+ function onLayout(dc) as Void {SpaceFoxView.onLayout(dc);}
+}
+(:test,:typecheck(false)) function viewEntryFaultsAreContained(logger){
+ var escaped=[];
+ for(var event=0;event<6;event+=1){var view=event==5?new EntryLayoutFaultView():new EntryFaultView();if(event!=0){view.onShow();}view.failMode=true;
+  try{if(event==0){view.onShow();}else if(event==1){view.onEnterSleep();}else if(event==2){view.onExitSleep();}else if(event==3){view.onUpdate(new PbtGraphics());}else if(event==4){view.fieldsChanged(new Complications.Id(2));}else{view.onLayout(new PbtGraphics());}}catch(e){escaped.add(event);}
+  view.failMode=false;view.onHide();view.onShow();Test.assert(view.visible());view.onHide();
+ }
+ var paint=new EntryFaultView();paint.onShow();paint.failPaint=true;try{paint.onUpdate(new PbtGraphics());}catch(e){escaped.add(6);}paint.failPaint=false;paint.onHide();
+ logger.debug("ENTRY_FAULT escaped="+escaped);Test.assertMessage(escaped.size()==0,"OS entry faults must be contained");return true;
+}
+(:test,:typecheck(false)) class EntryFaultApp extends PbtForegroundApp {
+ var failMode=false;
+ function initialize(){PbtForegroundApp.initialize(new PbtMemoryStore());}
+ function currentDisplayMode() as System.DisplayMode {if(failMode){throw new Lang.InvalidValueException("injected app mode read");}return osMode;}
+}
+(:test,:typecheck(false)) function appEntryModeFaultsAreContained(logger){
+ var escaped=[];
+ for(var event=0;event<3;event+=1){var app=new EntryFaultApp();app.getInitialView();app.view.onShow();app.failMode=true;
+  try{if(event==0){app.onDisplayModeChanged();}else if(event==1){app.onBackgroundData({});}else{app.onSettingsChanged();}}catch(e){escaped.add(event);}
+  app.failMode=false;app.onDisplayModeChanged();Test.assert(app.view.visible());app.onStop(null);
+ }
+ logger.debug("APP_ENTRY_FAULT escaped="+escaped);Test.assertMessage(escaped.size()==0,"app display observation faults must be contained");return true;
+}
+(:test,:typecheck(false)) class ExitFaultService extends FailingCallbackService {
+ function initialize(){FailingCallbackService.initialize();}
+ function nowMillis() as Number {return 0;}
+ function leave() as Void {exits+=1;throw new Lang.InvalidValueException("injected persistent background IPC failure");}
+}
+(:test,:typecheck(false)) function terminalExitFaultDoesNotEscapeAndNextSessionRecovers(logger){
+ var service=new ExitFaultService();service.startDeadline();service.flight.begin();var escaped=false;
+ try{service.finish();}catch(e){escaped=true;}
+ Test.assertMessage(!escaped&&service.flight.finished()&&service.exits==1&&service.rearms==1,"terminal IPC failure must retain terminal ownership and future wake");
+ Test.assert(service.startDeadline()&&service.flight.canStart());return true;
+}
+// FILE openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/fresh-store-isolation/Isolate.mc SHA256 6ab4acae958e55d169ef0747893b6448162f3403049ba210473abbf71f2f0b77
+import Toybox.Lang;import Toybox.Test;import Toybox.System;
+(:test,:typecheck(false)) function freshTraceOnly(logger){for(var i=0;i<20000;i+=1){var run=new AssetBatchTrace();run=null;if(i%2000==0){logger.debug("TRACE_ONLY "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+(:test,:typecheck(false)) function freshStorePuts(logger){var known=new AssetBatchTrace();for(var i=0;i<20000;i+=1){var store=new AssetEventStore();var owner=new NativeImmutable(store);for(var j=0;j<4;j+=1){Test.assert(owner.put(known.refs[j],known.values[j]));}owner=null;store=null;if(i%2000==0){logger.debug("STORE_PUTS "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+(:test,:typecheck(false)) function freshStoredCleared(logger){for(var i=0;i<20000;i+=1){var run=new AssetBatchTrace();run.batch.select(run.bridge());for(var j=0;j<4;j+=1){Test.assert(run.batch.immutable.put(run.refs[j],run.values[j]));}Test.assert(run.batch.next()==null);run.store.data={};run.batch=null;run.store=null;run.refs=null;run.values=null;run=null;if(i%2000==0){logger.debug("STORED_CLEARED "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+(:test,:typecheck(false)) function freshParsedOwners(logger){var known=new AssetBatchTrace();for(var i=0;i<20000;i+=1){var store=new AssetEventStore();var batch=new NativeBatch(store,"https://assets.test");var rows=batch.parseIndex(known.values[1]);Test.assert(rows.size()==2);rows=null;batch=null;store=null;if(i%2000==0){logger.debug("PARSED "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+// FILE openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/immutable-write-isolation/Isolate.mc SHA256 209213217e473d8535b484a565e38af0a357eb6e7ddea888dceedb4c3f2a0cbd
+import Toybox.Lang;import Toybox.Test;
+(:test,:typecheck(false)) function freshWriteFaultOwners(logger){var ref=assetRef("{}",0);for(var i=0;i<20000;i+=1){var store=new AssetEventStore();var owner=new NativeImmutable(store);store.failWrite=true;Test.assert(!owner.put(ref,"{}"));owner=null;store=null;if(i%5000==0){logger.debug("FRESH_WRITE_FAULT "+i);}}return true;}
+(:test,:typecheck(false)) function repeatedValidPuts(logger){var ref=assetRef("{}",0);var store=new AssetEventStore();var owner=new NativeImmutable(store);for(var i=0;i<50000;i+=1){store.data.remove("sf.obj."+ref["sha256"]);Test.assert(owner.put(ref,"{}"));if(i%10000==0){logger.debug("VALID_PUT "+i);}}return true;}
+(:test,:typecheck(false)) function repeatedInvalidPuts(logger){var ref=assetRef("{}",0);var store=new AssetEventStore();var owner=new NativeImmutable(store);for(var i=0;i<50000;i+=1){Test.assert(!owner.put(ref,"bad"));if(i%10000==0){logger.debug("INVALID_PUT "+i);}}return true;}
+(:test,:typecheck(false)) function freshStoredOwners(logger){for(var i=0;i<10000;i+=1){var run=new AssetBatchTrace();run.batch.select(run.bridge());for(var j=0;j<4;j+=1){Test.assert(run.batch.immutable.put(run.refs[j],run.values[j]));}Test.assert(run.batch.next()==null);run=null;if(i%2000==0){logger.debug("FRESH_STORED "+i);}}return true;}
+// FILE openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/normal-asset-budget-compact/Budget.mc SHA256 d3bce0e58a6530a98b5b35731361dc75543f9f83a20dde897e7936eaef5c983c
+import Toybox.Application;import Toybox.WatchUi;import Toybox.Graphics;import Toybox.Lang;import Toybox.System;
+(:typecheck(false)) class BudgetApp extends Application.AppBase {
+ function initialize(){AppBase.initialize();System.println("ASSET_NORMAL_APP used="+System.getSystemStats().usedMemory);}
+ (:typecheck(disableBackgroundCheck)) function getInitialView(){return [new BudgetView()];}
+}
+(:typecheck(false)) class BudgetView extends WatchUi.WatchFace {
+ var store;var owner;var at=0;var checking=false;var done=false;var peak=0;var stage=0;
+ function initialize(){WatchFace.initialize();System.println("ASSET_NORMAL_VIEW used="+System.getSystemStats().usedMemory);store=new NativeStore();owner=new NativeImmutable(store);Application.Storage.clearValues();}
+ function digest(i){return "4c743c1e4a586ca78882e7bc798fa8e066358a772b6382ea8914b395cfb163dba55571a4898af1786fdcd887e8a859583ffa4b6a3fac6f9cdaba3be3ea680d714d45ce4e3c7a4290a2623d8b204f23d2e25f4e17e3783eed922e56240b161b3b8e45e4dfb41b0ceb6a81c102dfe8027f4eb165037ff6ac8e08d4ebe429186c3819e7d04ede3ac3f2f77d71c73fa562621b6290a7e1effbec6cd663b2df1ff87f71eed1bcc4f7a478dd597b3fd359289a43e52dc8b2e7e8ca8882bef8d050e300b4f5f6cad099c7c6f7ddc9104cee36ce61736f2269279194ea1577059f7344c69273f592a83dda9d942fe804ba410c8274e529d468983f0559eb44b45b52d430acd076adb5b47a61cca8cc4af5f6764aad52d08e3aef82f65748a92bfa5559bad633b22a599ff27d67aefd157cf70e2d7c8b072d76bc6263eb44f73a478641e34541163d498b2d35a145faec30d654a5ba2f36a8d429887735075f594fa70e699ad6eeb7f48256bc176d341b4a1d54f7a1687c654960d7d26302adadce7cadabf2e9e65ae366551427df3f74f35dd9f7e14c98fad2c185d3aeb5632dddad4bae5546e4e53dbefc5453f3409d17c3fd24ad01ab9c9ecb600379f35abb486bad834f84b1bcdd968516a02a4371fd636db1148f22d58a6e2fceed6e6e62a28eccb3bd0fc2f40e5569ace9150880cfa64bf197ed56e42434e54ab3f83efbddc3e49bf25e0008e1fc2eb522905eab4d875008e63e60258a5d85132b69c97af6c1e49de7a839a5339b325ca718d8dcbf312e6b93bce303b8fdf5749d47bb2006bab35a1493425538491a81dead057b86daea4deca03a94062c770c8f523af4eaa23556ffe3f67662e4beca48e74a22f2bc43c96eba34285fd5deb7952a32d33e858a5ab73eb13ab44d5e426749aef96f3a741a613631520b81d70f3792f1da07a127cf88c8f9fe3235a81acbf6caac844ef13fba9d8e78f8e144a74b7dcdcda8965d40bb56613815ef96dee441f444a687d4a1bb4e8b605f741b4c5f5bc5dc8cf2dc33c5bc77a7e577ee4aa49bcf75e93d10b6595a4f5985a3b41397e48d675fa41637af6d68549fbabc09e575485a957a4ec35f12a6a245d1bbc822cf8536a03082e799be1280fba62b331666c5d14e81d57d32ab4835e14c83a834acde64c32cbb9e117d426c8ed03bb4abce01902f848744a83c2ca1bca76058c0ba6f39e52c4baec8f411e06693fd4f54e573d24e1c4d1745a8f52436ce3b32f0fefc828558a7035463605c9b61981451f4e36a676fdace6fa2f6407cc1d65c40a2a24ad329a8f369eeb5e2bcb727c001ecf1b339703b3688fe94c235af6c9268a3316e0f4c6690b2fefc23629e1cacf1be248f8895f92e97114a111a550cc01672bb3a6f81e79a9ffe5d6cd7ea493364066dc229270b4216badf35ba8a6731b45a7e5f44a386159b812fbe5b74b017923aa1ee4178c67909d2907e8b38e2de4812d4be570bc5d659153d061e5d999010dd6ede1c60bd6f06d25e99e19004c256644e5c9fd3ccc2a67bc122a26de45c926c9db8f99ab53a3fb016de7bc19293ce6c9746033d3e12c259d9630633d21f8df277c208bafc8c4de6da40f91bbec392478417e8f27a90ec855185ff16810ac098a93990a955763efe9d6e92c8ef9c284f40e50ad1b6ef817146e076f62b696feb11cbca40bf1f0939db2ef4972c63296b8c40d41dd4ed94f4e05ed839918838d987debf6119030a05cfce81375a9d6b845e96579afc94e856e306b3e3055fa7a698266a2e0c2316ef390cd147850148f5a22aac99bd86508bbb826a390f359331b678348b5cf2e27c072900dd46faad55cc243ad40ada27516e2c4ce1382957842337bfa24eab96a81c00c2a704072d7218e4e127e54e75add743a2e87afbb48f69ba21a8407e62c7afc486e0cb866461b1295a2b1e07b16659cbffadce597e88d1d63be36dbb9d21129dff01fb0a250891d881f3cd88697210970f62da5234fba09fd9cb0216495c2a4896efc32381dc6bc25f7a940ff821b3cb4452af418dc748b89690c305eb90b663af9b3b64c381ff29d0877c0ec74dd3dee169b1882a965d0121dc260a0adb25f9ef4ca4ff51cecb8d7afb8c0b483d2545b6a5fd295cd37a7e3acc2506882a60d40019ef0c82e5e294a31e2409532b110b236408d0ad68d6d08efc0c5061e6a8eb3e2646a6f05dfa5addcaabcb8a003182c119821f101c25f05fb527a34f509ec48f086885a208d9cf919eb28984d80326a9e40af301e92aeb6a1ed2d5775debe2d141615c859f4fd80c3f6d8cd26025c407dba544b1102886f040ed6c5a7460e95aa57b6677c0b6a1dad3c5b52e0f96eeb562ab1d2ad0158c77a16b256819d47be22fed35e264cb1e7a858ef71689ecbbd23a539c2a7c788a9313f3d1ea60d53b32b8813f0e6a86bdbea76ca7b4ef8a52ab180139860209b3e1422254040b868f104c8642c7e0a1cdfb885eb5a887b2d111561fcf7fde9219cbf6a48c13a150ae65059de105b0223534b771713f184cc83f81ea50ff1a5774ddae2a362249cccd48e10d90c0a39cb11bc971557eadb47524390c13de1f72437891ed53d5fad27381411abaa74897169b9573de9cb7cbf7a4c2e0ba122da5d7147bfcf953a93500303d7d3f57ad22a9bd7f2a194d3c7f060643f91677740a6e8a6aa97b22e4fcf5ecda1f6dcda52de10d7cc88f0ed570e22ec316265991ae959df444a346be86db39058a689b2c8e393a01fe8dcddd1c3ea7afebe42926739b071d17f1f6f69c44729c939ec9fc0cd83db2193e8bcea5c2409eba60361a9fa54c8329536f7b7a03becaf59467dc4adce368dd6a33cd4a8191d185670530b3b711c458994958f1bccddfa6c81231fa6c69b4496ec2d8b7d7206e345c93a36d711b5b02b8a41e80e41298872333d9568b31cc3f31ab240a352fe4af05259477a17936e95f46aaa08926605e0cad02e85519454ded2803afe57c56121ebd1396b8c994cd8779ff5cf0e0dcaf71724d8ca8bab25319ec60b002499cb90acce3f944cc261c065c7f9ff5434c1ef623845e7e50a5330d2b83ab28845ad2791589a826d15f3c103e347f19221d9c303eebc3b5bc856d8c3b6a3194c05aa8dffc7e9dd7c26d3a16995aeb335811ceea2b52800cad06a72ccb5b1205ff87fe008b1842bd12df0de973ee663b224c4a02f0ed83203c7b8fd96c6feddbee230346259ba3e42e91a529faf96a3c2d6755f94bb47634d3ae66821b7566c5c808d9a76337b3b2fca79452695d94494d592d9c045f0b790f41dcfd6ef02dd7206b956efb4e260cde3a426b59116a32f913d3f0c6a8b1bf3045e3b35969486716d6c596824f2f45eeabc18aa59d6cc4f36338ad61408d11da2e3d31aaa1f43ac9eb40c4ff05c2d0d3998d23a7a2037659c02c5f8a9fe3cb36de8fbc49fa2b60b724066d56795de359744b63ddc5953ce2288a47d2bbff89a5833af383efa590f5cb34a012214966e194b3cfebdf51cf898ecb27dce2a63361d6c8f6f56f5b7fc09a0b4d93b21967583b73e7321246c971002b1a74da53708b9ed9b3a31dbe1ebf427c0a29f53403227d7bc31ec3fc98c7a9dcd09def39e0c92fe259cbace7c04bafaf1ab5f746b380adbc4df66a586f8997a6126ddfaebc17c0d7295353d1364695f23cf974b80929f41587d1bbb52888fa356c572c0f201a5d4fd0f23f7e2b6df4fbc6d9d1a871c599c481d8edd3dfebc62917af8fbc59390bd64d491da8b614362424421b31783f698ccf3b29386df7c8778b7ec493b71e8a324a".substring(i*64,i*64+64);}
+ function value(i){return i.toString()+"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";}
+ function ref(i){return {"path"=>"descriptors/"+digest(i)+".json","sha256"=>digest(i),"decodedBytes"=>value(i).length()};}
+ function setupActive(){var active=[];for(var i=0;i<42;i+=1){active.add([0,digest(i),value(i).length()]);}store.write("sf.raster.active",{"base"=>"https://budget.test","catalogDigest"=>digest(0),"refs"=>active});}
+ function setupPending(){var pending=[];for(var i=42;i<84;i+=1){pending.add(ref(i));}store.write("sf.batch.head",{"base"=>"https://budget.test","catalogDigest"=>digest(42),"transfer"=>ref(43),"pending"=>true,"serial"=>0});store.write("sf.batch.refs",{"base"=>"https://budget.test","catalogDigest"=>digest(42),"transferDigest"=>digest(43),"refs"=>pending});}
+ function onUpdate(dc){if(done){return;}try{
+  if(stage<2){if(stage==0){setupActive();}else{setupPending();}stage+=1;System.println("ASSET_NORMAL_STAGE "+stage+" used="+System.getSystemStats().usedMemory);WatchUi.requestUpdate();return;}
+  var current=ref(at);var ok=checking?owner.raw(current)!=null:owner.put(current,value(at));if(!ok){throw new Lang.InvalidValueException("asset index operation refused");}
+  var used=System.getSystemStats().usedMemory;if(used>peak){peak=used;}at+=1;
+  if(at%14==0){System.println("ASSET_NORMAL_PROGRESS checking="+checking+" count="+at+" used="+used+" peak="+peak);}
+  if(at==84){if(!checking){checking=true;at=0;}else{done=true;var chars=store.read("sf.objects").length();Application.Storage.clearValues();owner=null;store=null;System.println("ASSET_NORMAL_DONE entries=84 packedChars="+chars+" peak="+peak+" releasedUsed="+System.getSystemStats().usedMemory);return;}}
+  WatchUi.requestUpdate();
+ }catch(e){done=true;System.println("ASSET_NORMAL_FAILED stage="+stage+" at="+at+" checking="+checking+" used="+System.getSystemStats().usedMemory+" error="+e.getErrorMessage());}}
+}
+// FILE openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/Isolate.mc SHA256 eacef2da2ec3948f70cfb6db9b164d2a4d73897a971d75b0006a367bd3ae4e7f
+import Toybox.Lang;import Toybox.Test;import Toybox.System;
+(:test,:typecheck(false)) function freshTraceOnly(logger){for(var i=0;i<20000;i+=1){var run=new AssetBatchTrace();run=null;if(i%2000==0){logger.debug("TRACE_ONLY "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+(:test,:typecheck(false)) function freshStorePuts(logger){var known=new AssetBatchTrace();for(var i=0;i<20000;i+=1){var store=new AssetEventStore();var owner=new NativeImmutable(store);for(var j=0;j<4;j+=1){Test.assert(owner.put(known.refs[j],known.values[j]));}owner=null;store=null;if(i%2000==0){logger.debug("STORE_PUTS "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+(:test,:typecheck(false)) function freshStoredCleared(logger){for(var i=0;i<20000;i+=1){var run=new AssetBatchTrace();run.batch.select(run.bridge());for(var j=0;j<4;j+=1){Test.assert(run.batch.immutable.put(run.refs[j],run.values[j]));}Test.assert(run.batch.next()==null);run.store.data={};run.batch=null;run.store=null;run.refs=null;run.values=null;run=null;if(i%2000==0){logger.debug("STORED_CLEARED "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+(:test,:typecheck(false)) function freshParsedOwners(logger){var known=new AssetBatchTrace();for(var i=0;i<20000;i+=1){var store=new AssetEventStore();var batch=new NativeBatch(store,"https://assets.test");var rows=batch.parseIndex(known.values[1]);Test.assert(rows.size()==2);rows=null;batch=null;store=null;if(i%2000==0){logger.debug("PARSED "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+
+(:test,:typecheck(false)) function digestRepeatedLexicalScan(logger){var value="0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";for(var i=0;i<200000;i+=1){Test.assert(nativeHex(value));if(i%40000==0){logger.debug("LEXICAL_SCAN "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+// FILE openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/campaign-600-checksum/asset-batch-PbtConfig.mc SHA256 6f12cb064240157a53b2617be8d086bbf69769e112b6cdd7712346af67ade5f0
+(:test) module PbtConfig { const WORKER=0; const OWNER=18; const FIRST_SEED=1; const DURATION_MS=606000; }
+// FILE openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/checksum-repair/allocation-mutant/Isolate.mc SHA256 f93493d695ab87fe8e3f1283ef78d36a7f24d4246e7b1d4d9567b442bde80c8b
+// Permanent source-bound regression selectors live in the watchface test tree.
+// FILE openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/composition-ports/Isolate.mc SHA256 67a68efae29ba2344c9f870923c8232bdc3c4b40062d75a6a76e03e3e0de4d71
+import Toybox.Lang;import Toybox.Test;import Toybox.System;
+(:test,:typecheck(false)) function readyClosureReopenLifetimes(logger){var known=new AssetBatchTrace();Test.assert(known.batch.select(known.bridge()));for(var j=0;j<4;j+=1){Test.assert(known.batch.immutable.put(known.refs[j],known.values[j]));}Test.assert(known.batch.next()==null);for(var i=0;i<16000;i+=1){var batch=new NativeBatch(known.store,known.base);Test.assert(batch.select(known.bridge()));Test.assert(batch.next()==null&&batch.state==batch.COMPLETE);batch=null;if(i%2000==0){logger.debug("READY_REOPEN "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+(:test,:typecheck(false)) function missingKeyRemovalLifetimes(logger){for(var i=0;i<100000;i+=1){var head={"base"=>"https://assets.test","catalogDigest"=>"a","transfer"=>{"sha256"=>"b"},"pending"=>false,"serial"=>1};head.remove("refs");Test.assert(head.size()==5);head=null;if(i%20000==0){logger.debug("ABSENT_REMOVE "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+(:test,:typecheck(false)) function freshHashPayloadLifetimes(logger){var expected="44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a";for(var i=0;i<100000;i+=1){var text="{}"+i.toString();var raw=text.substring(0,2);var hash=new NativeWireHash();hash.put(raw);Test.assert(hash.digest().equals(expected)&&hash.count==2);hash=null;raw=null;text=null;if(i%10000==0){logger.debug("FRESH_HASH_INPUT "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+// FILE openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/framed-checksum/Budget.mc SHA256 10084564728c072d6553d4978d1d5a9de06a02c7d66790a94d0191a60881e447
+import Toybox.Application;import Toybox.WatchUi;import Toybox.Lang;import Toybox.System;
+(:typecheck(false)) class BudgetApp extends Application.AppBase {
+ function initialize(){AppBase.initialize();}
+ (:typecheck(disableBackgroundCheck)) function getInitialView(){return [new BudgetView()];}
+}
+(:typecheck(false)) class BudgetView extends WatchUi.WatchFace {
+ var count=0;var frames=0;var done=false;var peak=0;var values=["{}","{\"objects\":[[1,\"7692c3ad3540bb803c020b3aee66cd8887123234ea0c6e7143c0add73ff431ed\",3],[1,\"3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3\",3]]}","one","two"];var refs=[{"path"=>"wire3/catalogs/44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a.json","sha256"=>"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a","decodedBytes"=>null},{"path"=>"descriptors/f5bfe1beeacb17195123ad614e7e9f0f5cb04bcf2d23fb909cff40b3e228fae9.json","sha256"=>"f5bfe1beeacb17195123ad614e7e9f0f5cb04bcf2d23fb909cff40b3e228fae9","decodedBytes"=>159},{"path"=>"rasters/7692c3ad3540bb803c020b3aee66cd8887123234ea0c6e7143c0add73ff431ed.sfr","sha256"=>"7692c3ad3540bb803c020b3aee66cd8887123234ea0c6e7143c0add73ff431ed","decodedBytes"=>3},{"path"=>"rasters/3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3.sfr","sha256"=>"3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3","decodedBytes"=>3}];
+ function initialize(){WatchFace.initialize();Application.Storage.clearValues();System.println("FRAMED_STORAGE_BEGIN target=16000 batch=20 memory_limit=131072");}
+ function one(){var store=new NativeStore();for(var j=0;j<4;j+=1){store.remove("sf.obj."+refs[j]["sha256"]);}store.remove("sf.objects");store.remove("sf.batch.head");store.remove("sf.batch.pending");store.remove("sf.batch.refs");var batch=new NativeBatch(store,"https://assets.test");if(!batch.select({"catalogDigest"=>refs[0]["sha256"],"transfer"=>refs[1]})){throw new Lang.InvalidValueException("select");}for(var j=0;j<4;j+=1){if(!batch.immutable.put(refs[j],values[j])){throw new Lang.InvalidValueException("put");}}if(batch.next()!=null||batch.state!=batch.COMPLETE){throw new Lang.InvalidValueException("completion");}batch=null;store=null;}
+ function onUpdate(dc){if(done){return;}try{frames+=1;var before=System.getSystemStats().usedMemory;for(var i=0;i<20&&count<16000;i+=1){one();count+=1;}var used=System.getSystemStats().usedMemory;if(used>peak){peak=used;}if(count%1000==0){System.println("FRAMED_STORAGE_PROGRESS cycles="+count+" frames="+frames+" before="+before+" after="+used+" peak="+peak);}if(count>=16000){done=true;Application.Storage.clearValues();refs=null;values=null;System.println("FRAMED_STORAGE_DONE cycles="+count+" frames="+frames+" peak="+peak+" released="+System.getSystemStats().usedMemory);return;}WatchUi.requestUpdate();}catch(e){done=true;System.println("FRAMED_STORAGE_FAILED cycles="+count+" frames="+frames+" error="+e.getErrorMessage());}}
+}
+// FILE openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/fresh-string-ports/Isolate.mc SHA256 ec9aa01631f5c261f57bf29dd91abe1322666e7b2fee7abde1b9e3a08b2c247d
+import Toybox.Lang;import Toybox.Test;import Toybox.System;
+(:test,:typecheck(false)) function freshHexArgumentLifetimes(logger){var base="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";for(var i=0;i<100000;i+=1){var text=base+i.format("%04x");var value=text.substring(0,64);Test.assert(nativeHex(value));value=null;text=null;if(i%10000==0){logger.debug("FRESH_HEX "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+(:test,:typecheck(false)) function freshIndexArgumentLifetimes(logger){var owner=new NativeImmutable(new AssetEventStore());var base="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";for(var i=0;i<100000;i+=1){var n=i%4096+1;var value=base+n.format("%04d");Test.assert(owner.indexSize(value)==n);value=null;if(i%10000==0){logger.debug("FRESH_INDEX "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+(:test,:typecheck(false)) function inlineFreshIndexLifetimes(logger){var base="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";for(var i=0;i<100000;i+=1){var n=i%4096+1;var value=base+n.format("%04d");var token=value.substring(64,68);for(var j=0;j<4;j+=1){Test.assert("0123456789".find(token.substring(j,j+1))!=null);}Test.assert(token.toNumber()==n);value=null;token=null;if(i%10000==0){logger.debug("INLINE_INDEX "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+// FILE openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/hash-composition/hash-sequence/Isolate.mc SHA256 aa936988eb1baf8902a09c3df6c3d55268ba949db7d265f550868af423d261a1
+import Toybox.Lang;import Toybox.Test;import Toybox.System;
+(:test,:typecheck(false)) function alternatingHashSequence(logger){
+ var known=new AssetBatchTrace();var order=[0,2,3,1,0,1,2,3,0,1,2,3,0,1,2,3];
+ for(var i=0;i<20000;i+=1){
+  for(var j=0;j<order.size();j+=1){var index=order[j];var h=new NativeWireHash();h.put(known.values[index]);var result=h.digest();Test.assert(result.equals(known.refs[index]["sha256"])&&h.count==known.values[index].length());h=null;result=null;}
+  if(i%2000==0){logger.debug("HASH_SEQUENCE cycles="+i+" used="+System.getSystemStats().usedMemory);}
+ }
+ return true;
+}
+// FILE openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/hash-overlap/Isolate.mc SHA256 6d653bf3e5c40299a0bdd45ef01666d2c75194c5d424873c52f97c107fdf8227
+import Toybox.Lang;import Toybox.Test;import Toybox.System;import Toybox.StringUtil;
+(:test,:typecheck(false)) class PlainReadImmutable extends NativeImmutable {
+ function initialize(store){NativeImmutable.initialize(store);}
+ function readRaw(ref){return store.read("sf.obj."+ref["sha256"]);}
+}
+(:test,:typecheck(false)) function writeWithPlainReadback(logger){var known=new AssetBatchTrace();var owner=new PlainReadImmutable(known.store);for(var i=0;i<6000;i+=1){for(var j=0;j<4;j+=1){known.store.data.remove("sf.obj."+known.refs[j]["sha256"]);Test.assert(owner.put(known.refs[j],known.values[j]));}if(i%1000==0){logger.debug("PLAIN_READBACK "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+(:test,:typecheck(false)) function readRawLifetimes(logger){var known=new AssetBatchTrace();for(var j=0;j<4;j+=1){Test.assert(known.batch.immutable.put(known.refs[j],known.values[j]));}for(var i=0;i<25000;i+=1){for(var j=0;j<4;j+=1){Test.assert(known.batch.immutable.raw(known.refs[j]).equals(known.values[j]));}if(i%5000==0){logger.debug("READ_RAW "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+(:test,:typecheck(false)) function originalNativeHex(value){try{var bytes=StringUtil.convertEncodedString(value,{:fromRepresentation=>StringUtil.REPRESENTATION_STRING_HEX,:toRepresentation=>StringUtil.REPRESENTATION_BYTE_ARRAY});var encoded=StringUtil.convertEncodedString(bytes,{:fromRepresentation=>StringUtil.REPRESENTATION_BYTE_ARRAY,:toRepresentation=>StringUtil.REPRESENTATION_STRING_HEX});return bytes.size()==32&&encoded.toLower().equals(value);}catch(e){return false;}}
+(:test,:typecheck(false)) function nativeHexConversionLifetimes(logger){var value="0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";for(var i=0;i<200000;i+=1){Test.assert(originalNativeHex(value));if(i%40000==0){logger.debug("HEX_CONVERSION "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+
+(:test,:typecheck(false)) function overlappingHashLifetimes(logger){for(var i=0;i<100000;i+=1){var a=new NativeWireHash();a.put("{}");var first=a.digest();var b=new NativeWireHash();b.put("{}");Test.assert(b.digest().equals(first)&&a.count==2);a=null;b=null;if(i%20000==0){logger.debug("OVERLAPPED_HASH "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+// FILE openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/index-rewrite/Isolate.mc SHA256 a0e6aad52dcd06eac2a58b09e4961426e28fda23d09c87a42acbc9569a9f7208
+import Toybox.Lang;import Toybox.Test;import Toybox.System;
+(:test,:typecheck(false)) function substringIndexRewrites(logger){
+ var known=new AssetBatchTrace();
+ for(var i=0;i<20000;i+=1){var index="";
+  for(var j=0;j<4;j+=1){var next="";for(var off=0;off<index.length();off+=68){var row=index.substring(off,off+68);var identity=row.substring(0,64);if(!identity.equals(known.refs[j]["sha256"])){next+=row;}}
+   var retained="";for(var off=0;off<next.length();off+=68){var row=next.substring(off,off+68);retained+=row;}
+   index=retained+known.refs[j]["sha256"]+"0003";
+  }Test.assert(index.length()==272);index=null;if(i%4000==0){logger.debug("REWRITE "+i+" used="+System.getSystemStats().usedMemory);}
+ }return true;
+}
+(:test,:typecheck(false)) function storedStringWeak(){var known=new AssetBatchTrace();var weak=[];for(var j=0;j<4;j+=1){Test.assert(known.batch.immutable.put(known.refs[j],known.values[j]));weak.add(known.store.data["sf.objects"].weak());}return weak;}
+(:test,:typecheck(false)) function indexedStringReferencesRelease(logger){var refs=storedStringWeak();for(var i=0;i<refs.size();i+=1){logger.debug("INDEX_STRING "+i+" retained="+(refs[i].get()!=null));Test.assert(refs[i].get()==null);}return true;}
+(:test,:typecheck(false)) function fixedStoreFourObjects(logger){var known=new AssetBatchTrace();var owner=known.batch.immutable;for(var i=0;i<6000;i+=1){for(var j=0;j<4;j+=1){known.store.data.remove("sf.obj."+known.refs[j]["sha256"]);Test.assert(owner.put(known.refs[j],known.values[j]));}if(i%1000==0){logger.debug("FIXED_FOUR "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+// FILE openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/prefix-index/prefix-three/Isolate.mc SHA256 e0cc8014a805b469af1abb0e9819b745f7558ad3db3d20b55c4d2bab069f326c
+import Toybox.Lang;
+import Toybox.Test;
+import Toybox.System;
+(:test,:typecheck(false)) function repeatFreshPrefix(logger,start,count){
+ var known=new AssetBatchTrace();
+ for(var i=0;i<20000;i+=1){
+  var store=new AssetEventStore();var owner=new NativeImmutable(store);
+  for(var j=start;j<start+count;j+=1){Test.assert(owner.put(known.refs[j],known.values[j]));}
+  owner=null;store=null;
+  if(i%2000==0){logger.debug("PREFIX start="+start+" count="+count+" cycles="+i+" used="+System.getSystemStats().usedMemory);}
+ }
+ return true;
+}
+(:test,:typecheck(false)) function singleFirstRasterWriteLifetimes(logger){return repeatFreshPrefix(logger,2,1);}
+(:test,:typecheck(false)) function singleSecondRasterWriteLifetimes(logger){return repeatFreshPrefix(logger,3,1);}
+(:test,:typecheck(false)) function threeObjectWriteLifetimes(logger){return repeatFreshPrefix(logger,0,3);}
+// FILE openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/real-storage-retention/Isolate.mc SHA256 d5cbde910feb596fc74960340ebd0447c848769001055871c80d0a7d127f1f2f
+import Toybox.Lang;import Toybox.Test;import Toybox.System;import Toybox.Application;
+(:test,:typecheck(false)) function actualStoredClosureLifetimes(logger){
+ // The manifest owns the disposable test UUID. Production Storage is separate.
+ Application.Storage.clearValues();var known=new AssetBatchTrace();
+ try{for(var i=0;i<16000;i+=1){
+  var store=new NativeStore();
+  for(var j=0;j<4;j+=1){store.remove("sf.obj."+known.refs[j]["sha256"]);}
+  store.remove("sf.objects");store.remove("sf.batch.head");store.remove("sf.batch.pending");store.remove("sf.batch.refs");
+  var batch=new NativeBatch(store,"https://assets.test");Test.assert(batch.select(known.bridge()));
+  for(var j=0;j<4;j+=1){Test.assert(batch.immutable.put(known.refs[j],known.values[j]));}
+  Test.assert(batch.next()==null&&batch.state==batch.COMPLETE);batch=null;store=null;
+  if(i%2000==0){logger.debug("REAL_STORED "+i+" used="+System.getSystemStats().usedMemory);}
+ }}finally{Application.Storage.clearValues();}return true;
+}
+// FILE openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/scalar-isolation/Isolate.mc SHA256 544f9b454c57f2c978da4933061fde744788e17697825d81fb32faf9cba8da74
+import Toybox.Lang;import Toybox.Test;import Toybox.System;
+(:test,:typecheck(false)) function indexSizeLifetimes(logger){var owner=new NativeImmutable(new AssetEventStore());var row="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa0003";for(var i=0;i<200000;i+=1){Test.assert(owner.indexSize(row)==3);if(i%20000==0){logger.debug("INDEX_SIZE "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+(:test,:typecheck(false)) function indexFormatLifetimes(logger){for(var i=0;i<200000;i+=1){var n=i%4096+1;var text=n.format("%04d");Test.assert(text.length()==4);if(i%20000==0){logger.debug("INDEX_FORMAT "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+(:test,:typecheck(false)) function transferHashLifetimes(logger){var run=new AssetBatchTrace();for(var i=0;i<100000;i+=1){var h=new NativeWireHash();h.put(run.values[1]);Test.assert(h.digest().equals(run.refs[1]["sha256"]));h=null;if(i%10000==0){logger.debug("TRANSFER_HASH "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+// FILE openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/write-hash-discriminator/Isolate.mc SHA256 e7b6c98d274cb1c64931b87e97a18c27daf36c593397c0943c59ff8bb76b70ed
+import Toybox.Lang;import Toybox.Test;import Toybox.System;import Toybox.StringUtil;
+(:test,:typecheck(false)) class PlainReadImmutable extends NativeImmutable {
+ function initialize(store){NativeImmutable.initialize(store);}
+ function readRaw(ref){return store.read("sf.obj."+ref["sha256"]);}
+}
+(:test,:typecheck(false)) function writeWithPlainReadback(logger){var known=new AssetBatchTrace();var owner=new PlainReadImmutable(known.store);for(var i=0;i<6000;i+=1){for(var j=0;j<4;j+=1){known.store.data.remove("sf.obj."+known.refs[j]["sha256"]);Test.assert(owner.put(known.refs[j],known.values[j]));}if(i%1000==0){logger.debug("PLAIN_READBACK "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+(:test,:typecheck(false)) function readRawLifetimes(logger){var known=new AssetBatchTrace();for(var j=0;j<4;j+=1){Test.assert(known.batch.immutable.put(known.refs[j],known.values[j]));}for(var i=0;i<25000;i+=1){for(var j=0;j<4;j+=1){Test.assert(known.batch.immutable.raw(known.refs[j]).equals(known.values[j]));}if(i%5000==0){logger.debug("READ_RAW "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+(:test,:typecheck(false)) function originalNativeHex(value){try{var bytes=StringUtil.convertEncodedString(value,{:fromRepresentation=>StringUtil.REPRESENTATION_STRING_HEX,:toRepresentation=>StringUtil.REPRESENTATION_BYTE_ARRAY});var encoded=StringUtil.convertEncodedString(bytes,{:fromRepresentation=>StringUtil.REPRESENTATION_BYTE_ARRAY,:toRepresentation=>StringUtil.REPRESENTATION_STRING_HEX});return bytes.size()==32&&encoded.toLower().equals(value);}catch(e){return false;}}
+(:test,:typecheck(false)) function nativeHexConversionLifetimes(logger){var value="0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";for(var i=0;i<200000;i+=1){Test.assert(originalNativeHex(value));if(i%40000==0){logger.debug("HEX_CONVERSION "+i+" used="+System.getSystemStats().usedMemory);}}return true;}
+// FILE openspec/changes/audit-all-code-state-memory/evidence/native-diagnostics/testing-resume-20261203/write-prefix/Isolate.mc SHA256 652613c46d1cb11598ef61151db8b885f860b860791b0f8d98bcce63daa1c777
+import Toybox.Lang;
+import Toybox.Test;
+import Toybox.System;
+(:test,:typecheck(false)) function repeatFreshPrefix(logger,start,count){
+ var known=new AssetBatchTrace();
+ for(var i=0;i<20000;i+=1){
+  var store=new AssetEventStore();var owner=new NativeImmutable(store);
+  for(var j=start;j<start+count;j+=1){Test.assert(owner.put(known.refs[j],known.values[j]));}
+  owner=null;store=null;
+  if(i%2000==0){logger.debug("PREFIX start="+start+" count="+count+" cycles="+i+" used="+System.getSystemStats().usedMemory);}
+ }
+ return true;
+}
+(:test,:typecheck(false)) function singleCatalogWriteLifetimes(logger){return repeatFreshPrefix(logger,0,1);}
+(:test,:typecheck(false)) function singleTransferWriteLifetimes(logger){return repeatFreshPrefix(logger,1,1);}
+(:test,:typecheck(false)) function twoObjectWriteLifetimes(logger){return repeatFreshPrefix(logger,0,2);}
+(:test,:typecheck(false)) function stringWeakReferenceKind(logger){
+ var value="fixed"+System.getTimer();var weak=value.weak();
+ logger.debug("STRING_WEAK null="+(weak==null)+" weakReference="+(weak instanceof WeakReference)+" string="+(weak instanceof String));
+ return true;
+}

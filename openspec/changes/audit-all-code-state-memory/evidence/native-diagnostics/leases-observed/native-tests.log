@@ -1,0 +1,43 @@
+------------------------------------------------------------------------------
+Executing test callbackLeaseOwnershipAndReentrantCompletion...
+PASS
+------------------------------------------------------------------------------
+Executing test callbackFailureTerminatesAndRecovers...
+PASS
+------------------------------------------------------------------------------
+Executing test generatedRequestOwners...
+DEBUG (21:50): GENERATED_REQUESTOWNERS seeds=64 events=2760 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test generatedTemporalService...
+DEBUG (21:50): GENERATED_TEMPORALSERVICE seeds=32 events=1366 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test generatedServiceFailure...
+STM_FAIL owner=service-chain-effects seed=1 index=4 trace=[[3, 0, 0], [0, 0, 0], [3, 1, 0], [5, 1, 0], [0, 0, 0]] expected=[2, 4, 1, 0, 0, 2, 2, 1, 2, 1] actual=[2, 4, 1, 0, 1, 2, 2, 1, 2, 1]
+
+Error: Unhandled Exception
+Exception: ASSERTION FAILED
+Stack: 
+  - API code 0x30000203 
+  - API code 0x30000174 
+  - ownerCheck() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/GeneratedOwners.mc:16 0x10008ade 
+  - verify() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/ServiceFailureChains.mc:68 0x10017cfb 
+  - step() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/ServiceFailureChains.mc:65 0x1001834b 
+  - runGeneratedServiceFailure() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/ServiceFailureChains.mc:88 0x10007d9e 
+  - generatedServiceFailure() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/GeneratedOwners.mc:869 0x1000621f 
+  - evaluate_test_entries_90_to_120() at /Users/jekamas/.codex/tmp/spacefox-store31-native-red/gen/006-B4433-00/source/UnitTests.mcgen:418 0x1001ec66 
+  - runTest() at /Users/jekamas/.codex/tmp/spacefox-store31-native-red/gen/006-B4433-00/source/UnitTests.mcgen:542 0x1001fff4 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                                        Status:
+callbackLeaseOwnershipAndReentrantCompletion PASS
+callbackFailureTerminatesAndRecovers         PASS
+generatedRequestOwners                       PASS
+generatedTemporalService                     PASS
+generatedServiceFailure                      ERROR
+Ran 5 tests
+
+FAILED (passed=4, failed=0, errors=1)

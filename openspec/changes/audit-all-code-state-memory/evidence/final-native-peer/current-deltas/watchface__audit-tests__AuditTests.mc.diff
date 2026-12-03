@@ -1,0 +1,23 @@
+diff --git a/watchface/audit-tests/AuditTests.mc b/watchface/audit-tests/AuditTests.mc
+index ca846644f..472e012e8 100644
+--- a/watchface/audit-tests/AuditTests.mc
++++ b/watchface/audit-tests/AuditTests.mc
+@@ -32,12 +32,12 @@ import Toybox.WatchUi;
+ }
+ (:test,:typecheck(false)) function auditReminderCurrentRows(logger){
+  var base="https://jekamas.github.io/SpaceFox";var store=new AuditStore();var owner=new NativeTrustedStore(store,base);var payload=WatchUi.loadResource(Rez.JsonData.Exact)["payload"];Test.assert(owner.save(payload));var packet=new NativeTrustedPacket(owner.load());var scene=packet.presentation;var target=scene.sourceValidated+660;scene.retentionTarget=target;scene.retentionDeadline=target+900;var now=target-600;var c=new NativeCache(base,store);c.packet=packet;var sink=new AuditSink();Application.Properties.setValue("LaunchReminders",1);
+- store.write("sf.reminder.control",{"enabled"=>true,"since"=>now-1});LaunchReminderForeground.publishQueue(c,now-1,[scene]);var current=store.read("sf.reminder.snapshot");Test.assert(LaunchReminder.selected(current,now)!=null);LaunchReminder.wakeWith(c,now,false,sink.method(:post));Test.assertEqual(sink.calls,1);var attempts=store.read("sf.reminder.attempt");
+- store.write("sf.reminder.snapshot",{"base"=>base,"id"=>scene.launchId,"target"=>target,"sequence"=>owner.marker()["sequence"]});Test.assert(LaunchReminder.selected(store.read("sf.reminder.snapshot"),now)==null);LaunchReminder.wakeWith(c,now,false,sink.method(:post));Test.assertEqual(sink.calls,1);Test.assert(nativeSame(attempts,store.read("sf.reminder.attempt")));
+- LaunchReminderForeground.publishQueue(c,now,[scene]);LaunchReminder.wakeWith(c,now,false,sink.method(:post));Test.assertEqual(sink.calls,1);
++ store.write("sf.reminder.control",{"enabled"=>true,"since"=>now-1});LaunchReminderForeground.publishQueue(c,now-1,[scene]);var current=store.read("sf.reminder.snapshot");Test.assert(LaunchReminder.selected(current,now)!=null);LaunchReminder.wakeWith(c,now,false,sink);Test.assertEqual(sink.calls,1);var attempts=store.read("sf.reminder.attempt");
++ store.write("sf.reminder.snapshot",{"base"=>base,"id"=>scene.launchId,"target"=>target,"sequence"=>owner.marker()["sequence"]});Test.assert(LaunchReminder.selected(store.read("sf.reminder.snapshot"),now)==null);LaunchReminder.wakeWith(c,now,false,sink);Test.assertEqual(sink.calls,1);Test.assert(nativeSame(attempts,store.read("sf.reminder.attempt")));
++ LaunchReminderForeground.publishQueue(c,now,[scene]);LaunchReminder.wakeWith(c,now,false,sink);Test.assertEqual(sink.calls,1);
+  // Same launch reschedules A→B→A at one callback instant. Its consumed A
+  // slot must survive the temporary B target and the rejected flat snapshot.
+- scene.retentionTarget=target+300;scene.retentionDeadline=target+1200;LaunchReminderForeground.publishQueue(c,now,[scene]);LaunchReminder.wakeWith(c,now,false,sink.method(:post));Test.assertEqual(sink.calls,2);
+- scene.retentionTarget=target;scene.retentionDeadline=target+900;LaunchReminderForeground.publishQueue(c,now,[scene]);LaunchReminder.wakeWith(c,now,false,sink.method(:post));Test.assertEqual(sink.calls,2);
+- LaunchReminder.wakeWith(c,now+300,true,sink.method(:post));LaunchReminder.wakeWith(c,now+301,false,sink.method(:post));Test.assertEqual(sink.calls,2);Application.Properties.setValue("LaunchReminders",0);logger.debug("AUDIT_REMINDER rowsPreserved oldShapeClosed ledgerRetained AtoBtoA quietConsumed");return true;
++ scene.retentionTarget=target+300;scene.retentionDeadline=target+1200;LaunchReminderForeground.publishQueue(c,now,[scene]);LaunchReminder.wakeWith(c,now,false,sink);Test.assertEqual(sink.calls,2);
++ scene.retentionTarget=target;scene.retentionDeadline=target+900;LaunchReminderForeground.publishQueue(c,now,[scene]);LaunchReminder.wakeWith(c,now,false,sink);Test.assertEqual(sink.calls,2);
++ LaunchReminder.wakeWith(c,now+300,true,sink);LaunchReminder.wakeWith(c,now+301,false,sink);Test.assertEqual(sink.calls,2);Application.Properties.setValue("LaunchReminders",0);logger.debug("AUDIT_REMINDER rowsPreserved oldShapeClosed ledgerRetained AtoBtoA quietConsumed");return true;
+ }

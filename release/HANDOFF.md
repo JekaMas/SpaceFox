@@ -7,6 +7,14 @@ stored recovery password have actual local restore/challenge evidence in
 the owner-held signing records. All copies remain on the same Mac; offsite
 and disaster recovery are not claimed.
 
+## Current audit release
+
+Version 0.2.23 is the next update using the existing production identity. The current independent native software verdict binds native identity `60ab14d1`, 102 selected SDK tests on each FR165 and FR165 Music profile, and the original source scope of all 19 long-running owner campaigns. The complete file, state, failure and ownership audit and delivery status live in [the current resume](../openspec/changes/audit-all-code-state-memory/RESUME.md).
+
+The observed published predecessor on 3 December 2026 is 0.2.22. `signing-identity.json` records its exact original receipt and IQ digests. The [0.2.22 publication record](../openspec/changes/spacefox-watchface/evidence/fr165m-store30-crash/PUBLICATION.md) distinguishes signed export, GitHub publication, Garmin submission and public promotion. Physical corrected-watch observations are recorded separately.
+
+The dated entries below preserve their original publication and verification scope.
+
 ## 0.2.2 candidate
 
 The 0.2.2 source combines performance changes with the live-data/LOW and B2/B3 reminder integration. Its physical acceptance and Garmin Store status remain unobserved; publication and signed artifact identity are recorded after delivery. See [release notes](RELEASE-NOTES-0.2.2.md).

@@ -1,0 +1,670 @@
+------------------------------------------------------------------------------
+Executing test sf000...
+DEBUG (11:35): GENERATED_ASSET_BATCH seeds=64 events=3372 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf001...
+PASS
+------------------------------------------------------------------------------
+Executing test sf002...
+DEBUG (11:35): ASSET_INDEX_FUZZ refusals=89 recovery=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf003...
+PASS
+------------------------------------------------------------------------------
+Executing test sf004...
+DEBUG (11:35): ASSET_STORAGE_FAULTS cycles=2048 recovered=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf005...
+PASS
+------------------------------------------------------------------------------
+Executing test sf006...
+PASS
+------------------------------------------------------------------------------
+Executing test sf007...
+DEBUG (11:35): ASSET_INDEX entries=84 packedChars=5712 observedUsedPeak=390984
+PASS
+------------------------------------------------------------------------------
+Executing test sf008...
+PASS
+------------------------------------------------------------------------------
+Executing test sf009...
+PASS
+------------------------------------------------------------------------------
+Executing test sf010...
+DEBUG (11:35): ASSET_CLOSURE_MEMORY cycles=9216 baseline=330232 final=330232 peak=330232 relativeBudget=131072
+PASS
+------------------------------------------------------------------------------
+Executing test sf011...
+PASS
+------------------------------------------------------------------------------
+Executing test sf012...
+PASS
+------------------------------------------------------------------------------
+Executing test sf013...
+DEBUG (11:35): ASSET_INDEX entries=84 packedChars=5712 observedUsedPeak=373480
+PASS
+------------------------------------------------------------------------------
+Executing test sf014...
+PASS
+------------------------------------------------------------------------------
+Executing test sf015...
+PASS
+------------------------------------------------------------------------------
+Executing test sf016...
+DEBUG (11:35): REAL_LOW_FONT partial_acquisition OFF_release cold_LOW_retry wake_HIGH facts_retained=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf017...
+DEBUG (11:35): REAL_FONT_FAILURES null_and_throw=12 cold_LOW_bitmap_font_retry=true all_refs_released=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf018...
+DEBUG (11:35): REAL_VIEW_FIELDS slots=4 callback_menu_LOW_OFF_wake_stop=true native_fonts_bitmaps=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf019...
+DEBUG (11:36): REAL_ASSET_BUILD native_bitmap_roles=3 objects=9 control_steps=144 read_boundaries=15 faults=45 recovery=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf020...
+DEBUG (11:36): REAL_BITMAP_ALLOCATION phases=5 null_and_throw=10 view_facts_retry=true native_buffers=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf021...
+DEBUG (11:36): REAL_APP_ENTRY getInitialView menu settings LOW_OFF_wake loader_retry background stop=true native_resources=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf022...
+PASS
+------------------------------------------------------------------------------
+Executing test sf023...
+PASS
+------------------------------------------------------------------------------
+Executing test sf024...
+PASS
+------------------------------------------------------------------------------
+Executing test sf025...
+PASS
+------------------------------------------------------------------------------
+Executing test sf026...
+DEBUG (11:36): GENERATED_LIFECYCLE_EFFECTS seeds=64 events=4652 after_each=true end=true external_timer=fake independent_effects=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf027...
+PASS
+------------------------------------------------------------------------------
+Executing test sf028...
+PASS
+------------------------------------------------------------------------------
+Executing test sf029...
+PASS
+------------------------------------------------------------------------------
+Executing test sf030...
+PASS
+------------------------------------------------------------------------------
+Executing test sf031...
+PASS
+------------------------------------------------------------------------------
+Executing test sf032...
+PASS
+------------------------------------------------------------------------------
+Executing test sf033...
+DEBUG (11:36): GENERATED_REMINDEROWNERS seeds=32 events=1398 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf034...
+PASS
+------------------------------------------------------------------------------
+Executing test sf035...
+PASS
+------------------------------------------------------------------------------
+Executing test sf036...
+PASS
+------------------------------------------------------------------------------
+Executing test sf037...
+PASS
+------------------------------------------------------------------------------
+Executing test sf038...
+PASS
+------------------------------------------------------------------------------
+Executing test sf039...
+PASS
+------------------------------------------------------------------------------
+Executing test sf040...
+DEBUG (11:36): GENERATED_CACHE_RETENTION seeds=64 events=3427 after_each=true terminal=true storage=fake
+PASS
+------------------------------------------------------------------------------
+Executing test sf041...
+PASS
+------------------------------------------------------------------------------
+Executing test sf042...
+DEBUG (11:36): GENERATED_FIELD_LEASE seeds=64 events=4067 after_each=true terminal=true physical_ports=fake
+PASS
+------------------------------------------------------------------------------
+Executing test sf043...
+PASS
+------------------------------------------------------------------------------
+Executing test sf044...
+PASS
+------------------------------------------------------------------------------
+Executing test sf045...
+PASS
+------------------------------------------------------------------------------
+Executing test sf046...
+PASS
+------------------------------------------------------------------------------
+Executing test sf047...
+PASS
+------------------------------------------------------------------------------
+Executing test sf048...
+PASS
+------------------------------------------------------------------------------
+Executing test sf049...
+PASS
+------------------------------------------------------------------------------
+Executing test sf050...
+PASS
+------------------------------------------------------------------------------
+Executing test sf051...
+DEBUG (11:36): ENTRY_FAULT escaped=[]
+PASS
+------------------------------------------------------------------------------
+Executing test sf052...
+DEBUG (11:36): APP_ENTRY_FAULT escaped=[]
+PASS
+------------------------------------------------------------------------------
+Executing test sf053...
+PASS
+------------------------------------------------------------------------------
+Executing test sf054...
+PASS
+------------------------------------------------------------------------------
+Executing test sf055...
+PASS
+------------------------------------------------------------------------------
+Executing test sf056...
+PASS
+------------------------------------------------------------------------------
+Executing test sf057...
+DEBUG (11:36): GENERATED_SELECTEDFIELDS seeds=64 events=2760 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf058...
+DEBUG (11:36): NATIVE_INPUT_FUZZ json=4864 raster=35 complete_prefix_control_mutations=true recovery=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf059...
+PASS
+------------------------------------------------------------------------------
+Executing test sf060...
+DEBUG (11:36): DIGEST_LEXICAL refusals=960 exact_lowercase_ascii=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf061...
+PASS
+------------------------------------------------------------------------------
+Executing test sf062...
+DEBUG (11:36): ROCKET_VERIFY valid_paint_and_verify=true graphics_allocations=0 corrupt_digest_row_length=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf063...
+DEBUG (11:36): HISTORY_WITNESS calls=2 energy=68 stress=0 heart=null
+PASS
+------------------------------------------------------------------------------
+Executing test sf064...
+DEBUG (11:36): HISTORY_POLICY exact300 expiry301 bounded_callbacks true zero_and_custom true
+PASS
+------------------------------------------------------------------------------
+Executing test sf065...
+DEBUG (11:36): CUSTOM_SAME_ID both_orders=true callback=true no_history_text=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf066...
+PASS
+------------------------------------------------------------------------------
+Executing test sf067...
+DEBUG (11:36): HISTORY_GENERATED seeds=16 events=960 reads=175 expiries=198 inputs=392 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf068...
+DEBUG (11:36): FIRST_PAINT expiry=301 no_provider_poll=true paints=2
+PASS
+------------------------------------------------------------------------------
+Executing test sf069...
+DEBUG (11:36): Complication values, zero, per-source failure and stop/restart retention
+DEBUG (11:36): ACTUAL_PROVIDER energy=28/READY heart=158/READY stress=17/READY steps=0/READY
+DEBUG (11:36): metric callback preserves unrelated fields, scene job and LOW snapshot
+DEBUG (11:36): callback and missing subscription rearmed by bounded refresh
+DEBUG (11:36): HEALTH_REARM_BATCH cases=5 provider_and_view=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf070...
+DEBUG (11:36): before icons=4 time=true values=4
+DEBUG (11:36): deferred icons=4 time=true values=4
+DEBUG (11:36): same immutable bitmap retained; replaced selection detaches previous bitmap
+DEBUG (11:36): optional map/art faults: canonical time and four identities retained
+DEBUG (11:36): ROOT_PROJECTION valid/maxSource accepted; missing/identity/role/provenance/duplicate/unknown refused
+DEBUG (11:36): HIDDEN_RESOURCE cycles=3 callbacks_released=true hidden_settings_no_reload=true
+DEBUG (11:36): COMPACT_CLOSURE byte_value_dedup/conflicts/order/corrupt_ref/canonical_durable passed
+DEBUG (11:36): RASTER_COMMIT failure retains old active/recovery and does not publish candidate
+DEBUG (11:36): SHARD_PROJECTION captured19 accepted; malformed digest and oversized input refused
+DEBUG (11:36): COMPACT_PIXEL valid accepted; wrong pixel hash refused
+DEBUG (11:36): MENU_GENERATED seeds=8 events=280 checks=2064 independent_art=true per_seed_effects=true after_each=true
+DEBUG (11:36): custom icon missing/released: two markers
+DEBUG (11:36): MENU_SOURCES unchanged retained; changed ID cleared
+DEBUG (11:36): FONT_PREFLIGHT no paint on failure; canonical frame after retry
+DEBUG (11:36): LOW_MAP_FAULT point retained on four phases; graphics-call observer
+DEBUG (11:36): MENU_CANONICAL identical four icon placements, Time80, Metric32 across hide/show
+DEBUG (11:36): MENU_AFFECTED directed=15 generated=1
+PASS
+------------------------------------------------------------------------------
+Executing test sf071...
+DEBUG (11:36): healthy rebind time=true icons=4 values=4 metric_draw_calls=27
+DEBUG (11:36): mandatory paint failure clears partial frame; healthy canonical rebind
+DEBUG (11:36): SLOT_LOCALE source_change=one retained=three admission_reads=0 locale_cache_cleared=four
+PASS
+------------------------------------------------------------------------------
+Executing test sf072...
+DEBUG (11:36): MENU_CADENCE actual_renderer=3 frames countdown_and_four_positions=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf073...
+DEBUG (11:36): captured coarse retention exact boundary + offline reopen + exhausted queue
+DEBUG (11:36): first durable=101
+DEBUG (11:36): reopened durable=101
+DEBUG (11:36): service 101->99 stale->tied-other->102, pointer failure, newer instance, late callback and reopen
+DEBUG (11:36): null epoch bootstrap accepts first real source; no invented epoch
+DEBUG (11:36): identical replay succeeds without writes or age change; same revision conflict fails and retries
+DEBUG (11:36): legacy replay and newer transition read old slot; stamped newer no slot read; replay reads once
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+DEBUG (11:36): COUNTDOWN_GENERATED seeds=16 events=384 per_event_assertions=1152 event_counts_advance_hide_show_sleep_wake_reopen=[93, 54, 75, 60, 57, 45] logical_time=true
+DEBUG (11:36): wrapped terminal slot/reopen/packet/foreground suppresses cached future; omission preserves it
+SF_VIEW mode=HIGH pending=false
+SF_VIEW mode=LOW pending=false
+SF_VIEW mode=HIGH pending=false
+DEBUG (11:36): actual view ACTIVE/LOW callback and frame intent; fake drawing port, not pixel evidence
+DEBUG (11:36): GENERATED_STORAGEOWNERS seeds=64 events=2376 after_each=true end=true
+DEBUG (11:36): GENERATED_SERVICE_FAILURE seeds=16 events=1209 fake_ports=true after_each=true end=true
+DEBUG (11:36): GENERATED_WAKE seeds=32 events=1270 fake_os=true after_each=true end=true
+DEBUG (11:36): GENERATED_FOREGROUNDDELIVERY seeds=32 events=1494 after_each=true end=true
+DEBUG (11:36): GENERATED_CACHEMAPOWNERS seeds=64 events=2696 after_each=true end=true
+DEBUG (11:36): COUNTDOWN_AFFECTED six_directed_or_generated plus_storage_service_wake_foreground_cache=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf074...
+DEBUG (11:36): GENERATED_VIEWLIFECYCLE seeds=32 events=1974 after_each=true end=true assertions=2780 skipped=0 coverage={hide_no=>90, low_paint=>75, sleep_applied=>110, hidden_wake_no=>47, timer_applied=>32, wake_applied=>196, timer_no=>121, hidden_frame_no=>96, wake_reconciles_low=>35, os_context_change=>375, same_minute_no=>35, sleep_no=>78, first_wake_without_sleep=>67, wake_no=>90, hide_applied=>134, show_no=>68, show_applied=>149}
+PASS
+------------------------------------------------------------------------------
+Executing test sf075...
+DEBUG (11:36): GENERATED_FITNESSOWNERS seeds=64 events=3784 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf076...
+DEBUG (11:36): FOREGROUND_TIMER_BUDGET peak=2 violations=0 minute_reads=2
+PASS
+------------------------------------------------------------------------------
+Executing test sf077...
+PASS
+------------------------------------------------------------------------------
+Executing test sf078...
+PASS
+------------------------------------------------------------------------------
+Executing test sf079...
+DEBUG (11:36): FOREGROUND_CADENCE_GENERATED seeds=16 events=640 elapsed_reads=141 hidden=162 wakes=321 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf080...
+DEBUG (11:36): Taiyuan active/LOW marker; static LM2D bitmap, no Unknown, question or flame
+DEBUG (11:36): MODEL_HEAP free_before=8047232 free_after=8046720 source_canvas=54x124 cropped=22x120; instantaneous samples, not peak
+DEBUG (11:36): ANCHORED_MODEL exact_lm2d_origin=42,120 falcon_heavy_crop=22x120
+PASS
+------------------------------------------------------------------------------
+Executing test sf081...
+DEBUG (11:36): PEER_STEPS_READ current_and_zero_skip=true missing_fallback_once=true calories_shared_read=true independent_error=true
+DEBUG (11:36): STEPS_CALLBACK complication=123 zero=0 activity_fallback=7 hidden_no_read=true duplicate_orders=2 paint=true
+DEBUG (11:36): COUNTDOWN_CUES delta=86400,86399,0,-30,null active_low_marker=6 stale_dots=true hold_marker=2 aod_shift=2
+DEBUG (11:36): STEPS_GENERATED seeds=12 events=576 callbacks=54 hidden=56 resumes=58 after_each=true
+DEBUG (11:36): BODY_BATTERY_SDK iterator=true sample=true data_present=true age=0 accepted=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf082...
+PASS
+------------------------------------------------------------------------------
+Executing test sf083...
+DEBUG (11:36): OFF_LOW seeds=24 events=1263 off_no=37 hidden_no=76 low_paint=80 same_no=39 off_low=31 wake=131
+PASS
+------------------------------------------------------------------------------
+Executing test sf084...
+PASS
+------------------------------------------------------------------------------
+Executing test sf085...
+DEBUG (11:36): GENERATED_DISPLAY seeds=64 events=2632 variable_length=true after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf086...
+DEBUG (11:36): LOW_POINT cold menu OFF_LOW admission=true unknown=false; draw intent with actual map owner
+PASS
+------------------------------------------------------------------------------
+Executing test sf087...
+DEBUG (11:36): GENERATED_SOURCESWITCH seeds=32 events=1174 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf088...
+DEBUG (11:36): GENERATED_FOREGROUNDDELIVERY seeds=32 events=1494 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf089...
+DEBUG (11:36): LAYOUT_BOUNDARY hidden_and_raw_off_no_acquire=true cold_HIGH_canonical=true cold_LOW_point=true menu_rebind=true queued_old_HIGH_no_paint=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf090...
+DEBUG (11:37): FIELD_CATALOG kinds=42 slots=4 events=1596 assertions=5880 source=controlled after_each=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf091...
+DEBUG (11:37): LOCAL_FIELD_CATALOG kinds=24 slots=4 assertions=2520 controlled=true after_each=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf092...
+DEBUG (11:37): CATALOG_VIEW kinds=42 slots=4 actual_view=true hide_reopen_callback=true controlled=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf093...
+DEBUG (11:37): LOCAL_VIEW keys=24 slots=4 actual_view=true reopen_and_changed_id=true controlled=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf094...
+DEBUG (11:37): BUILTIN_MATRIX roles=6 slots=4 view_frames=24 controlled=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf095...
+DEBUG (11:37): ACTIVITY_KEYS [distance, stepGoal, floorsClimbedGoal, floorsDescended, metersClimbed, metersDescended, moveBarLevel, activeMinutesWeekGoal, activeMinutesDayTotal, activeMinutesDayModerate, activeMinutesDayVigorous, activeMinutesWeekModerate, activeMinutesWeekVigorous, stressScore]
+DEBUG (11:37): SYSTEM_KEYS [system:batteryInDays, system:charging]
+DEBUG (11:37): CAPABILITY native=40 paged=40 activity=14 system=2 availableNullSelectable=true solarNullUnsupported=true solarNegativeSupported=true type42=false
+PASS
+------------------------------------------------------------------------------
+Executing test sf096...
+DEBUG (11:37): PROVIDER_SIZES discovered=40 maxLabelChars=29 maxStringValueChars=9 userIcons=0 maxIconWidth=0 maxIconHeight=0
+PASS
+------------------------------------------------------------------------------
+Executing test sf097...
+DEBUG (11:37): CHANGED_ID sharedSlots=true otherProviderNotRead=true missingAndRecovery=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf098...
+PASS
+------------------------------------------------------------------------------
+Executing test sf099...
+PASS
+------------------------------------------------------------------------------
+Executing test sf100...
+DEBUG (11:37): GENERATED_TEMPORALSERVICE seeds=32 events=1366 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test sf101...
+DEBUG (11:37): GENERATED_SERVICE_FAILURE seeds=16 events=1209 fake_ports=true after_each=true end=true
+PASS
+
+==============================================================================
+RESULTS
+Test:                               Status:
+sf000                               PASS
+sf001                               PASS
+sf002                               PASS
+sf003                               PASS
+sf004                               PASS
+sf005                               PASS
+sf006                               PASS
+sf007                               PASS
+sf008                               PASS
+sf009                               PASS
+sf010                               PASS
+sf011                               PASS
+sf012                               PASS
+sf013                               PASS
+sf014                               PASS
+sf015                               PASS
+sf016                               PASS
+sf017                               PASS
+sf018                               PASS
+sf019                               PASS
+sf020                               PASS
+sf021                               PASS
+sf022                               PASS
+sf023                               PASS
+sf024                               PASS
+sf025                               PASS
+sf026                               PASS
+sf027                               PASS
+sf028                               PASS
+sf029                               PASS
+sf030                               PASS
+sf031                               PASS
+sf032                               PASS
+sf033                               PASS
+sf034                               PASS
+sf035                               PASS
+sf036                               PASS
+sf037                               PASS
+sf038                               PASS
+sf039                               PASS
+sf040                               PASS
+sf041                               PASS
+sf042                               PASS
+sf043                               PASS
+sf044                               PASS
+sf045                               PASS
+sf046                               PASS
+sf047                               PASS
+sf048                               PASS
+sf049                               PASS
+sf050                               PASS
+sf051                               PASS
+sf052                               PASS
+sf053                               PASS
+sf054                               PASS
+sf055                               PASS
+sf056                               PASS
+sf057                               PASS
+sf058                               PASS
+sf059                               PASS
+sf060                               PASS
+sf061                               PASS
+sf062                               PASS
+sf063                               PASS
+sf064                               PASS
+sf065                               PASS
+sf066                               PASS
+sf067                               PASS
+sf068                               PASS
+sf069                               PASS
+sf070                               PASS
+sf071                               PASS
+sf072                               PASS
+sf073                               PASS
+sf074                               PASS
+sf075                               PASS
+sf076                               PASS
+sf077                               PASS
+sf078                               PASS
+sf079                               PASS
+sf080                               PASS
+sf081                               PASS
+sf082                               PASS
+sf083                               PASS
+sf084                               PASS
+sf085                               PASS
+sf086                               PASS
+sf087                               PASS
+sf088                               PASS
+sf089                               PASS
+sf090                               PASS
+sf091                               PASS
+sf092                               PASS
+sf093                               PASS
+sf094                               PASS
+sf095                               PASS
+sf096                               PASS
+sf097                               PASS
+sf098                               PASS
+sf099                               PASS
+sf100                               PASS
+sf101                               PASS
+Ran 102 tests
+
+PASSED (passed=102, failed=0, errors=0)

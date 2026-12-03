@@ -1,5 +1,7 @@
 /* SPDX-License-Identifier: MIT. Neutral review presentation, outside measured renderer. */
 (async function(){
+  await window.SpaceFoxFonts.require([["600 80px 'Roboto Condensed'"], ["500 21px 'Noto Sans'", 'Россия USA']]);
+
   const c=await (await fetch('../../openspec/changes/independently-qualify-layouts/evidence/campaign-with-holdout.json')).json(),R=window.SpaceFoxQR,all=c.generations.flatMap(g=>g.candidates),holdout=c.holdouts[0].scenes,label=displayLabel=>({full:displayLabel,displayLabel});
   const hero={id:'presentation-only',language:'ru',status:'changed',flags:{rescheduled:true,stale:false,timeKnown:true},clock:'18:38',fixture:{rocket:label('Falcon 9'),operator:label('SpaceX'),purpose:label('Навигационные спутники'),site:label('США · Канаверал'),point:[-80.6,28.6],model:'falcon'},countdown:{seconds:9240,displayLabel:'T−2ч 34м'},fields:[{role:'steps',displayLabel:'6 842',value:6842},{role:'energy',displayLabel:'68',value:68},{role:'heart',displayLabel:'72',value:72},{role:'battery',displayLabel:'82%',value:82}]};
   const long=holdout.filter(s=>s.language==='ru'&&s.fixture.point).sort((a,b)=>(b.fixture.operator.displayLabel.length+b.fixture.purpose.displayLabel.length)-(a.fixture.operator.displayLabel.length+a.fixture.purpose.displayLabel.length))[0];
@@ -9,5 +11,5 @@
   function paint(){const s=scenes[Number(select.value)],gallery=document.querySelector('#gallery');gallery.replaceChildren();for(const m of mapping){const candidate=all.find(x=>x.id===m.id),card=document.createElement('article');card.className='card';const h=document.createElement('h2');h.textContent=neutral?m.anon:m.name;const p=document.createElement('div');p.className='preview';p.append(R.render(candidate,s));card.append(h,p,R.aod(candidate,s));gallery.append(card);}}
   select.onchange=paint;document.querySelector('#animate').onclick=()=>{for(const f of document.querySelectorAll('.face')){f.classList.remove('launch-demo');void f.offsetWidth;f.classList.add('launch-demo');}};
   const exportButton=document.createElement('button');exportButton.textContent='Экспорт исходных AOD';document.querySelector('.toolbar').append(exportButton);const exported=document.createElement('textarea');exported.readOnly=true;exported.setAttribute('aria-label','Исходные AOD');exported.style.display='none';document.querySelector('main').append(exported);exportButton.onclick=()=>{exported.style.display='block';exported.value=JSON.stringify([...document.querySelectorAll('.card')].map(card=>({candidate:card.querySelector('.face').dataset.candidate,pixels:JSON.parse(card.querySelector('canvas').dataset.pixels),png:card.querySelector('canvas').toDataURL('image/png')})));};
-  await Promise.all([document.fonts.load("600 80px 'Roboto Condensed'"),document.fonts.load("500 21px 'Noto Sans'",'Россия USA'),document.fonts.ready]);paint();
+  paint();
 })();

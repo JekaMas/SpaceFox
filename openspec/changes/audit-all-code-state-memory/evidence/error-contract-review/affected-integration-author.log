@@ -1,0 +1,17 @@
+test_source_fence_visits_deep_pins_without_recursive_calls (tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_source_fence_visits_deep_pins_without_recursive_calls) ... ok
+test_page_epochs_and_empty_selection_remain_valid (tests.test_wire_selection_age.SelectionAgeAdmission.test_page_epochs_and_empty_selection_remain_valid) ... ok
+test_selected_launch_requires_a_traversal_epoch (tests.test_wire_selection_age.SelectionAgeAdmission.test_selected_launch_requires_a_traversal_epoch) ... ok
+test_source_age_uses_the_supplied_clock (tests.test_wire_selection_age.SelectionAgeAdmission.test_source_age_uses_the_supplied_clock) ... ok
+test_wire_preserves_traversal_epoch_without_admitting_future_records (tests.test_schedule_producer_transport.ScheduleProducerTransportTest.test_wire_preserves_traversal_epoch_without_admitting_future_records) ... ok
+test_optional_failures_preserve_primary_and_old_source (tests.test_schedule_producer_transport.ScheduleProducerTransportTest.test_optional_failures_preserve_primary_and_old_source) ... ok
+RolloverTest (unittest.loader._FailedTest.RolloverTest) ... ERROR
+
+======================================================================
+ERROR: RolloverTest (unittest.loader._FailedTest.RolloverTest)
+----------------------------------------------------------------------
+AttributeError: module 'tests.test_rollover017' has no attribute 'RolloverTest'
+
+----------------------------------------------------------------------
+Ran 7 tests in 69.044s
+
+FAILED (errors=1)

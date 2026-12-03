@@ -1,0 +1,1505 @@
+{
+  "schema_version": 2,
+  "change": "audit-all-code-state-memory",
+  "requirements": [
+    {
+      "id": "A01",
+      "capability": "complete-audit",
+      "title": "A01 Complete file coverage",
+      "fingerprint": "34ec87a079a02b6666644599bbf4d92b55c6b6d163b3e721345185e3e4bd53f2"
+    },
+    {
+      "id": "A02",
+      "capability": "complete-audit",
+      "title": "A02 Explicit state and event ownership",
+      "fingerprint": "ef327d1cdcbb6e0b082b693b845445c0a098be66fb00f7d5ce00b80a9abbd21f"
+    },
+    {
+      "id": "A03",
+      "capability": "complete-audit",
+      "title": "A03 Error containment and recovery",
+      "fingerprint": "67a40f50a4e04527cab9d172352443956487264b4ad1410c99273d988479587f"
+    },
+    {
+      "id": "A04",
+      "capability": "complete-audit",
+      "title": "A04 Resource ownership and release",
+      "fingerprint": "112950e33587c363a2793b82d9517ddf8d6b8c94a91402cddf0b40a94c228f5f"
+    },
+    {
+      "id": "A05",
+      "capability": "complete-audit",
+      "title": "A05 Provider failure family",
+      "fingerprint": "77c685d4f42fa0f6523095097165a4403a3981dd19ed5a6a280f7a732088c2df"
+    },
+    {
+      "id": "A06",
+      "capability": "complete-audit",
+      "title": "A06 Typed feed identities",
+      "fingerprint": "98be976b563cc2659ddfc7d9870be648c0cd0fab0b9a1240839a114c166262a0"
+    },
+    {
+      "id": "A07",
+      "capability": "complete-audit",
+      "title": "A07 Independent sequence oracles",
+      "fingerprint": "93c051665d71260686e0ac58c85c44d50bf10ecb482586ab2ff64e8da8f14496"
+    },
+    {
+      "id": "A08",
+      "capability": "complete-audit",
+      "title": "A08 Controlled external effects",
+      "fingerprint": "653056ed3a6b1ec1f4b20e5b6b32258ef8b546d48e6b467d633406af57290359"
+    },
+    {
+      "id": "A09",
+      "capability": "complete-audit",
+      "title": "A09 Decoder and input fuzzing",
+      "fingerprint": "0bda08a09136276af23b6a223b8f5109cfb8a46e17270aea48e7d167332964f4"
+    },
+    {
+      "id": "A10",
+      "capability": "complete-audit",
+      "title": "A10 Current executable entry points",
+      "fingerprint": "6cd5a8f4ad374e0cc83398f084c9e05fb74f6784fc061cbcba34bff9015ce64c"
+    },
+    {
+      "id": "A11",
+      "capability": "complete-audit",
+      "title": "A11 Evidence reconciliation",
+      "fingerprint": "9f4e37b60472bcef8c92858675e95b47b95a57bd7e82896d5c59c891197f0dd4"
+    },
+    {
+      "id": "A12",
+      "capability": "complete-audit",
+      "title": "A12 Release and physical attribution",
+      "fingerprint": "ed7cb4abf72c4dc9f3158cd720d2f84658ab44af4cde300686ee2c0ac62a777e"
+    }
+  ],
+  "properties": [
+    {
+      "id": "A01.complete",
+      "requirement_id": "A01",
+      "statement": "Every tracked source, captured source, script, generated source and embedded executable body has an explicit per-file review. Every remaining file has a content/provenance/dependency disposition.",
+      "scenarios": [
+        "Full baseline and added-path reconciliation"
+      ],
+      "owner": "Use baseline341656ee and the complete tracked/new file inventory with each full-body receipt.",
+      "oracle": "Full baseline ledger, added-path reconciliation and actual review receipts.",
+      "source_globs": [
+        "**/*"
+      ]
+    },
+    {
+      "id": "A02.complete",
+      "requirement_id": "A02",
+      "statement": "Every state owner defines its states, contextual event classes, accepted/rejected/duplicate transitions and effects. Cross-owner callbacks enter the owning transition before effects.",
+      "scenarios": [
+        "Reachable transition matrix"
+      ],
+      "owner": "Use every current state owner, its public event wiring and independently generated contextual traces.",
+      "oracle": "State/event tables, production-boundary event models and directed traces.",
+      "source_globs": [
+        "**/*"
+      ]
+    },
+    {
+      "id": "A03.complete",
+      "requirement_id": "A03",
+      "statement": "Every throw, external failure, early/silent failure and catch has a specified observable outcome, retained ownership, recovery owner and retry/termination condition.",
+      "scenarios": [
+        "Failure and recovery outcomes"
+      ],
+      "owner": "Inject each recorded external failure and silent refusal at its owning production boundary.",
+      "oracle": "Per-file failure ledger and injected failure/recovery tests.",
+      "source_globs": [
+        "**/*"
+      ]
+    },
+    {
+      "id": "A04.complete",
+      "requirement_id": "A04",
+      "statement": "Every acquired resource has one current owner. Completion, error, replacement, cancellation, hide/settings/stop release or transfer each reference explicitly. Canceled callbacks cannot act on newer ownership.",
+      "scenarios": [
+        "Completion cancellation and replacement"
+      ],
+      "owner": "Drive acquisition, synchronous reentry, completion, replacement, settings, hide and stop with late callbacks retained.",
+      "oracle": "Acquisition/transfer/release table, reentrant fault tests and actual SDK resource checks.",
+      "source_globs": [
+        "**/*"
+      ]
+    },
+    {
+      "id": "A05.complete",
+      "requirement_id": "A05",
+      "statement": "Provider JSON conversion errors belong to ProviderError, preserving specific existing ProviderError reasons. An optional malformed detail cannot discard a valid primary schedule observation.",
+      "scenarios": [
+        "Optional provider detail refusal"
+      ],
+      "owner": "Provide a valid primary response followed by malformed optional detail JSON and preserve reservation outcomes.",
+      "oracle": "Oversized integer counterexample and real updater/publisher integration regression.",
+      "source_globs": [
+        "tools/spacefox/provider.py",
+        "tools/update_feed.py",
+        "tools/spacefox/publisher.py",
+        "tests/test_complete_boundary_audit.py",
+        "tests/test_schedule_producer_transport.py"
+      ]
+    },
+    {
+      "id": "A06.complete",
+      "requirement_id": "A06",
+      "statement": "Selected/upcoming/terminal feed identities fail through the documented ValueError family for invalid types and shapes. Valid typed identities retain their existing semantics.",
+      "scenarios": [
+        "Selected upcoming and terminal identities"
+      ],
+      "owner": "Start from captured current selected/upcoming/terminal feeds and change a single identity or required field.",
+      "oracle": "Captured valid-feed control and identity-shape mutation regressions.",
+      "source_globs": [
+        "tools/spacefox/provider.py",
+        "tools/spacefox/wire.py",
+        "tools/spacefox/publisher.py",
+        "tools/spacefox/schedule.py",
+        "tools/spacefox/feed.py",
+        "tests/test_complete_boundary_audit.py",
+        "tests/test_wire_selection_age.py",
+        "tests/fixtures/current_authority/frozen-current.zip",
+        "tests/fixtures/fr165-runtime-20261116/feed.txt"
+      ]
+    },
+    {
+      "id": "A07.complete",
+      "requirement_id": "A07",
+      "statement": "PBT computes expected transitions and effects independently, asserts after every event and at trace end, and measures required applied/rejected event classes. Suppressing a required effect makes the oracle fail.",
+      "scenarios": [
+        "Per-event model and required dispositions"
+      ],
+      "owner": "Generate variable event chains against independent state/effect models with mandatory per-run event dispositions.",
+      "oracle": "Causal generators, required coverage matrices and negative mutation controls.",
+      "source_globs": [
+        "**/*"
+      ]
+    },
+    {
+      "id": "A08.complete",
+      "requirement_id": "A08",
+      "statement": "Time, timers, provider/request/storage responses and failures are explicit controllable inputs in state-model tests. Real rendering/resource checks cover effects intentionally substituted by logical tests.",
+      "scenarios": [
+        "Logical ports and real resource boundary"
+      ],
+      "owner": "Supply time, timeout, provider, request and storage events through fake ports and complementary real SDK resource runs.",
+      "oracle": "External-port inventory and complementary native SDK cases.",
+      "source_globs": [
+        "**/*"
+      ]
+    },
+    {
+      "id": "A09.complete",
+      "requirement_id": "A09",
+      "statement": "Every current input/decoder boundary has a reproducible fuzz corpus, mutation grammar, expected refusal/recovery family and bounded work/ownership assertions.",
+      "scenarios": [
+        "Finite boundary mutation and replay corpus"
+      ],
+      "owner": "Mutate each inventoried input/decoder boundary from real corpus data and retain minimal causal counterexamples.",
+      "oracle": "Boundary inventory, retained failing/minimized inputs and campaign receipts.",
+      "source_globs": [
+        "**/*"
+      ]
+    },
+    {
+      "id": "A10.complete",
+      "requirement_id": "A10",
+      "statement": "Maintained test and tool entry points compile against current APIs. Historical captured evidence retains its original source identity and qualified scope.",
+      "scenarios": [
+        "Maintained callers and historical proof scope"
+      ],
+      "owner": "Compile and execute each maintained current selector against current APIs while retaining historical source snapshots.",
+      "oracle": "Caller/proof reachability, current entry-point runs and historical dispositions.",
+      "source_globs": [
+        "**/*"
+      ]
+    },
+    {
+      "id": "A11.complete",
+      "requirement_id": "A11",
+      "statement": "The final verification set reconciles retained valid greens with newly invalidated checks. Missing coverage remains open.",
+      "scenarios": [
+        "Required set and independent acceptance"
+      ],
+      "owner": "Reconcile retained valid GREEN observations and directly invalidated checks, then independent repair/review.",
+      "oracle": "Command/source receipts, independent peer review and final checklist.",
+      "source_globs": [
+        "**/*"
+      ]
+    },
+    {
+      "id": "A12.complete",
+      "requirement_id": "A12",
+      "statement": "Release claims identify signed bytes, source, public GitHub and Garmin observations. Physical-watch report attribution requires its actual Store version and symbols.",
+      "scenarios": [
+        "Signed source-bound public delivery"
+      ],
+      "owner": "Bind the new signed package to source, GitHub/tag, public Garmin observation and physical report symbols.",
+      "oracle": "Sanitized report binding, exact release metadata and observed public package.",
+      "source_globs": [
+        "**/*"
+      ]
+    },
+    {
+      "id": "A07.campaign-contract",
+      "requirement_id": "A07",
+      "statement": "The campaign runner rejects every owner report missing any required event disposition and admits complete owner reports.",
+      "scenarios": [
+        "Per-event model and required dispositions"
+      ],
+      "owner": "tools.run_native_stm_campaign.coverage_counts and execute",
+      "oracle": "Each explicit required key is removed individually from an otherwise complete positive report.",
+      "source_globs": [
+        "**/*"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "A01.complete.positive",
+      "property_id": "A01.complete",
+      "polarity": "positive",
+      "scenario": "Full baseline and added-path reconciliation",
+      "scenario_fingerprint": "b24a2d1f1e8115609a0a0ac25282be3d1d6590f5c83e2205d17f6055951faf37",
+      "setup": "Use baseline341656ee and the complete tracked/new file inventory with each full-body receipt.",
+      "observable": "Every tracked source, captured source, script, generated source and embedded executable body has an explicit per-file review. Every remaining file has a content/provenance/dependency disposition.",
+      "red_expectation": "An omitted boundary, stale proof or unowned failure incorrectly permits closure.",
+      "green_expectation": "The complete required recorded obligations hold and a missing or violated obligation keeps this property open.",
+      "test_id": "inspection::tools.complete_audit_acceptance.validate",
+      "command_id": "complete-audit-acceptance",
+      "state": "implemented",
+      "source_path": "tools/complete_audit_acceptance.py",
+      "source_sha256": "be20643e802e661879beea3d4ba96ccb2bb1637c6d52d03ffcc1d015eb90d6a4",
+      "invalidation_dependencies": [
+        "tools/complete_audit_acceptance.py",
+        "watchface/**",
+        "tools/**",
+        "tests/**",
+        "openspec/changes/audit-all-code-state-memory/evidence/**"
+      ],
+      "substitution": {
+        "classification": "SOURCE_BOUND_FINITE_PROPERTY_AND_INSPECTION",
+        "note": "The named executable proves its actual recorded conjunct. Full owner/content/dependency coverage is the explicit per-path and family reconciliation. Historical and external boundaries retain their declared scope."
+      },
+      "evidence": [
+        "evidence/final-native-peer/final-software-acceptance.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ]
+    },
+    {
+      "id": "A01.complete.negative",
+      "property_id": "A01.complete",
+      "polarity": "negative",
+      "scenario": "Full baseline and added-path reconciliation",
+      "scenario_fingerprint": "b24a2d1f1e8115609a0a0ac25282be3d1d6590f5c83e2205d17f6055951faf37",
+      "setup": "Use baseline341656ee and the complete tracked/new file inventory with each full-body receipt.",
+      "observable": "A missing or violated required boundary is reported and prevents acceptance.",
+      "red_expectation": "An omitted boundary, stale proof or unowned failure incorrectly permits closure.",
+      "green_expectation": "The complete required recorded obligations hold and a missing or violated obligation keeps this property open.",
+      "test_id": "unittest::tests.test_complete_audit_acceptance.FinalLedgerAcceptance.test_missing_current_path_refuses",
+      "command_id": "complete-audit-controls",
+      "state": "implemented",
+      "source_path": "tests/test_complete_audit_acceptance.py",
+      "source_sha256": "8dc71e599febdf1b15d7b1c9c500f57a530b4a2e924d0e6caf960b158ff174ba",
+      "invalidation_dependencies": [
+        "tests/test_complete_audit_acceptance.py",
+        "watchface/**",
+        "tools/**",
+        "tests/**",
+        "openspec/changes/audit-all-code-state-memory/evidence/**"
+      ],
+      "substitution": {
+        "classification": "SOURCE_BOUND_FINITE_PROPERTY_AND_INSPECTION",
+        "note": "The named executable proves its actual recorded conjunct. Full owner/content/dependency coverage is the explicit per-path and family reconciliation. Historical and external boundaries retain their declared scope."
+      },
+      "evidence": [
+        "evidence/final-native-peer/final-software-acceptance.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ]
+    },
+    {
+      "id": "A02.complete.positive",
+      "property_id": "A02.complete",
+      "polarity": "positive",
+      "scenario": "Reachable transition matrix",
+      "scenario_fingerprint": "a91178181a8ae9e979518f13df2cede0ca9f5aa0f35483225075f5b8da7bdbd3",
+      "setup": "Use every current state owner, its public event wiring and independently generated contextual traces.",
+      "observable": "Every state owner defines its states, contextual event classes, accepted/rejected/duplicate transitions and effects. Cross-owner callbacks enter the owning transition before effects.",
+      "red_expectation": "An omitted boundary, stale proof or unowned failure incorrectly permits closure.",
+      "green_expectation": "The complete required recorded obligations hold and a missing or violated obligation keeps this property open.",
+      "test_id": "native::generatedLifecycleEffects",
+      "command_id": "native-normal-regressions",
+      "state": "implemented",
+      "source_path": "watchface/stm-property-tests/ReentrantEffects.mc",
+      "source_sha256": "68687e8adf439c38d2347e6528f8f72929a9d773c4117298d5e3520271b2306c",
+      "invalidation_dependencies": [
+        "watchface/stm-property-tests/ReentrantEffects.mc",
+        "watchface/**",
+        "tools/**",
+        "tests/**",
+        "openspec/changes/audit-all-code-state-memory/evidence/**"
+      ],
+      "substitution": {
+        "classification": "SOURCE_BOUND_FINITE_PROPERTY_AND_INSPECTION",
+        "note": "The named executable proves its actual recorded conjunct. Full owner/content/dependency coverage is the explicit per-path and family reconciliation. Historical and external boundaries retain their declared scope."
+      },
+      "evidence": [
+        "evidence/final-native-peer/final-native-verdict.json",
+        "evidence/final-native-peer/native-edge-reconciliation.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ]
+    },
+    {
+      "id": "A02.complete.negative",
+      "property_id": "A02.complete",
+      "polarity": "negative",
+      "scenario": "Reachable transition matrix",
+      "scenario_fingerprint": "a91178181a8ae9e979518f13df2cede0ca9f5aa0f35483225075f5b8da7bdbd3",
+      "setup": "Use every current state owner, its public event wiring and independently generated contextual traces.",
+      "observable": "A missing or violated required boundary is reported and prevents acceptance.",
+      "red_expectation": "An omitted boundary, stale proof or unowned failure incorrectly permits closure.",
+      "green_expectation": "The complete required recorded obligations hold and a missing or violated obligation keeps this property open.",
+      "test_id": "native::lifecycleEffectOracleRejectsMissingSchedule",
+      "command_id": "native-normal-regressions",
+      "state": "implemented",
+      "source_path": "watchface/stm-property-tests/ReentrantEffects.mc",
+      "source_sha256": "68687e8adf439c38d2347e6528f8f72929a9d773c4117298d5e3520271b2306c",
+      "invalidation_dependencies": [
+        "watchface/stm-property-tests/ReentrantEffects.mc",
+        "watchface/**",
+        "tools/**",
+        "tests/**",
+        "openspec/changes/audit-all-code-state-memory/evidence/**"
+      ],
+      "substitution": {
+        "classification": "SOURCE_BOUND_FINITE_PROPERTY_AND_INSPECTION",
+        "note": "The named executable proves its actual recorded conjunct. Full owner/content/dependency coverage is the explicit per-path and family reconciliation. Historical and external boundaries retain their declared scope."
+      },
+      "evidence": [
+        "evidence/final-native-peer/final-native-verdict.json",
+        "evidence/final-native-peer/native-edge-reconciliation.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ]
+    },
+    {
+      "id": "A03.complete.positive",
+      "property_id": "A03.complete",
+      "polarity": "positive",
+      "scenario": "Failure and recovery outcomes",
+      "scenario_fingerprint": "f16612b55a5515b4390b1662dcf39561ec9e6fade3812a4b77466879592a98a6",
+      "setup": "Inject each recorded external failure and silent refusal at its owning production boundary.",
+      "observable": "Every throw, external failure, early/silent failure and catch has a specified observable outcome, retained ownership, recovery owner and retry/termination condition.",
+      "red_expectation": "An omitted boundary, stale proof or unowned failure incorrectly permits closure.",
+      "green_expectation": "The complete required recorded obligations hold and a missing or violated obligation keeps this property open.",
+      "test_id": "native::realAssetBuildReadFaultsAndRecovery",
+      "command_id": "native-normal-regressions",
+      "state": "implemented",
+      "source_path": "watchface/stm-property-tests/NativeResourceEffects.mc",
+      "source_sha256": "961099e88efdc004ac77ac95d790a712c27a236ab548cffd2cf2f65c84a707ae",
+      "invalidation_dependencies": [
+        "watchface/stm-property-tests/NativeResourceEffects.mc",
+        "watchface/**",
+        "tools/**",
+        "tests/**",
+        "openspec/changes/audit-all-code-state-memory/evidence/**"
+      ],
+      "substitution": {
+        "classification": "SOURCE_BOUND_FINITE_PROPERTY_AND_INSPECTION",
+        "note": "The named executable proves its actual recorded conjunct. Full owner/content/dependency coverage is the explicit per-path and family reconciliation. Historical and external boundaries retain their declared scope."
+      },
+      "evidence": [
+        "evidence/final-native-peer/final-native-verdict.json",
+        "evidence/final-native-peer/native-edge-reconciliation.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ]
+    },
+    {
+      "id": "A03.complete.negative",
+      "property_id": "A03.complete",
+      "polarity": "negative",
+      "scenario": "Failure and recovery outcomes",
+      "scenario_fingerprint": "f16612b55a5515b4390b1662dcf39561ec9e6fade3812a4b77466879592a98a6",
+      "setup": "Inject each recorded external failure and silent refusal at its owning production boundary.",
+      "observable": "A missing or violated required boundary is reported and prevents acceptance.",
+      "red_expectation": "An omitted boundary, stale proof or unowned failure incorrectly permits closure.",
+      "green_expectation": "The complete required recorded obligations hold and a missing or violated obligation keeps this property open.",
+      "test_id": "native::assetReadbackRejectsSilentMutation",
+      "command_id": "native-normal-regressions",
+      "state": "implemented",
+      "source_path": "watchface/stm-property-tests/AssetBatchPbt.mc",
+      "source_sha256": "0ffa6d988ddc40236ce0ded1fd3c5ae16275cdb872dab48e88db70b9c3d27278",
+      "invalidation_dependencies": [
+        "watchface/stm-property-tests/AssetBatchPbt.mc",
+        "watchface/**",
+        "tools/**",
+        "tests/**",
+        "openspec/changes/audit-all-code-state-memory/evidence/**"
+      ],
+      "substitution": {
+        "classification": "SOURCE_BOUND_FINITE_PROPERTY_AND_INSPECTION",
+        "note": "The named executable proves its actual recorded conjunct. Full owner/content/dependency coverage is the explicit per-path and family reconciliation. Historical and external boundaries retain their declared scope."
+      },
+      "evidence": [
+        "evidence/final-native-peer/final-native-verdict.json",
+        "evidence/final-native-peer/native-edge-reconciliation.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ]
+    },
+    {
+      "id": "A04.complete.positive",
+      "property_id": "A04.complete",
+      "polarity": "positive",
+      "scenario": "Completion cancellation and replacement",
+      "scenario_fingerprint": "dad94136a0d5eaa3dcf09c1e6581861359ce5e29b5831ad6da1de59f9fffcaf5",
+      "setup": "Drive acquisition, synchronous reentry, completion, replacement, settings, hide and stop with late callbacks retained.",
+      "observable": "Every acquired resource has one current owner. Completion, error, replacement, cancellation, hide/settings/stop release or transfer each reference explicitly. Canceled callbacks cannot act on newer ownership.",
+      "red_expectation": "An omitted boundary, stale proof or unowned failure incorrectly permits closure.",
+      "green_expectation": "The complete required recorded obligations hold and a missing or violated obligation keeps this property open.",
+      "test_id": "native::realAppResourceEntryAndRecovery",
+      "command_id": "native-normal-regressions",
+      "state": "implemented",
+      "source_path": "watchface/stm-property-tests/NativeResourceEffects.mc",
+      "source_sha256": "961099e88efdc004ac77ac95d790a712c27a236ab548cffd2cf2f65c84a707ae",
+      "invalidation_dependencies": [
+        "watchface/stm-property-tests/NativeResourceEffects.mc",
+        "watchface/**",
+        "tools/**",
+        "tests/**",
+        "openspec/changes/audit-all-code-state-memory/evidence/**"
+      ],
+      "substitution": {
+        "classification": "SOURCE_BOUND_FINITE_PROPERTY_AND_INSPECTION",
+        "note": "The named executable proves its actual recorded conjunct. Full owner/content/dependency coverage is the explicit per-path and family reconciliation. Historical and external boundaries retain their declared scope."
+      },
+      "evidence": [
+        "evidence/final-native-peer/final-native-verdict.json",
+        "evidence/final-native-peer/native-edge-reconciliation.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ]
+    },
+    {
+      "id": "A04.complete.negative",
+      "property_id": "A04.complete",
+      "polarity": "negative",
+      "scenario": "Completion cancellation and replacement",
+      "scenario_fingerprint": "dad94136a0d5eaa3dcf09c1e6581861359ce5e29b5831ad6da1de59f9fffcaf5",
+      "setup": "Drive acquisition, synchronous reentry, completion, replacement, settings, hide and stop with late callbacks retained.",
+      "observable": "A missing or violated required boundary is reported and prevents acceptance.",
+      "red_expectation": "An omitted boundary, stale proof or unowned failure incorrectly permits closure.",
+      "green_expectation": "The complete required recorded obligations hold and a missing or violated obligation keeps this property open.",
+      "test_id": "native::staleTimerCannotAffectSuccessor",
+      "command_id": "native-normal-regressions",
+      "state": "implemented",
+      "source_path": "watchface/stm-property-tests/ReentrantEffects.mc",
+      "source_sha256": "68687e8adf439c38d2347e6528f8f72929a9d773c4117298d5e3520271b2306c",
+      "invalidation_dependencies": [
+        "watchface/stm-property-tests/ReentrantEffects.mc",
+        "watchface/**",
+        "tools/**",
+        "tests/**",
+        "openspec/changes/audit-all-code-state-memory/evidence/**"
+      ],
+      "substitution": {
+        "classification": "SOURCE_BOUND_FINITE_PROPERTY_AND_INSPECTION",
+        "note": "The named executable proves its actual recorded conjunct. Full owner/content/dependency coverage is the explicit per-path and family reconciliation. Historical and external boundaries retain their declared scope."
+      },
+      "evidence": [
+        "evidence/final-native-peer/final-native-verdict.json",
+        "evidence/final-native-peer/native-edge-reconciliation.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ]
+    },
+    {
+      "id": "A05.complete.positive",
+      "property_id": "A05.complete",
+      "polarity": "positive",
+      "scenario": "Optional provider detail refusal",
+      "scenario_fingerprint": "52622c74068fa000be10f53e29fb255af1e0f59fdf0571588d4e19f25147d5c5",
+      "setup": "Valid primary response then optional304,timeout,429,malformedJSON or largeinteger detail.",
+      "observable": "Valid primary facts and prior state survive every optional refusal.",
+      "red_expectation": "A malformed value escapes as a programming exception or an optional failure discards primary facts.",
+      "green_expectation": "Valid primary facts and prior state survive every optional refusal.",
+      "test_id": "unittest::tests.test_schedule_producer_transport.ScheduleProducerTransportTest.test_optional_failures_preserve_primary_and_old_source",
+      "command_id": "host-error-optional-integration",
+      "state": "implemented",
+      "source_path": "tests/test_schedule_producer_transport.py",
+      "source_sha256": "6307303eb60f80955c278d6a894c7843e9e902e9bcd4702a2f0e11979a6ee027",
+      "invalidation_dependencies": [
+        "tests/test_schedule_producer_transport.py",
+        "tools/spacefox/provider.py",
+        "tools/spacefox/wire.py",
+        "tools/spacefox/publisher.py",
+        "tools/spacefox/schedule.py",
+        "tools/spacefox/feed.py",
+        "tools/update_feed.py",
+        "tests/fixtures/current_authority/frozen-current.zip",
+        "tests/fixtures/fr165-runtime-20261116/feed.txt"
+      ],
+      "substitution": {
+        "classification": "APPROVED_TEST_DOUBLE",
+        "note": "Actual host decoder/normalizer/publisher boundary. Optional transport uses the controlled local HTTP provider. Native SDK and physical execution are separate."
+      },
+      "evidence": [
+        "evidence/error-contract-review/self-green.json",
+        "evidence/error-contract-review/counterexample-results.json",
+        "evidence/final-native-peer/host-error-contract-peer.json"
+      ]
+    },
+    {
+      "id": "A05.complete.negative",
+      "property_id": "A05.complete",
+      "polarity": "negative",
+      "scenario": "Optional provider detail refusal",
+      "scenario_fingerprint": "52622c74068fa000be10f53e29fb255af1e0f59fdf0571588d4e19f25147d5c5",
+      "setup": "Duplicate provider key through actual bounded_json.",
+      "observable": "ProviderError preserves its existing specific duplicate-key reason.",
+      "red_expectation": "A malformed value escapes as a programming exception or an optional failure discards primary facts.",
+      "green_expectation": "ProviderError preserves its existing specific duplicate-key reason.",
+      "test_id": "unittest::tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_provider_failure_keeps_its_specific_reason",
+      "command_id": "host-error-boundary",
+      "state": "implemented",
+      "source_path": "tests/test_complete_boundary_audit.py",
+      "source_sha256": "e7dbd65fa1d60426110d96151f5f3f85cd64747453f48ac51fb85b9804eb920e",
+      "invalidation_dependencies": [
+        "tests/test_complete_boundary_audit.py",
+        "tools/spacefox/provider.py",
+        "tools/spacefox/wire.py",
+        "tools/spacefox/publisher.py",
+        "tools/spacefox/schedule.py",
+        "tools/spacefox/feed.py",
+        "tools/update_feed.py",
+        "tests/fixtures/current_authority/frozen-current.zip",
+        "tests/fixtures/fr165-runtime-20261116/feed.txt"
+      ],
+      "substitution": {
+        "classification": "REAL_PRODUCTION_BOUNDARY",
+        "note": "Actual host decoder/normalizer/publisher boundary. Optional transport uses the controlled local HTTP provider. Native SDK and physical execution are separate."
+      },
+      "evidence": [
+        "evidence/error-contract-review/self-green.json",
+        "evidence/error-contract-review/counterexample-results.json",
+        "evidence/final-native-peer/host-error-contract-peer.json"
+      ]
+    },
+    {
+      "id": "A06.complete.positive",
+      "property_id": "A06.complete",
+      "polarity": "positive",
+      "scenario": "Selected upcoming and terminal identities",
+      "scenario_fingerprint": "904adae69feefcb56c28384d727c10ad246a28649f01730ac13ac40682b584e8",
+      "setup": "Captured selected/upcoming feed with valid controls and per-node replacements/deletions.",
+      "observable": "Valid inputs preserve their document and malformed shapes refuse through ValueError.",
+      "red_expectation": "A malformed value escapes as a programming exception or an optional failure discards primary facts.",
+      "green_expectation": "Valid inputs preserve their document and malformed shapes refuse through ValueError.",
+      "test_id": "unittest::tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_feed_shape_fuzz_refuses_without_runtime_exceptions",
+      "command_id": "host-error-boundary",
+      "state": "implemented",
+      "source_path": "tests/test_complete_boundary_audit.py",
+      "source_sha256": "e7dbd65fa1d60426110d96151f5f3f85cd64747453f48ac51fb85b9804eb920e",
+      "invalidation_dependencies": [
+        "tests/test_complete_boundary_audit.py",
+        "tools/spacefox/provider.py",
+        "tools/spacefox/wire.py",
+        "tools/spacefox/publisher.py",
+        "tools/spacefox/schedule.py",
+        "tools/spacefox/feed.py",
+        "tools/update_feed.py",
+        "tests/fixtures/current_authority/frozen-current.zip",
+        "tests/fixtures/fr165-runtime-20261116/feed.txt"
+      ],
+      "substitution": {
+        "classification": "REAL_PRODUCTION_BOUNDARY",
+        "note": "Actual host decoder/normalizer/publisher boundary. Optional transport uses the controlled local HTTP provider. Native SDK and physical execution are separate."
+      },
+      "evidence": [
+        "evidence/error-contract-review/self-green.json",
+        "evidence/error-contract-review/counterexample-results.json",
+        "evidence/final-native-peer/host-error-contract-peer.json"
+      ]
+    },
+    {
+      "id": "A06.complete.negative",
+      "property_id": "A06.complete",
+      "polarity": "negative",
+      "scenario": "Selected upcoming and terminal identities",
+      "scenario_fingerprint": "904adae69feefcb56c28384d727c10ad246a28649f01730ac13ac40682b584e8",
+      "setup": "Mutate each selected typed identity to the retained invalid shape/type grammar.",
+      "observable": "All identity failures remain within ValueError before unchecked access.",
+      "red_expectation": "A malformed value escapes as a programming exception or an optional failure discards primary facts.",
+      "green_expectation": "All identity failures remain within ValueError before unchecked access.",
+      "test_id": "unittest::tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_selected_identity_shapes_are_refused_consistently",
+      "command_id": "host-error-boundary",
+      "state": "implemented",
+      "source_path": "tests/test_complete_boundary_audit.py",
+      "source_sha256": "e7dbd65fa1d60426110d96151f5f3f85cd64747453f48ac51fb85b9804eb920e",
+      "invalidation_dependencies": [
+        "tests/test_complete_boundary_audit.py",
+        "tools/spacefox/provider.py",
+        "tools/spacefox/wire.py",
+        "tools/spacefox/publisher.py",
+        "tools/spacefox/schedule.py",
+        "tools/spacefox/feed.py",
+        "tools/update_feed.py",
+        "tests/fixtures/current_authority/frozen-current.zip",
+        "tests/fixtures/fr165-runtime-20261116/feed.txt"
+      ],
+      "substitution": {
+        "classification": "REAL_PRODUCTION_BOUNDARY",
+        "note": "Actual host decoder/normalizer/publisher boundary. Optional transport uses the controlled local HTTP provider. Native SDK and physical execution are separate."
+      },
+      "evidence": [
+        "evidence/error-contract-review/self-green.json",
+        "evidence/error-contract-review/counterexample-results.json",
+        "evidence/final-native-peer/host-error-contract-peer.json"
+      ]
+    },
+    {
+      "id": "A07.complete.positive",
+      "property_id": "A07.complete",
+      "polarity": "positive",
+      "scenario": "Per-event model and required dispositions",
+      "scenario_fingerprint": "253fc7f988aff8a5929a2dc4b1cfffa1b021e9142f6a47137274e8baaa02103d",
+      "setup": "Generate variable event chains against independent state/effect models with mandatory per-run event dispositions.",
+      "observable": "PBT computes expected transitions and effects independently, asserts after every event and at trace end, and measures required applied/rejected event classes. Suppressing a required effect makes the oracle fail.",
+      "red_expectation": "An omitted boundary, stale proof or unowned failure incorrectly permits closure.",
+      "green_expectation": "The complete required recorded obligations hold and a missing or violated obligation keeps this property open.",
+      "test_id": "native::generatedAssetBatch",
+      "command_id": "native-normal-regressions",
+      "state": "implemented",
+      "source_path": "watchface/stm-property-tests/AssetBatchPbt.mc",
+      "source_sha256": "0ffa6d988ddc40236ce0ded1fd3c5ae16275cdb872dab48e88db70b9c3d27278",
+      "invalidation_dependencies": [
+        "watchface/stm-property-tests/AssetBatchPbt.mc",
+        "watchface/**",
+        "tools/**",
+        "tests/**",
+        "openspec/changes/audit-all-code-state-memory/evidence/**"
+      ],
+      "substitution": {
+        "classification": "SOURCE_BOUND_FINITE_PROPERTY_AND_INSPECTION",
+        "note": "The named executable proves its actual recorded conjunct. Full owner/content/dependency coverage is the explicit per-path and family reconciliation. Historical and external boundaries retain their declared scope."
+      },
+      "evidence": [
+        "evidence/final-native-peer/final-native-verdict.json",
+        "evidence/final-native-peer/native-edge-reconciliation.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ]
+    },
+    {
+      "id": "A07.complete.negative",
+      "property_id": "A07.complete",
+      "polarity": "negative",
+      "scenario": "Per-event model and required dispositions",
+      "scenario_fingerprint": "253fc7f988aff8a5929a2dc4b1cfffa1b021e9142f6a47137274e8baaa02103d",
+      "setup": "Generate variable event chains against independent state/effect models with mandatory per-run event dispositions.",
+      "observable": "A missing or violated required boundary is reported and prevents acceptance.",
+      "red_expectation": "An omitted boundary, stale proof or unowned failure incorrectly permits closure.",
+      "green_expectation": "The complete required recorded obligations hold and a missing or violated obligation keeps this property open.",
+      "test_id": "native::cacheRetentionOracleRejectsForgottenFloor",
+      "command_id": "native-normal-regressions",
+      "state": "implemented",
+      "source_path": "watchface/stm-property-tests/CacheRetentionPbt.mc",
+      "source_sha256": "87cda594b872ed127dbbbb5feb2244507360af6e017c334196b35482426e77d8",
+      "invalidation_dependencies": [
+        "watchface/stm-property-tests/CacheRetentionPbt.mc",
+        "watchface/**",
+        "tools/**",
+        "tests/**",
+        "openspec/changes/audit-all-code-state-memory/evidence/**"
+      ],
+      "substitution": {
+        "classification": "SOURCE_BOUND_FINITE_PROPERTY_AND_INSPECTION",
+        "note": "The named executable proves its actual recorded conjunct. Full owner/content/dependency coverage is the explicit per-path and family reconciliation. Historical and external boundaries retain their declared scope."
+      },
+      "evidence": [
+        "evidence/final-native-peer/final-native-verdict.json",
+        "evidence/final-native-peer/native-edge-reconciliation.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ]
+    },
+    {
+      "id": "A08.complete.positive",
+      "property_id": "A08.complete",
+      "polarity": "positive",
+      "scenario": "Logical ports and real resource boundary",
+      "scenario_fingerprint": "99160cb7d3f5a2c85afe1649fce8c19104f8b8368967f48dbec90044e82a1753",
+      "setup": "Supply time, timeout, provider, request and storage events through fake ports and complementary real SDK resource runs.",
+      "observable": "Time, timers, provider/request/storage responses and failures are explicit controllable inputs in state-model tests. Real rendering/resource checks cover effects intentionally substituted by logical tests.",
+      "red_expectation": "An omitted boundary, stale proof or unowned failure incorrectly permits closure.",
+      "green_expectation": "The complete required recorded obligations hold and a missing or violated obligation keeps this property open.",
+      "test_id": "native::realViewFieldCallbacksAndStop",
+      "command_id": "native-normal-regressions",
+      "state": "implemented",
+      "source_path": "watchface/stm-property-tests/NativeResourceEffects.mc",
+      "source_sha256": "961099e88efdc004ac77ac95d790a712c27a236ab548cffd2cf2f65c84a707ae",
+      "invalidation_dependencies": [
+        "watchface/stm-property-tests/NativeResourceEffects.mc",
+        "watchface/**",
+        "tools/**",
+        "tests/**",
+        "openspec/changes/audit-all-code-state-memory/evidence/**"
+      ],
+      "substitution": {
+        "classification": "SOURCE_BOUND_FINITE_PROPERTY_AND_INSPECTION",
+        "note": "The named executable proves its actual recorded conjunct. Full owner/content/dependency coverage is the explicit per-path and family reconciliation. Historical and external boundaries retain their declared scope."
+      },
+      "evidence": [
+        "evidence/final-native-peer/final-native-verdict.json",
+        "evidence/final-native-peer/native-edge-reconciliation.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ]
+    },
+    {
+      "id": "A08.complete.negative",
+      "property_id": "A08.complete",
+      "polarity": "negative",
+      "scenario": "Logical ports and real resource boundary",
+      "scenario_fingerprint": "99160cb7d3f5a2c85afe1649fce8c19104f8b8368967f48dbec90044e82a1753",
+      "setup": "Supply time, timeout, provider, request and storage events through fake ports and complementary real SDK resource runs.",
+      "observable": "A missing or violated required boundary is reported and prevents acceptance.",
+      "red_expectation": "An omitted boundary, stale proof or unowned failure incorrectly permits closure.",
+      "green_expectation": "The complete required recorded obligations hold and a missing or violated obligation keeps this property open.",
+      "test_id": "native::callbackLeaseOwnershipAndReentrantCompletion",
+      "command_id": "native-normal-regressions",
+      "state": "implemented",
+      "source_path": "watchface/stm-property-tests/ResourceEffects.mc",
+      "source_sha256": "8deeec48b024f0982f97e306d43683799ce504da16be5fcb8b9e99a53edb306d",
+      "invalidation_dependencies": [
+        "watchface/stm-property-tests/ResourceEffects.mc",
+        "watchface/**",
+        "tools/**",
+        "tests/**",
+        "openspec/changes/audit-all-code-state-memory/evidence/**"
+      ],
+      "substitution": {
+        "classification": "SOURCE_BOUND_FINITE_PROPERTY_AND_INSPECTION",
+        "note": "The named executable proves its actual recorded conjunct. Full owner/content/dependency coverage is the explicit per-path and family reconciliation. Historical and external boundaries retain their declared scope."
+      },
+      "evidence": [
+        "evidence/final-native-peer/final-native-verdict.json",
+        "evidence/final-native-peer/native-edge-reconciliation.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ]
+    },
+    {
+      "id": "A09.complete.positive",
+      "property_id": "A09.complete",
+      "polarity": "positive",
+      "scenario": "Finite boundary mutation and replay corpus",
+      "scenario_fingerprint": "552c119858123cb87231470a1ebcf22ce76a3362bb8d8e44dbc47ccd4bb29210",
+      "setup": "Mutate each inventoried input/decoder boundary from real corpus data and retain minimal causal counterexamples.",
+      "observable": "Every current input/decoder boundary has a reproducible fuzz corpus, mutation grammar, expected refusal/recovery family and bounded work/ownership assertions.",
+      "red_expectation": "An omitted boundary, stale proof or unowned failure incorrectly permits closure.",
+      "green_expectation": "The complete required recorded obligations hold and a missing or violated obligation keeps this property open.",
+      "test_id": "native::nativeInputFuzzBatch",
+      "command_id": "native-normal-regressions",
+      "state": "implemented",
+      "source_path": "watchface/stm-property-tests/NativeInputFuzz.mc",
+      "source_sha256": "630780171e8cbf705ccffe544fb4dc6c1be27d2e6c80949a7d8a22d2c84a7350",
+      "invalidation_dependencies": [
+        "watchface/stm-property-tests/NativeInputFuzz.mc",
+        "watchface/**",
+        "tools/**",
+        "tests/**",
+        "openspec/changes/audit-all-code-state-memory/evidence/**"
+      ],
+      "substitution": {
+        "classification": "SOURCE_BOUND_FINITE_PROPERTY_AND_INSPECTION",
+        "note": "The named executable proves its actual recorded conjunct. Full owner/content/dependency coverage is the explicit per-path and family reconciliation. Historical and external boundaries retain their declared scope."
+      },
+      "evidence": [
+        "evidence/final-native-peer/final-native-verdict.json",
+        "evidence/final-native-peer/native-edge-reconciliation.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ]
+    },
+    {
+      "id": "A09.complete.negative",
+      "property_id": "A09.complete",
+      "polarity": "negative",
+      "scenario": "Finite boundary mutation and replay corpus",
+      "scenario_fingerprint": "552c119858123cb87231470a1ebcf22ce76a3362bb8d8e44dbc47ccd4bb29210",
+      "setup": "Mutate each inventoried input/decoder boundary from real corpus data and retain minimal causal counterexamples.",
+      "observable": "A missing or violated required boundary is reported and prevents acceptance.",
+      "red_expectation": "An omitted boundary, stale proof or unowned failure incorrectly permits closure.",
+      "green_expectation": "The complete required recorded obligations hold and a missing or violated obligation keeps this property open.",
+      "test_id": "native::nativeInputFuzzBatch",
+      "command_id": "native-normal-regressions",
+      "state": "implemented",
+      "source_path": "watchface/stm-property-tests/NativeInputFuzz.mc",
+      "source_sha256": "630780171e8cbf705ccffe544fb4dc6c1be27d2e6c80949a7d8a22d2c84a7350",
+      "invalidation_dependencies": [
+        "watchface/stm-property-tests/NativeInputFuzz.mc",
+        "watchface/**",
+        "tools/**",
+        "tests/**",
+        "openspec/changes/audit-all-code-state-memory/evidence/**"
+      ],
+      "substitution": {
+        "classification": "SOURCE_BOUND_FINITE_PROPERTY_AND_INSPECTION",
+        "note": "The named executable proves its actual recorded conjunct. Full owner/content/dependency coverage is the explicit per-path and family reconciliation. Historical and external boundaries retain their declared scope."
+      },
+      "evidence": [
+        "evidence/final-native-peer/final-native-verdict.json",
+        "evidence/final-native-peer/native-edge-reconciliation.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ]
+    },
+    {
+      "id": "A10.complete.positive",
+      "property_id": "A10.complete",
+      "polarity": "positive",
+      "scenario": "Maintained callers and historical proof scope",
+      "scenario_fingerprint": "240d46fb0ddeb390508df40a9433899bf2f74bf7b162626d157966e525d6d751",
+      "setup": "Compile and execute each maintained current selector against current APIs while retaining historical source snapshots.",
+      "observable": "Maintained test and tool entry points compile against current APIs. Historical captured evidence retains its original source identity and qualified scope.",
+      "red_expectation": "An omitted boundary, stale proof or unowned failure incorrectly permits closure.",
+      "green_expectation": "The complete required recorded obligations hold and a missing or violated obligation keeps this property open.",
+      "test_id": "inspection::tools.complete_audit_acceptance.validate_native",
+      "command_id": "complete-audit-acceptance",
+      "state": "implemented",
+      "source_path": "tools/complete_audit_acceptance.py",
+      "source_sha256": "be20643e802e661879beea3d4ba96ccb2bb1637c6d52d03ffcc1d015eb90d6a4",
+      "invalidation_dependencies": [
+        "tools/complete_audit_acceptance.py",
+        "watchface/**",
+        "tools/**",
+        "tests/**",
+        "openspec/changes/audit-all-code-state-memory/evidence/**"
+      ],
+      "substitution": {
+        "classification": "SOURCE_BOUND_FINITE_PROPERTY_AND_INSPECTION",
+        "note": "The named executable proves its actual recorded conjunct. Full owner/content/dependency coverage is the explicit per-path and family reconciliation. Historical and external boundaries retain their declared scope."
+      },
+      "evidence": [
+        "evidence/final-native-peer/final-native-verdict.json",
+        "evidence/final-native-peer/native-edge-reconciliation.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ]
+    },
+    {
+      "id": "A10.complete.negative",
+      "property_id": "A10.complete",
+      "polarity": "negative",
+      "scenario": "Maintained callers and historical proof scope",
+      "scenario_fingerprint": "240d46fb0ddeb390508df40a9433899bf2f74bf7b162626d157966e525d6d751",
+      "setup": "Compile and execute each maintained current selector against current APIs while retaining historical source snapshots.",
+      "observable": "A missing or violated required boundary is reported and prevents acceptance.",
+      "red_expectation": "An omitted boundary, stale proof or unowned failure incorrectly permits closure.",
+      "green_expectation": "The complete required recorded obligations hold and a missing or violated obligation keeps this property open.",
+      "test_id": "unittest::tests.test_native_runtime_cohort.RuntimeCohortTest.test_alias_dispatch_mutation_is_refused_before_launch",
+      "command_id": "native-cohort-controls",
+      "state": "implemented",
+      "source_path": "tests/test_native_runtime_cohort.py",
+      "source_sha256": "046bfae6337bd1502a6b04593a2340f44a5d604ddd1cb157dc3a6200a29c281a",
+      "invalidation_dependencies": [
+        "tests/test_native_runtime_cohort.py",
+        "watchface/**",
+        "tools/**",
+        "tests/**",
+        "openspec/changes/audit-all-code-state-memory/evidence/**"
+      ],
+      "substitution": {
+        "classification": "SOURCE_BOUND_FINITE_PROPERTY_AND_INSPECTION",
+        "note": "The named executable proves its actual recorded conjunct. Full owner/content/dependency coverage is the explicit per-path and family reconciliation. Historical and external boundaries retain their declared scope."
+      },
+      "evidence": [
+        "evidence/final-native-peer/final-native-verdict.json",
+        "evidence/final-native-peer/native-edge-reconciliation.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ]
+    },
+    {
+      "id": "A11.complete.positive",
+      "property_id": "A11.complete",
+      "polarity": "positive",
+      "scenario": "Required set and independent acceptance",
+      "scenario_fingerprint": "318322f781011b527676010155609810df3f86fad1618a1d6839d08dd43199ad",
+      "setup": "Reconcile retained valid GREEN observations and directly invalidated checks, then independent repair/review.",
+      "observable": "The final verification set reconciles retained valid greens with newly invalidated checks. Missing coverage remains open.",
+      "red_expectation": "An omitted boundary, stale proof or unowned failure incorrectly permits closure.",
+      "green_expectation": "The complete required recorded obligations hold and a missing or violated obligation keeps this property open.",
+      "test_id": "inspection::tools.complete_audit_acceptance.validate",
+      "command_id": "complete-audit-acceptance",
+      "state": "implemented",
+      "source_path": "tools/complete_audit_acceptance.py",
+      "source_sha256": "be20643e802e661879beea3d4ba96ccb2bb1637c6d52d03ffcc1d015eb90d6a4",
+      "invalidation_dependencies": [
+        "tools/complete_audit_acceptance.py",
+        "watchface/**",
+        "tools/**",
+        "tests/**",
+        "openspec/changes/audit-all-code-state-memory/evidence/**"
+      ],
+      "substitution": {
+        "classification": "SOURCE_BOUND_FINITE_PROPERTY_AND_INSPECTION",
+        "note": "The named executable proves its actual recorded conjunct. Full owner/content/dependency coverage is the explicit per-path and family reconciliation. Historical and external boundaries retain their declared scope."
+      },
+      "evidence": [
+        "evidence/final-native-peer/final-software-acceptance.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ]
+    },
+    {
+      "id": "A11.complete.negative",
+      "property_id": "A11.complete",
+      "polarity": "negative",
+      "scenario": "Required set and independent acceptance",
+      "scenario_fingerprint": "318322f781011b527676010155609810df3f86fad1618a1d6839d08dd43199ad",
+      "setup": "Reconcile retained valid GREEN observations and directly invalidated checks, then independent repair/review.",
+      "observable": "A missing or violated required boundary is reported and prevents acceptance.",
+      "red_expectation": "An omitted boundary, stale proof or unowned failure incorrectly permits closure.",
+      "green_expectation": "The complete required recorded obligations hold and a missing or violated obligation keeps this property open.",
+      "test_id": "unittest::tests.test_complete_audit_acceptance.FinalLedgerAcceptance.test_body_read_cannot_close_an_unresolved_composite_status",
+      "command_id": "complete-audit-controls",
+      "state": "implemented",
+      "source_path": "tests/test_complete_audit_acceptance.py",
+      "source_sha256": "8dc71e599febdf1b15d7b1c9c500f57a530b4a2e924d0e6caf960b158ff174ba",
+      "invalidation_dependencies": [
+        "tests/test_complete_audit_acceptance.py",
+        "watchface/**",
+        "tools/**",
+        "tests/**",
+        "openspec/changes/audit-all-code-state-memory/evidence/**"
+      ],
+      "substitution": {
+        "classification": "SOURCE_BOUND_FINITE_PROPERTY_AND_INSPECTION",
+        "note": "The named executable proves its actual recorded conjunct. Full owner/content/dependency coverage is the explicit per-path and family reconciliation. Historical and external boundaries retain their declared scope."
+      },
+      "evidence": [
+        "evidence/final-native-peer/final-software-acceptance.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ]
+    },
+    {
+      "id": "A12.complete.positive",
+      "property_id": "A12.complete",
+      "polarity": "positive",
+      "scenario": "Signed source-bound public delivery",
+      "scenario_fingerprint": "e36003c93bd8af547c13765ff220763dfa7272c282032f62bc86bd1cc041232b",
+      "setup": "Bind the new signed package to source, GitHub/tag, public Garmin observation and physical report symbols.",
+      "observable": "Release claims identify signed bytes, source, public GitHub and Garmin observations. Physical-watch report attribution requires its actual Store version and symbols.",
+      "red_expectation": "An omitted boundary, stale proof or unowned failure incorrectly permits closure.",
+      "green_expectation": "The complete required recorded obligations hold and a missing or violated obligation keeps this property open.",
+      "test_id": "external::signed-package-publication-and-physical-attribution",
+      "command_id": "release-and-device-observation",
+      "state": "planned",
+      "source_path": "tools/release.py",
+      "source_sha256": null,
+      "invalidation_dependencies": [
+        "tools/release.py",
+        "watchface/**",
+        "tools/**",
+        "tests/**",
+        "openspec/changes/audit-all-code-state-memory/evidence/**"
+      ],
+      "substitution": {
+        "classification": "PENDING_EXTERNAL_OBSERVATION",
+        "note": "Root signs one IQ from the reviewed committed tree, publishes GitHub/Garmin and records actual public/physical status. Existing software proof supplies its stated scope."
+      },
+      "evidence": [
+        "evidence/final-native-peer/final-software-acceptance.json",
+        "evidence/usb-recheck-20261203.json"
+      ]
+    },
+    {
+      "id": "A12.complete.negative",
+      "property_id": "A12.complete",
+      "polarity": "negative",
+      "scenario": "Signed source-bound public delivery",
+      "scenario_fingerprint": "e36003c93bd8af547c13765ff220763dfa7272c282032f62bc86bd1cc041232b",
+      "setup": "Bind the new signed package to source, GitHub/tag, public Garmin observation and physical report symbols.",
+      "observable": "A missing or violated required boundary is reported and prevents acceptance.",
+      "red_expectation": "An omitted boundary, stale proof or unowned failure incorrectly permits closure.",
+      "green_expectation": "The complete required recorded obligations hold and a missing or violated obligation keeps this property open.",
+      "test_id": "external::signed-package-publication-and-physical-attribution",
+      "command_id": "release-and-device-observation",
+      "state": "planned",
+      "source_path": "tools/release.py",
+      "source_sha256": null,
+      "invalidation_dependencies": [
+        "tools/release.py",
+        "watchface/**",
+        "tools/**",
+        "tests/**",
+        "openspec/changes/audit-all-code-state-memory/evidence/**"
+      ],
+      "substitution": {
+        "classification": "PENDING_EXTERNAL_OBSERVATION",
+        "note": "Root signs one IQ from the reviewed committed tree, publishes GitHub/Garmin and records actual public/physical status. Existing software proof supplies its stated scope."
+      },
+      "evidence": [
+        "evidence/final-native-peer/final-software-acceptance.json",
+        "evidence/usb-recheck-20261203.json"
+      ]
+    },
+    {
+      "id": "A07.campaign-contract.positive",
+      "property_id": "A07.campaign-contract",
+      "polarity": "positive",
+      "scenario": "Per-event model and required dispositions",
+      "scenario_fingerprint": "253fc7f988aff8a5929a2dc4b1cfffa1b021e9142f6a47137274e8baaa02103d",
+      "setup": "Supply a full display-owner coverage dictionary and independently valid duration/seed markers through mocked launcher ports.",
+      "observable": "Complete required counters pass and an incomplete owner matrix fails before certification.",
+      "red_expectation": "A positive subset or unrelated counter is accepted as complete coverage.",
+      "green_expectation": "Every missing-key mutation is rejected and the complete positive control is accepted.",
+      "test_id": "unittest::tests.test_native_stm_campaign.NativeCampaignOutputControl.test_duration_and_seed_ranges_have_independent_fences",
+      "command_id": "campaign-runner-controls",
+      "state": "implemented",
+      "source_path": "tests/test_native_stm_campaign.py",
+      "source_sha256": "c56c19689b0de996edfb10e8c17107eeb1f9d30f4463ce660d1634c812d3af6b",
+      "invalidation_dependencies": [
+        "tests/test_native_stm_campaign.py",
+        "tools/run_native_stm_campaign.py"
+      ],
+      "substitution": {
+        "classification": "APPROVED_TEST_DOUBLE",
+        "owner_replaced": "Compiler/process/time ports in runner.execute",
+        "allowed_proof": "Runner certification contracts only",
+        "forbidden_claims": [
+          "Native event execution",
+          "Physical runtime or rendering correctness"
+        ]
+      },
+      "evidence": [
+        "evidence/campaign-required-matrix-green.log",
+        "evidence/campaign-independent-contract-green.log",
+        "evidence/current-testing-checkpoint.json"
+      ]
+    },
+    {
+      "id": "A07.campaign-contract.negative",
+      "property_id": "A07.campaign-contract",
+      "polarity": "negative",
+      "scenario": "Per-event model and required dispositions",
+      "scenario_fingerprint": "253fc7f988aff8a5929a2dc4b1cfffa1b021e9142f6a47137274e8baaa02103d",
+      "setup": "For each declared owner coverage matrix, delete every required event key individually and supply an unrelated positive key as a second refusal control.",
+      "observable": "Complete required counters pass and an incomplete owner matrix fails before certification.",
+      "red_expectation": "A positive subset or unrelated counter is accepted as complete coverage.",
+      "green_expectation": "Every missing-key mutation is rejected and the complete positive control is accepted.",
+      "test_id": "unittest::tests.test_native_stm_campaign.NativeCampaignOutputControl.test_owner_coverage_rejects_missing_event_classes",
+      "command_id": "campaign-runner-controls",
+      "state": "implemented",
+      "source_path": "tests/test_native_stm_campaign.py",
+      "source_sha256": "c56c19689b0de996edfb10e8c17107eeb1f9d30f4463ce660d1634c812d3af6b",
+      "invalidation_dependencies": [
+        "tests/test_native_stm_campaign.py",
+        "tools/run_native_stm_campaign.py"
+      ],
+      "substitution": {
+        "classification": "APPROVED_TEST_DOUBLE",
+        "owner_replaced": "Compiler/process/time ports in runner.execute",
+        "allowed_proof": "Runner certification contracts only",
+        "forbidden_claims": [
+          "Native event execution",
+          "Physical runtime or rendering correctness"
+        ]
+      },
+      "evidence": [
+        "evidence/campaign-required-matrix-green.log",
+        "evidence/campaign-independent-contract-green.log",
+        "evidence/current-testing-checkpoint.json"
+      ]
+    },
+    {
+      "id": "A05.integer-refusal",
+      "property_id": "A05.complete",
+      "polarity": "negative",
+      "scenario": "Retained oversized integer produces ProviderError.",
+      "scenario_fingerprint": "f219c4877c3f1442f5923a6d24b1c0e7e11da0e8fb50f4fea2d0047657d0402f",
+      "setup": "Actual finite captured feed/provider numeric regression at the public host boundary.",
+      "observable": "Retained oversized integer produces ProviderError.",
+      "red_expectation": "The exact assertion rejects the recorded pre-repair defect or unsupported input.",
+      "green_expectation": "Retained oversized integer produces ProviderError.",
+      "test_id": "unittest::tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_integer_conversion_failure_is_a_provider_failure",
+      "command_id": "host-error-boundary",
+      "state": "implemented",
+      "source_path": "tests/test_complete_boundary_audit.py",
+      "source_sha256": "e7dbd65fa1d60426110d96151f5f3f85cd64747453f48ac51fb85b9804eb920e",
+      "invalidation_dependencies": [
+        "tests/test_complete_boundary_audit.py",
+        "tools/spacefox/provider.py",
+        "tools/spacefox/wire.py",
+        "tools/spacefox/publisher.py",
+        "tools/spacefox/schedule.py",
+        "tools/spacefox/feed.py",
+        "tests/fixtures/current_authority/frozen-current.zip",
+        "tests/fixtures/fr165-runtime-20261116/feed.txt"
+      ],
+      "substitution": {
+        "classification": "REAL_PRODUCTION_BOUNDARY",
+        "note": "Actual stdlib JSON and typed schedule constructors. No SDK or physical claim."
+      },
+      "evidence": [
+        "evidence/error-contract-review/self-green.json",
+        "evidence/final-native-peer/host-error-contract-peer.json"
+      ]
+    },
+    {
+      "id": "A05.finite-number-types",
+      "property_id": "A05.complete",
+      "polarity": "positive",
+      "scenario": "Finite numbers retain standard types and values. Nonfinite overflow refuses at parse_float.",
+      "scenario_fingerprint": "00909bc7a9bdd732cc38babce400e451b32fff0b5454ce3bb0d9963d64698f48",
+      "setup": "Actual finite captured feed/provider numeric regression at the public host boundary.",
+      "observable": "Finite numbers retain standard types and values. Nonfinite overflow refuses at parse_float.",
+      "red_expectation": "The exact assertion rejects the recorded pre-repair defect or unsupported input.",
+      "green_expectation": "Finite numbers retain standard types and values. Nonfinite overflow refuses at parse_float.",
+      "test_id": "unittest::tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_provider_numeric_grammar_never_accepts_nonfinite_values",
+      "command_id": "host-error-boundary",
+      "state": "implemented",
+      "source_path": "tests/test_complete_boundary_audit.py",
+      "source_sha256": "e7dbd65fa1d60426110d96151f5f3f85cd64747453f48ac51fb85b9804eb920e",
+      "invalidation_dependencies": [
+        "tests/test_complete_boundary_audit.py",
+        "tools/spacefox/provider.py",
+        "tools/spacefox/wire.py",
+        "tools/spacefox/publisher.py",
+        "tools/spacefox/schedule.py",
+        "tools/spacefox/feed.py",
+        "tests/fixtures/current_authority/frozen-current.zip",
+        "tests/fixtures/fr165-runtime-20261116/feed.txt"
+      ],
+      "substitution": {
+        "classification": "REAL_PRODUCTION_BOUNDARY",
+        "note": "Actual stdlib JSON and typed schedule constructors. No SDK or physical claim."
+      },
+      "evidence": [
+        "evidence/error-contract-review/self-green.json",
+        "evidence/final-native-peer/host-error-contract-peer.json"
+      ]
+    },
+    {
+      "id": "A06.terminal-identity",
+      "property_id": "A06.complete",
+      "polarity": "negative",
+      "scenario": "Terminal identity type and shape refusals stay in ValueError.",
+      "scenario_fingerprint": "f355d58301819af031a009cc9f668fe116bb3a6a3feb3a853f6687381e3e502e",
+      "setup": "Actual finite captured feed/provider numeric regression at the public host boundary.",
+      "observable": "Terminal identity type and shape refusals stay in ValueError.",
+      "red_expectation": "The exact assertion rejects the recorded pre-repair defect or unsupported input.",
+      "green_expectation": "Terminal identity type and shape refusals stay in ValueError.",
+      "test_id": "unittest::tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_terminal_identity_shapes_are_refused_consistently",
+      "command_id": "host-error-boundary",
+      "state": "implemented",
+      "source_path": "tests/test_complete_boundary_audit.py",
+      "source_sha256": "e7dbd65fa1d60426110d96151f5f3f85cd64747453f48ac51fb85b9804eb920e",
+      "invalidation_dependencies": [
+        "tests/test_complete_boundary_audit.py",
+        "tools/spacefox/provider.py",
+        "tools/spacefox/wire.py",
+        "tools/spacefox/publisher.py",
+        "tools/spacefox/schedule.py",
+        "tools/spacefox/feed.py",
+        "tests/fixtures/current_authority/frozen-current.zip",
+        "tests/fixtures/fr165-runtime-20261116/feed.txt"
+      ],
+      "substitution": {
+        "classification": "REAL_PRODUCTION_BOUNDARY",
+        "note": "Actual stdlib JSON and typed schedule constructors. No SDK or physical claim."
+      },
+      "evidence": [
+        "evidence/error-contract-review/self-green.json",
+        "evidence/final-native-peer/host-error-contract-peer.json"
+      ]
+    },
+    {
+      "id": "A06.epoch-after-types",
+      "property_id": "A06.complete",
+      "polarity": "negative",
+      "scenario": "Invalid UTC/ascent values refuse before numeric comparison.",
+      "scenario_fingerprint": "58eae20b6debf8f9213abf85f01760eeba75c696b1eaf0054b7ea584ad2470b7",
+      "setup": "Actual finite captured feed/provider numeric regression at the public host boundary.",
+      "observable": "Invalid UTC/ascent values refuse before numeric comparison.",
+      "red_expectation": "The exact assertion rejects the recorded pre-repair defect or unsupported input.",
+      "green_expectation": "Invalid UTC/ascent values refuse before numeric comparison.",
+      "test_id": "unittest::tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_launch_types_are_validated_before_epoch_comparison",
+      "command_id": "host-error-boundary",
+      "state": "implemented",
+      "source_path": "tests/test_complete_boundary_audit.py",
+      "source_sha256": "e7dbd65fa1d60426110d96151f5f3f85cd64747453f48ac51fb85b9804eb920e",
+      "invalidation_dependencies": [
+        "tests/test_complete_boundary_audit.py",
+        "tools/spacefox/provider.py",
+        "tools/spacefox/wire.py",
+        "tools/spacefox/publisher.py",
+        "tools/spacefox/schedule.py",
+        "tools/spacefox/feed.py",
+        "tests/fixtures/current_authority/frozen-current.zip",
+        "tests/fixtures/fr165-runtime-20261116/feed.txt"
+      ],
+      "substitution": {
+        "classification": "REAL_PRODUCTION_BOUNDARY",
+        "note": "Actual stdlib JSON and typed schedule constructors. No SDK or physical claim."
+      },
+      "evidence": [
+        "evidence/error-contract-review/self-green.json",
+        "evidence/final-native-peer/host-error-contract-peer.json"
+      ]
+    },
+    {
+      "id": "A06.single-json-decode",
+      "property_id": "A06.complete",
+      "polarity": "positive",
+      "scenario": "The actual captured two-upcoming feed decodes once and retains its exact accepted document.",
+      "scenario_fingerprint": "cdd78c22621a9680235967f5ab18c22b243d74be804fd1c72f9d5db9158600e1",
+      "setup": "Actual finite captured feed/provider numeric regression at the public host boundary.",
+      "observable": "The actual captured two-upcoming feed decodes once and retains its exact accepted document.",
+      "red_expectation": "The exact assertion rejects the recorded pre-repair defect or unsupported input.",
+      "green_expectation": "The actual captured two-upcoming feed decodes once and retains its exact accepted document.",
+      "test_id": "unittest::tests.test_complete_boundary_audit.CompleteBoundaryAudit.test_upcoming_records_share_one_json_decode",
+      "command_id": "host-error-boundary",
+      "state": "implemented",
+      "source_path": "tests/test_complete_boundary_audit.py",
+      "source_sha256": "e7dbd65fa1d60426110d96151f5f3f85cd64747453f48ac51fb85b9804eb920e",
+      "invalidation_dependencies": [
+        "tests/test_complete_boundary_audit.py",
+        "tools/spacefox/provider.py",
+        "tools/spacefox/wire.py",
+        "tools/spacefox/publisher.py",
+        "tools/spacefox/schedule.py",
+        "tools/spacefox/feed.py",
+        "tests/fixtures/current_authority/frozen-current.zip",
+        "tests/fixtures/fr165-runtime-20261116/feed.txt"
+      ],
+      "substitution": {
+        "classification": "REAL_PRODUCTION_BOUNDARY",
+        "note": "Actual stdlib JSON and typed schedule constructors. No SDK or physical claim."
+      },
+      "evidence": [
+        "evidence/error-contract-review/self-green.json",
+        "evidence/final-native-peer/host-error-contract-peer.json"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "id": "campaign-runner-controls",
+      "runner": "python-unittest",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "tests.test_native_stm_campaign",
+        "-v"
+      ],
+      "cwd": ".",
+      "env": {},
+      "authority": "local"
+    },
+    {
+      "id": "host-error-boundary",
+      "runner": "python-unittest",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_complete_boundary_audit"
+      ],
+      "cwd": ".",
+      "env": {},
+      "authority": "local",
+      "note": "Definition for reproducibility. Retained valid results are reused. The optional integration command uses its local HTTP fixture."
+    },
+    {
+      "id": "host-error-optional-integration",
+      "runner": "python-unittest",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_schedule_producer_transport.ScheduleProducerTransportTest.test_optional_failures_preserve_primary_and_old_source"
+      ],
+      "cwd": ".",
+      "env": {},
+      "authority": "local",
+      "note": "Definition for reproducibility. Retained valid results are reused. The optional integration command uses its local HTTP fixture."
+    },
+    {
+      "id": "complete-audit-controls",
+      "runner": "python-unittest",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "tests.test_complete_audit_acceptance",
+        "-v"
+      ],
+      "cwd": ".",
+      "env": {},
+      "authority": "local",
+      "note": "Retain independent owner/scope mapper controls and missing/open/duplicate/evidence refusal controls."
+    },
+    {
+      "id": "native-normal-regressions",
+      "runner": "native-sdk",
+      "argv": [
+        "python3",
+        "-m",
+        "tools.run_runtime_regressions",
+        "--output",
+        "NEW_EXTERNAL_OUTPUT"
+      ],
+      "cwd": ".",
+      "env": {},
+      "authority": "local",
+      "note": "Actual maintained entry. Reproduction argument denotes a new user/task-selected output directory. Current exact102perprofile set is reconciled from retained and directly affected source-bound observations. No unchanged replay is requested."
+    },
+    {
+      "id": "native-cohort-controls",
+      "runner": "python-unittest",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "tests.test_native_runtime_cohort",
+        "-v"
+      ],
+      "cwd": ".",
+      "env": {},
+      "authority": "local",
+      "note": "Retained actual alias/input/program-cohort refusal controls, finite host-port scope."
+    },
+    {
+      "id": "release-and-device-observation",
+      "runner": "external-delivery",
+      "argv": [],
+      "cwd": ".",
+      "env": {},
+      "authority": "authorized-root",
+      "note": "Pending actual signed one-IQ export, GitHub/Garmin public delivery and separate physical report/device observation. Native software results remain distinct."
+    },
+    {
+      "id": "complete-audit-acceptance",
+      "runner": "python-inspection",
+      "argv": [
+        "python3",
+        "-m",
+        "tools.complete_audit_acceptance",
+        "--output",
+        "openspec/changes/audit-all-code-state-memory/evidence/final-native-peer/final-software-acceptance.json"
+      ],
+      "cwd": ".",
+      "env": {},
+      "authority": "local",
+      "note": "Consumes source/content/provenance and recorded actual test evidence. Launches no SDK/browser/provider/signing/publication."
+    }
+  ],
+  "coverage_complete": false,
+  "note": "All twelve requirements retain actual evidence mappings. A01-A11 software domains reconcile source/body/content and recorded finite property evidence. Two A12external cases remain planned for actual root release/device observation. Original failed/historical observations and opaque boundaries remain qualified.",
+  "property_results": {
+    "A05.complete": {
+      "status": "GREEN",
+      "evidence": [
+        "evidence/final-native-peer/final-software-acceptance.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ],
+      "scope": "Complete source/content/provenance and finite recorded production/port property domains reconciled. Explicit historical/source-only/opaque/device limits remain visible."
+    },
+    "A06.complete": {
+      "status": "GREEN",
+      "evidence": [
+        "evidence/final-native-peer/final-software-acceptance.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ],
+      "scope": "Complete source/content/provenance and finite recorded production/port property domains reconciled. Explicit historical/source-only/opaque/device limits remain visible."
+    },
+    "A01.complete": {
+      "status": "GREEN",
+      "evidence": [
+        "evidence/final-native-peer/final-software-acceptance.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ],
+      "scope": "Complete source/content/provenance and finite recorded production/port property domains reconciled. Explicit historical/source-only/opaque/device limits remain visible."
+    },
+    "A02.complete": {
+      "status": "GREEN",
+      "evidence": [
+        "evidence/final-native-peer/final-software-acceptance.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ],
+      "scope": "Complete source/content/provenance and finite recorded production/port property domains reconciled. Explicit historical/source-only/opaque/device limits remain visible."
+    },
+    "A03.complete": {
+      "status": "GREEN",
+      "evidence": [
+        "evidence/final-native-peer/final-software-acceptance.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ],
+      "scope": "Complete source/content/provenance and finite recorded production/port property domains reconciled. Explicit historical/source-only/opaque/device limits remain visible."
+    },
+    "A04.complete": {
+      "status": "GREEN",
+      "evidence": [
+        "evidence/final-native-peer/final-software-acceptance.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ],
+      "scope": "Complete source/content/provenance and finite recorded production/port property domains reconciled. Explicit historical/source-only/opaque/device limits remain visible."
+    },
+    "A07.complete": {
+      "status": "GREEN",
+      "evidence": [
+        "evidence/final-native-peer/final-software-acceptance.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ],
+      "scope": "Complete source/content/provenance and finite recorded production/port property domains reconciled. Explicit historical/source-only/opaque/device limits remain visible."
+    },
+    "A08.complete": {
+      "status": "GREEN",
+      "evidence": [
+        "evidence/final-native-peer/final-software-acceptance.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ],
+      "scope": "Complete source/content/provenance and finite recorded production/port property domains reconciled. Explicit historical/source-only/opaque/device limits remain visible."
+    },
+    "A09.complete": {
+      "status": "GREEN",
+      "evidence": [
+        "evidence/final-native-peer/final-software-acceptance.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ],
+      "scope": "Complete source/content/provenance and finite recorded production/port property domains reconciled. Explicit historical/source-only/opaque/device limits remain visible."
+    },
+    "A10.complete": {
+      "status": "GREEN",
+      "evidence": [
+        "evidence/final-native-peer/final-software-acceptance.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ],
+      "scope": "Complete source/content/provenance and finite recorded production/port property domains reconciled. Explicit historical/source-only/opaque/device limits remain visible."
+    },
+    "A11.complete": {
+      "status": "GREEN",
+      "evidence": [
+        "evidence/final-native-peer/final-software-acceptance.json",
+        "evidence/final-native-peer/final-closure-boundaries.json"
+      ],
+      "scope": "Complete source/content/provenance and finite recorded production/port property domains reconciled. Explicit historical/source-only/opaque/device limits remain visible."
+    },
+    "A12.complete": {
+      "status": "PENDING_DELIVERY_AND_PHYSICAL",
+      "evidence": [
+        "evidence/final-native-peer/final-software-acceptance.json",
+        "evidence/usb-recheck-20261203.json"
+      ],
+      "scope": "Current software peer acceptance is complete. Actual signed package/public readback and physical attribution are external delivery observations."
+    },
+    "A07.campaign-contract": {
+      "status": "GREEN",
+      "evidence": [
+        "evidence/campaign-required-matrix-green.log",
+        "evidence/campaign-independent-contract-green.log"
+      ],
+      "scope": "Existing runner certification/missing-counter controls retain actual finite host-port scope, native campaigns remain separately recorded."
+    }
+  },
+  "software_coverage_complete": true
+}

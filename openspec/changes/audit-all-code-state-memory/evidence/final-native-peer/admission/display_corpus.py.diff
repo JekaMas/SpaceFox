@@ -1,0 +1,30 @@
+--- tools/display_corpus.py-measured
++++ tools/display_corpus.py-0223
+@@ -381,7 +381,9 @@
+     replay = {'count': None, 'pages': []}
+     records = []
+     for page in state['pages']:
+-        raw = gzip.decompress((directory / page['raw']).read_bytes())
++        with gzip.open(directory / page['raw'], 'rb') as stream:
++            raw = stream.read(MAX_BYTES + 1)
++        require(len(raw) <= MAX_BYTES, 'source response exceeds bound')
+         require(digest(raw) == page['responseSha256'], 'source response hash mismatch')
+         validate_url(page['url'], len(records))
+         actual = loads(raw)
+@@ -399,13 +401,14 @@
+     path = Path(path).resolve()
+     data = json.loads(path.read_text())
+     coverage = data['coverage']
++    require(data['provenance']['collectionSha256'] == digest((path.parent / 'collection.json').read_bytes()),
++            'captured collection hash mismatch')
+     state, records = replay_source_records(path.parent)
+     if (coverage['terminalNext'] is not None or coverage['launchCount'] != coverage['sourceCount']
+             or coverage['uniqueLaunchIds'] != coverage['sourceCount'] or coverage['sourceCount'] < 1
+             or len(data['launches']) != coverage['sourceCount']
+             or coverage['sourceCount'] != len(records) or coverage['pageCount'] != len(state['pages'])
+-            or data['neededDisplayIndices'] != list(range(len(data['strings'])))
+-            or data['provenance']['collectionSha256'] != digest((path.parent / 'collection.json').read_bytes())):
++            or data['neededDisplayIndices'] != list(range(len(data['strings'])))):
+         raise ValueError('complete source enumeration and exact needed display dictionary required')
+     strings = data['strings']
+     def text(index):

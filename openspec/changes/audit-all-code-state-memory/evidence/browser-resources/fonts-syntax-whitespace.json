@@ -1,0 +1,102 @@
+[
+  {
+    "path": "prototype/qualification/lab.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "path": "prototype/qualification/review.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "path": "prototype/marker/compare.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "path": "prototype/marker/lab.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "path": "prototype/relay/header-review.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "path": "prototype/relay/review.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "path": "prototype/countdown-status/status-review.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "path": "prototype/focus/review.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "path": "prototype/composition/lab.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "path": "prototype/composition/recheck.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "path": "prototype/composition/review.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "path": "prototype/rocket-models/review.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "path": "prototype/features/sheet.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "path": "prototype/features/lab.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "path": "prototype/features/bounds-probe.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "path": "prototype/features/review.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "path": "prototype/wide-map/review.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "path": "prototype/research/lab.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "path": "prototype/fonts/required.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "command": "git diff --check owned font batch",
+    "exit": 2,
+    "output": "prototype/features/bounds-probe.js:6: trailing whitespace.\n+  \nprototype/features/lab.js:6: trailing whitespace.\n+  \nprototype/features/lab.js:50: trailing whitespace.\n+  \nprototype/qualification/lab.js:6: trailing whitespace.\n+  \nprototype/research/lab.js:6: trailing whitespace.\n+  \nprototype/research/lab.js:56: trailing whitespace.\n+      \n"
+  }
+]

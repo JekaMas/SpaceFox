@@ -1,0 +1,113 @@
+watchface/source/FeedScene.mc
+feedScene
+
+watchface/source/FeedService.mc
+initialize, log, createTransfer, requestUrl, nowMillis, nowUtc, phoneConnected, traceEntry, registerEntryWake, stopEmptySource, createBatch, wakeReminders, armTransfer, startDeadline, sendRequest, sendSnapshot, cancelOutstanding, rearm, deliverBackground, leave, onTemporalEvent, request, requestSnapshot, receiveResponse, receiveSnapshot, callbackAllowed, optional, receiveBatch, finish, reset, startSession, canStart, begin, isCurrent, consume, finished, finish, initialize, cancel, deliver, pendingWake, registrationNeeded, batchPending, armFeed, registered, last, connected, reminder, register, deleteEvent, log, armFeedWithPorts, feedUrlValue, configuredFeedUrl
+
+watchface/source/FieldSources.mc
+saved, page, bundledIconRole, systemKeys, systemLabels, systemSupported, systemValue, activityKeys, activityLabels, supported, activityValue, initialize, add, decimal, clock, duration, weather, complication, system, activity, register, subscribe, unsubscribe, get, initialize, bindClock, savedField, iconSource, systemInfo, activityInfo, sameSelection, select, start, ensureSubscriptions, releaseSubscription, releaseCallback, rememberRelease, retryReleases, stop, clearSnapshot, clearHealth, failHealth, acceptHealth, healthNow, historySamples, admitHistory, expireHistory, stepValue, healthValue, healthState, healthReason, invalidateSnapshot, read, readChanged, readSelected, safeProviderIcon, state, reason, icon, active, display, label, roleBit, fitted, numeric, keepFitted, includes
+
+watchface/source/FieldText.mc
+index, menu, weather, status
+
+watchface/source/Fitness.mc
+recentValue, initialize, activityAvailable, activityInfo, batteryValue, requested, number, sample, sampleSteps, fieldReason, fieldState, fieldIcon, fieldLabel, display
+
+watchface/source/LaunchReminder.mc
+enabled, number, same, syncEnable, syncEnableWith, valid, bound, quiet, isQuiet, next, candidate, selected, consume, post, wake, wakeWith, wakeWithServices, nextWake
+
+watchface/source/LaunchReminderForeground.mc
+publishQueue
+
+watchface/source/LocalePresentation.mc
+initialize, suspend, vectorFont, restore, prepareAodFonts, prepare, calendar, word, mission, number, metric, date, fit, previousCluster, previousPoints, clusterBoundary
+
+watchface/source/NativeAnimation.mc
+initialize, fail, integer, bounded, array, validate
+
+watchface/source/NativeAssetHelpers.mc
+nativeSame, initialize, step
+
+watchface/source/NativeCache.mc
+initialize, read, write, remove, initialize, comparePublisher, newerPublisher, rememberPublisher, queueVolatile, takeVolatile, newer, acceptVolatile, acceptDurable
+
+watchface/source/NativeDisplayLifecycle.mc
+rearmInitialFitness, takeInitialLowFitness, resetFitness, takeFitness, permitsPaint, framePainted, invalidateFrame, shown, mode, permitsFrame, permitsActive, show, hide, observe
+
+watchface/source/NativeFeed.mc
+fail, shape, integer, same, hex, id, advance, refreshTarget, compact
+
+watchface/source/NativeForegroundApp.mc
+traceWake, initial, display, receiveVolatile, flushVolatile, savePlan, bindSource, shouldAdmit, reload
+
+watchface/source/NativeImmutable.mc
+release, measure, initialize, raw, readRaw, protectedHashes, indexRows, indexSize, put, writeRaw, initialize, serial, pending, select, selectSource, parseIndex, reference, durableRefs, sameRefs, next, scan
+
+watchface/source/NativeIncrementalJson.mc
+initialize, initialize, dispose, begin, step, startValue, objectStep, arrayStep, startString, tokenStep, finishNumber, finishKey, complete
+
+watchface/source/NativeJson.mc
+initialize, nonnegative, initialize, fail, byteSize, peek, white, need, digit, literal, hex4, initialize, flush, put, range, update, scalar, quoted, digest, initialize, emit, write, nativeHex, nativeSpace, nativeNormalizedEdges
+
+watchface/source/NativeRenderSource.mc
+initialize
+
+watchface/source/NativeSfr.mc
+sfrCompactDigest, sfrDigestText, initialize, createBitmap, dispose, fail, chunk, byteAt, span, paintCopy, channelDistance, outlinePixel, oneRow, nowMillis, step, initialize, initialize, dispose, fail, same, useBundledRocket, ref, add, sameDigest, addTuple, objectField, arrayElement, knownField, sourceRef, sceneField, keepSceneField, sceneKeys, admitOrigins, beginStep, finishBegin, roleRef, finishRole, checkIndex, checkRaw, closure, createDecoder, displayScene, step, initialize, dispose, step
+
+watchface/source/NativeTransfer.mc
+initialize, normalize, utc, load, futureUntil, nextWake, due, attempted, completed
+
+watchface/source/NativeTrustedSnapshot.mc
+nativePublisherNewer, nativeSnapshotNumeric, nativeSnapshotEnvelope, nativeSnapshotPoint, initialize, activeKey, slotKey, sourceMarker, marker, load, loadMarker, integer, normalize, writeCandidate, publishCandidate, save, saveNormalized, ref, scene, initialize, refreshTarget, advance, compact
+
+watchface/source/NativeUpcomingCache.mc
+initialize, save, load
+
+watchface/source/NativeVisualRenderer.mc
+initialize, draw
+
+watchface/source/SceneContext.mc
+initialize, cacheRow, advanceFreshness, flag, text, validPoint
+
+watchface/source/SceneLifecycle.mc
+initialize, replace, bindReady, pending, request, begin, complete, fail, failPending, cancel, bind, mode, failure, restored, reason, useDownloaded, useBundled, pointVisible, worldPoint, activeResource, lowResource
+
+watchface/source/SceneRenderer.mc
+initialize, load, loadOptional, prepare, useDownloaded, samePoint, aodCoordinate, fit, metricFit, text, active, metricGlyphs, metricText, underline, icon, drawProviderIcon, prepareAod, releaseAod, aodWorldPoint, aod, point, project, coordinate, countdownColor, staleMark, rescheduleMark, holdMark, draw
+
+watchface/source/SceneSettings.mc
+initialize, selectSystemLanguage, refreshLanguage, color, validRole, load
+
+watchface/source/ScheduleState.mc
+initialize, remainingSeconds, display, minutes, format
+
+watchface/source/SettingsMenu.mc
+locale, keys, titles, ids, root, labels, refreshRejection, read, close, apply, applyWithPorts, initialize, onSelect, select, onBack, initialize, onSelect, select, onBack, initialize, onTextEntered, onCancel, initialize, onSelect, select, onBack, show, initialize, onSelect, select, onBack, write
+
+watchface/source/SettingsMenuText.mc
+reminderChoices, reminderHelp, rejected, values
+
+watchface/source/SpaceFoxApp.mc
+initialize, createView, feedUrl, createCache, createForegroundTransfer, currentUtc, currentDisplayMode, armForeground, syncForegroundReminders, requestForegroundFrame, traceMessage, initialSettings, observeCurrentDisplay, getInitialView, getSettingsView, onStop, getServiceDelegate, onBackgroundData, reloadFeed, performReload, onDisplayModeChanged, onSettingsChanged
+
+watchface/source/SpaceFoxView.mc
+initialize, initialize, cancel, fire, initialize, createPresentation, deviceMode, requestFrame, logMode, newViewTimer, viewResource, syncDisplayMode, observeDisplay, observeDeviceDisplay, requestVisibleFrame, displayMode, visible, displayPermitsFrame, lastLowFrameMinute, markLowFramePainted, onShow, resumeAfterAdmission, stopResume, deliverTimer, resumeAfterFrame, loadPendingFeed, feedReloadFailed, queueResumeAfterFrame, refreshFitness, refreshFitnessIfDue, refreshFitnessWork, readFitnessSnapshot, fieldsChanged, stopFitness, snapshotAt, resetRollover, selectionTarget, selectionPassed, advanceSelection, resolveSelection, queueSnapshots, earlier, mergeSaved, snapshot, setSettings, refreshLocale, packetVisualKey, setPacket, setAssetCache, prepareVisual, setContext, canForegroundWork, canAcceptBackground, beginAdmission, endAdmission, clearForRestore, createSceneRenderer, prepareRenderer, releaseAod, prepareOptionalAod, releaseRenderer, onLayout, utcMinute, onUpdate, drawPendingLow, afterLowFrame, updateForDisplayMode, applyPixelRest, drawScene, onEnterSleep, onExitSleep, onHide, releaseVisualForSettings, releaseForSettings, startSfrTimer, armSfrTimer, stopSfrTimer, cancelSfrBuild, optionalHeapFree, sfrReadReserve, deferSfr, resumeSfrCadence, sfrStep, createSfrBuild
+
+watchface/source/WatchClock.mc
+initialize, utcSeconds, localTimeText, localCalendar, formatLocal
+
+watchface/source/generated/FallbackWorld.mc
+draw
+
+watchface/source/generated/LocaleGraphemes.mc
+load, contains, incbExtend, extend, spacing, prepend, control, pictographic, incbConsonant, incbLinker, hangul
+
+watchface/source/generated/NativeAssets.mc
+mapCoordinates, mapResource, aodResource, extraMapResource
+
+watchface/source/generated/NativeModels.mc
+group0, group1, group2, group3, group4, group5, group6, group7, group8, resolve, hasSpecific, anchor, resource
+
+watchface/source/generated/SceneStrings.mc
+locale, resource, available, index, systemIndex

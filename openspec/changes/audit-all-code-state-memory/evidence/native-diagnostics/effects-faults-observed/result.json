@@ -1,0 +1,16 @@
+{
+  "status": "failed",
+  "raw_exit_code": 1,
+  "expected_tests": [
+    "reminderPostFailureIsContained",
+    "generatedLifecycleEffects",
+    "lifecycleEffectOracleRejectsMissingSchedule"
+  ],
+  "observed_tests": {
+    "reminderPostFailureIsContained": "PASS",
+    "generatedLifecycleEffects": "PASS",
+    "lifecycleEffectOracleRejectsMissingSchedule": "PASS"
+  },
+  "observed_count": 3,
+  "launcher_nonzero_framework_pass": false
+}

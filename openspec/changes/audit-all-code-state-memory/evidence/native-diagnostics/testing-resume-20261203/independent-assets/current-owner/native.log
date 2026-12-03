@@ -1,0 +1,38 @@
+------------------------------------------------------------------------------
+Executing test assetTraceFixturesAreIsolated...
+PASS
+------------------------------------------------------------------------------
+Executing test generatedAssetBatch...
+DEBUG (09:59): GENERATED_ASSET_BATCH seeds=64 events=3372 after_each=true end=true
+PASS
+------------------------------------------------------------------------------
+Executing test assetBatchRejectsPrematureCompletion...
+PASS
+------------------------------------------------------------------------------
+Executing test freshStoredCleared...
+DEBUG (09:59): STORED_CLEARED 0 used=306168
+DEBUG (09:59): STORED_CLEARED 2000 used=411200
+DEBUG (09:59): STORED_CLEARED 4000 used=582400
+DEBUG (09:59): STORED_CLEARED 6000 used=749312
+DEBUG (09:59): STORED_CLEARED 8000 used=921664
+DEBUG (10:00): STORED_CLEARED 10000 used=1090832
+DEBUG (10:00): STORED_CLEARED 12000 used=1264624
+DEBUG (10:00): STORED_CLEARED 14000 used=1438480
+DEBUG (10:00): STORED_CLEARED 16000 used=1604976
+
+Error: Too Many Objects Error
+Details: Failed invoking <symbol>
+Stack: 
+  -  at 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                                Status:
+assetTraceFixturesAreIsolated        PASS
+generatedAssetBatch                  PASS
+assetBatchRejectsPrematureCompletion PASS
+freshStoredCleared                   ERROR
+Ran 4 tests
+
+FAILED (passed=3, failed=0, errors=1)

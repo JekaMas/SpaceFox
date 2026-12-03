@@ -4,7 +4,7 @@
 
 SpaceFox is a free, open-source watch face for Garmin. It puts the next scheduled rocket launch, a T−/T+ countdown and a launch-site map alongside the clock and four configurable activity fields. On compatible watches, Always-On keeps the countdown and launch point visible.
 
-**[Install from Connect IQ](https://apps.garmin.com/apps/7ef095e4-72fe-44cd-bc39-8987b6ab49e3)** · **[GitHub releases](https://github.com/JekaMas/SpaceFox/releases)** · **[FR165 / FR165 Music install ZIP](https://github.com/JekaMas/SpaceFox/releases/download/v0.2.22/SpaceFox-0.2.22-FR165-install.zip)**
+**[Install from Connect IQ](https://apps.garmin.com/apps/7ef095e4-72fe-44cd-bc39-8987b6ab49e3)** · **[GitHub releases](https://github.com/JekaMas/SpaceFox/releases)** · **[FR165 / FR165 Music install ZIP](https://github.com/JekaMas/SpaceFox/releases/download/v0.2.23/SpaceFox-0.2.23-FR165-install.zip)**
 
 ![SpaceFox Active and Always-On previews showing Falcon 9 and the Vandenberg launch site](docs/images/spacefox-launch-hero.png)
 
@@ -31,7 +31,7 @@ English and `https://jekamas.github.io/SpaceFox` are defaults. English, Russian,
 
 The watch calculates the countdown locally, keeps accepted launch data offline and preloads a bounded set of upcoming launches so the face can advance locally at the retention deadline. Partial or failed updates preserve known future launches and their refresh targets across restart. New schedules and artwork arrive through Garmin Connect on the paired phone. The public [feed](https://jekamas.github.io/SpaceFox/feed.json) and the compact watch snapshot at `watch.json` are maintained by GitHub Actions with an independent Cloudflare timer; it does not need an agent or computer to stay running. No AWS account, subscription or SpaceFox login is required.
 
-See [installation](https://github.com/JekaMas/SpaceFox/releases/download/v0.2.11/INSTALLATION.md), [supported watches](docs/SUPPORTED_DEVICES.md), [settings and testing](TESTING.md), and [permissions and privacy](docs/PRIVACY.md). Use the existing SpaceFox Connect IQ listing for updates. USB installation uses the PRG matching the watch model; IQ is the Store export, not a file to open on a phone.
+See [installation](release/INSTALLATION.md), [supported watches](docs/SUPPORTED_DEVICES.md), [settings and testing](TESTING.md), and [permissions and privacy](docs/PRIVACY.md). Use the existing SpaceFox Connect IQ listing for updates. USB installation uses the PRG matching the watch model; IQ is the Store export, not a file to open on a phone.
 
 ## Contributing and SDD
 
@@ -39,6 +39,6 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md), [the SDD guide](docs/SDD_WORKFLOW
 
 [Agent setup](docs/AGENT_SETUP.md) and [cloud delivery](docs/CLOUD_DELIVERY.md) explain how to run an independent feed. Report bugs in [GitHub Issues](https://github.com/JekaMas/SpaceFox/issues), including the exact watch model and the version shown in SpaceFox settings. Do not include credentials or private health data.
 
-The [0.1.17 incident evidence](openspec/changes/spacefox-watchface/evidence/rollover017/FINAL.md), [independent repair and review](openspec/changes/spacefox-watchface/evidence/rollover017/INDEPENDENT.md) and [root judgment](openspec/changes/spacefox-watchface/evidence/rollover017/ROOT-JUDGMENT.md) contain the native, memory and source-export evidence. Simulator qualification and physical-device results are recorded separately.
+The [0.2.23 reliability changes](release/RELEASE-NOTES-0.2.23.md) cover resource cleanup, recovery, schedule decoding and production-boundary regression tests. The [complete audit](openspec/changes/audit-all-code-state-memory/PLAN.md) records per-file review, state-owner campaigns and independent verification. Each result identifies its actual source and execution scope. Physical-device observations have their own acceptance record.
 
 SpaceFox's source and original specifications use [MIT](LICENSE). Fonts, data and other third-party materials retain their [notices](THIRD_PARTY_NOTICES.md).

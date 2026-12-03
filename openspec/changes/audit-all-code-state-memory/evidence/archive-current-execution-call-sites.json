@@ -1,0 +1,259 @@
+{
+  "scope": "All Python execution/import/subprocess callsites in current77reader discovery inventory, complete AST enumeration. Calls are eligibility edges, not observed execution. No arbitrary omission by count. Non-Python browser dependencies separately bound by historicalHTML script graph and ownedJS body review.",
+  "calls": [
+    {
+      "caller": "tests/test_basic_publisher_clock.py",
+      "line": 43,
+      "expression": "subprocess.run(['git', 'show', revision + ':' + name], cwd=ROOT, check=True, capture_output=True)",
+      "source_sha256": "a543484728a2cbba4f4283177db4cd63eed72832efd1f3c02970a2c425c7118c"
+    },
+    {
+      "caller": "tests/test_basic_publisher_clock.py",
+      "line": 155,
+      "expression": "subprocess.run(['git', 'init', '--bare', '-q', str(remote)], check=True)",
+      "source_sha256": "a543484728a2cbba4f4283177db4cd63eed72832efd1f3c02970a2c425c7118c"
+    },
+    {
+      "caller": "tests/test_basic_publisher_clock.py",
+      "line": 191,
+      "expression": "subprocess.check_output(['git', 'rev-list', '--max-parents=0', 'HEAD'], cwd=ROOT).decode().splitlines()",
+      "source_sha256": "a543484728a2cbba4f4283177db4cd63eed72832efd1f3c02970a2c425c7118c"
+    },
+    {
+      "caller": "tests/test_basic_publisher_clock.py",
+      "line": 193,
+      "expression": "subprocess.run(['git', 'merge-base', '--is-ancestor', root, public['publicCommit']], cwd=ROOT)",
+      "source_sha256": "a543484728a2cbba4f4283177db4cd63eed72832efd1f3c02970a2c425c7118c"
+    },
+    {
+      "caller": "tests/test_basic_publisher_clock.py",
+      "line": 258,
+      "expression": "subprocess.run(['git', 'sparse-checkout', 'set', '--no-cone', '--stdin'], cwd=root, input=seed, check=True, capture_output=True)",
+      "source_sha256": "a543484728a2cbba4f4283177db4cd63eed72832efd1f3c02970a2c425c7118c"
+    },
+    {
+      "caller": "tests/test_basic_publisher_clock.py",
+      "line": 260,
+      "expression": "subprocess.run(command, cwd=root, capture_output=True, timeout=180)",
+      "source_sha256": "a543484728a2cbba4f4283177db4cd63eed72832efd1f3c02970a2c425c7118c"
+    },
+    {
+      "caller": "tests/test_basic_publisher_clock.py",
+      "line": 265,
+      "expression": "subprocess.run([sys.executable, '-B', str(root / 'tools/cloud_feed.py'), '--help'], cwd=root, capture_output=True, timeout=30)",
+      "source_sha256": "a543484728a2cbba4f4283177db4cd63eed72832efd1f3c02970a2c425c7118c"
+    },
+    {
+      "caller": "tests/test_basic_publisher_clock.py",
+      "line": 275,
+      "expression": "subprocess.run(command, cwd=root, capture_output=True, timeout=180)",
+      "source_sha256": "a543484728a2cbba4f4283177db4cd63eed72832efd1f3c02970a2c425c7118c"
+    },
+    {
+      "caller": "tests/test_basic_publisher_clock.py",
+      "line": 191,
+      "expression": "subprocess.check_output(['git', 'rev-list', '--max-parents=0', 'HEAD'], cwd=ROOT).decode()",
+      "source_sha256": "a543484728a2cbba4f4283177db4cd63eed72832efd1f3c02970a2c425c7118c"
+    },
+    {
+      "caller": "tests/test_basic_publisher_clock.py",
+      "line": 191,
+      "expression": "subprocess.check_output(['git', 'rev-list', '--max-parents=0', 'HEAD'], cwd=ROOT)",
+      "source_sha256": "a543484728a2cbba4f4283177db4cd63eed72832efd1f3c02970a2c425c7118c"
+    },
+    {
+      "caller": "tests/test_basic_selected_scene.py",
+      "line": 577,
+      "expression": "subprocess.check_output(['node', str(ROOT / 'tools/native_marker_svg.js')], cwd=ROOT)",
+      "source_sha256": "90343c88317e6a07026b7f809c9b12377a8dc155eb0826834e76417fe3c699d5"
+    },
+    {
+      "caller": "tests/test_current_native_scene_whole.py",
+      "line": 27,
+      "expression": "subprocess.run([sys.executable, '-B', str(EVIDENCE / tool), *map(str, args)], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)",
+      "source_sha256": "d372be40a73f91be6eb3ec0115bfc4773c1fa1b0636948112e16cb5c34768d47"
+    },
+    {
+      "caller": "tests/test_current_native_scene_whole.py",
+      "line": 66,
+      "expression": "subprocess.run([sys.executable, '-B', str(PUBLIC / 'tests/native_scene_diagnostics/current-508/verify_current_scene.py'), '--public-root', str(PUBLIC), '--ppm', str(EVIDENCE / 'current-main-508/current-map/screen.ppm.gz')], check=True, capture_output=True)",
+      "source_sha256": "d372be40a73f91be6eb3ec0115bfc4773c1fa1b0636948112e16cb5c34768d47"
+    },
+    {
+      "caller": "tests/test_current_ui_batch.py",
+      "line": 245,
+      "expression": "importlib.util.spec_from_file_location('selected_scene_pixel_checker', path)",
+      "source_sha256": "75e6ac982bfcc76529ddbfbcdc86d4d2f97ed863a9bf97eae3fce1429c34617c"
+    },
+    {
+      "caller": "tests/test_current_ui_batch.py",
+      "line": 246,
+      "expression": "spec.loader.exec_module(module)",
+      "source_sha256": "75e6ac982bfcc76529ddbfbcdc86d4d2f97ed863a9bf97eae3fce1429c34617c"
+    },
+    {
+      "caller": "tests/test_display03_receipt_binding.py",
+      "line": 211,
+      "expression": "subprocess.check_output(['git', '-C', str(ROOT), 'show', '8dba9fe6:' + name], text=True)",
+      "source_sha256": "0326d854da95ab3f99fbe200110630b13893a40870c0d965f61b1ae028119a58"
+    },
+    {
+      "caller": "tests/test_feature_research.py",
+      "line": 17,
+      "expression": "subprocess.run(['node', '-e', PRELUDE + code], cwd=ROOT, capture_output=True, text=True, timeout=45)",
+      "source_sha256": "75084df668a94d1bb2a6a58fa6cae75a4e085a439fcd7a5fe385fba016425c1d"
+    },
+    {
+      "caller": "tests/test_final_site_flag.py",
+      "line": 64,
+      "expression": "subprocess.run([sys.executable, '-B', '-c', 'import json; from tools.audit_site_flag_batch import audit; print(json.dumps(audit()))'], cwd=prior, check=True, stdout=subprocess.PIPE, text=True)",
+      "source_sha256": "ad4ba9459dd412b773920dd030559cd0267f6485ccd82056cd8963dc169088a4"
+    },
+    {
+      "caller": "tests/test_performance021_c.py",
+      "line": 29,
+      "expression": "subprocess.run(['git', *args], cwd=root, capture_output=True, text=True, check=True)",
+      "source_sha256": "0898c25ee87e6a3af8785d929697a9a1bd46ebb4600a0080a86bc3d74869a180"
+    },
+    {
+      "caller": "tools/composition_audit.py",
+      "line": 70,
+      "expression": "subprocess.run(['node', '-e', script], cwd=ROOT, input=json.dumps({'policy': policy, 'inputs': inputs}, allow_nan=False), text=True, capture_output=True, check=True, timeout=30)",
+      "source_sha256": "3ac6c5ae45a57b31660b651986069be2899fa2331c3420d7519bdc4f27c6548d"
+    },
+    {
+      "caller": "tools/generate_native_display04_proof.py",
+      "line": 29,
+      "expression": "subprocess.run(['git', 'show', 'HEAD:' + name], cwd=ROOT, capture_output=True)",
+      "source_sha256": "1a926aeca22e69f8476367b535d1f21085b2e3e772779ded005375462086240e"
+    },
+    {
+      "caller": "tools/generate_native_display04_proof.py",
+      "line": 25,
+      "expression": "subprocess.check_output(['git', *args, '--', 'watchface', 'locales', 'tools', 'tests'], cwd=ROOT).decode().split('\\x00')",
+      "source_sha256": "1a926aeca22e69f8476367b535d1f21085b2e3e772779ded005375462086240e"
+    },
+    {
+      "caller": "tools/generate_native_display04_proof.py",
+      "line": 25,
+      "expression": "subprocess.check_output(['git', *args, '--', 'watchface', 'locales', 'tools', 'tests'], cwd=ROOT).decode()",
+      "source_sha256": "1a926aeca22e69f8476367b535d1f21085b2e3e772779ded005375462086240e"
+    },
+    {
+      "caller": "tools/generate_native_display04_proof.py",
+      "line": 25,
+      "expression": "subprocess.check_output(['git', *args, '--', 'watchface', 'locales', 'tools', 'tests'], cwd=ROOT)",
+      "source_sha256": "1a926aeca22e69f8476367b535d1f21085b2e3e772779ded005375462086240e"
+    },
+    {
+      "caller": "tools/native_b2_022_qualification.py",
+      "line": 57,
+      "expression": "subprocess.run([sys.executable, '-c', command], cwd=target, env={**os.environ, 'PYTHONPATH': str(target)}, capture_output=True, text=True)",
+      "source_sha256": "bd3ed395864541e34219e7fac9442e4155eb4e22e827f8860bb86304c800522d"
+    },
+    {
+      "caller": "tools/native_decoder_stream_qualification.py",
+      "line": 91,
+      "expression": "subprocess.run([sys.executable, '-B', '-c', code], cwd=target, env={'PATH': str(Path(sys.executable).parent) + ':/usr/bin:/bin', 'PYTHONPATH': str(target), 'PYTHONDONTWRITEBYTECODE': '1'}, capture_output=True, text=True, timeout=180)",
+      "source_sha256": "aa91de03fea71f14e74253dcf43467d95fc36754a1ce6db1723504d22be954ab"
+    },
+    {
+      "caller": "tools/native_display04_ready_asset_trace.py",
+      "line": 34,
+      "expression": "subprocess.run(cmd, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)",
+      "source_sha256": "018e581ca217eb4781286515712ea9eb58e7531d4a986c73103a14b481e4ca24"
+    },
+    {
+      "caller": "tools/native_display04_ready_asset_trace.py",
+      "line": 38,
+      "expression": "subprocess.run(launch, stdout=log, stderr=subprocess.STDOUT, text=True, timeout=180)",
+      "source_sha256": "018e581ca217eb4781286515712ea9eb58e7531d4a986c73103a14b481e4ca24"
+    },
+    {
+      "caller": "tools/native_display04_ready_low_trace.py",
+      "line": 38,
+      "expression": "subprocess.run(cmd, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)",
+      "source_sha256": "9ad2dd2ba3ea7e9611dd5efc3808616e7aaa743ff9f403537c87ba06afa44753"
+    },
+    {
+      "caller": "tools/native_display04_ready_low_trace.py",
+      "line": 42,
+      "expression": "subprocess.run(launch, stdout=log, stderr=subprocess.STDOUT, text=True, timeout=180)",
+      "source_sha256": "9ad2dd2ba3ea7e9611dd5efc3808616e7aaa743ff9f403537c87ba06afa44753"
+    },
+    {
+      "caller": "tools/native_display04_requalification.py",
+      "line": 211,
+      "expression": "subprocess.run([sys.executable, '-B', '-c', code], cwd=target, env=env, capture_output=True, text=True, timeout=180)",
+      "source_sha256": "8d6407bbc1ecfe7df3b5d65ab78424b29054639b21ba9ac71fd3a195ce527a6c"
+    },
+    {
+      "caller": "tools/native_integrated016_qualification.py",
+      "line": 195,
+      "expression": "subprocess.run([sys.executable, '-B', '-c', code], cwd=target, env=dict(os.environ, PYTHONPATH=str(target), PYTHONDONTWRITEBYTECODE='1'), capture_output=True, text=True, timeout=360)",
+      "source_sha256": "cf4676b75eff4a8f108db1d3baed143653506d4ff619f73a1d670f585263bfc5"
+    },
+    {
+      "caller": "tools/native_integration022_qualification.py",
+      "line": 303,
+      "expression": "subprocess.run([sys.executable, '-B', '-c', code], cwd=target, env={**os.environ, 'PYTHONPATH': str(target)}, capture_output=True, text=True, timeout=300)",
+      "source_sha256": "17ce4132298d0a46b13a8c3210190dbc0a0d12e068d3c343bf544021423e4347"
+    },
+    {
+      "caller": "tools/native_rollover017_qualification.py",
+      "line": 105,
+      "expression": "subprocess.run(command, cwd=target, env={**os.environ, 'PYTHONPATH': str(target)}, capture_output=True, text=True)",
+      "source_sha256": "b643e71081bffa18106c9a3b5dd12bdb8aacef65837c0348b189e26d6a389250"
+    },
+    {
+      "caller": "tools/native_settings_readability.py",
+      "line": 114,
+      "expression": "subprocess.run([sys.executable, '-B', '-c', code], cwd=target, env={'PATH': str(Path(sys.executable).parent) + ':/usr/bin:/bin', 'PYTHONPATH': str(target), 'PYTHONDONTWRITEBYTECODE': '1'}, capture_output=True, text=True, timeout=180)",
+      "source_sha256": "ffd0162d96487429d34963142f4d089e54a1dc57399237b348d9fda957b627f4"
+    },
+    {
+      "caller": "tools/native_version14_qualification.py",
+      "line": 75,
+      "expression": "subprocess.run([sys.executable, '-B', '-c', code], cwd=target, env={'PATH': str(Path(sys.executable).parent) + ':/usr/bin:/bin', 'PYTHONPATH': str(target), 'PYTHONDONTWRITEBYTECODE': '1'}, capture_output=True, text=True, timeout=240)",
+      "source_sha256": "cc78022120a5e3ebcb48ddf5d1be9f7f0a70ac0057d018080e81ec0a5a130a77"
+    },
+    {
+      "caller": "tools/native_watchdog_release_qualification.py",
+      "line": 141,
+      "expression": "subprocess.run([sys.executable, '-c', code], cwd=target, env={**os.environ, 'PYTHONPATH': str(target)}, capture_output=True, text=True)",
+      "source_sha256": "e65939c6410a3eb81ab3be5dbd61a1f67d28e90c2271ebe30d40c91cc824fc95"
+    },
+    {
+      "caller": "tools/verify_current_ui_batch.py",
+      "line": 258,
+      "expression": "subprocess.check_output(['git', '-C', str(root), 'ls-tree', '-r', 'HEAD', '--', 'assets', 'catalog'], text=True).splitlines()",
+      "source_sha256": "61d2c2aa79f84daf5026b16369ca9dc5be4b7229413224744626ff2310a500c1"
+    },
+    {
+      "caller": "tools/verify_current_ui_batch.py",
+      "line": 265,
+      "expression": "subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD:' + name], text=True).strip()",
+      "source_sha256": "61d2c2aa79f84daf5026b16369ca9dc5be4b7229413224744626ff2310a500c1"
+    },
+    {
+      "caller": "tools/verify_current_ui_batch.py",
+      "line": 258,
+      "expression": "subprocess.check_output(['git', '-C', str(root), 'ls-tree', '-r', 'HEAD', '--', 'assets', 'catalog'], text=True)",
+      "source_sha256": "61d2c2aa79f84daf5026b16369ca9dc5be4b7229413224744626ff2310a500c1"
+    },
+    {
+      "caller": "tools/verify_current_ui_batch.py",
+      "line": 265,
+      "expression": "subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD:' + name], text=True)",
+      "source_sha256": "61d2c2aa79f84daf5026b16369ca9dc5be4b7229413224744626ff2310a500c1"
+    }
+  ],
+  "removedCurrentReaders": [
+    "tests/test_release_update_native.py"
+  ],
+  "pruned": {
+    "unused_archive_child_helper": "tests/test_current_native_scene_whole.py26call has no callsites in this module, actualcurrentcontrols call maintained verify_current_scene.py66. Captured probe/source bytes checkedonly insetup.",
+    "maintained_pixel_module": "tests/test_current_ui_batch.py244\u2013246 explicitlyimports maintained tests/native_scene_diagnostics/current-508/verify_current_scene.py, outside archive sourceownership.",
+    "publisher_sparse_child": "tests/test_basic_publisher_clock.py260/265/275 execute exactcurrent declarative tools copied into tempsparseGitroot, originalcaptured source paths are not entrypoints."
+  }
+}

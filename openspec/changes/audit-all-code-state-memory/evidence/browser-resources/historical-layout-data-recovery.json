@@ -1,0 +1,31 @@
+{
+  "matchedFrozenSHA256": "fa3cfd312d89414752c43e20e1bee903e70c6c7cc120973215af67c306da7ec1",
+  "source": "prototype/layout-data.js",
+  "localGitCommit": "bdcfeb2c3c156684cc7b76c9c83571532c8c7687",
+  "capturedPath": "openspec/changes/audit-all-code-state-memory/evidence/browser-resources/historical-layout-data.js.txt",
+  "bytes": 113536,
+  "probes": [
+    {
+      "commit": "17f2fdc401ab2efaf5cd755f6ee547297742357d",
+      "bytes": 114254,
+      "sha256": "6029a0754fedf7e8c9960df1e86e3649999137b659ef042524e4fd442d65f166"
+    },
+    {
+      "commit": "c27891bbb2265653f45644edf59a2d7491e147e7",
+      "bytes": 114254,
+      "sha256": "6029a0754fedf7e8c9960df1e86e3649999137b659ef042524e4fd442d65f166"
+    },
+    {
+      "commit": "bdcfeb2c3c156684cc7b76c9c83571532c8c7687",
+      "bytes": 113536,
+      "sha256": "fa3cfd312d89414752c43e20e1bee903e70c6c7cc120973215af67c306da7ec1"
+    }
+  ],
+  "scope": "Exact original source recovery from repository local Git, no current source replacement or hash repin. Body/data review still OPEN.",
+  "bodyReview": {
+    "allExecutableTokens": "Only explicit window.SpaceFoxLayoutData assignment of strict JSON object. Complete prefix/suffix inspected; no functions/embedded script bodies in parsed JSON.",
+    "world": "Exact parsed structure equal canonical accepted04 topology already fully numeric-validated in archive-html-literal-data-qa.json; all598arcs8294points+177geometries+924refs+288rings priorcomplete QA reused.",
+    "allOtherLiteralData": "Complete launches/strings/version metadata model-visible delivered, no truncation.",
+    "resources": "Static object retained bywindow lifetime, no external allocations; renderer owns instances. No current source/render semantic equivalence inferred."
+  }
+}

@@ -1,0 +1,41 @@
+FFFF
+======================================================================
+FAIL: test_wide_map_exposure_releases_urls_on_each_raster_exit (tests.test_browser_resources.BrowserResourceTest.test_wide_map_exposure_releases_urls_on_each_raster_exit) (failure=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_browser_resources.py", line 236, in test_wide_map_exposure_releases_urls_on_each_raster_exit
+    self.assertEqual('error' in case, case['failure'] is not None)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_identity_refuses_cross_category_resource_aliases (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_cross_category_resource_aliases) (left='models', right='companies')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_rocket_pack.py", line 138, in test_identity_refuses_cross_category_resource_aliases
+    with self.subTest(left=left, right=right), self.assertRaises(subprocess.CalledProcessError):
+                                               ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CalledProcessError not raised
+
+======================================================================
+FAIL: test_identity_refuses_cross_category_resource_aliases (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_cross_category_resource_aliases) (left='models', right='countries')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_rocket_pack.py", line 138, in test_identity_refuses_cross_category_resource_aliases
+    with self.subTest(left=left, right=right), self.assertRaises(subprocess.CalledProcessError):
+                                               ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CalledProcessError not raised
+
+======================================================================
+FAIL: test_identity_refuses_cross_category_resource_aliases (tests.test_rocket_pack.RocketPackTest.test_identity_refuses_cross_category_resource_aliases) (left='companies', right='countries')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/tests/test_rocket_pack.py", line 138, in test_identity_refuses_cross_category_resource_aliases
+    with self.subTest(left=left, right=right), self.assertRaises(subprocess.CalledProcessError):
+                                               ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CalledProcessError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.512s
+
+FAILED (failures=4)

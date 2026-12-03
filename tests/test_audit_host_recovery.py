@@ -700,6 +700,85 @@ class CurrentRunnerCohortRecovery(unittest.TestCase):
             self.assertIn('locales/catalog.json', bound)
             self.assertIn('tests/native_scene_diagnostics/current-508/current_redraw_probe.py', bound)
 
+    def test_reused_output_cannot_admit_an_old_program_after_empty_success(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, module = self.fixture(directory)
+            output = Path(directory) / 'output'
+            output.mkdir()
+            program = output / 'Display02Tests.prg'
+            debug = program.with_suffix('.prg.debug.xml')
+            program.write_bytes(b'previous compiled program')
+            debug.write_bytes(b'previous debug mapping')
+            launched = []
+            context = {'java': Path('/mock/java'), 'compiler': Path('/mock/compiler.jar'),
+                       'key': Path('/mock/key.der'), 'sdk': Path('/mock/sdk')}
+
+            def child(command, **kwargs):
+                if '-jar' in command:
+                    return SimpleNamespace(returncode=0, stdout=b'no compiler output artifact')
+                launched.append(command)
+                kwargs['stdout'].write('controlled parser input')
+                return SimpleNamespace(returncode=1)
+
+            with patch.object(module, 'discover', return_value=context), \
+                 patch.object(module.subprocess, 'run', side_effect=child), \
+                 patch.object(module, 'parse_output', return_value={'status': 'passed'}):
+                with self.assertRaisesRegex(RuntimeError, 'fresh compiled program'):
+                    module.run(output)
+            self.assertEqual(launched, [])
+            self.assertFalse(program.exists())
+            saved = list((output / 'previous-compilations').glob('*/Display02Tests.prg'))
+            self.assertEqual(len(saved), 1)
+            self.assertEqual(saved[0].read_bytes(), b'previous compiled program')
+            self.assertEqual(saved[0].with_suffix('.prg.debug.xml').read_bytes(), b'previous debug mapping')
+            self.assertEqual((output / 'compile.log').read_bytes(), b'no compiler output artifact')
+
+    def test_compile_failure_timeout_and_retry_keep_original_artifacts(self):
+        from tools.native_test_cohort import compile_program
+
+        for failure in ('exit', 'timeout', 'empty'):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as directory:
+                output = Path(directory)
+                package = output / 'probe.prg'
+                package.write_bytes(b'old program')
+                debug = package.with_suffix('.prg.debug.xml')
+                debug.write_bytes(b'old debug')
+                command = ['compiler', '-o', str(package)]
+
+                def failed(*args, **kwargs):
+                    self.assertIsNone(kwargs["timeout"])
+                    if failure == 'timeout':
+                        raise subprocess.TimeoutExpired(command, 120, output=b'timeout evidence')
+                    package.write_bytes(b'partial program' if failure == 'exit' else b'')
+                    return SimpleNamespace(returncode=1 if failure == 'exit' else 0, stdout=b'failure evidence')
+
+                with patch('tools.native_test_cohort.subprocess.run', side_effect=failed):
+                    if failure == 'timeout':
+                        with self.assertRaises(subprocess.TimeoutExpired):
+                            compile_program(command, output)
+                    elif failure == 'empty':
+                        with self.assertRaisesRegex(RuntimeError, 'fresh compiled program'):
+                            compile_program(command, output)
+                    else:
+                        self.assertEqual(compile_program(command, output).returncode, 1)
+                history = output / 'previous-compilations'
+                original = next(path for path in history.glob('*/probe.prg') if path.read_bytes() == b'old program')
+                self.assertEqual(original.with_suffix('.prg.debug.xml').read_bytes(), b'old debug')
+                self.assertEqual((output / 'compile.log').read_bytes(),
+                                 b'timeout evidence' if failure == 'timeout' else b'failure evidence')
+
+                def recovered(*args, **kwargs):
+                    self.assertIsNone(kwargs["timeout"])
+                    package.write_bytes(b'fresh program')
+                    return SimpleNamespace(returncode=0, stdout=b'recovered')
+
+                with patch('tools.native_test_cohort.subprocess.run', side_effect=recovered):
+                    self.assertEqual(compile_program(command, output).returncode, 0)
+                self.assertEqual(package.read_bytes(), b'fresh program')
+                self.assertEqual(original.read_bytes(), b'old program')
+                if failure == 'exit':
+                    self.assertTrue(any(path.read_bytes() == b'partial program' for path in history.glob('*/probe.prg')))
+
     def test_current_generated_mutation_refuses_before_launch(self):
         for mutation in ('manifest', 'resource', 'added-test-source', 'source-drift'):
             with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as directory:
@@ -936,8 +1015,6 @@ class CurrentRunnerCohortRecovery(unittest.TestCase):
             self.assertFalse((output / 'receipt.json').exists())
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class MarkerNativeAuditRecovery(unittest.TestCase):
@@ -1113,3 +1190,81 @@ finally{fs.rmSync(root,{recursive:true,force:true});}
         "validMask": base64.b64encode(self.png_bytes(b"\0" + b"\xff" * 8 + b"\0" + b"\xff" * 8,
                                                      width=2, height=2, color_type=6)).decode()})
         self.assertEqual(observed, {"refused": True, "passed": False, "positive": True})
+
+    def test_null_marker_rejects_nonfinite_size_and_each_changed_replica(self):
+        import base64
+
+        def image(rgb):
+            raw = b"\0" + rgb * 2 + b"\0" + rgb * 2
+            return base64.b64encode(self.png_bytes(raw, width=2, height=2)).decode()
+
+        observed = self.node("""
+const fs=require('fs'),path=require('path'),os=require('os'),cp=require('child_process');
+const fixture=JSON.parse(fs.readFileSync(0,'utf8')),root=fs.mkdtempSync(path.join(os.tmpdir(),'sf-marker-null-independent-'));
+cp.execFileSync=(command,args)=>fs.copyFileSync(args[3],args[5]);
+const {audit}=require('./tools/audit_marker_native.js');
+function execute(size,changed) {
+  for(let i=0;i<4;i++) {
+    const stem=path.join(root,String(i));
+    fs.writeFileSync(stem+'.jpg',Buffer.from(changed===i?fixture.white:fixture.black,'base64'));
+    fs.writeFileSync(stem+'.json',JSON.stringify({viewport:[2,2],trials:[{
+      candidate:'a',scene:'s',size,on:i<2,nonMarker:{fixed:true},faceRect:{x:0,y:0,w:2,h:2}
+    }]}));
+  }
+  try { return {passed:audit({controls:[{records:[{candidate:'a',scene:'s',observation:{marker:{anchor:null}}}]}],generations:[]},root).rows[0].passed}; }
+  catch(error) { return {passed:false,error:String(error)}; }
+}
+try {
+  const cases={valid:execute(2,-1),invalidSize:execute('not-a-number',-1)};
+  for(let replica=0;replica<4;replica++)cases['changed'+replica]=execute(2,replica);
+  console.log(JSON.stringify(cases));
+} finally { fs.rmSync(root,{recursive:true,force:true}); }
+""", {"white": image(b"\xff\xff\xff"), "black": image(b"\0\0\0")})
+        self.assertTrue(observed.pop("valid")["passed"])
+        for name, result in observed.items():
+            with self.subTest(case=name):
+                self.assertFalse(result["passed"])
+
+    def test_full_canvas_marker_mask_uses_bounded_numeric_reductions(self):
+        import base64
+
+        size = 390
+        def image(channels, value):
+            raw = (b"\0" + bytes([value]) * size * channels) * size
+            return base64.b64encode(self.png_bytes(raw, width=size, height=size,
+                                                   color_type=6 if channels == 4 else 2)).decode()
+
+        observed = self.node("""
+const fs=require('fs'),path=require('path'),os=require('os'),cp=require('child_process');
+const fixture=JSON.parse(fs.readFileSync(0,'utf8')),root=fs.mkdtempSync(path.join(os.tmpdir(),'sf-marker-full-mask-'));
+cp.execFileSync=(command,args)=>fs.copyFileSync(args[3],args[5]);
+const {audit}=require('./tools/audit_marker_native.js'),size=390;
+for(let i=0;i<4;i++) {
+  const stem=path.join(root,String(i));fs.writeFileSync(stem+'.jpg',Buffer.from(i<2?fixture.white:fixture.black,'base64'));
+  fs.writeFileSync(stem+'.json',JSON.stringify({viewport:[size,size],trials:[{candidate:'a',scene:'s',size,on:i<2,nonMarker:{fixed:true},faceRect:{x:0,y:0,w:size,h:size}}]}));
+}
+const assets={};for(const part of ['glyph','core','halo'])assets[size+'/'+part+'/visible']='data:image/png;base64,'+fixture.mask;
+const record={candidate:'a',scene:'s',assetKey:'asset',observation:{marker:{anchor:[195,195],masks:{390:{parts:{glyph:{bounds:{x:0,y:0,w:size,h:size}}}}}}}};
+try {const result=audit({controls:[{records:[record]}],generations:[],assets:{asset:{assets}}},root);console.log(JSON.stringify(result.rows[0]));}
+catch(error) {console.log(JSON.stringify({passed:false,error:String(error)}));}
+finally {fs.rmSync(root,{recursive:true,force:true});}
+""", {'white': image(3, 255), 'black': image(3, 0), 'mask': image(4, 255)})
+        self.assertTrue(observed['passed'], observed)
+        for part in ('core', 'halo'):
+            self.assertEqual(observed[part]['eligible'], size * size)
+            self.assertEqual(observed[part]['minContrast'], 21)
+            self.assertEqual(observed[part]['supportFraction'], 1)
+
+    def test_direct_entry_declares_all_test_classes_before_unittest_main(self):
+        import ast
+
+        tree = ast.parse(Path(__file__).read_text())
+        main = next(node for node in tree.body if isinstance(node, ast.If) and
+                    isinstance(node.test, ast.Compare) and
+                    isinstance(node.test.left, ast.Name) and node.test.left.id == '__name__')
+        classes = [node for node in tree.body if isinstance(node, ast.ClassDef)]
+        self.assertTrue(all(node.end_lineno < main.lineno for node in classes))
+
+
+if __name__ == "__main__":
+    unittest.main()

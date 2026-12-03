@@ -1,0 +1,21 @@
+------------------------------------------------------------------------------
+Executing test timerCallbackFailureReleasesAndRecovers...
+
+Error: Unhandled Exception
+Exception: injected deferred work failure
+Stack: 
+  - resumeAfterFrame() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/ResourceEffects.mc:93 0x1001a34f 
+  - fire() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/source/SpaceFoxView.mc:30 0x10023028 
+  - fire() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/GeneratedOwners.mc:306 0x1001c22a 
+  - timerCallbackFailureReleasesAndRecovers() at /Users/jekamas/projects/SpaceFox-worktrees/fr165m-store31-complete-audit-20261202/watchface/stm-property-tests/ResourceEffects.mc:98 0x1000783a 
+  - evaluate_test_entries_120_to_144() at /Users/jekamas/.codex/tmp/spacefox-store31-native-red/gen/006-B4433-00/source/UnitTests.mcgen:512 0x1001f15e 
+  - runTest() at /Users/jekamas/.codex/tmp/spacefox-store31-native-red/gen/006-B4433-00/source/UnitTests.mcgen:555 0x100207c7 
+ERROR
+
+==============================================================================
+RESULTS
+Test:                                   Status:
+timerCallbackFailureReleasesAndRecovers ERROR
+Ran 1 test
+
+FAILED (passed=0, failed=0, errors=1)
