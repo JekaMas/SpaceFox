@@ -320,12 +320,33 @@
   "external_evidence": [
     {
       "id": "hosted-first-and-natural",
-      "status": "pending",
+      "status": "observed_pass",
       "depends_on": [
         "final",
         "existing-cli"
       ],
-      "observable": "Normal hosted manual and natural callbacks complete under the merged source and preserve exact public schedule evidence."
+      "observable": "Normal hosted manual and natural callbacks complete under the merged source and preserve exact public schedule evidence.",
+      "evidence": [
+        "evidence/HOSTED.json",
+        "evidence/watch-after-catalog-repair.json",
+        "evidence/OBSERVATIONS.md"
+      ],
+      "source_revision": "932bb53f973404bf1d54be6be5db97c3745c733e",
+      "successful_runs": [
+        49258722954,
+        49258749033,
+        49260970792,
+        49261457916
+      ],
+      "observation_scope": "Four full workflows succeeded. Initial push and first natural invocation yielded zero catalog calls. Explicit manual invocation performed two HTTP 200 Agency GETs with independent durable reservations, exact prefix from 16 to 18 append and retained previous complete candidate, then yielded at the quota boundary. A later natural invocation completed successfully. Literal native-header watch readback was generation 574, source epoch 1797242982, age 745 seconds. No hosted transient retry or exact historical OS subtype is claimed.",
+      "metadata_review_instruction_receipt": {
+        "source": "/Users/jekamas/.codex/AGENTS.md",
+        "resolved": "/Users/jekamas/.local/share/agent-workflow/releases/e65e24d3ebe15b00e09a9586f138670571953f84/defaults/personal.md",
+        "bytes": 8599,
+        "sha256": "81fa2c1aa78e491744ac46dfd13581293fc97137d5a82d139c8adc744372926b",
+        "read": "Own complete tool delivery at hosted catalog closure resume.",
+        "at": "2026-12-14T10:23:06.341712+00:00"
+      }
     }
   ]
 }

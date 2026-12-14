@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "observedAt": "2026-12-14T10:22:07.582093+00:00",
+  "sourceRevision": "932bb53f973404bf1d54be6be5db97c3745c733e",
+  "reviewedAuthor": "9aab712c0b63741e3a6157ccb189afee4955ff65",
+  "status": "MANUAL_AND_TWO_NATURAL_WORKFLOWS_SUCCESS",
+  "runs": [
+    {
+      "role": "push",
+      "conclusion": "success",
+      "createdAt": "2026-12-14T09:51:53Z",
+      "databaseId": 49258722954,
+      "event": "push",
+      "headSha": "932bb53f973404bf1d54be6be5db97c3745c733e",
+      "status": "completed",
+      "updatedAt": "2026-12-14T09:57:14Z",
+      "url": "https://github.com/JekaMas/SpaceFox/actions/runs/49258722954"
+    },
+    {
+      "role": "natural-first",
+      "conclusion": "success",
+      "createdAt": "2026-12-14T09:52:02Z",
+      "databaseId": 49258749033,
+      "event": "workflow_dispatch",
+      "headSha": "932bb53f973404bf1d54be6be5db97c3745c733e",
+      "status": "completed",
+      "updatedAt": "2026-12-14T10:03:56Z",
+      "url": "https://github.com/JekaMas/SpaceFox/actions/runs/49258749033"
+    },
+    {
+      "role": "manual-real-catalog",
+      "conclusion": "success",
+      "createdAt": "2026-12-14T10:04:22Z",
+      "databaseId": 49260970792,
+      "event": "workflow_dispatch",
+      "headSha": "932bb53f973404bf1d54be6be5db97c3745c733e",
+      "status": "completed",
+      "updatedAt": "2026-12-14T10:14:48Z",
+      "url": "https://github.com/JekaMas/SpaceFox/actions/runs/49260970792"
+    },
+    {
+      "role": "natural-second",
+      "conclusion": "success",
+      "createdAt": "2026-12-14T10:07:02Z",
+      "databaseId": 49261457916,
+      "event": "workflow_dispatch",
+      "headSha": "932bb53f973404bf1d54be6be5db97c3745c733e",
+      "status": "completed",
+      "updatedAt": "2026-12-14T10:19:55Z",
+      "url": "https://github.com/JekaMas/SpaceFox/actions/runs/49261457916"
+    },
+    {
+      "role": "third-natural-real-catalog",
+      "conclusion": "success",
+      "createdAt": "2026-12-14T10:22:02Z",
+      "databaseId": 49264142132,
+      "event": "workflow_dispatch",
+      "headSha": "932bb53f973404bf1d54be6be5db97c3745c733e",
+      "status": "completed",
+      "updatedAt": "2026-12-14T10:27:55Z",
+      "url": "https://github.com/JekaMas/SpaceFox/actions/runs/49264142132"
+    }
+  ],
+  "literalConsumer": {
+    "url": "https://jekamas.github.io/SpaceFox/watch.json",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "bytes": 2667,
+    "contentType": "application/json; charset=utf-8",
+    "publisher": {
+      "generation": 574,
+      "instance": "40655f8a46c4c47ecb6f6d4a8608bde8396c6c440807e09d962b1f7fde006204",
+      "selectionValidatedUtc": 1797242982
+    },
+    "ageSeconds": 745,
+    "rocket": "Electron",
+    "futureEntries": 2
+  },
+  "actualCatalogFetch": {
+    "run": 49260970792,
+    "http200Pages": 2,
+    "prefixBefore": 16,
+    "prefixAfter": 18,
+    "offsets": [
+      200,
+      220
+    ],
+    "separateQuotaReservationPerGET": true,
+    "originalPagesAndCompleteCandidatePreserved": true,
+    "statusAfterFetches": "yielded at shared source-first quota boundary",
+    "exactGitReceipt": "/Users/jekamas/.codex/tmp/spacefox-catalog-live-gate-DC6AV0rn/manual-exact-catalog-append/result.json"
+  },
+  "honestyBoundaries": {
+    "historicalFailureOSSubtype": "Old generic logs do not preserve it. No exact subtype inferred.",
+    "retryProof": "Real subprocess/loopback disconnect, timeout and direct/wrapped TLS EOF controls plus independent durable quota/deferral checks.",
+    "hostedTransientRetry": "No claim that a live network fault occurred in these successful invocations.",
+    "quotaYields": "Initial push and first natural collected0pages because launch work had priority. Manual collection performed2realGETs.",
+    "physicalWatch": "HTTP/native-request-header readback, no physical execution claim."
+  },
+  "scope": "Existing Pages repair unchanged. Classified one-shot catalog retry and separate failed/successful reservations under original request caps. Persistent/hard errors remain visible.",
+  "additionalAutomaticCatalogFetch": {
+    "run": 49264142132,
+    "requests": 4,
+    "status": "partial",
+    "atUTC": "2026-12-14T10:27:51Z",
+    "logReceipt": "/Users/jekamas/.codex/tmp/spacefox-catalog-reliability-20261214-cfawqge6/natural-third-metadata-log/result.json",
+    "scope": "Four live GETs under normal allowance. No live transient retry claimed."
+  }
+}
