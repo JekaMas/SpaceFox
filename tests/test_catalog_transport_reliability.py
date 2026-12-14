@@ -5,9 +5,11 @@ from email.utils import formatdate
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from io import StringIO
 from subprocess import CompletedProcess
+from ssl import SSLCertVerificationError, SSLEOFError, SSLError
+from urllib.error import URLError
 import threading
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from tests import test_current_metadata_publisher as metadata_fixture
 from tests.test_current_motion_publisher import NOW, captured_starship
@@ -194,6 +196,27 @@ class CatalogTransportReliabilityTest(unittest.TestCase):
                 transport.get(base + self.first)
             self.assertNotIsInstance(error.exception, catalog_refresh.CatalogHTTPUnavailable)
             self.assertNotIn('private worker text', str(error.exception))
+
+    def test_tls_eof_is_retryable_while_certificate_and_protocol_errors_are_hard(self):
+        for failure, expected_kind, expected_error in (
+            (SSLEOFError('private TLS EOF'), 'unavailable', catalog_refresh.CatalogHTTPUnavailable),
+            (SSLCertVerificationError('private certificate'), 'refused', RefreshError),
+            (SSLError('private TLS protocol'), 'refused', RefreshError),
+        ):
+            for wrapped in (False, True):
+                with self.subTest(failure=type(failure).__name__, wrapped=wrapped):
+                    opener = Mock()
+                    opener.open.side_effect = URLError(failure) if wrapped else failure
+                    with patch.object(catalog_refresh, 'build_opener', return_value=opener):
+                        message = catalog_refresh._catalog_http_worker('https://example.invalid/catalog', None)
+                    self.assertEqual(message[0], expected_kind)
+                    self.assertNotIn('private', message[1])
+                    worker = CompletedProcess([], 0, catalog_refresh.json.dumps(message).encode(), b'')
+                    with patch.object(catalog_refresh.subprocess, 'run', return_value=worker), \
+                            self.assertRaises(expected_error) as error:
+                        catalog_refresh.CatalogHTTPTransport().get('https://example.invalid/catalog')
+                    self.assertEqual(isinstance(error.exception, catalog_refresh.CatalogHTTPUnavailable),
+                                     expected_kind == 'unavailable')
 
     def test_retry_cannot_spend_space_reserved_for_the_primary_schedule(self):
         calls = []

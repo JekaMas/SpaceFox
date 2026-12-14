@@ -11,6 +11,7 @@ import math
 from pathlib import Path
 import re
 from socket import EAI_AGAIN, gaierror
+from ssl import SSLEOFError
 import subprocess
 import sys
 import time
@@ -301,11 +302,11 @@ class CatalogHTTPTransport:
                     raise CatalogHTTPUnavailable(_READ_DEADLINE)
                 require(length is None or total == int(length), 'truncated catalog HTTP body')
                 return Response(200, result_headers, b''.join(parts))
-        except (URLError, TimeoutError, ConnectionError) as error:
+        except (URLError, TimeoutError, ConnectionError, SSLEOFError) as error:
             reason = error.reason if isinstance(error, URLError) else error
             if isinstance(reason, TimeoutError):
                 raise CatalogHTTPUnavailable(_SOCKET_TIMEOUT) from error
-            if isinstance(reason, ConnectionError) or (isinstance(reason, gaierror) and reason.errno == EAI_AGAIN):
+            if isinstance(reason, (ConnectionError, SSLEOFError)) or (isinstance(reason, gaierror) and reason.errno == EAI_AGAIN):
                 raise CatalogHTTPUnavailable(_CONNECTION_INTERRUPTED) from error
             raise RefreshError('catalog HTTP connection failed') from error
         except (OSError, AttributeError) as error:

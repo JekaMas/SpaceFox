@@ -1,0 +1,67 @@
+{
+  "status": "GREEN",
+  "at": "2026-12-14T09:50:33.426341+00:00",
+  "author_candidate": "9aab712c0b63741e3a6157ccb189afee4955ff65",
+  "source_base": "f7533a8d518fb4d90d769dcf35fc48bcbaaea1d1",
+  "scope": "Catalog transient GET retry, worker classification, durable request accounting and normal source-first authority. Hosted deployment remains pending.",
+  "finding": {
+    "trigger": "Abrupt TLS SSLEOFError, direct or URLError-wrapped, was refused as a hard error.",
+    "repair": "Explicitly classify only SSLEOFError as the existing connection-interrupted outcome. Certificate verification and other SSL protocol errors retain hard refusal. No historical hosted subtype inferred.",
+    "red": "/Users/jekamas/.codex/tmp/spacefox-catalog-peer-ec56vh_2/tls-red/result.json",
+    "green": "/Users/jekamas/.codex/tmp/spacefox-catalog-peer-ec56vh_2/tls-green/result.json"
+  },
+  "retained_author_green": {
+    "receipt_directory": "/Users/jekamas/.codex/tmp/spacefox-catalog-reliability-author-GEiHmeqH",
+    "selection": "6 focused transport/retry tests, 1 existing normal metadata CLI test and 1 actual-worker conditional304 control. Exact executed inputs unchanged by narrow SSL exception subtype addition."
+  },
+  "independent_results": {
+    "original_four": "/Users/jekamas/.codex/tmp/spacefox-catalog-peer-ec56vh_2/controls/result.json",
+    "tls_classification_and_last_slot_composition": "/Users/jekamas/.codex/tmp/spacefox-catalog-peer-ec56vh_2/tls-composition/result.json",
+    "new_permanent_ssl_regression": "/Users/jekamas/.codex/tmp/spacefox-catalog-peer-ec56vh_2/tls-green/result.json",
+    "existing_shared_quota": "/Users/jekamas/.codex/tmp/spacefox-catalog-peer-ec56vh_2/shared-quota-corrected/result.json",
+    "properties": [
+      "one retry consumes a fresh reserved slot and can succeed in the last invocation slot",
+      "TLS EOF classification crosses worker and parent envelope into normal collector retry",
+      "certificate, generic SSL protocol and permanent DNS failures stay hard, temporary DNS and socket interruption are retryable",
+      "catalog cooldown omission accepts only failed catalog purpose without Retry-After or acceptance retention",
+      "primary schedule becoming due before second reservation defers without a second GET",
+      "existing shared schedule/catalog/version15-per-hour quota survives reopen and refuses exhaustion"
+    ],
+    "original_control_scope": "Two original controls unaffected by SSL repair retained. Classification and last-slot controls rerun with TLS repair and composed real durable authority. Controlled external network/process ports, no live provider calls."
+  },
+  "preserved_failures": {
+    "tls_original": "Two reproduced SSLEOF classification failures retained.",
+    "selector_loader": "/Users/jekamas/.codex/tmp/spacefox-catalog-peer-ec56vh_2/shared-quota/result.json",
+    "selector_disposition": "Initial wrong test class name caused loader ERROR. Corrected intended existing class selector passed.",
+    "historical_author": "Two baseline empty accepted-future source gates and original author RED receipts retained by author, outside this transport repair."
+  },
+  "lint": {
+    "receipt": "/Users/jekamas/.codex/tmp/spacefox-catalog-peer-ec56vh_2/lint/result.json",
+    "status": "SAME_87_BASELINE_FINDINGS_ZERO_INTRODUCED",
+    "comparison": "Author/current diagnostic code and message sequence equal."
+  },
+  "source_identities": {
+    "tools/spacefox/catalog_refresh.py": "602124ee0e8bfdd6ce1ec23c1f7fc65010e9ba54a525f893cf2a3449e131a129",
+    "tools/spacefox/publisher.py": "4f0817f5e379bc5b5c6517555fb922b6ecc75ff0fe2f5f190c00530a5a63adfa",
+    "tests/test_catalog_transport_reliability.py": "c2eb443af8c572f5e575bf32ca695896dc11d6a7007c9e9176615254edf824dd"
+  },
+  "applicability": "Pages/site transport and exact closure unchanged. Publisher finish_request default false retains prior outcome/backoff behavior, supplemented by direct purpose restrictions and existing shared-quota control. Original32 Pages/site and4peer controls retain source domains.",
+  "instruction_receipt": {
+    "source": "/Users/jekamas/.codex/AGENTS.md",
+    "resolved": "/Users/jekamas/.local/share/agent-workflow/releases/e65e24d3ebe15b00e09a9586f138670571953f84/defaults/personal.md",
+    "bytes": 8599,
+    "sha256": "81fa2c1aa78e491744ac46dfd13581293fc97137d5a82d139c8adc744372926b",
+    "read": "Own complete tool delivery at catalog reliability batch start."
+  },
+  "settings": {
+    "retained_submitted_agent": "gpt-6.1-sol/high/fork_turns=none as previously reported by parent",
+    "effective_backend_model_context": "Unexposed",
+    "run_command_deadline": null,
+    "output": "Full command byte streams retained, display limits remain.",
+    "external_paid_model_calls": 0,
+    "spend": "Unknown model spend, no local or external model calls.",
+    "jbcontext": "Unavailable optional AI entitlement per current parent environment observation."
+  },
+  "remaining": "Root merge, actual manual and natural whole workflow observations, current public freshness. Deployment task remains OPEN.",
+  "frozen": true
+}
