@@ -1,0 +1,59 @@
+{
+  "status": "GREEN",
+  "reviewed_commit": "7612510ab856e97f8c9f91b4ed62c53fa3230a05",
+  "at": "2026-12-14T07:46:37.197015+00:00",
+  "scope": "Independent backend same-resource Pages readback recovery and exact pre-POST source-group review. Live manual/natural publication pending Root observations.",
+  "findings": [],
+  "production_fixes": [],
+  "retained_author_tests": {
+    "passed": 32,
+    "receipt_directory": "/Users/jekamas/.codex/tmp/spacefox-restore-author-9JhxJVCQ",
+    "scope": "18 transport/freshness/pre-POST/deadline, 8 closure, 4 durable ordering, 2 normal prepare/quota. Original four RED controls retained. No semantic input changed in peer review."
+  },
+  "independent_controls": {
+    "passed": 4,
+    "controls": [
+      "finite spelling exhaustion preserves origin, decoded path and literal .txt suffix",
+      "empty recovery preserves global HTTP-status retry budget",
+      "first substantive response stops recovery before later healthy spelling",
+      "real HTTP worker still refuses wrong text MIME after encoded spelling"
+    ],
+    "initial_run": "/Users/jekamas/.codex/tmp/spacefox-restore-peer-9xepc_41/controls/result.json",
+    "corrected_mime_run": "/Users/jekamas/.codex/tmp/spacefox-restore-peer-9xepc_41/corrected-mime/result.json",
+    "original_source": "/Users/jekamas/.codex/tmp/spacefox-restore-peer-9xepc_41/peer_controls-original.py",
+    "current_source": "/Users/jekamas/.codex/tmp/spacefox-restore-peer-9xepc_41/peer_controls.py",
+    "failure_disposition": "Initial MIME control correctly raised CloudError, but its regex expected the internal diagnostic. Existing HTTP.request wraps it in the public HTTP deadline/transport message. Corrected only that oracle and reran that single case, PASS. Three unchanged passing controls retained."
+  },
+  "review_boundaries": [
+    "literal request first, finite equivalent unreserved filename spellings only after empty HTTP200 with positive expected bound",
+    "origin, decoded resource and literal .txt MIME suffix retained",
+    "persistent empty and first substantive mismatch refuse exact closure",
+    "ending root, authenticated complete delivery, CAS, deployment finality, quotas and source epochs retained",
+    "pre-POST admission requires one whole recognized reader group, mixed groups refuse"
+  ],
+  "input_identities": {
+    "tools/spacefox/cloud.py": "2f765e49a5ad75e7147d10597e832fe11e5c1c3ab3d8169d368b278081c83d0a",
+    "tests/test_basic_publisher_clock.py": "aa38b8723b50ab970ea9bf5e833a964bbfe9ad053523cae6999a4ad508583498",
+    "tests/test_pages_readback_freshness.py": "79bb0bd6113f1703ab1a55058c5a0c2409652818a7b2aad61699c370772fd0c8"
+  },
+  "instruction_receipt": {
+    "source": "/Users/jekamas/.codex/AGENTS.md",
+    "resolved": "/Users/jekamas/.local/share/agent-workflow/releases/e65e24d3ebe15b00e09a9586f138670571953f84/defaults/personal.md",
+    "bytes": 8599,
+    "sha256": "81fa2c1aa78e491744ac46dfd13581293fc97137d5a82d139c8adc744372926b",
+    "read": "Own complete tool delivery at this resumed batch start."
+  },
+  "runtime_settings": {
+    "submitted_original_retained_agent": "gpt-6.1-sol, high, fork_turns=none as reported by parent in retained task",
+    "effective_backend_model_context": "Unexposed",
+    "command_runner": "run-command, no selected deadline, full byte streams retained",
+    "optional_jbcontext": "Unavailable AI entitlement per current parent environment observation",
+    "external_paid_model_calls": 0,
+    "model_spend": "Unknown"
+  },
+  "remaining": [
+    "Root manual provider refresh, exact public readback including native literal watch.json consumer URL",
+    "Root ordinary natural dispatch completion and real public source age"
+  ],
+  "frozen": true
+}
