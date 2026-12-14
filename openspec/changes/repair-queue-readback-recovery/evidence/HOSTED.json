@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "observedAt": "2026-12-14T08:14:42.817916+00:00",
+  "codeRevision": "6aa1519c3498cb4969214d81805186d74906b9a4",
+  "authorCodeCommit": "7612510ab856e97f8c9f91b4ed62c53fa3230a05",
+  "publisherBefore": {
+    "generation": 570,
+    "selectionValidatedUtc": 1797205187
+  },
+  "publisherAfter": {
+    "generation": 571,
+    "instance": "40655f8a46c4c47ecb6f6d4a8608bde8396c6c440807e09d962b1f7fde006204",
+    "selectionValidatedUtc": 1797234632
+  },
+  "ageSeconds": 1450,
+  "literalNativeConsumerReadback": {
+    "url": "https://jekamas.github.io/SpaceFox/watch.json",
+    "requestHeaders": {
+      "Accept": "application/json"
+    },
+    "status": 200,
+    "bytes": 2667,
+    "contentType": "application/json; charset=utf-8",
+    "lastModified": "Mon, 14 Dec 2026 07:53:29 GMT",
+    "futureCount": 2,
+    "rocket": "Electron",
+    "operator": "Rocket Lab",
+    "site": "NZ \u00b7 Launch Complex 1"
+  },
+  "successfulRuns": [
+    {
+      "role": "repair-publication",
+      "conclusion": "success",
+      "createdAt": "2026-12-14T07:48:11Z",
+      "databaseId": 49238329928,
+      "event": "push",
+      "headSha": "6aa1519c3498cb4969214d81805186d74906b9a4",
+      "name": "SpaceFox serialized feed",
+      "status": "completed",
+      "updatedAt": "2026-12-14T07:56:48Z",
+      "url": "https://github.com/JekaMas/SpaceFox/actions/runs/49238329928"
+    },
+    {
+      "role": "manual-validation",
+      "conclusion": "success",
+      "createdAt": "2026-12-14T07:58:58Z",
+      "databaseId": 49239886409,
+      "event": "workflow_dispatch",
+      "headSha": "6aa1519c3498cb4969214d81805186d74906b9a4",
+      "name": "SpaceFox serialized feed",
+      "status": "completed",
+      "updatedAt": "2026-12-14T08:05:23Z",
+      "url": "https://github.com/JekaMas/SpaceFox/actions/runs/49239886409"
+    },
+    {
+      "role": "post-backoff-natural",
+      "conclusion": "success",
+      "createdAt": "2026-12-14T08:07:02Z",
+      "databaseId": 49241090671,
+      "event": "workflow_dispatch",
+      "headSha": "6aa1519c3498cb4969214d81805186d74906b9a4",
+      "name": "SpaceFox serialized feed",
+      "status": "completed",
+      "updatedAt": "2026-12-14T08:11:45Z",
+      "url": "https://github.com/JekaMas/SpaceFox/actions/runs/49241090671"
+    },
+    {
+      "role": "automatic-freshness",
+      "conclusion": "success",
+      "createdAt": "2026-12-14T08:07:05Z",
+      "databaseId": 49241097925,
+      "event": "workflow_run",
+      "headSha": "6aa1519c3498cb4969214d81805186d74906b9a4",
+      "name": "SpaceFox schedule freshness",
+      "status": "completed",
+      "updatedAt": "2026-12-14T08:07:13Z",
+      "url": "https://github.com/JekaMas/SpaceFox/actions/runs/49241097925"
+    }
+  ],
+  "initialManualDispatch": {
+    "id": 49238330182,
+    "status": "cancelled",
+    "reason": "GitHub pending concurrency slot replaced by the next natural dispatch while the manually pushed repair publication remained active."
+  },
+  "catalogTransient": {
+    "failedNatural": 49238888885,
+    "failure": "catalog HTTP deadline or worker failed",
+    "sourceImpact": "Live generation571/source validation and prior accepted catalog stayed intact",
+    "backoffSeconds": 300,
+    "backoffUntilUTC": "2026-12-14T08:05:44Z",
+    "guardedManual": {
+      "id": 49239886409,
+      "result": "yielded, requests0 during backoff"
+    },
+    "postBackoffNatural": {
+      "id": 49241090671,
+      "result": "partial, requests4",
+      "priorPages": 4,
+      "newTotalPages": 8,
+      "failedPageRetried": "Countries offset80",
+      "failedRequestRecordPreserved": true
+    },
+    "loopbackProof": "/Users/jekamas/.codex/tmp/spacefox-catalog-restore-author-OQlqA4oc/loopback-recovery-future-selection/result.json",
+    "hostedExactProof": "/Users/jekamas/.codex/tmp/spacefox-catalog-restore-author-OQlqA4oc/hosted-resume-exact/result.json",
+    "disposition": "Observed transient plus proven ordinary recovery. Hosted internal worker cause remains unobserved. No additional production patch needed."
+  },
+  "acceptance": "Fresh default literal snapshot, successful manual publisher path, successful natural timer path and successful automatic freshness check observed. No provider timestamp or authority reset."
+}

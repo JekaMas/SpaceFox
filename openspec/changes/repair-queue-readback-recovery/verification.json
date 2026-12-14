@@ -547,22 +547,73 @@
   "external_evidence": [
     {
       "id": "manual-release",
-      "status": "pending",
+      "status": "observed_pass",
       "depends_on": [
         "transport",
         "closure",
         "ordering",
         "normal-prepare"
       ],
-      "observable": "Ordinary manual Actions run makes fresh validation, exact finality, promotion and literal public watch bytes visible."
+      "observable": "Ordinary manual Actions run makes fresh validation, exact finality, promotion and literal public watch bytes visible.",
+      "evidence": [
+        "evidence/HOSTED.json",
+        "evidence/watch-after-restore.json",
+        "evidence/feed-after-restore.json"
+      ],
+      "runs": [
+        49238329928,
+        49239886409
+      ],
+      "observation_scope": "The manually deployed repair triggered push publication with genuine provider validation. The subsequent explicit manual run successfully validated the fresh publication. Its metadata collector yielded with zero requests during backoff."
     },
     {
       "id": "natural-follow-up",
-      "status": "pending",
+      "status": "observed_pass",
       "depends_on": [
         "manual-release"
       ],
-      "observable": "Next natural Cloudflare dispatch completes normally and the literal public watch snapshot remains fresh."
+      "observable": "Next natural Cloudflare dispatch completes normally and the literal public watch snapshot remains fresh.",
+      "evidence": [
+        "evidence/HOSTED.json",
+        "evidence/watch-after-restore.json",
+        "evidence/feed-after-restore.json"
+      ],
+      "runs": [
+        49241090671,
+        49241097925
+      ],
+      "observation_scope": "Ordinary external Cloudflare timer dispatch and automatic freshness succeeded. Literal native Accept application/json readback returned generation571 with source age1450seconds at the recorded observation."
     }
-  ]
+  ],
+  "hosted_completion": {
+    "status": "GREEN",
+    "evidence": [
+      "evidence/HOSTED.json",
+      "evidence/watch-after-restore.json",
+      "evidence/feed-after-restore.json",
+      "evidence/OBSERVATIONS.md",
+      "evidence/PEER.json"
+    ],
+    "code_revision": "6aa1519c3498cb4969214d81805186d74906b9a4",
+    "author_code_commit": "7612510ab856e97f8c9f91b4ed62c53fa3230a05",
+    "successful_runs": {
+      "repair-publication": 49238329928,
+      "manual-validation": 49239886409,
+      "post-backoff-natural": 49241090671,
+      "automatic-freshness": 49241097925
+    },
+    "source_validation_utc": 1797234632,
+    "age_seconds_at_observation": 1450,
+    "observation_utc": "2026-12-14T08:14:42.817916+00:00",
+    "scope": "Genuine provider fetch in push publication after manual code deployment, successful explicit manual validation, natural external-clock dispatch, automatic freshness and literal native consumer URL readback. Manual validation reused the fresh snapshot. Optional catalog transient retained with backoff and observed scheduled resumption. Full traversal continues ordinarily.",
+    "retained_local_results": "32 author tests and 4 independent peer controls, original source domains unchanged.",
+    "metadata_review_instruction_receipt": {
+      "source": "/Users/jekamas/.codex/AGENTS.md",
+      "resolved": "/Users/jekamas/.local/share/agent-workflow/releases/e65e24d3ebe15b00e09a9586f138670571953f84/defaults/personal.md",
+      "bytes": 8599,
+      "sha256": "81fa2c1aa78e491744ac46dfd13581293fc97137d5a82d139c8adc744372926b",
+      "read": "Complete own tool delivery on hosted incident metadata resume.",
+      "at": "2026-12-14T08:16:59.563120+00:00"
+    }
+  }
 }
