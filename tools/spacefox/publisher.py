@@ -1171,11 +1171,15 @@ class Publisher:
             raise StateError('result requires a matching unused durable reservation')
         return doc, request
 
-    def finish_request(self, expected, token, now, outcome, *, retry_after_utc=None, retain_for_acceptance=False):
+    def finish_request(self, expected, token, now, outcome, *, retry_after_utc=None,
+                       retain_for_acceptance=False, catalog_transport_retry=False):
         doc, request = self._result(expected, token, now)
         if outcome not in ('success', 'failed', 'throttled'):
             raise StateError('invalid provider result')
-        if outcome in ('failed', 'throttled') and request['purpose'] != 'schedule':
+        if catalog_transport_retry and (request['purpose'] != 'catalog' or outcome != 'failed'
+                                        or retry_after_utc is not None or retain_for_acceptance):
+            raise StateError('catalog transport retry requires a failed catalog request')
+        if outcome in ('failed', 'throttled') and request['purpose'] != 'schedule' and not catalog_transport_retry:
             deadline = now + 300 if retry_after_utc is None else retry_after_utc
             _utc(deadline)
             if deadline < now + UNCERTAIN_DELAY_SECONDS:

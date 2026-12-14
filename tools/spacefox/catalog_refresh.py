@@ -10,6 +10,7 @@ import json
 import math
 from pathlib import Path
 import re
+from socket import EAI_AGAIN, gaierror
 import subprocess
 import sys
 import time
@@ -28,6 +29,9 @@ MAX_PAGES = 1024
 MAX_ROWS = 20000
 MAX_SOURCE_AGE_SECONDS = 86400
 HTTP_DEADLINE_SECONDS = 20
+_READ_DEADLINE = 'catalog HTTP read deadline exceeded'
+_SOCKET_TIMEOUT = 'catalog HTTP socket timed out'
+_CONNECTION_INTERRUPTED = 'catalog HTTP connection interrupted'
 COLLECTIONS = ('countries', 'organizations', 'models', 'sites')
 # Exact LL2 2.3.0 paths/field names are verified against hash-matched primary
 # archived responses. Unlike the old active/pending subset audit these tables
@@ -41,6 +45,10 @@ PAGE_SIZES = {'countries': 20, 'organizations': 20, 'models': 100, 'sites': 100}
 
 class RefreshError(StateError):
     """Reject invalid source without replacing the previous complete candidate."""
+
+
+class CatalogHTTPUnavailable(RefreshError):
+    """A deadline or interrupted transport prevented a complete HTTP response."""
 
 
 class DuplicateSourceIdentity(RefreshError):
@@ -225,21 +233,33 @@ def normalize_row(collection, row, origin):
 class CatalogHTTPTransport:
     """One credential-free bounded HTTP attempt, no redirects/proxies/retries."""
     def get(self, url, etag=None):
-        code = ('import base64,json,sys; from tools.spacefox.catalog_refresh import CatalogHTTPTransport; '
-                'r=CatalogHTTPTransport()._direct(sys.argv[1],sys.argv[2] or None); '
-                'print(json.dumps([r.status,r.headers,base64.b64encode(r.body).decode("ascii")]))')
+        code = ('import json,sys; from tools.spacefox.catalog_refresh import _catalog_http_worker; '
+                'print(json.dumps(_catalog_http_worker(sys.argv[1], sys.argv[2] or None)))')
         try:
-            r = subprocess.run([sys.executable, '-B', '-c', code, url, etag or ''],
-                               cwd=Path(__file__).resolve().parents[2], stdout=subprocess.PIPE,
-                               stderr=subprocess.PIPE, timeout=HTTP_DEADLINE_SECONDS, check=False)
-            require(r.returncode == 0 and len(r.stdout) <= MAX_PAGE_BYTES * 2, 'bounded catalog HTTP worker failed')
-            status, headers, body = json.loads(r.stdout)
-            raw = base64.b64decode(body, validate=True)
-            require(type(status) is int and type(headers) is dict and len(raw) <= MAX_PAGE_BYTES,
-                    'invalid catalog HTTP worker response')
-            return Response(status, headers, raw)
-        except (subprocess.TimeoutExpired, OSError, ValueError, TypeError) as error:
-            raise RefreshError('catalog HTTP deadline or worker failed') from error
+            result = subprocess.run([sys.executable, '-B', '-c', code, url, etag or ''],
+                                    cwd=Path(__file__).resolve().parents[2], stdout=subprocess.PIPE,
+                                    stderr=subprocess.PIPE, timeout=HTTP_DEADLINE_SECONDS, check=False)
+        except subprocess.TimeoutExpired as error:
+            raise CatalogHTTPUnavailable('catalog HTTP worker deadline exceeded') from error
+        except OSError as error:
+            raise RefreshError('catalog HTTP worker could not start') from error
+        require(result.returncode == 0 and len(result.stdout) <= MAX_PAGE_BYTES * 2,
+                'bounded catalog HTTP worker failed')
+        try:
+            kind, value = json.loads(result.stdout)
+            if kind == 'response':
+                status, headers, body = value
+                raw = base64.b64decode(body, validate=True)
+                require(type(status) is int and type(headers) is dict and len(raw) <= MAX_PAGE_BYTES,
+                        'invalid catalog HTTP worker response')
+                return Response(status, headers, raw)
+        except (ValueError, TypeError) as error:
+            raise RefreshError('invalid catalog HTTP worker response') from error
+        if kind == 'unavailable' and value in (_READ_DEADLINE, _SOCKET_TIMEOUT, _CONNECTION_INTERRUPTED):
+            raise CatalogHTTPUnavailable(value)
+        if kind == 'refused' and isinstance(value, str):
+            raise RefreshError(value)
+        raise RefreshError('invalid catalog HTTP worker response')
 
     def _direct(self, url, etag=None):
         headers = {'Accept': 'application/json', 'Accept-Encoding': 'identity',
@@ -268,7 +288,8 @@ class CatalogHTTPTransport:
                 parts, total = [], 0
                 while response.fp is not None:
                     remaining = deadline - time.monotonic()
-                    require(remaining > 0, 'catalog read deadline exceeded')
+                    if remaining <= 0:
+                        raise CatalogHTTPUnavailable(_READ_DEADLINE)
                     response.fp.raw._sock.settimeout(min(10, remaining))
                     chunk = response.read1(min(8192, MAX_PAGE_BYTES + 1 - total))
                     if not chunk:
@@ -276,10 +297,31 @@ class CatalogHTTPTransport:
                     parts.append(chunk)
                     total += len(chunk)
                     require(total <= MAX_PAGE_BYTES, 'streamed catalog body exceeds bound')
-                require(time.monotonic() <= deadline, 'catalog deadline exceeded')
+                if time.monotonic() > deadline:
+                    raise CatalogHTTPUnavailable(_READ_DEADLINE)
+                require(length is None or total == int(length), 'truncated catalog HTTP body')
                 return Response(200, result_headers, b''.join(parts))
-        except (URLError, OSError, AttributeError) as error:
+        except (URLError, TimeoutError, ConnectionError) as error:
+            reason = error.reason if isinstance(error, URLError) else error
+            if isinstance(reason, TimeoutError):
+                raise CatalogHTTPUnavailable(_SOCKET_TIMEOUT) from error
+            if isinstance(reason, ConnectionError) or (isinstance(reason, gaierror) and reason.errno == EAI_AGAIN):
+                raise CatalogHTTPUnavailable(_CONNECTION_INTERRUPTED) from error
+            raise RefreshError('catalog HTTP connection failed') from error
+        except (OSError, AttributeError) as error:
             raise RefreshError('catalog HTTP failed') from error
+
+
+def _catalog_http_worker(url, etag):
+    # Only fixed messages from the direct adapter cross this boundary.
+    # Unexpected worker failures and raw exception text stay in the child.
+    try:
+        response = CatalogHTTPTransport()._direct(url, etag)
+    except CatalogHTTPUnavailable as error:
+        return 'unavailable', str(error)
+    except RefreshError as error:
+        return 'refused', str(error)
+    return 'response', [response.status, response.headers, base64.b64encode(response.body).decode('ascii')]
 
 
 @dataclass(frozen=True)
@@ -679,6 +721,8 @@ class CatalogRefresh:
             self.journal['staging']['pageSizes'] = dict(PAGE_SIZES)
             self._save(checked_at)
         attempts = 0
+        transport_retry_used = False
+        retry_pending = False
         for _ in range(max_requests):
             stage = self.journal['staging']
             data, collection, url, offset, expected = self._assemble(stage['pages'])
@@ -688,7 +732,9 @@ class CatalogRefresh:
             requested_at = sample()
             token = self.publisher.reserve_catalog(self.publisher.head, requested_at, schedule_max_pages=self.schedule_max_pages)
             if token is None:
-                return RefreshResult('yielded', attempts, self.journal['current'])
+                status = 'deferred_transport' if retry_pending else 'yielded'
+                return RefreshResult(status, attempts, self.journal['current'])
+            retry_pending = False
             cache = self.journal['cache'].get(url)
             etag = None if cache is None else cache['etag']
             received_at = None
@@ -740,8 +786,20 @@ class CatalogRefresh:
                 if token is not None:
                     failed_at = sample() if received_at is None else received_at
                     throttled = response is not None and response.status == 429
-                    self.publisher.finish_request(self.publisher.head, token, failed_at, 'throttled' if throttled else 'failed',
-                                                  retry_after_utc=retry_deadline(response.headers, failed_at) if throttled else None)
+                    retry_pending = (isinstance(error, CatalogHTTPUnavailable) and response is None
+                                     and not transport_retry_used and attempts < max_requests
+                                     and self.publisher.catalog_ready(
+                                         self.publisher.head, failed_at, schedule_max_pages=self.schedule_max_pages,
+                                         provider_ready=False))
+                    if retry_pending:
+                        self.publisher.finish_request(self.publisher.head, token, failed_at, 'failed',
+                                                      catalog_transport_retry=True)
+                        transport_retry_used = True
+                        print(f'catalog transport retry: {error}', file=sys.stderr)
+                        continue
+                    self.publisher.finish_request(
+                        self.publisher.head, token, failed_at, 'throttled' if throttled else 'failed',
+                        retry_after_utc=retry_deadline(response.headers, failed_at) if throttled else None)
                 if isinstance(error, DuplicateSourceIdentity):
                     # A poisoned prefix can reproduce the overlap forever.
                     # Retain complete earlier tables and their exact ages; the

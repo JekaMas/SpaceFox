@@ -1,0 +1,302 @@
+{
+  "schema_version": 2,
+  "change": "repair-catalog-transport-reliability",
+  "requirements": [
+    {
+      "id": "CATALOG",
+      "capability": "catalog-transport-reliability",
+      "title": "Retry an interrupted catalog GET within the existing budget",
+      "fingerprint": "9bc44b92b04b9fd583bb225761092a0527a898a29e8e36df2d27862ff31c9b21"
+    }
+  ],
+  "properties": [
+    {
+      "id": "CATALOG.1",
+      "requirement_id": "CATALOG",
+      "scenarios": [
+        "An interruption has a valid response on retry"
+      ],
+      "statement": "Fresh reservation and intact response are required for each retry.",
+      "owner": "tools/spacefox/catalog_refresh.py"
+    },
+    {
+      "id": "CATALOG.2",
+      "requirement_id": "CATALOG",
+      "scenarios": [
+        "Transport exhaustion remains observable"
+      ],
+      "statement": "Persistent failure preserves the charge and existing backoff, then the exact page resumes.",
+      "owner": "tools/spacefox/catalog_refresh.py"
+    },
+    {
+      "id": "CATALOG.3",
+      "requirement_id": "CATALOG",
+      "scenarios": [
+        "A response or worker is refused"
+      ],
+      "statement": "Malformed data, worker faults and throttling keep their distinct refusal paths.",
+      "owner": "tools/spacefox/catalog_refresh.py"
+    }
+  ],
+  "cases": [
+    {
+      "id": "tests.test_catalog_transport_reliability.CatalogTransportReliabilityTest.test_bad_content_and_retry_after_stay_visible_without_a_retry",
+      "property_id": "CATALOG.3",
+      "test_id": "tests.test_catalog_transport_reliability.CatalogTransportReliabilityTest.test_bad_content_and_retry_after_stay_visible_without_a_retry",
+      "polarity": "negative",
+      "scenario": "A response or worker is refused",
+      "scenario_fingerprint": "7c87e705cd71283811257388094d5d9c613ec30761060b3276889e7672d2dc0d",
+      "source_path": "tests/test_catalog_transport_reliability.py",
+      "invalidation_dependencies": [
+        "tools/spacefox/catalog_refresh.py",
+        "tools/spacefox/publisher.py",
+        "tools/refresh_catalog.py",
+        "tools/spacefox/provider.py",
+        "tests/test_catalog_transport_reliability.py",
+        "tests/fixtures/metadata-current/**"
+      ],
+      "command_id": "final",
+      "state": "observed_pass",
+      "oracle": "Actual local Git authority, loopback HTTP and real bounded worker; local process-launch error is injected.",
+      "substitution": {
+        "classification": "APPROVED_TEST_DOUBLE",
+        "owner_replaced": "External HTTP, Pages or process spawn failure input",
+        "forbidden_claims": [
+          "Live provider behavior",
+          "Physical watch outcomes"
+        ]
+      }
+    },
+    {
+      "id": "tests.test_catalog_transport_reliability.CatalogTransportReliabilityTest.test_disconnect_retries_exact_page_with_a_fresh_reserved_slot",
+      "property_id": "CATALOG.1",
+      "test_id": "tests.test_catalog_transport_reliability.CatalogTransportReliabilityTest.test_disconnect_retries_exact_page_with_a_fresh_reserved_slot",
+      "polarity": "positive",
+      "scenario": "An interruption has a valid response on retry",
+      "scenario_fingerprint": "c59ed8d5b36b86dc2bb4e2abc0199b64863f0e2b35c32f8d0605f303f6779089",
+      "source_path": "tests/test_catalog_transport_reliability.py",
+      "invalidation_dependencies": [
+        "tools/spacefox/catalog_refresh.py",
+        "tools/spacefox/publisher.py",
+        "tools/refresh_catalog.py",
+        "tools/spacefox/provider.py",
+        "tests/test_catalog_transport_reliability.py",
+        "tests/fixtures/metadata-current/**"
+      ],
+      "command_id": "final",
+      "state": "observed_pass",
+      "oracle": "Actual local Git authority, loopback HTTP and real bounded worker; local process-launch error is injected.",
+      "substitution": {
+        "classification": "APPROVED_TEST_DOUBLE",
+        "owner_replaced": "External HTTP, Pages or process spawn failure input",
+        "forbidden_claims": [
+          "Live provider behavior",
+          "Physical watch outcomes"
+        ]
+      }
+    },
+    {
+      "id": "tests.test_catalog_transport_reliability.CatalogTransportReliabilityTest.test_exhausted_request_budget_leaves_a_charged_failure_and_backoff",
+      "property_id": "CATALOG.2",
+      "test_id": "tests.test_catalog_transport_reliability.CatalogTransportReliabilityTest.test_exhausted_request_budget_leaves_a_charged_failure_and_backoff",
+      "polarity": "negative",
+      "scenario": "Transport exhaustion remains observable",
+      "scenario_fingerprint": "b401717bcb5ee794986c510ef3de064c23b3e3bd0bcafa2d7bd2c68f8f16d903",
+      "source_path": "tests/test_catalog_transport_reliability.py",
+      "invalidation_dependencies": [
+        "tools/spacefox/catalog_refresh.py",
+        "tools/spacefox/publisher.py",
+        "tools/refresh_catalog.py",
+        "tools/spacefox/provider.py",
+        "tests/test_catalog_transport_reliability.py",
+        "tests/fixtures/metadata-current/**"
+      ],
+      "command_id": "final",
+      "state": "observed_pass",
+      "oracle": "Actual local Git authority, loopback HTTP and real bounded worker; local process-launch error is injected.",
+      "substitution": {
+        "classification": "APPROVED_TEST_DOUBLE",
+        "owner_replaced": "External HTTP, Pages or process spawn failure input",
+        "forbidden_claims": [
+          "Live provider behavior",
+          "Physical watch outcomes"
+        ]
+      }
+    },
+    {
+      "id": "tests.test_catalog_transport_reliability.CatalogTransportReliabilityTest.test_repeated_disconnect_stops_after_one_retry_and_honors_backoff_after_restart",
+      "property_id": "CATALOG.2",
+      "test_id": "tests.test_catalog_transport_reliability.CatalogTransportReliabilityTest.test_repeated_disconnect_stops_after_one_retry_and_honors_backoff_after_restart",
+      "polarity": "negative",
+      "scenario": "Transport exhaustion remains observable",
+      "scenario_fingerprint": "b401717bcb5ee794986c510ef3de064c23b3e3bd0bcafa2d7bd2c68f8f16d903",
+      "source_path": "tests/test_catalog_transport_reliability.py",
+      "invalidation_dependencies": [
+        "tools/spacefox/catalog_refresh.py",
+        "tools/spacefox/publisher.py",
+        "tools/refresh_catalog.py",
+        "tools/spacefox/provider.py",
+        "tests/test_catalog_transport_reliability.py",
+        "tests/fixtures/metadata-current/**"
+      ],
+      "command_id": "final",
+      "state": "observed_pass",
+      "oracle": "Actual local Git authority, loopback HTTP and real bounded worker; local process-launch error is injected.",
+      "substitution": {
+        "classification": "APPROVED_TEST_DOUBLE",
+        "owner_replaced": "External HTTP, Pages or process spawn failure input",
+        "forbidden_claims": [
+          "Live provider behavior",
+          "Physical watch outcomes"
+        ]
+      }
+    },
+    {
+      "id": "tests.test_catalog_transport_reliability.CatalogTransportReliabilityTest.test_retry_cannot_spend_space_reserved_for_the_primary_schedule",
+      "property_id": "CATALOG.2",
+      "test_id": "tests.test_catalog_transport_reliability.CatalogTransportReliabilityTest.test_retry_cannot_spend_space_reserved_for_the_primary_schedule",
+      "polarity": "negative",
+      "scenario": "Transport exhaustion remains observable",
+      "scenario_fingerprint": "b401717bcb5ee794986c510ef3de064c23b3e3bd0bcafa2d7bd2c68f8f16d903",
+      "source_path": "tests/test_catalog_transport_reliability.py",
+      "invalidation_dependencies": [
+        "tools/spacefox/catalog_refresh.py",
+        "tools/spacefox/publisher.py",
+        "tools/refresh_catalog.py",
+        "tools/spacefox/provider.py",
+        "tests/test_catalog_transport_reliability.py",
+        "tests/fixtures/metadata-current/**"
+      ],
+      "command_id": "final",
+      "state": "observed_pass",
+      "oracle": "Actual local Git authority, loopback HTTP and real bounded worker; local process-launch error is injected.",
+      "substitution": {
+        "classification": "APPROVED_TEST_DOUBLE",
+        "owner_replaced": "External HTTP, Pages or process spawn failure input",
+        "forbidden_claims": [
+          "Live provider behavior",
+          "Physical watch outcomes"
+        ]
+      }
+    },
+    {
+      "id": "tests.test_catalog_transport_reliability.CatalogTransportReliabilityTest.test_worker_deadline_is_classified_separately_from_failure_to_start_the_worker",
+      "property_id": "CATALOG.3",
+      "test_id": "tests.test_catalog_transport_reliability.CatalogTransportReliabilityTest.test_worker_deadline_is_classified_separately_from_failure_to_start_the_worker",
+      "polarity": "negative",
+      "scenario": "A response or worker is refused",
+      "scenario_fingerprint": "7c87e705cd71283811257388094d5d9c613ec30761060b3276889e7672d2dc0d",
+      "source_path": "tests/test_catalog_transport_reliability.py",
+      "invalidation_dependencies": [
+        "tools/spacefox/catalog_refresh.py",
+        "tools/spacefox/publisher.py",
+        "tools/refresh_catalog.py",
+        "tools/spacefox/provider.py",
+        "tests/test_catalog_transport_reliability.py",
+        "tests/fixtures/metadata-current/**"
+      ],
+      "command_id": "final",
+      "state": "observed_pass",
+      "oracle": "Actual local Git authority, loopback HTTP and real bounded worker; local process-launch error is injected.",
+      "substitution": {
+        "classification": "APPROVED_TEST_DOUBLE",
+        "owner_replaced": "External HTTP, Pages or process spawn failure input",
+        "forbidden_claims": [
+          "Live provider behavior",
+          "Physical watch outcomes"
+        ]
+      }
+    },
+    {
+      "id": "tests.test_autonomous_publisher_whole.AutonomousPublisherWholeTest.test_metadata_current_policy_cli_refusals_cas_and_failure_preservation",
+      "property_id": "CATALOG.3",
+      "test_id": "tests.test_autonomous_publisher_whole.AutonomousPublisherWholeTest.test_metadata_current_policy_cli_refusals_cas_and_failure_preservation",
+      "polarity": "negative",
+      "scenario": "A response or worker is refused",
+      "scenario_fingerprint": "7c87e705cd71283811257388094d5d9c613ec30761060b3276889e7672d2dc0d",
+      "source_path": "tests/test_autonomous_publisher_whole.py",
+      "invalidation_dependencies": [
+        "tools/spacefox/catalog_refresh.py",
+        "tools/spacefox/publisher.py",
+        "tools/refresh_catalog.py",
+        "tools/spacefox/provider.py",
+        "tests/test_autonomous_publisher_whole.py",
+        "tests/fixtures/metadata-current/**"
+      ],
+      "command_id": "existing-cli",
+      "state": "observed_pass",
+      "oracle": "Actual local Git authority, loopback HTTP and real bounded worker; local process-launch error is injected.",
+      "substitution": {
+        "classification": "APPROVED_TEST_DOUBLE",
+        "owner_replaced": "External HTTP, Pages or process spawn failure input",
+        "forbidden_claims": [
+          "Live provider behavior",
+          "Physical watch outcomes"
+        ]
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "final",
+      "runner": "command",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_catalog_transport_reliability"
+      ],
+      "cwd": ".",
+      "authority": "local",
+      "expected_markers": [
+        "test_bad_content_and_retry_after_stay_visible_without_a_retry",
+        "test_disconnect_retries_exact_page_with_a_fresh_reserved_slot",
+        "test_exhausted_request_budget_leaves_a_charged_failure_and_backoff",
+        "test_repeated_disconnect_stops_after_one_retry_and_honors_backoff_after_restart",
+        "test_retry_cannot_spend_space_reserved_for_the_primary_schedule",
+        "test_worker_deadline_is_classified_separately_from_failure_to_start_the_worker",
+        "OK"
+      ]
+    },
+    {
+      "id": "existing-cli",
+      "runner": "command",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_autonomous_publisher_whole.AutonomousPublisherWholeTest.test_metadata_current_policy_cli_refusals_cas_and_failure_preservation"
+      ],
+      "cwd": ".",
+      "authority": "local",
+      "expected_markers": [
+        "test_metadata_current_policy_cli_refusals_cas_and_failure_preservation",
+        "OK"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "openspec/changes/repair-catalog-transport-reliability/specs/catalog-transport-reliability/spec.md": "9bc44b92b04b9fd583bb225761092a0527a898a29e8e36df2d27862ff31c9b21",
+    "tests/test_autonomous_publisher_whole.py": "1bd46781cfb3d9521d92588e7b8b07cea341e287ba6841e4990c186b73a6cb4c",
+    "tests/test_catalog_transport_reliability.py": "6a5b7fa5755899c7c4afaf98ad64a8bb2d7738b5cd46ca3906caf00527d75138",
+    "tools/refresh_catalog.py": "6b98e61936e06242bb4beeb37e31db818ddf0486f3589b8a2a364364d9bf2233",
+    "tools/spacefox/catalog_refresh.py": "9d4ca667f436383ade52d6e4908b5162059eb49cb5b3d7040947f1f4988a4b9e",
+    "tools/spacefox/provider.py": "df83aa8b6cd98ced2b7c942e8586cc459e25ff1cc47d6bc248ed933557fbaf8e",
+    "tools/spacefox/publisher.py": "4f0817f5e379bc5b5c6517555fb922b6ecc75ff0fe2f5f190c00530a5a63adfa"
+  },
+  "external_evidence": [
+    {
+      "id": "hosted-first-and-natural",
+      "status": "pending",
+      "depends_on": [
+        "final",
+        "existing-cli"
+      ],
+      "observable": "Normal hosted manual and natural callbacks complete under the merged source and preserve exact public schedule evidence."
+    }
+  ]
+}
