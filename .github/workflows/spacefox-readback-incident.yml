@@ -1,0 +1,22 @@
+name: SpaceFox read-only publisher incident
+on:
+  push:
+    branches:
+      - diagnostic/restore-feed-20261214-c0jcub9o-readback
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/scripts/spacefox-readback-incident.py
+            /tools/
+      - name: Compare actual workflow HTTPS responses against public Git authority
+        run: |
+          python3 -V
+          PYTHONPATH=. python3 -B .github/scripts/spacefox-readback-incident.py
