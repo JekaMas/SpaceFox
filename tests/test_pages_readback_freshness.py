@@ -7,6 +7,7 @@ import json
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
+from urllib.parse import unquote
 
 from tests.test_basic_publisher_clock import http_site
 from tools import check_feed_freshness
@@ -101,6 +102,43 @@ class ReadbackRetries(unittest.TestCase):
                 cloud.Site(site, local_http=True).get('feed.json.txt', 8192)
         self.assertEqual(clock.delays, [])
         self.assertEqual(calls, [('GET', '/feed.json.txt')])
+
+    def test_nonempty_read_budget_keeps_empty_from_authorizing_bootstrap(self):
+        paths = []
+
+        def respond(raw_path, _):
+            paths.append(raw_path)
+            return (200, b'', {'Content-Length': '0'}) if raw_path == '/feed.json' else (404, b'', {})
+
+        with http_site(respond) as (base, _):
+            site = cloud.Site(base, local_http=True)
+            pub = SimpleNamespace(ledger={'active': None, 'pending': None})
+            with self.assertRaisesRegex(cloud.CloudError, 'neither exact durable'):
+                site.observe(pub)
+            self.assertTrue(any(path != unquote(path) for path in paths))
+            paths.clear()
+            self.assertEqual(site.get('feed.json', 0), (200, b''))
+            self.assertEqual(paths, ['/feed.json'])
+
+    def test_persistent_empty_responses_respect_one_deadline(self):
+        class EmptyHTTP(cloud.HTTP):
+            def __init__(self):
+                self.calls = []
+
+            def request(self, method, url, **kwargs):
+                self.calls.append((method, url, kwargs['timeout']))
+                clock.elapsed += 1
+                return 200, b'', None
+
+        clock = Clock()
+        transport = EmptyHTTP()
+        site = cloud.Site('https://example.invalid', http=transport)
+        with patch.object(cloud, 'time', clock), self.assertRaisesRegex(cloud.CloudError, 'deadline exceeded'):
+            site._get_before('watch.json', 8192, 4)
+        self.assertEqual([timeout for _, _, timeout in transport.calls], [4, 3, 2, 1])
+        self.assertEqual({unquote(url) for _, url, _ in transport.calls}, {'https://example.invalid/watch.json'})
+        self.assertGreater(len({url for _, url, _ in transport.calls}), 1)
+        self.assertEqual(clock.delays, [])
 
     def test_worker_disconnect_propagates_as_typed_failure_without_generic_retries(self):
         reply = SimpleNamespace(returncode=0, stdout=b'[null,"",null]')

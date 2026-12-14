@@ -16,6 +16,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from urllib.parse import unquote
 
 from tests.test_current_motion_publisher import captured_starship, git, NOW
 from tools.spacefox.catalog import build_catalog, canonical_bytes, CatalogError, loads_json
@@ -274,6 +275,47 @@ class BasicPublisherClockTest(unittest.TestCase):
             self.assertEqual(Site(base, local_http=True).observe(self.pub), self.revision)
             self.assertEqual([p for _, p in requests].count('/feed.json'), 2)
             self.assertEqual(set(p for _, p in requests), {'/' + p for p in self.files})
+        self.unchanged()
+
+    def test_http200_empty_root_and_closure_recover_exact_bytes(self):
+        descriptor = next(p for p in self.files if p.startswith('descriptors/'))
+        affected = {'feed.json', 'feed.json.txt', 'watch.json', descriptor}
+
+        def respond(path, _):
+            name = unquote(path).removeprefix('/')
+            headers = {'Content-Type': 'text/plain'} if name.endswith('.txt') else {}
+            if name in affected and path == '/' + name:
+                return 200, b'', dict(headers, **{'Content-Length': '0'})
+            return 200, self.files[name], headers
+
+        with http_site(respond) as (base, calls):
+            self.assertEqual(Site(base, local_http=True).observe(self.pub), self.revision)
+        canonical = ['/' + path for path in self.files]
+        self.assertEqual({unquote(path) for _, path in calls}, set(canonical))
+        alternate = [unquote(path) for _, path in calls if path != unquote(path)]
+        self.assertEqual(set(alternate), {'/' + path for path in affected})
+        self.assertEqual(alternate.count('/feed.json'), 2)
+        self.assertTrue(all(method == 'GET' for method, _ in calls))
+        self.unchanged()
+
+    def test_http200_empty_followed_by_corrupt_closure_refuses(self):
+        name = next(p for p in self.files if p.startswith('descriptors/'))
+        corrupt = b'x' * len(self.files[name])
+
+        def respond(path, _):
+            decoded = unquote(path).removeprefix('/')
+            headers = {'Content-Type': 'text/plain'} if decoded.endswith('.txt') else {}
+            if decoded == name:
+                return 200, b'' if path == '/' + name else corrupt, headers
+            return 200, self.files[decoded], headers
+
+        with http_site(respond) as (base, calls), self.assertRaises(CloudError) as error:
+            Site(base, local_http=True).observe(self.pub)
+        diagnostic = json.loads(str(error.exception).split('; readback=')[1])
+        self.assertEqual(diagnostic['path'], name)
+        self.assertEqual(diagnostic['actual'], {'bytes': len(corrupt), 'sha256': sha(corrupt)})
+        self.assertIn(('GET', '/' + name), calls)
+        self.assertTrue(any(path != unquote(path) and unquote(path) == '/' + name for _, path in calls))
         self.unchanged()
 
     def test_readback_immutable_negative(self):

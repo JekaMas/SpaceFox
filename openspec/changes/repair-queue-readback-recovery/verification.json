@@ -1,0 +1,568 @@
+{
+  "schema_version": 2,
+  "change": "repair-queue-readback-recovery",
+  "requirements": [
+    {
+      "id": "READBACK",
+      "capability": "pages-readback-recovery",
+      "title": "Retry unexpectedly empty public Pages responses",
+      "fingerprint": "e88b14f3508694812b0b957bccea7b7bb675eca629f7e801e3a501ff95101e62"
+    }
+  ],
+  "properties": [
+    {
+      "id": "READBACK.1",
+      "statement": "An empty response may recover by reading the same resource; current CLI still permits a due provider read only after reconciliation.",
+      "requirement_id": "READBACK",
+      "owner": "tools/spacefox/cloud.py",
+      "scenarios": [
+        "A Pages response is empty before an intact response"
+      ]
+    },
+    {
+      "id": "READBACK.2",
+      "statement": "Deadline, exact closure, mutable root order, quota and finality survive a read that fails or returns changed content.",
+      "requirement_id": "READBACK",
+      "owner": "tools/spacefox/cloud.py",
+      "scenarios": [
+        "No exact observation can be established"
+      ]
+    },
+    {
+      "id": "READBACK.3",
+      "statement": "Exact historical source and a completed before-POST witness remain admissible; mixed source and unknown finality are refused.",
+      "requirement_id": "READBACK",
+      "owner": "tools/spacefox/cloud.py",
+      "scenarios": [
+        "A prior deployment attempt failed before the Pages POST"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "tests.test_pages_readback_freshness.ReadbackRetries.test_nonempty_read_budget_keeps_empty_from_authorizing_bootstrap",
+      "property_id": "READBACK.2",
+      "polarity": "negative",
+      "scenario": "No exact observation can be established",
+      "scenario_fingerprint": "80879b42bd842a33532fe1f0f204e1b7be136fea5ad64c3ba4c9604ea006cbad",
+      "test_id": "tests.test_pages_readback_freshness.ReadbackRetries.test_nonempty_read_budget_keeps_empty_from_authorizing_bootstrap",
+      "source_path": "tests/test_pages_readback_freshness.py",
+      "invalidation_dependencies": [
+        "tools/spacefox/cloud.py",
+        "tools/cloud_feed.py",
+        "tools/spacefox/publisher.py",
+        "tests/test_pages_readback_freshness.py"
+      ],
+      "command_id": "transport",
+      "state": "observed_pass",
+      "observable": "nonempty read budget keeps empty from authorizing bootstrap.",
+      "oracle": "Real or deterministic loopback HTTP response and elapsed clock",
+      "substitution": {
+        "classification": "APPROVED_TEST_DOUBLE",
+        "owner_replaced": "Clock, HTTP service or Actions evidence at the named boundary.",
+        "forbidden_claims": [
+          "Real provider availability",
+          "Physical watch outcomes"
+        ]
+      }
+    },
+    {
+      "id": "tests.test_pages_readback_freshness.ReadbackRetries.test_persistent_empty_responses_respect_one_deadline",
+      "property_id": "READBACK.2",
+      "polarity": "negative",
+      "scenario": "No exact observation can be established",
+      "scenario_fingerprint": "80879b42bd842a33532fe1f0f204e1b7be136fea5ad64c3ba4c9604ea006cbad",
+      "test_id": "tests.test_pages_readback_freshness.ReadbackRetries.test_persistent_empty_responses_respect_one_deadline",
+      "source_path": "tests/test_pages_readback_freshness.py",
+      "invalidation_dependencies": [
+        "tools/spacefox/cloud.py",
+        "tools/cloud_feed.py",
+        "tools/spacefox/publisher.py",
+        "tests/test_pages_readback_freshness.py"
+      ],
+      "command_id": "transport",
+      "state": "observed_pass",
+      "observable": "persistent empty responses respect one deadline.",
+      "oracle": "Real or deterministic loopback HTTP response and elapsed clock",
+      "substitution": {
+        "classification": "APPROVED_TEST_DOUBLE",
+        "owner_replaced": "Clock, HTTP service or Actions evidence at the named boundary.",
+        "forbidden_claims": [
+          "Real provider availability",
+          "Physical watch outcomes"
+        ]
+      }
+    },
+    {
+      "id": "tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_changed_origin_does_not_authorize_repost",
+      "property_id": "READBACK.3",
+      "polarity": "negative",
+      "scenario": "A prior deployment attempt failed before the Pages POST",
+      "scenario_fingerprint": "b875f3b37566356596c01030690aa7e5321a93c902eaff14d32b1c0a86c0d675",
+      "test_id": "tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_changed_origin_does_not_authorize_repost",
+      "source_path": "tests/test_schedule_prepost_recovery.py",
+      "invalidation_dependencies": [
+        "tools/spacefox/cloud.py",
+        "tools/cloud_feed.py",
+        "tools/spacefox/publisher.py",
+        "tests/test_schedule_prepost_recovery.py"
+      ],
+      "command_id": "transport",
+      "state": "observed_pass",
+      "observable": "changed origin does not authorize repost.",
+      "oracle": "Real or deterministic loopback HTTP response and elapsed clock",
+      "substitution": {
+        "classification": "APPROVED_TEST_DOUBLE",
+        "owner_replaced": "Clock, HTTP service or Actions evidence at the named boundary.",
+        "forbidden_claims": [
+          "Real provider availability",
+          "Physical watch outcomes"
+        ]
+      }
+    },
+    {
+      "id": "tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_exact_recorded_feed_sidecar_unavailable",
+      "property_id": "READBACK.3",
+      "polarity": "positive",
+      "scenario": "A prior deployment attempt failed before the Pages POST",
+      "scenario_fingerprint": "b875f3b37566356596c01030690aa7e5321a93c902eaff14d32b1c0a86c0d675",
+      "test_id": "tests.test_schedule_prepost_recovery.SchedulePrePostRecoveryTest.test_exact_recorded_feed_sidecar_unavailable",
+      "source_path": "tests/test_schedule_prepost_recovery.py",
+      "invalidation_dependencies": [
+        "tools/spacefox/cloud.py",
+        "tools/cloud_feed.py",
+        "tools/spacefox/publisher.py",
+        "tests/test_schedule_prepost_recovery.py"
+      ],
+      "command_id": "transport",
+      "state": "observed_pass",
+      "observable": "exact recorded feed sidecar unavailable.",
+      "oracle": "Real or deterministic loopback HTTP response and elapsed clock",
+      "substitution": {
+        "classification": "APPROVED_TEST_DOUBLE",
+        "owner_replaced": "Clock, HTTP service or Actions evidence at the named boundary.",
+        "forbidden_claims": [
+          "Real provider availability",
+          "Physical watch outcomes"
+        ]
+      }
+    },
+    {
+      "id": "tests.test_basic_publisher_clock.BasicPublisherClockTest.test_http200_empty_root_and_closure_recover_exact_bytes",
+      "property_id": "READBACK.1",
+      "polarity": "positive",
+      "scenario": "A Pages response is empty before an intact response",
+      "scenario_fingerprint": "e5cc9d8c6c86f314f5eee693e42eea6317c29a69e5a9119faf5552edac3d46db",
+      "test_id": "tests.test_basic_publisher_clock.BasicPublisherClockTest.test_http200_empty_root_and_closure_recover_exact_bytes",
+      "source_path": "tests/test_basic_publisher_clock.py",
+      "invalidation_dependencies": [
+        "tools/spacefox/cloud.py",
+        "tools/cloud_feed.py",
+        "tools/spacefox/publisher.py",
+        "tests/test_basic_publisher_clock.py",
+        "catalog/source.json",
+        "tests/fixtures/**",
+        ".github/workflows/update-feed.yml"
+      ],
+      "command_id": "closure",
+      "state": "observed_pass",
+      "observable": "http200 empty root and closure recover exact bytes.",
+      "oracle": "Real loopback HTTP and current manifest persisted in bare Git",
+      "substitution": {
+        "classification": "APPROVED_TEST_DOUBLE",
+        "owner_replaced": "Clock, HTTP service or Actions evidence at the named boundary.",
+        "forbidden_claims": [
+          "Real provider availability",
+          "Physical watch outcomes"
+        ]
+      }
+    },
+    {
+      "id": "tests.test_basic_publisher_clock.BasicPublisherClockTest.test_http200_empty_followed_by_corrupt_closure_refuses",
+      "property_id": "READBACK.2",
+      "polarity": "negative",
+      "scenario": "No exact observation can be established",
+      "scenario_fingerprint": "80879b42bd842a33532fe1f0f204e1b7be136fea5ad64c3ba4c9604ea006cbad",
+      "test_id": "tests.test_basic_publisher_clock.BasicPublisherClockTest.test_http200_empty_followed_by_corrupt_closure_refuses",
+      "source_path": "tests/test_basic_publisher_clock.py",
+      "invalidation_dependencies": [
+        "tools/spacefox/cloud.py",
+        "tools/cloud_feed.py",
+        "tools/spacefox/publisher.py",
+        "tests/test_basic_publisher_clock.py",
+        "catalog/source.json",
+        "tests/fixtures/**",
+        ".github/workflows/update-feed.yml"
+      ],
+      "command_id": "closure",
+      "state": "observed_pass",
+      "observable": "http200 empty followed by corrupt closure refuses.",
+      "oracle": "Real loopback HTTP and current manifest persisted in bare Git",
+      "substitution": {
+        "classification": "APPROVED_TEST_DOUBLE",
+        "owner_replaced": "Clock, HTTP service or Actions evidence at the named boundary.",
+        "forbidden_claims": [
+          "Real provider availability",
+          "Physical watch outcomes"
+        ]
+      }
+    },
+    {
+      "id": "tests.test_basic_publisher_clock.BasicPublisherClockTest.test_readback_root_negative",
+      "property_id": "READBACK.2",
+      "polarity": "negative",
+      "scenario": "No exact observation can be established",
+      "scenario_fingerprint": "80879b42bd842a33532fe1f0f204e1b7be136fea5ad64c3ba4c9604ea006cbad",
+      "test_id": "tests.test_basic_publisher_clock.BasicPublisherClockTest.test_readback_root_negative",
+      "source_path": "tests/test_basic_publisher_clock.py",
+      "invalidation_dependencies": [
+        "tools/spacefox/cloud.py",
+        "tools/cloud_feed.py",
+        "tools/spacefox/publisher.py",
+        "tests/test_basic_publisher_clock.py",
+        "catalog/source.json",
+        "tests/fixtures/**",
+        ".github/workflows/update-feed.yml"
+      ],
+      "command_id": "closure",
+      "state": "observed_pass",
+      "observable": "readback root negative.",
+      "oracle": "Real loopback HTTP and current manifest persisted in bare Git",
+      "substitution": {
+        "classification": "APPROVED_TEST_DOUBLE",
+        "owner_replaced": "Clock, HTTP service or Actions evidence at the named boundary.",
+        "forbidden_claims": [
+          "Real provider availability",
+          "Physical watch outcomes"
+        ]
+      }
+    },
+    {
+      "id": "tests.test_durable_delivery_whole.DurableDeliveryWholeTest.test_root_switch_while_pending_cannot_promote_or_post",
+      "property_id": "READBACK.2",
+      "polarity": "negative",
+      "scenario": "No exact observation can be established",
+      "scenario_fingerprint": "80879b42bd842a33532fe1f0f204e1b7be136fea5ad64c3ba4c9604ea006cbad",
+      "test_id": "tests.test_durable_delivery_whole.DurableDeliveryWholeTest.test_root_switch_while_pending_cannot_promote_or_post",
+      "source_path": "tests/test_durable_delivery_whole.py",
+      "invalidation_dependencies": [
+        "tools/spacefox/cloud.py",
+        "tools/cloud_feed.py",
+        "tools/spacefox/publisher.py",
+        "tests/test_durable_delivery_whole.py",
+        "catalog/source.json",
+        "tests/fixtures/**",
+        ".github/workflows/update-feed.yml"
+      ],
+      "command_id": "ordering",
+      "state": "observed_pass",
+      "observable": "root switch while pending cannot promote or post.",
+      "oracle": "Real Git state plus loopback Pages API and public GETs",
+      "substitution": {
+        "classification": "APPROVED_TEST_DOUBLE",
+        "owner_replaced": "Clock, HTTP service or Actions evidence at the named boundary.",
+        "forbidden_claims": [
+          "Real provider availability",
+          "Physical watch outcomes"
+        ]
+      }
+    },
+    {
+      "id": "tests.test_durable_delivery_whole.DurableDeliveryWholeTest.test_missing_previous_catalog_cannot_promote_pending",
+      "property_id": "READBACK.2",
+      "polarity": "negative",
+      "scenario": "No exact observation can be established",
+      "scenario_fingerprint": "80879b42bd842a33532fe1f0f204e1b7be136fea5ad64c3ba4c9604ea006cbad",
+      "test_id": "tests.test_durable_delivery_whole.DurableDeliveryWholeTest.test_missing_previous_catalog_cannot_promote_pending",
+      "source_path": "tests/test_durable_delivery_whole.py",
+      "invalidation_dependencies": [
+        "tools/spacefox/cloud.py",
+        "tools/cloud_feed.py",
+        "tools/spacefox/publisher.py",
+        "tests/test_durable_delivery_whole.py",
+        "catalog/source.json",
+        "tests/fixtures/**",
+        ".github/workflows/update-feed.yml"
+      ],
+      "command_id": "ordering",
+      "state": "observed_pass",
+      "observable": "missing previous catalog cannot promote pending.",
+      "oracle": "Real Git state plus loopback Pages API and public GETs",
+      "substitution": {
+        "classification": "APPROVED_TEST_DOUBLE",
+        "owner_replaced": "Clock, HTTP service or Actions evidence at the named boundary.",
+        "forbidden_claims": [
+          "Real provider availability",
+          "Physical watch outcomes"
+        ]
+      }
+    },
+    {
+      "id": "tests.test_durable_delivery_whole.DurableDeliveryWholeTest.test_visible_pending_without_finality_cannot_promote_or_start_work",
+      "property_id": "READBACK.2",
+      "polarity": "negative",
+      "scenario": "No exact observation can be established",
+      "scenario_fingerprint": "80879b42bd842a33532fe1f0f204e1b7be136fea5ad64c3ba4c9604ea006cbad",
+      "test_id": "tests.test_durable_delivery_whole.DurableDeliveryWholeTest.test_visible_pending_without_finality_cannot_promote_or_start_work",
+      "source_path": "tests/test_durable_delivery_whole.py",
+      "invalidation_dependencies": [
+        "tools/spacefox/cloud.py",
+        "tools/cloud_feed.py",
+        "tools/spacefox/publisher.py",
+        "tests/test_durable_delivery_whole.py",
+        "catalog/source.json",
+        "tests/fixtures/**",
+        ".github/workflows/update-feed.yml"
+      ],
+      "command_id": "ordering",
+      "state": "observed_pass",
+      "observable": "visible pending without finality cannot promote or start work.",
+      "oracle": "Real Git state plus loopback Pages API and public GETs",
+      "substitution": {
+        "classification": "APPROVED_TEST_DOUBLE",
+        "owner_replaced": "Clock, HTTP service or Actions evidence at the named boundary.",
+        "forbidden_claims": [
+          "Real provider availability",
+          "Physical watch outcomes"
+        ]
+      }
+    },
+    {
+      "id": "tests.test_durable_delivery_whole.DurableDeliveryWholeTest.test_terminal_failed_attempt_preserves_active_then_new_intent_posts_once",
+      "property_id": "READBACK.3",
+      "polarity": "positive",
+      "scenario": "A prior deployment attempt failed before the Pages POST",
+      "scenario_fingerprint": "b875f3b37566356596c01030690aa7e5321a93c902eaff14d32b1c0a86c0d675",
+      "test_id": "tests.test_durable_delivery_whole.DurableDeliveryWholeTest.test_terminal_failed_attempt_preserves_active_then_new_intent_posts_once",
+      "source_path": "tests/test_durable_delivery_whole.py",
+      "invalidation_dependencies": [
+        "tools/spacefox/cloud.py",
+        "tools/cloud_feed.py",
+        "tools/spacefox/publisher.py",
+        "tests/test_durable_delivery_whole.py",
+        "catalog/source.json",
+        "tests/fixtures/**",
+        ".github/workflows/update-feed.yml"
+      ],
+      "command_id": "ordering",
+      "state": "observed_pass",
+      "observable": "terminal failed attempt preserves active then new intent posts once.",
+      "oracle": "Real Git state plus loopback Pages API and public GETs",
+      "substitution": {
+        "classification": "APPROVED_TEST_DOUBLE",
+        "owner_replaced": "Clock, HTTP service or Actions evidence at the named boundary.",
+        "forbidden_claims": [
+          "Real provider availability",
+          "Physical watch outcomes"
+        ]
+      }
+    },
+    {
+      "id": "tests.test_autonomous_publisher_whole.AutonomousPublisherWholeTest.test_due_expired_min_prepare_reaches_provider_in_same_cli",
+      "property_id": "READBACK.1",
+      "polarity": "positive",
+      "scenario": "A Pages response is empty before an intact response",
+      "scenario_fingerprint": "e5cc9d8c6c86f314f5eee693e42eea6317c29a69e5a9119faf5552edac3d46db",
+      "test_id": "tests.test_autonomous_publisher_whole.AutonomousPublisherWholeTest.test_due_expired_min_prepare_reaches_provider_in_same_cli",
+      "source_path": "tests/test_autonomous_publisher_whole.py",
+      "invalidation_dependencies": [
+        "tools/spacefox/cloud.py",
+        "tools/cloud_feed.py",
+        "tools/spacefox/publisher.py",
+        "tests/test_autonomous_publisher_whole.py",
+        "catalog/source.json",
+        "tests/fixtures/**",
+        ".github/workflows/update-feed.yml"
+      ],
+      "command_id": "normal-prepare",
+      "state": "observed_pass",
+      "observable": "due expired min prepare reaches provider in same cli.",
+      "oracle": "Production prepare CLI, real bare Git, captured LL2 loopback",
+      "substitution": {
+        "classification": "APPROVED_TEST_DOUBLE",
+        "owner_replaced": "Clock, HTTP service or Actions evidence at the named boundary.",
+        "forbidden_claims": [
+          "Real provider availability",
+          "Physical watch outcomes"
+        ]
+      }
+    },
+    {
+      "id": "tests.test_autonomous_publisher_whole.AutonomousPublisherWholeTest.test_due_recovery_and_denied_capacity_never_call_transport",
+      "property_id": "READBACK.2",
+      "polarity": "negative",
+      "scenario": "No exact observation can be established",
+      "scenario_fingerprint": "80879b42bd842a33532fe1f0f204e1b7be136fea5ad64c3ba4c9604ea006cbad",
+      "test_id": "tests.test_autonomous_publisher_whole.AutonomousPublisherWholeTest.test_due_recovery_and_denied_capacity_never_call_transport",
+      "source_path": "tests/test_autonomous_publisher_whole.py",
+      "invalidation_dependencies": [
+        "tools/spacefox/cloud.py",
+        "tools/cloud_feed.py",
+        "tools/spacefox/publisher.py",
+        "tests/test_autonomous_publisher_whole.py",
+        "catalog/source.json",
+        "tests/fixtures/**",
+        ".github/workflows/update-feed.yml"
+      ],
+      "command_id": "normal-prepare",
+      "state": "observed_pass",
+      "observable": "due recovery and denied capacity never call transport.",
+      "oracle": "Production prepare CLI, real bare Git, captured LL2 loopback",
+      "substitution": {
+        "classification": "APPROVED_TEST_DOUBLE",
+        "owner_replaced": "Clock, HTTP service or Actions evidence at the named boundary.",
+        "forbidden_claims": [
+          "Real provider availability",
+          "Physical watch outcomes"
+        ]
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "transport",
+      "runner": "command",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_pages_readback_freshness",
+        "tests.test_schedule_prepost_recovery",
+        "tests.test_performance021_b_peer.PeerBTest.test_deadline_includes_both_root_requests",
+        "tests.test_performance021_b_peer.PeerBTest.test_deadline_cancels_queued_requests_and_reaps_workers",
+        "tests.test_performance021_b_peer.PeerBTest.test_full_payload_budget_includes_duplicate_root"
+      ],
+      "cwd": ".",
+      "authority": "local",
+      "expected_markers": [
+        "test_cli_returns_one_and_an_actionable_annotation_for_failed_health",
+        "test_fresh_timestamp_cannot_hide_a_missing_bridge_version",
+        "test_healthy_timestamp_recovers_and_malformed_or_unavailable_fail",
+        "test_two_hour_threshold_and_no_generation_shortcut",
+        "test_exhaustion_and_retry_after_outside_deadline",
+        "test_invalid_retry_after_uses_default_and_permanent_errors_do_not_retry",
+        "test_nonempty_read_budget_keeps_empty_from_authorizing_bootstrap",
+        "test_persistent_empty_responses_respect_one_deadline",
+        "test_real_http_adapter_recovers_sidecar_and_honors_retry_after",
+        "test_retry_after_date_and_timeout_share_one_deadline",
+        "test_worker_disconnect_propagates_as_typed_failure_without_generic_retries",
+        "test_changed_origin_does_not_authorize_repost",
+        "test_exact_readback_failures_and_unrelated_ambiguity",
+        "test_exact_recorded_feed_sidecar_unavailable",
+        "test_preflight_faults_emit_owned_signal_but_post_fault_remains_ambiguous",
+        "test_deadline_includes_both_root_requests",
+        "test_deadline_cancels_queued_requests_and_reaps_workers",
+        "test_full_payload_budget_includes_duplicate_root",
+        "OK"
+      ]
+    },
+    {
+      "id": "closure",
+      "runner": "command",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_basic_publisher_clock.BasicPublisherClockTest.test_http200_empty_root_and_closure_recover_exact_bytes",
+        "tests.test_basic_publisher_clock.BasicPublisherClockTest.test_http200_empty_followed_by_corrupt_closure_refuses",
+        "tests.test_basic_publisher_clock.BasicPublisherClockTest.test_http404_positive",
+        "tests.test_basic_publisher_clock.BasicPublisherClockTest.test_http_admission_negative",
+        "tests.test_basic_publisher_clock.BasicPublisherClockTest.test_readback_positive",
+        "tests.test_basic_publisher_clock.BasicPublisherClockTest.test_readback_immutable_negative",
+        "tests.test_basic_publisher_clock.BasicPublisherClockTest.test_readback_root_negative",
+        "tests.test_basic_publisher_clock.BasicPublisherClockTest.test_readback_unavailable_negative"
+      ],
+      "cwd": ".",
+      "authority": "local",
+      "expected_markers": [
+        "test_http200_empty_root_and_closure_recover_exact_bytes",
+        "test_http200_empty_followed_by_corrupt_closure_refuses",
+        "test_http404_positive",
+        "test_http_admission_negative",
+        "test_readback_positive",
+        "test_readback_immutable_negative",
+        "test_readback_root_negative",
+        "test_readback_unavailable_negative",
+        "OK"
+      ]
+    },
+    {
+      "id": "ordering",
+      "runner": "command",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_durable_delivery_whole.DurableDeliveryWholeTest.test_root_switch_while_pending_cannot_promote_or_post",
+        "tests.test_durable_delivery_whole.DurableDeliveryWholeTest.test_missing_previous_catalog_cannot_promote_pending",
+        "tests.test_durable_delivery_whole.DurableDeliveryWholeTest.test_visible_pending_without_finality_cannot_promote_or_start_work",
+        "tests.test_durable_delivery_whole.DurableDeliveryWholeTest.test_terminal_failed_attempt_preserves_active_then_new_intent_posts_once"
+      ],
+      "cwd": ".",
+      "authority": "local",
+      "expected_markers": [
+        "test_root_switch_while_pending_cannot_promote_or_post",
+        "test_missing_previous_catalog_cannot_promote_pending",
+        "test_visible_pending_without_finality_cannot_promote_or_start_work",
+        "test_terminal_failed_attempt_preserves_active_then_new_intent_posts_once",
+        "OK"
+      ]
+    },
+    {
+      "id": "normal-prepare",
+      "runner": "command",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_autonomous_publisher_whole.AutonomousPublisherWholeTest.test_due_expired_min_prepare_reaches_provider_in_same_cli",
+        "tests.test_autonomous_publisher_whole.AutonomousPublisherWholeTest.test_due_recovery_and_denied_capacity_never_call_transport"
+      ],
+      "cwd": ".",
+      "authority": "local",
+      "expected_markers": [
+        "test_due_expired_min_prepare_reaches_provider_in_same_cli",
+        "test_due_recovery_and_denied_capacity_never_call_transport",
+        "OK"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "openspec/changes/repair-queue-readback-recovery/specs/pages-readback-recovery/spec.md": "e88b14f3508694812b0b957bccea7b7bb675eca629f7e801e3a501ff95101e62",
+    "tests/test_autonomous_publisher_whole.py": "1bd46781cfb3d9521d92588e7b8b07cea341e287ba6841e4990c186b73a6cb4c",
+    "tests/test_basic_publisher_clock.py": "aa38b8723b50ab970ea9bf5e833a964bbfe9ad053523cae6999a4ad508583498",
+    "tests/test_durable_delivery_whole.py": "31d97e16be7e88f4cc0659a59760c9471211f624a90bb5f2b9325f0c40d8944f",
+    "tests/test_pages_readback_freshness.py": "79bb0bd6113f1703ab1a55058c5a0c2409652818a7b2aad61699c370772fd0c8",
+    "tests/test_schedule_prepost_recovery.py": "1eb83040783e68d59b91b1f56230671a34cbcf4523726bad64c024c8d27dedd4",
+    "tools/spacefox/cloud.py": "2f765e49a5ad75e7147d10597e832fe11e5c1c3ab3d8169d368b278081c83d0a"
+  },
+  "external_evidence": [
+    {
+      "id": "manual-release",
+      "status": "pending",
+      "depends_on": [
+        "transport",
+        "closure",
+        "ordering",
+        "normal-prepare"
+      ],
+      "observable": "Ordinary manual Actions run makes fresh validation, exact finality, promotion and literal public watch bytes visible."
+    },
+    {
+      "id": "natural-follow-up",
+      "status": "pending",
+      "depends_on": [
+        "manual-release"
+      ],
+      "observable": "Next natural Cloudflare dispatch completes normally and the literal public watch snapshot remains fresh."
+    }
+  ]
+}

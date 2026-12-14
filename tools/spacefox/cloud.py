@@ -56,14 +56,22 @@ PREPOST_UNMARKED_SOURCE = {
     'main': '900c7f7d1aa6dc41f733de469c98c756b02ccba63ed067bb3e11439228ec10be',
     'deploy': '8f5e739f1daebd851e3b2d268197599a4bd3ead3838a6ca84ce275887d209354',
 }
-# Either all of the current readback functions or this exact prior group must
+# Either all of the current readback functions or one exact prior group must
 # match. Publishing a new reader must not strand an already armed deployment.
-PREPOST_PRE_RETRY_READBACK = {
-    '_http_direct': '2cf2f7bba3fed447906c8fc52b5b24ca8899ca75b617cc5ce46e2e24c2901561',
-    'request': '11f9c93650eef15131fa5498eda87147cb865af454707a8d51c0aff69474e372',
-    'get': 'c336391c78ffa046e09c622a906447a53b76776068adc3362418a1c1dde23357',
-    '_get_before': 'eb8256e783c2396f6b54f2a545d7b6b07bd83e9551e05c032d8aa83297bc71ed',
-}
+PREPOST_PRIOR_READBACK = (
+    {
+        '_http_direct': '2cf2f7bba3fed447906c8fc52b5b24ca8899ca75b617cc5ce46e2e24c2901561',
+        'request': '11f9c93650eef15131fa5498eda87147cb865af454707a8d51c0aff69474e372',
+        'get': 'c336391c78ffa046e09c622a906447a53b76776068adc3362418a1c1dde23357',
+        '_get_before': 'eb8256e783c2396f6b54f2a545d7b6b07bd83e9551e05c032d8aa83297bc71ed',
+    },
+    {
+        '_http_direct': '5ee81f0c516adc0b51a0efd5bf2a6daeeb4f5af4b624fd5bfb14b39340fe5df7',
+        'request': 'd68e89ff7085eb2e2ed1b8671558f64d4c92aef3871d6cdd08cb588edc87c9e0',
+        'get': 'aa44b642b29eab851c7a966d839b974b1b50ba32924bcb70051b2998105d8156',
+        '_get_before': '92748f3e5d83ce7455e6562671d8f0a895b6a59e49907c7987975b90374eaae2',
+    },
+)
 
 
 class DeploymentNotFound(CloudError):
@@ -356,7 +364,8 @@ class Pages:
             }
             pinned_source = set()
             current_source = set()
-            prior_readback = set()
+            readback = PREPOST_PRIOR_READBACK[0].keys()
+            prior_readback = [set() for _ in PREPOST_PRIOR_READBACK]
             current_readback = set()
             for name, entries in functions.items():
                 historical = self._source_text(name, intent['source'])
@@ -374,16 +383,17 @@ class Pages:
                             current_source.add(function)
                         elif _sha(ast.get_source_segment(historical, original).encode('utf-8')) == PREPOST_UNMARKED_SOURCE[function]:
                             pinned_source.add(function)
-                    elif function in PREPOST_PRE_RETRY_READBACK:
+                    elif function in readback:
                         if exact:
                             current_readback.add(function)
-                        elif _sha(ast.get_source_segment(historical, original).encode('utf-8')) == PREPOST_PRE_RETRY_READBACK[function]:
-                            prior_readback.add(function)
+                        digest = _sha(ast.get_source_segment(historical, original).encode('utf-8'))
+                        for group, matched in zip(PREPOST_PRIOR_READBACK, prior_readback):
+                            if digest == group[function]:
+                                matched.add(function)
                     elif not exact:
                         return False
             required = PREPOST_UNMARKED_SOURCE.keys()
-            readback = PREPOST_PRE_RETRY_READBACK.keys()
-            return ((current_readback == readback or prior_readback == readback) and
+            return ((current_readback == readback or readback in prior_readback) and
                     (current_source == required or
                      (pinned_source == required and matches[0][1] != PREPOST_MESSAGE)))
         except (OSError, ValueError, TypeError, KeyError, UnicodeError, SyntaxError, StopIteration,
@@ -673,9 +683,25 @@ class Site:
                     pass
             return default
 
+        def empty_retries():
+            yield canonical_url
+            # Pages caches have served empty HTTP 200 entities for the same
+            # file that another cache key serves intact. Escape one unreserved
+            # character at a time while keeping the file and origin identical.
+            # Preserve the literal .txt suffix used by the worker's MIME gate.
+            start = path.rfind('/') + 1
+            for index, char in enumerate(path[start:].removesuffix('.txt'), start):
+                if char.isascii() and char.isalnum():
+                    yield (self.base + '/' + quote(path[:index], safe='/') +
+                           f'%{ord(char):02X}' + quote(path[index + 1:], safe='/'))
+
         _path(path)
-        url = self.base + '/' + quote(path, safe='/')
-        for attempt in range(3):
+        canonical_url = self.base + '/' + quote(path, safe='/')
+        url = canonical_url
+        alternatives = empty_retries()
+        saw_empty = False
+        attempt = 0
+        while True:
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 raise CloudError('complete closure observation deadline exceeded')
@@ -697,6 +723,15 @@ class Site:
             if remaining <= 0:
                 raise CloudError('complete closure observation deadline exceeded') from failure
             if failure is None and status not in (429, 502, 503, 504):
+                if status == 200 and not raw and limit > 0:
+                    saw_empty = True
+                    alternate = next(alternatives, None)
+                    if alternate is not None:
+                        url = alternate
+                        continue
+                if saw_empty and status == 404:
+                    # An empty success cannot become proof of an empty site.
+                    return 200, b''
                 return status, raw
             delay = delay_for(retry_after, 1 << attempt)
             if attempt == 2 or delay >= remaining:
@@ -704,6 +739,7 @@ class Site:
                     raise failure
                 return status, raw
             time.sleep(delay)
+            attempt += 1
 
     def observe(self, pub, full_manifest=None):
         deadline = time.monotonic() + READBACK_DEADLINE_SECONDS
