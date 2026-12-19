@@ -64,3 +64,30 @@ evaluated with the exact incident ledger and packed schedule bytes. Accepted
 future data and an ordinary loopback HTTP 304 kept hourly cadence. Four
 focused selectors and an independent seven-event lifecycle trace passed with
 their existing source and quota fences.
+
+## Hosted closure
+
+[Cadence deployment 50451337515](https://github.com/JekaMas/SpaceFox/actions/runs/50451337515)
+completed all five jobs on source `1f3b5ef8`. Its schedule poll began at
+05:56:34 UTC, 18 seconds before the old hourly threshold. It issued four
+provider GETs with zero detail failures. The candidate used genuine provider
+validation at 05:56:39 UTC, and Pages promoted generation 662. Metadata used
+one additional GET and yielded when it reached the shared allowance. The
+superseded [05:52 run](https://github.com/JekaMas/SpaceFox/actions/runs/50451135753)
+was cancelled in materialization before the arm or Pages POST steps.
+
+The [manual run](https://github.com/JekaMas/SpaceFox/actions/runs/50451807685)
+used the default dispatch inputs. The [natural callback](https://github.com/JekaMas/SpaceFox/actions/runs/50452483591)
+arrived at 06:07:02 UTC. Both completed their required jobs. Both were within
+the hourly refresh interval and issued zero schedule GETs. The separate
+[manual freshness check](https://github.com/JekaMas/SpaceFox/actions/runs/50451812111)
+and [natural freshness check](https://github.com/JekaMas/SpaceFox/actions/runs/50452486946)
+passed.
+
+The literal public `watch.json` endpoint returned HTTP 200 and the same
+2,685-byte generation 662 document after deployment and after the natural
+callback. At 06:10:55 UTC its provider validation was 856 seconds old. It
+showed a Falcon 9 Block 5 and two upcoming launches. The provider traversal
+reported 475 launches and returned 20 upcoming records under the existing
+request bounds. This receipt qualifies hosted delivery and the public endpoint.
+Physical watch delivery remains unobserved. [Verified run and byte evidence](HOSTED.json)

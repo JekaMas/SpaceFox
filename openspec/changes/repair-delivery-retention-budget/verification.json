@@ -283,11 +283,21 @@
   "external_evidence": [
     {
       "id": "manual-and-natural-public-readback",
-      "status": "pending",
+      "status": "observed_pass",
       "depends_on": [
         "green-affected",
         "green-probe-final",
         "green-retention-final"
+      ],
+      "receipt": "evidence/HOSTED.json",
+      "sha256": "bc5f3e181db3fd73789f5f0129a8d72c02d73ab58889e0df967dd69485db04e9",
+      "source_commit": "1f3b5ef85318616215c1da38eb3a79bd5c8f43d1",
+      "fresh_generation": 662,
+      "confirmed_runs": [
+        50449496341,
+        50451337515,
+        50451807685,
+        50452483591
       ]
     }
   ],
@@ -371,6 +381,18 @@
       "files": 277,
       "bytes": 1064158
     },
-    "fresh_hosted_followup": "pending"
+    "fresh_hosted_followup": "observed_pass",
+    "hosted_evidence": {
+      "receipt": "evidence/HOSTED.json",
+      "sha256": "bc5f3e181db3fd73789f5f0129a8d72c02d73ab58889e0df967dd69485db04e9",
+      "source_commit": "1f3b5ef85318616215c1da38eb3a79bd5c8f43d1",
+      "fresh_generation": 662,
+      "confirmed_runs": [
+        50449496341,
+        50451337515,
+        50451807685,
+        50452483591
+      ]
+    }
   }
 }

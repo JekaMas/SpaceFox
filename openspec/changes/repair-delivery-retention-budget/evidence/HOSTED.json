@@ -1,0 +1,399 @@
+{
+  "status": "GREEN",
+  "scope": "Hosted schedule publication, connected recovery, quota-aware manual and natural workflows, and literal public watch endpoint. Physical watch receipt and worldwide provider traversal remain outside this proof.",
+  "baseline": {
+    "run": 50447016230,
+    "utc": "2026-12-19T05:15:17.965301+00:00",
+    "publisher": {
+      "generation": 660,
+      "instance": "40655f8a46c4c47ecb6f6d4a8608bde8396c6c440807e09d962b1f7fde006204",
+      "selectionValidatedUtc": 1797610189
+    },
+    "ageSeconds": 47128
+  },
+  "budgetRecovery": {
+    "databaseId": 50449496341,
+    "createdAt": "2026-12-19T05:33:41Z",
+    "headSha": "093a4847f415866470194212b38a1953b6594dd3",
+    "conclusion": "success",
+    "url": "https://github.com/JekaMas/SpaceFox/actions/runs/50449496341",
+    "jobs": {
+      "prepare": "success",
+      "arm": "success",
+      "deploy": "success",
+      "promote": "success",
+      "metadata": "success"
+    },
+    "prepare": {
+      "line": 313,
+      "utc": "2026-12-19T05:36:41.2409611Z",
+      "result": {
+        "catalogReview": {
+          "catalogRevision": "2026-11-14.global.40.best-effort-r1",
+          "gaps": [
+            {
+              "identity": "ll2:site:216",
+              "launchId": "ll2:launch:9e27a1ed-e81a-4918-b32b-0380cf3a9f8f",
+              "reason": "event-position-unavailable"
+            },
+            {
+              "identity": "ll2:configuration:511",
+              "launchId": "ll2:launch:b3a7aacd-4f23-45a8-aa6c-da9f34804452",
+              "reason": "specific-visual-not-qualified"
+            },
+            {
+              "identity": "ll2:configuration:511",
+              "launchId": "ll2:launch:b3a7aacd-4f23-45a8-aa6c-da9f34804452",
+              "reason": "unresolved-or-lifecycle-review"
+            }
+          ],
+          "lifecycleReview": "available"
+        },
+        "exportedBytes": 1064158,
+        "exportedFiles": 277,
+        "head": "6c65d71ee4b2cf1f8fb2ed19a4cec6a2dcc4f24f",
+        "pending": "true",
+        "requests": 0,
+        "result": "content_pending",
+        "revision": {
+          "artifact_revision": "dccae0a09daa385cd3ff33741936fb8d4f9133c1bc2d1bea0ee0072719677c4b",
+          "generation": 661
+        }
+      }
+    },
+    "metadata": {
+      "line": 1896,
+      "utc": "2026-12-19T05:42:11.1312851Z",
+      "result": {
+        "completed": {
+          "bytes": 562332,
+          "sha256": "f1cd22bbd988d02039aa7f4f2dd5076d30536c34ecf19454c895c97b5cc1338e"
+        },
+        "head": "b46bbcafee30d096485e2a28bf3cce2fc54a6148",
+        "requests": 4,
+        "status": "partial"
+      }
+    },
+    "deploymentManifest": {
+      "status": "succeed",
+      "files": 277,
+      "bytes": 1064158,
+      "generations": [
+        660,
+        661
+      ]
+    }
+  },
+  "naturalBeforeCadenceRecovery": {
+    "databaseId": 50449803036,
+    "createdAt": "2026-12-19T05:37:02Z",
+    "headSha": "093a4847f415866470194212b38a1953b6594dd3",
+    "conclusion": "success",
+    "url": "https://github.com/JekaMas/SpaceFox/actions/runs/50449803036",
+    "jobs": {
+      "prepare": "success",
+      "metadata": "success",
+      "arm": "skipped",
+      "deploy": "skipped",
+      "promote": "skipped"
+    },
+    "prepare": {
+      "line": 313,
+      "utc": "2026-12-19T05:45:45.3103631Z",
+      "result": {
+        "head": "b46bbcafee30d096485e2a28bf3cce2fc54a6148",
+        "pending": "false",
+        "requests": 0,
+        "result": "not_due"
+      }
+    },
+    "metadata": {
+      "line": 623,
+      "utc": "2026-12-19T05:47:43.2922303Z",
+      "result": {
+        "completed": {
+          "bytes": 562332,
+          "sha256": "f1cd22bbd988d02039aa7f4f2dd5076d30536c34ecf19454c895c97b5cc1338e"
+        },
+        "head": "e18fe61e52a6c113d3d0e58514f6957ebf11d0b2",
+        "requests": 4,
+        "status": "partial"
+      }
+    }
+  },
+  "supersededInvocation": {
+    "databaseId": 50451135753,
+    "createdAt": "2026-12-19T05:52:01Z",
+    "headSha": "093a4847f415866470194212b38a1953b6594dd3",
+    "conclusion": "cancelled",
+    "url": "https://github.com/JekaMas/SpaceFox/actions/runs/50451135753",
+    "jobs": {
+      "prepare": "cancelled",
+      "deploy": "cancelled",
+      "arm": "cancelled",
+      "promote": "cancelled",
+      "metadata": "cancelled"
+    },
+    "boundary": "Cancelled during prepare materialization before arm or Pages POST"
+  },
+  "cadenceRecovery": {
+    "databaseId": 50451337515,
+    "createdAt": "2026-12-19T05:54:20Z",
+    "headSha": "1f3b5ef85318616215c1da38eb3a79bd5c8f43d1",
+    "conclusion": "success",
+    "url": "https://github.com/JekaMas/SpaceFox/actions/runs/50451337515",
+    "jobs": {
+      "prepare": "success",
+      "arm": "success",
+      "deploy": "success",
+      "promote": "success",
+      "metadata": "success"
+    },
+    "prepare": {
+      "line": 312,
+      "utc": "2026-12-19T05:57:35.8931551Z",
+      "result": {
+        "catalogReview": {
+          "catalogRevision": "2026-11-14.global.40.best-effort-r1",
+          "gaps": [
+            {
+              "identity": "ll2:site:216",
+              "launchId": "ll2:launch:9e27a1ed-e81a-4918-b32b-0380cf3a9f8f",
+              "reason": "event-position-unavailable"
+            },
+            {
+              "identity": "ll2:configuration:511",
+              "launchId": "ll2:launch:b3a7aacd-4f23-45a8-aa6c-da9f34804452",
+              "reason": "specific-visual-not-qualified"
+            },
+            {
+              "identity": "ll2:configuration:511",
+              "launchId": "ll2:launch:b3a7aacd-4f23-45a8-aa6c-da9f34804452",
+              "reason": "unresolved-or-lifecycle-review"
+            }
+          ],
+          "lifecycleReview": "available"
+        },
+        "detailFailures": [],
+        "exportedBytes": 661192,
+        "exportedFiles": 117,
+        "feedBytes": 5964,
+        "head": "57aae4d0109ecaad2e098f171f60728e3747a170",
+        "pending": "true",
+        "requests": 4,
+        "result": "pending",
+        "revision": {
+          "artifact_revision": "bb341e34c9bf26591918ec80266ba906c507c8781bba0c7978d07acf3ff297cc",
+          "generation": 662
+        },
+        "traversal": {
+          "complete": false,
+          "detailRequests": 2,
+          "query": "https://ll.thespacedevs.com/2.3.0/launches/upcoming/?mode=normal&limit=10&ordering=net&include_suborbital=true&hide_recent_previous=false",
+          "receivedUpcoming": 20,
+          "reportedCount": 475,
+          "worldwideCompleteness": false
+        }
+      }
+    },
+    "metadata": {
+      "line": 1733,
+      "utc": "2026-12-19T06:00:59.8387954Z",
+      "result": {
+        "completed": {
+          "bytes": 562332,
+          "sha256": "f1cd22bbd988d02039aa7f4f2dd5076d30536c34ecf19454c895c97b5cc1338e"
+        },
+        "head": "c7b451dfa9e97eefb11ec65d0d7a4d23619cde5b",
+        "requests": 1,
+        "status": "yielded"
+      }
+    },
+    "promotion": {
+      "line": 1426,
+      "utc": "2026-12-19T05:59:43.2968538Z",
+      "result": {
+        "head": "5133ac7f44cc7c62cbaef67d0743956e52a48f8a",
+        "pending": "false"
+      }
+    }
+  },
+  "sourceAdmission": {
+    "previousHourlyDue": 1797659812,
+    "pollStarted": 1797659794,
+    "selectionValidatedUtc": 1797659799,
+    "secondsBeforeOldHourlyGate": 18
+  },
+  "afterDeployment": {
+    "url": "https://jekamas.github.io/SpaceFox/watch.json",
+    "requestHeaders": {
+      "Accept": "application/json"
+    },
+    "observedUtc": "2026-12-19T05:59:51.155855+00:00",
+    "http": 200,
+    "bytes": 2685,
+    "publisher": {
+      "generation": 662,
+      "instance": "40655f8a46c4c47ecb6f6d4a8608bde8396c6c440807e09d962b1f7fde006204",
+      "selectionValidatedUtc": 1797659799
+    },
+    "ageSeconds": 192,
+    "upcomingCount": 2,
+    "bodySha256": "da5435682787d1fcbf81541e628e4a8d61eab4c0c0a5812f36d27ad9509fc975",
+    "selectedModel": "Falcon 9 Block 5"
+  },
+  "manual": {
+    "databaseId": 50451807685,
+    "createdAt": "2026-12-19T06:00:00Z",
+    "headSha": "1f3b5ef85318616215c1da38eb3a79bd5c8f43d1",
+    "conclusion": "success",
+    "url": "https://github.com/JekaMas/SpaceFox/actions/runs/50451807685",
+    "jobs": {
+      "prepare": "success",
+      "metadata": "success",
+      "arm": "skipped",
+      "deploy": "skipped",
+      "promote": "skipped"
+    },
+    "prepare": {
+      "line": 314,
+      "utc": "2026-12-19T06:05:37.6072290Z",
+      "result": {
+        "head": "c7b451dfa9e97eefb11ec65d0d7a4d23619cde5b",
+        "pending": "false",
+        "requests": 0,
+        "result": "not_due"
+      }
+    },
+    "metadata": {
+      "line": 624,
+      "utc": "2026-12-19T06:06:38.0757809Z",
+      "result": {
+        "completed": {
+          "bytes": 562332,
+          "sha256": "f1cd22bbd988d02039aa7f4f2dd5076d30536c34ecf19454c895c97b5cc1338e"
+        },
+        "head": "c7b451dfa9e97eefb11ec65d0d7a4d23619cde5b",
+        "requests": 0,
+        "status": "yielded"
+      }
+    },
+    "freshness": {
+      "databaseId": 50451812111,
+      "createdAt": "2026-12-19T06:00:02Z",
+      "headSha": "1f3b5ef85318616215c1da38eb3a79bd5c8f43d1",
+      "conclusion": "success",
+      "url": "https://github.com/JekaMas/SpaceFox/actions/runs/50451812111",
+      "jobs": {
+        "watch-feed": "success"
+      }
+    }
+  },
+  "natural": {
+    "databaseId": 50452483591,
+    "createdAt": "2026-12-19T06:07:02Z",
+    "headSha": "1f3b5ef85318616215c1da38eb3a79bd5c8f43d1",
+    "conclusion": "success",
+    "url": "https://github.com/JekaMas/SpaceFox/actions/runs/50452483591",
+    "jobs": {
+      "prepare": "success",
+      "metadata": "success",
+      "arm": "skipped",
+      "deploy": "skipped",
+      "promote": "skipped"
+    },
+    "prepare": {
+      "line": 313,
+      "utc": "2026-12-19T06:09:33.0534393Z",
+      "result": {
+        "head": "c7b451dfa9e97eefb11ec65d0d7a4d23619cde5b",
+        "pending": "false",
+        "requests": 0,
+        "result": "not_due"
+      }
+    },
+    "metadata": {
+      "line": 623,
+      "utc": "2026-12-19T06:10:22.6971602Z",
+      "result": {
+        "completed": {
+          "bytes": 562332,
+          "sha256": "f1cd22bbd988d02039aa7f4f2dd5076d30536c34ecf19454c895c97b5cc1338e"
+        },
+        "head": "c7b451dfa9e97eefb11ec65d0d7a4d23619cde5b",
+        "requests": 0,
+        "status": "yielded"
+      }
+    },
+    "freshness": {
+      "databaseId": 50452486946,
+      "createdAt": "2026-12-19T06:07:03Z",
+      "headSha": "1f3b5ef85318616215c1da38eb3a79bd5c8f43d1",
+      "conclusion": "success",
+      "url": "https://github.com/JekaMas/SpaceFox/actions/runs/50452486946",
+      "jobs": {
+        "watch-feed": "success"
+      }
+    }
+  },
+  "finalPublic": {
+    "url": "https://jekamas.github.io/SpaceFox/watch.json",
+    "requestHeaders": {
+      "Accept": "application/json"
+    },
+    "observedUtc": "2026-12-19T06:10:55.041569+00:00",
+    "http": 200,
+    "bytes": 2685,
+    "publisher": {
+      "generation": 662,
+      "instance": "40655f8a46c4c47ecb6f6d4a8608bde8396c6c440807e09d962b1f7fde006204",
+      "selectionValidatedUtc": 1797659799
+    },
+    "ageSeconds": 856,
+    "upcomingCount": 2,
+    "bodySha256": "da5435682787d1fcbf81541e628e4a8d61eab4c0c0a5812f36d27ad9509fc975",
+    "selectedModel": "Falcon 9 Block 5"
+  },
+  "artifacts": {
+    "directory": "/Users/jekamas/.codex/tmp/spacefox-actions-20261219-cfqn6mak",
+    "sha256": {
+      "snapshot.json": "9ba46d0bc08c598b53df3b036aa2e79fef4232738f2af9a448920ad4258805b9",
+      "latest-failed-log/command.stdout.log": "4c2da0191c14c500a7e1476b18f1b9dc3058400eb7db1200d40a02446d4d1413",
+      "push-run.json": "a67fabb7073a762fff36b6f173589222abdf081d88296c63447e34b597aae430",
+      "push-full-log/command.stdout.log": "f614c4a855669c374a8e1d6b98e10e237acd5cd403be89b33e72f478f98dc53e",
+      "cloud-after-budget-fix.json": "ebffe2d0e90c693bb669256098b2c34dc0e4aff069bce18c37c57d3470bc9bea",
+      "natural-before-cadence-fix-run.json": "64439f3d117ea070d21297f81915ccc85cb09c27f3c73ed552f5799a5b05e053",
+      "natural-full-log/command.stdout.log": "56e6ee4ad2b4e54b8d64201b01046f2e3581f2df1fa8d7df01773faadb9d5b7f",
+      "ledger-after-natural-prepare.json": "9ca5e8bcd5ce71475bfbc581ba715fe7058ddd16027adec03ebc54c169a2e52c",
+      "superseded-run-final.json": "6ae6c83b94759590b4aab129566d394c3fe2488043d7505384b47100c179dab1",
+      "cadence-push-run.json": "7e3be7a1de5ce12fa16679e0e753456836f3e6ea3373ce30b7f7da8a531545ea",
+      "cadence-push-full-log/command.stdout.log": "945015530311132002f73e78b3441752e703aec4be4069a8c8f624d9c820cc38",
+      "ledger-cadence-pending.json": "37ec92206a13d677b4df888bea9de1be66a9fce121ecd797302d8de2c42e28d1",
+      "after-cadence-deployment/observation.json": "45cd4e0c111f1198b1992618f28ea4be61116e0ec00c6008176bcd7a71542a4a",
+      "after-cadence-deployment/watch.json": "da5435682787d1fcbf81541e628e4a8d61eab4c0c0a5812f36d27ad9509fc975",
+      "manual-dispatch/result.json": "3a6e134f3aaa8b2fb7678b645f492c1f312ebd9f0bc94eddd3d2e01a3c3e90b5",
+      "manual-run.json": "b9b079cb12f2501dc274d8408ffbdeb857295952a0022ac4b6cd7ef26ce6f0d5",
+      "manual-full-log/command.stdout.log": "e6cdd57ff9ed992888e59e0039a4c357a5c1bf9fb58c496a2acf28b76c143cff",
+      "freshness-after-cadence-run.json": "18184fde00700cca34f906f0afa3a895aa120684e67c65409378215d72757ba1",
+      "final-natural-run.json": "8934f6922968a0b24de977918e0628f1296ad29b00e44f95632d77f152511356",
+      "final-natural-full-log/command.stdout.log": "d4a235c5b7b8d54dd84fe66d06aba26aa27c54fcf35fce229ab151a423a70437",
+      "final-natural-freshness-run.json": "b0108009cd417e46535ccca3652f9439a353ab3d0be8a15d334a9ac43050ced6",
+      "final-after-natural/observation.json": "31fc5011e3b7ff06a6f6d767eba686c3013281aa93617c445e61d02147280a68",
+      "final-after-natural/watch.json": "da5435682787d1fcbf81541e628e4a8d61eab4c0c0a5812f36d27ad9509fc975"
+    }
+  },
+  "instructionReceipt": [
+    {
+      "source": "/Users/jekamas/.codex/AGENTS.md",
+      "resolved": "/Users/jekamas/.local/share/agent-workflow/releases/2bcfc690e0a471ec8875ca9e19684663da2466fc/defaults/personal.md",
+      "bytes": 8733,
+      "sha256": "0cc417d8a0a219ec4499ac2422e8796a9098608924835fcaa0ae9196015488e1"
+    },
+    {
+      "source": "/Users/jekamas/projects/SpaceFox-worktrees/restore-feed-20261214-c0jcub9o/AGENTS.md",
+      "resolved": "/Users/jekamas/projects/SpaceFox-worktrees/restore-feed-20261214-c0jcub9o/AGENTS.md",
+      "bytes": 794,
+      "sha256": "0683e117f44624af3ef9a532acd1d4049a9fa5983e2b2a3c2d37a1cbbb7d3eee"
+    }
+  ]
+}
