@@ -1,0 +1,294 @@
+{
+  "schema_version": 2,
+  "change": "repair-delivery-retention-budget",
+  "requirements": [
+    {
+      "id": "BUDGET",
+      "capability": "delivery-retention-budget",
+      "title": "Bound publication by its exact retained snapshot union",
+      "fingerprint": "646edad74dc772590410dfa338534a15104eab4a60c8e897c7fe3d43e71d5576"
+    }
+  ],
+  "properties": [
+    {
+      "id": "BUDGET.1",
+      "requirement_id": "BUDGET",
+      "scenarios": [
+        "Two valid snapshots exceed the single snapshot byte limit together"
+      ],
+      "owner": "tools/spacefox/cloud.py"
+    },
+    {
+      "id": "BUDGET.2",
+      "requirement_id": "BUDGET",
+      "scenarios": [
+        "A delivery exceeds its permitted bounds or omits protected bytes"
+      ],
+      "owner": "tools/spacefox/cloud.py"
+    },
+    {
+      "id": "BUDGET.3",
+      "requirement_id": "BUDGET",
+      "scenarios": [
+        "Publication advances again"
+      ],
+      "owner": "tools/spacefox/cloud.py"
+    }
+  ],
+  "cases": [
+    {
+      "id": "tests.test_rollover017_hosted_delivery.HostedRolloverDelivery.test_captured_union_is_complete_and_within_bytes",
+      "test_id": "tests.test_rollover017_hosted_delivery.HostedRolloverDelivery.test_captured_union_is_complete_and_within_bytes",
+      "property_id": "BUDGET.1",
+      "polarity": "positive",
+      "scenario": "Two valid snapshots exceed the single snapshot byte limit together",
+      "scenario_fingerprint": "642586b9228a8987e7470cc9452a37cd80e140d5873d664e78d6576bb03f9b8f",
+      "source_path": "tests/test_rollover017_hosted_delivery.py",
+      "command_id": "green-affected",
+      "state": "observed_pass",
+      "invalidation_dependencies": [
+        "tools/spacefox/cloud.py",
+        "tools/cloud_feed.py",
+        "tools/spacefox/publisher.py",
+        "tools/spacefox/native_motion.py",
+        "tests/test_rollover017_hosted_delivery.py"
+      ],
+      "oracle": "Controlled snapshot bounds and independent file sums, exact local Git or loopback where the named case uses them."
+    },
+    {
+      "id": "tests.test_rollover017_hosted_delivery.HostedRolloverDelivery.test_preflight_enforces_combined_byte_limit_before_commit",
+      "test_id": "tests.test_rollover017_hosted_delivery.HostedRolloverDelivery.test_preflight_enforces_combined_byte_limit_before_commit",
+      "property_id": "BUDGET.1",
+      "polarity": "positive",
+      "scenario": "Two valid snapshots exceed the single snapshot byte limit together",
+      "scenario_fingerprint": "642586b9228a8987e7470cc9452a37cd80e140d5873d664e78d6576bb03f9b8f",
+      "source_path": "tests/test_rollover017_hosted_delivery.py",
+      "command_id": "green-affected",
+      "state": "observed_pass",
+      "invalidation_dependencies": [
+        "tools/spacefox/cloud.py",
+        "tools/cloud_feed.py",
+        "tools/spacefox/publisher.py",
+        "tools/spacefox/native_motion.py",
+        "tests/test_rollover017_hosted_delivery.py"
+      ],
+      "oracle": "Controlled snapshot bounds and independent file sums, exact local Git or loopback where the named case uses them."
+    },
+    {
+      "id": "tests.test_rollover017_hosted_delivery.HostedRolloverDelivery.test_single_snapshot_bounds_are_unchanged",
+      "test_id": "tests.test_rollover017_hosted_delivery.HostedRolloverDelivery.test_single_snapshot_bounds_are_unchanged",
+      "property_id": "BUDGET.2",
+      "polarity": "negative",
+      "scenario": "A delivery exceeds its permitted bounds or omits protected bytes",
+      "scenario_fingerprint": "2a3bdc171d018667ebf783cc04d3e0266c0f0f58b5cc33431826b9a333fcba60",
+      "source_path": "tests/test_rollover017_hosted_delivery.py",
+      "command_id": "green-affected",
+      "state": "observed_pass",
+      "invalidation_dependencies": [
+        "tools/spacefox/cloud.py",
+        "tools/cloud_feed.py",
+        "tools/spacefox/publisher.py",
+        "tools/spacefox/native_motion.py",
+        "tests/test_rollover017_hosted_delivery.py"
+      ],
+      "oracle": "Controlled snapshot bounds and independent file sums, exact local Git or loopback where the named case uses them."
+    },
+    {
+      "id": "tests.test_rollover017_hosted_delivery.HostedRolloverDelivery.test_preflight_failure_does_not_commit_pending_or_change_quota",
+      "test_id": "tests.test_rollover017_hosted_delivery.HostedRolloverDelivery.test_preflight_failure_does_not_commit_pending_or_change_quota",
+      "property_id": "BUDGET.2",
+      "polarity": "negative",
+      "scenario": "A delivery exceeds its permitted bounds or omits protected bytes",
+      "scenario_fingerprint": "2a3bdc171d018667ebf783cc04d3e0266c0f0f58b5cc33431826b9a333fcba60",
+      "source_path": "tests/test_rollover017_hosted_delivery.py",
+      "command_id": "green-affected",
+      "state": "observed_pass",
+      "invalidation_dependencies": [
+        "tools/spacefox/cloud.py",
+        "tools/cloud_feed.py",
+        "tools/spacefox/publisher.py",
+        "tools/spacefox/native_motion.py",
+        "tests/test_rollover017_hosted_delivery.py"
+      ],
+      "oracle": "Controlled snapshot bounds and independent file sums, exact local Git or loopback where the named case uses them."
+    },
+    {
+      "id": "tests.test_phone_text_transport.PhoneTextTransportTest.test_complete_delivery_counts_current_and_protected_previous_bytes",
+      "test_id": "tests.test_phone_text_transport.PhoneTextTransportTest.test_complete_delivery_counts_current_and_protected_previous_bytes",
+      "property_id": "BUDGET.1",
+      "polarity": "positive",
+      "scenario": "Two valid snapshots exceed the single snapshot byte limit together",
+      "scenario_fingerprint": "642586b9228a8987e7470cc9452a37cd80e140d5873d664e78d6576bb03f9b8f",
+      "source_path": "tests/test_phone_text_transport.py",
+      "command_id": "green-affected",
+      "state": "observed_pass",
+      "invalidation_dependencies": [
+        "tools/spacefox/cloud.py",
+        "tools/cloud_feed.py",
+        "tools/spacefox/publisher.py",
+        "tools/spacefox/native_motion.py",
+        "tests/test_phone_text_transport.py"
+      ],
+      "oracle": "Controlled snapshot bounds and independent file sums, exact local Git or loopback where the named case uses them."
+    },
+    {
+      "id": "tests.test_phone_text_transport.PhoneTextTransportTest.test_protected_pre_sidecar_snapshot_has_bounded_byte_identical_retained_copies",
+      "test_id": "tests.test_phone_text_transport.PhoneTextTransportTest.test_protected_pre_sidecar_snapshot_has_bounded_byte_identical_retained_copies",
+      "property_id": "BUDGET.1",
+      "polarity": "positive",
+      "scenario": "Two valid snapshots exceed the single snapshot byte limit together",
+      "scenario_fingerprint": "642586b9228a8987e7470cc9452a37cd80e140d5873d664e78d6576bb03f9b8f",
+      "source_path": "tests/test_phone_text_transport.py",
+      "command_id": "green-affected",
+      "state": "observed_pass",
+      "invalidation_dependencies": [
+        "tools/spacefox/cloud.py",
+        "tools/cloud_feed.py",
+        "tools/spacefox/publisher.py",
+        "tools/spacefox/native_motion.py",
+        "tests/test_phone_text_transport.py"
+      ],
+      "oracle": "Controlled snapshot bounds and independent file sums, exact local Git or loopback where the named case uses them."
+    },
+    {
+      "id": "tests.test_performance021_b.GroupBTest.test_probe_decision_unit_matrix",
+      "test_id": "tests.test_performance021_b.GroupBTest.test_probe_decision_unit_matrix",
+      "property_id": "BUDGET.1",
+      "polarity": "positive",
+      "scenario": "Two valid snapshots exceed the single snapshot byte limit together",
+      "scenario_fingerprint": "642586b9228a8987e7470cc9452a37cd80e140d5873d664e78d6576bb03f9b8f",
+      "source_path": "tests/test_performance021_b.py",
+      "command_id": "green-probe-final",
+      "state": "observed_pass",
+      "invalidation_dependencies": [
+        "tools/spacefox/cloud.py",
+        "tools/cloud_feed.py",
+        "tools/spacefox/publisher.py",
+        "tools/spacefox/native_motion.py",
+        "tests/test_performance021_b.py"
+      ],
+      "oracle": "Controlled snapshot bounds and independent file sums, exact local Git or loopback where the named case uses them."
+    },
+    {
+      "id": "tests.test_durable_delivery_whole.DurableDeliveryWholeTest.test_three_promotions_drop_first_closure_and_survive_adoption",
+      "test_id": "tests.test_durable_delivery_whole.DurableDeliveryWholeTest.test_three_promotions_drop_first_closure_and_survive_adoption",
+      "property_id": "BUDGET.3",
+      "polarity": "positive",
+      "scenario": "Publication advances again",
+      "scenario_fingerprint": "9e31c5ddc43169f08acfaab62e71a2c6c3407916892c2e4c7f38d4327050ff19",
+      "source_path": "tests/test_durable_delivery_whole.py",
+      "command_id": "green-retention-final",
+      "state": "observed_pass",
+      "invalidation_dependencies": [
+        "tools/spacefox/cloud.py",
+        "tools/cloud_feed.py",
+        "tools/spacefox/publisher.py",
+        "tools/spacefox/native_motion.py",
+        "tests/test_durable_delivery_whole.py"
+      ],
+      "oracle": "Controlled snapshot bounds and independent file sums, exact local Git or loopback where the named case uses them."
+    }
+  ],
+  "commands": [
+    {
+      "id": "green-affected",
+      "runner": "command",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_rollover017_hosted_delivery.HostedRolloverDelivery.test_captured_union_is_complete_and_within_bytes",
+        "tests.test_rollover017_hosted_delivery.HostedRolloverDelivery.test_preflight_enforces_combined_byte_limit_before_commit",
+        "tests.test_rollover017_hosted_delivery.HostedRolloverDelivery.test_single_snapshot_bounds_are_unchanged",
+        "tests.test_rollover017_hosted_delivery.HostedRolloverDelivery.test_preflight_failure_does_not_commit_pending_or_change_quota",
+        "tests.test_phone_text_transport.PhoneTextTransportTest.test_complete_delivery_counts_current_and_protected_previous_bytes",
+        "tests.test_phone_text_transport.PhoneTextTransportTest.test_protected_pre_sidecar_snapshot_has_bounded_byte_identical_retained_copies",
+        "tests.test_performance021_b.GroupBTest.test_probe_decision_unit_matrix"
+      ],
+      "cwd": ".",
+      "authority": "local",
+      "expected_markers": [
+        "test_captured_union_is_complete_and_within_bytes",
+        "test_preflight_enforces_combined_byte_limit_before_commit",
+        "test_single_snapshot_bounds_are_unchanged",
+        "test_preflight_failure_does_not_commit_pending_or_change_quota",
+        "test_complete_delivery_counts_current_and_protected_previous_bytes",
+        "test_protected_pre_sidecar_snapshot_has_bounded_byte_identical_retained_copies",
+        "test_probe_decision_unit_matrix",
+        "OK"
+      ]
+    },
+    {
+      "id": "green-probe-final",
+      "runner": "command",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_performance021_b.GroupBTest.test_probe_decision_unit_matrix"
+      ],
+      "cwd": ".",
+      "authority": "local",
+      "expected_markers": [
+        "test_probe_decision_unit_matrix",
+        "OK"
+      ]
+    },
+    {
+      "id": "green-retention-final",
+      "runner": "command",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_durable_delivery_whole.DurableDeliveryWholeTest.test_three_promotions_drop_first_closure_and_survive_adoption"
+      ],
+      "cwd": ".",
+      "authority": "local",
+      "expected_markers": [
+        "test_three_promotions_drop_first_closure_and_survive_adoption",
+        "OK"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "openspec/changes/repair-delivery-retention-budget/specs/delivery-retention-budget/spec.md": "646edad74dc772590410dfa338534a15104eab4a60c8e897c7fe3d43e71d5576",
+    "tests/test_durable_delivery_whole.py": "f040d4d1cd7b5e53cdbdd57c33e79a18f06603eb7b6dec92707e86aa5c8e3eb2",
+    "tests/test_performance021_b.py": "761e262ef2179271d239c6bb2c6d1f92a004637f3f7fe05d7e0c108979c8a604",
+    "tests/test_phone_text_transport.py": "b1cb142d47d9f9d8b079ebab8144368e05946f7a84093926372449bc88315a84",
+    "tests/test_rollover017_hosted_delivery.py": "3612239fe1b22bdcaf5421ece65ffba57549a716867673c9f9cadd8559edf6d7",
+    "tools/cloud_feed.py": "9f0ef1cdaa3e56ed8625f1896c19a321ca6d39f678e263b77bbdb650f64cc3ac",
+    "tools/spacefox/cloud.py": "085a25ae00cbcc72636a80ceb4b072b67aad46b8d715327eca1334b8ea4b26d7",
+    "tools/spacefox/native_motion.py": "df57b0b27097de5ba2850ae09782eeed854b7fbfaa22ccc28dc1fb69a355714d",
+    "tools/spacefox/publisher.py": "4f0817f5e379bc5b5c6517555fb922b6ecc75ff0fe2f5f190c00530a5a63adfa"
+  },
+  "incident_replay": {
+    "state": "40620d5339c4be84918ced167201bf55fc264625",
+    "observation": "evidence/OBSERVATIONS.md",
+    "baseline": "refused before deployment at both size gates",
+    "candidate": "accepted via exact closure and loopback readback",
+    "files": 277,
+    "bytes": 1064158,
+    "readbackGets": 278,
+    "oldExclusive": 161,
+    "oldSnapshotUnchanged": true,
+    "fixtureSha256": "6cb2df6e5752d2e59dfde5d2b0a153858e9f1795174462bd2eafd5f99db8da59"
+  },
+  "external_evidence": [
+    {
+      "id": "manual-and-natural-public-readback",
+      "status": "pending",
+      "depends_on": [
+        "green-affected",
+        "green-probe-final",
+        "green-retention-final"
+      ]
+    }
+  ]
+}

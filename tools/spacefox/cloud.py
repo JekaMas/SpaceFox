@@ -34,6 +34,7 @@ FINAL = {'succeed', 'deployment_failed', 'deployment_perms_error',
 # covers old snapshots: retained_files validates any derived sidecars against
 # the same per-artifact limit before excluding the previous mutable roots.
 MAX_DELIVERY_FILES = 2 * MAX_ARTIFACT_FILES
+MAX_DELIVERY_BYTES = 2 * MAX_ARTIFACT_BYTES
 READBACK_DEADLINE_SECONDS = 120
 
 
@@ -565,6 +566,8 @@ def retained_files(snapshot, files, *, text_transport):
 
 def preflight_delivery(pub, current_files):
     """Reject an impossible complete replacement before saving a candidate."""
+    if not 1 <= len(current_files) <= MAX_ARTIFACT_FILES or sum(map(len, current_files.values())) > MAX_ARTIFACT_BYTES:
+        raise CloudError('current delivery snapshot exceeds file or byte bound')
     manifest = {}
     active = pub.ledger['active']
     if active is not None:
@@ -574,14 +577,13 @@ def preflight_delivery(pub, current_files):
                      for path, raw in current_files.items()})
     if not 1 <= len(manifest) <= MAX_DELIVERY_FILES:
         raise CloudError('complete delivery exceeds file bound')
-    if sum(meta['bytes'] for meta in manifest.values()) > MAX_ARTIFACT_BYTES:
-        raise CloudError('complete current and retained delivery exceeds1MiB')
+    if sum(meta['bytes'] for meta in manifest.values()) > MAX_DELIVERY_BYTES:
+        raise CloudError(f'complete current and retained delivery exceeds {MAX_DELIVERY_BYTES} bytes')
 
 
 def delivery_files(pub, manifest):
     if type(manifest) is not dict or not 1 <= len(manifest) <= MAX_DELIVERY_FILES:
         raise CloudError('complete delivery exceeds file bound')
-    result, cache = {}, {}
     for path, meta in manifest.items():
         _path(path)
         if (type(meta) is not dict or set(meta) != {'state', 'generation', 'sha256', 'bytes', 'role'}
@@ -591,6 +593,11 @@ def delivery_files(pub, manifest):
             raise CloudError('invalid durable delivery entry')
         _digest(meta['state'], git=True)
         _digest(meta['sha256'])
+    if sum(meta['bytes'] for meta in manifest.values()) > MAX_DELIVERY_BYTES:
+        raise CloudError(f'complete current and retained delivery exceeds {MAX_DELIVERY_BYTES} bytes')
+
+    result, cache = {}, {}
+    for path, meta in manifest.items():
         key = (meta['state'], meta['generation'])
         if key not in cache:
             cache[key] = snapshot_files(pub.store, *key)[1]
@@ -624,8 +631,6 @@ def delivery_files(pub, manifest):
         required[path]=dict(meta,state=state,generation=generation,role='current')
     if manifest!=required:
         raise CloudError('delivery index is not the exact current/prior immutable union')
-    if sum(map(len, result.values())) > MAX_ARTIFACT_BYTES:
-        raise CloudError('complete current and retained delivery exceeds1MiB')
     return result
 
 

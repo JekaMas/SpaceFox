@@ -48,12 +48,17 @@ class DurableDeliveryWholeTest(AutonomousPublisherWholeTest):
                 self.assertEqual(NOW, pub.ledger['selection_validated_utc'])
                 self.assertEqual(1, len(pub.ledger['requests']))
                 self.assertEqual(revision.generation, generation)
-            paths = [set(x) - {'feed.json', 'feed.json.txt'} for x in candidates]
-            self.assertTrue(paths[0] - paths[1] - paths[2])
+            roots = {'feed.json', 'feed.json.txt', 'watch.json'}
+            paths = [set(x) - roots for x in candidates]
+            retired = paths[0] - paths[1] - paths[2]
+            self.assertTrue(retired)
             delivered = delivery_files(pub, journal(pub)['files'])
-            self.assertTrue(all(delivered[p] == raw for p, raw in candidates[2].items()))
-            self.assertFalse(any(p in delivered for p in paths[0] - paths[1] - paths[2]))
-            self.assertTrue(all(delivered[p] == candidates[1][p] for p in paths[1]))
+            self.assertNotEqual(candidates[1]['watch.json'], candidates[2]['watch.json'])
+            self.assertEqual(delivered['watch.json'], candidates[2]['watch.json'])
+            self.assertFalse(retired.intersection(delivered))
+            previous = {p: candidates[1][p] for p in paths[1] - paths[2]}
+            self.assertTrue(previous)
+            self.assertEqual(delivered, {**previous, **candidates[2]})
             reopened = Publisher(store, self.code)
             self.assertEqual(3, reopened.ledger['active']['generation'])
             self.assertEqual(candidates[2], snapshot_files(store, reopened.head, 3)[1])

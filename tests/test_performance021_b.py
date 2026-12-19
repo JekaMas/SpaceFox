@@ -355,11 +355,11 @@ class GroupBTest(unittest.TestCase):
         feed_path=Path(__file__).resolve().parents[1]/'openspec/changes/spacefox-watchface/evidence/fields018/stock-final390/feed.json'
         raw_feed=feed_path.read_bytes();files={'feed.json':raw_feed,'feed.json.txt':raw_feed}
         feed=json.loads(raw_feed); head='a'*40;anchor='b'*40;code='c'*40;state='d'*40
-        active={'generation':1,'code_revision':code,'artifact_revision':'e'*64,'files':{p:{'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()} for p,raw in files.items()}}
+        active={'generation':2,'code_revision':code,'artifact_revision':'e'*64,'files':{p:{'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()} for p,raw in files.items()}}
         now=int(datetime.now(timezone.utc).timestamp())
-        witness={'schemaVersion':1,'date':datetime.now(timezone.utc).date().isoformat(),'source':code,'instance':'f'*64,'generation':1,'artifactRevision':'e'*64,'catalogSourceDigest':feed['catalogSourceDigest']}
-        manifest={p:{**meta,'state':state,'generation':1,'role':'current'} for p,meta in active['files'].items()}
-        intent={'buildVersion':state,'state':state,'generation':1,'artifactRevision':'e'*64,'source':code,'sourceRef':'refs/heads/main','repository':'local/spacefox','runId':1,'runAttempt':1,'artifactId':1}
+        witness={'schemaVersion':1,'date':datetime.now(timezone.utc).date().isoformat(),'source':code,'instance':'f'*64,'generation':2,'artifactRevision':'e'*64,'catalogSourceDigest':feed['catalogSourceDigest']}
+        manifest={p:{**meta,'state':state,'generation':2,'role':'current'} for p,meta in active['files'].items()}
+        intent={'buildVersion':state,'state':state,'generation':2,'artifactRevision':'e'*64,'source':code,'sourceRef':'refs/heads/main','repository':'local/spacefox','runId':1,'runAttempt':1,'artifactId':1}
         doc={'active':active,'pending':None,'code_revision':code,'instance_id':'f'*64,'accepted':{},'refresh_policy':{}}
         class Store:
             source_ref='refs/heads/main'
@@ -380,6 +380,14 @@ class GroupBTest(unittest.TestCase):
         with patch('tools.spacefox.native_profile.rasterize',side_effect=AssertionError('scheduling probe must not require renderer')),patch.object(catalog_refresh,'CatalogRefresh',return_value=collector),patch.object(cloud_feed,'_cloud_source_fence',return_value=True),patch.object(cloud_feed,'_projection_changed',return_value=False),patch.object(cloud_feed,'_schedule',return_value=None),patch.object(cloud_feed,'RefreshPolicy',return_value=None):
             def observe():return cloud_feed._scheduling_no_work(Store(),site,code,'local/spacefox',now,root=root)
             self.assertEqual(observe(),head)
+            # Read-only probe accepts metadata for the exact active closure
+            # plus an earlier immutable object without fetching asset bytes.
+            manifest['protected.bin'] = dict(state=state, generation=1, role='previous',
+                                             bytes=1048575, sha256='9'*64)
+            self.assertEqual(observe(), head)
+            manifest['protected.bin']['bytes'] = 1048577
+            self.assertIsNone(observe())
+            del manifest['protected.bin']
             witness['date']='2000-01-01';self.assertIsNone(observe());witness['date']=datetime.now(timezone.utc).date().isoformat()
             collector.journal['staging']={'pages':[]};self.assertIsNone(observe());collector.journal['staging']=None
             collector.current=lambda:{'source':{'completedUtc':now-86400}};self.assertIsNone(observe())

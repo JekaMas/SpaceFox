@@ -182,9 +182,11 @@ uploaded artifact. Generations A→B→C retain B's dependencies alongside C and
 A when no served/protected root needs them. Shared content-addressed bytes merge
 once. The exact uploaded closure is saved in the journal as authenticated Git
 snapshot/file origins, byte lengths and hashes, allowing reconstruction after
-workspace and Actions artifacts expire, including after promotion. Combined
-delivery is at most1MiB and256files. The current wire's feed stays at most8192
-decoded UTF8bytes; no truncation or field omission is allowed to meet the budget.
+workspace and Actions artifacts expire, including after promotion. Each
+snapshot, including its native transport copies, is limited to 1 MiB and 256
+files. The exact delivery union has a ceiling of 2 MiB and 512 files, derived
+from those two snapshots. The current wire's feed stays at most 8,192 decoded
+UTF-8 bytes. The writer retains every required file within these bounds.
 
 The current closure validator admits the sole schema3/SFR1M envelope and every
 referenced descriptor/source/pixel/token object. Undeclared, mismatched, missing,

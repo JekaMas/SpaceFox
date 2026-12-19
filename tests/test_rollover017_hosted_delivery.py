@@ -62,18 +62,26 @@ class HostedRolloverDelivery(TestCase):
             delivery_files(None, {str(n): {} for n in range(512)})
 
     def test_preflight_enforces_combined_byte_limit_before_commit(self):
-        old = {'feed.json': b'o', 'old.bin': b'a' * 524288}
+        # Size vectors substitute authenticated snapshot content. A real old
+        # feed would subtract its positive length from the maximum union.
+        old = {'feed.json': b'', 'old.bin': b'a' * MAX_ARTIFACT_BYTES}
         pub = SimpleNamespace(ledger={'active': {'generation': 1}}, head=STATE, store=None)
-        current = {'feed.json': b'n', 'new.bin': b'b' * 524288}
+        current = {'feed.json': b'n', 'new.bin': b'b' * (MAX_ARTIFACT_BYTES - 1)}
         with patch('tools.spacefox.cloud.snapshot_files', return_value=(None, old)):
-            with self.assertRaisesRegex(CloudError, 'exceeds1MiB'):
-                preflight_delivery(pub, current)
-            current['new.bin'] = b'b' * 524287
             preflight_delivery(pub, current)
+            old['over.bin'] = b'x'
+            with self.assertRaisesRegex(CloudError, 'exceeds 2097152 bytes'):
+                preflight_delivery(pub, current)
 
-    def test_single_snapshot_file_bound_is_unchanged(self):
-        with self.assertRaisesRegex(ValueError, 'complete artifact bound'):
-            validate_artifact({f'{i}': b'' for i in range(257)})
+    def test_single_snapshot_bounds_are_unchanged(self):
+        pub = SimpleNamespace(ledger={'active': None}, head=STATE, store=None)
+        for files in ({f'{i}': b'' for i in range(257)},
+                      {'feed.json': b'x' * (MAX_ARTIFACT_BYTES + 1)}):
+            with self.subTest(files=len(files)):
+                with self.assertRaisesRegex(ValueError, 'complete artifact bound'):
+                    validate_artifact(files)
+                with self.assertRaises(CloudError):
+                    preflight_delivery(pub, files)
 
     def test_preflight_failure_does_not_commit_pending_or_change_quota(self):
         from tests.test_schedule_producer_transport import local_authority, NOW, ROOT
@@ -92,9 +100,10 @@ class HostedRolloverDelivery(TestCase):
             head, ledger = pub.head, pub.ledger
             # Substitute just the size of retained authenticated files, so the
             # real preflight and real pending-commit boundary are exercised.
-            retained = {'protected.bin': {'sha256': 'a' * 64, 'bytes': 1048576}}
+            retained = {p: {'sha256': 'a' * 64, 'bytes': MAX_ARTIFACT_BYTES}
+                        for p in ('protected-one.bin', 'protected-two.bin')}
             with patch('tools.spacefox.cloud.retained_files', return_value=retained):
-                with self.assertRaisesRegex(CloudError, 'exceeds1MiB'):
+                with self.assertRaisesRegex(CloudError, 'exceeds 2097152 bytes'):
                     pub.prepare(head, NOW + 1, files, digest, feed_publisher=envelope,
                                 artifact_profile=PROFILE)
             self.assertEqual((pub.head, pub.ledger), (head, ledger))

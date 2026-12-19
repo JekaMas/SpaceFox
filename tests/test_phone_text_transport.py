@@ -149,9 +149,11 @@ class PhoneTextTransportTest(unittest.TestCase):
         state = 'a' * 40
         def metadata(raw):
             return {'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw)}
-        def observe(previous_size):
-            old = {'feed.json': b'p', 'a.bin': b'a' * previous_size}
-            new = {'feed.json': b'c', 'b.bin': b'b' * 524288}
+        def observe(previous_size, *, overflow=False):
+            old = {'feed.json': b'', 'a.bin': b'a' * previous_size}
+            new = {'feed.json': b'c', 'b.bin': b'b' * 1048575}
+            if overflow:
+                new['more.bin'] = b'x'
             previous = {'generation': 1, 'artifact_revision': 'b' * 64,
                         'files': {p: metadata(v) for p, v in old.items()}}
             current = {'generation': 2, 'artifact_revision': 'c' * 64,
@@ -164,14 +166,17 @@ class PhoneTextTransportTest(unittest.TestCase):
             manifest.update({p: dict(metadata(v), state=state, generation=2, role='current')
                              for p, v in new.items()})
             def snapshot(_store, _state, generation):
+                self.assertFalse(overflow, 'over-budget manifest must fail before Git reads')
                 return (None, old if generation == 1 else new)
             with patch('tools.spacefox.cloud.snapshot_files', side_effect=snapshot):
                 return delivery_files(pub, manifest)
-        accepted = observe(524287)
-        self.assertEqual(sum(map(len, accepted.values())), 1048576)
+        accepted = observe(1048576)
+        self.assertEqual(sum(map(len, accepted.values())), 2097152)
         self.assertEqual(accepted['feed.json'], b'c')
-        with self.assertRaisesRegex(CloudError, 'exceeds1MiB'):
-            observe(524288)
+        with self.assertRaisesRegex(CloudError, 'exceeds 2097152 bytes'):
+            observe(1048576, overflow=True)
+        with self.assertRaisesRegex(CloudError, 'invalid durable delivery entry'):
+            observe(1048577)
         with self.assertRaisesRegex(CloudError, 'file bound'):
             delivery_files(None, {str(n): {} for n in range(513)})
         # A single current generation with exactly 256 names is admitted by

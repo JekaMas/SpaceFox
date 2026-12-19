@@ -15,11 +15,11 @@ if __package__ in (None, ''):
 from tools.spacefox.catalog import build_catalog, canonical_bytes
 from tools.spacefox.cloud import (CloudError, Pages, PrePostFailure, PREPOST_MESSAGE, Site, arm, delivery, delivery_files,
                                   deploy, git_credentials, journal, oidc_token, recover, write_scheduling_witness,
-                                  SCHEDULING_WITNESS, JOURNAL)
+                                  SCHEDULING_WITNESS, JOURNAL, MAX_DELIVERY_BYTES, MAX_DELIVERY_FILES)
 from tools.spacefox.visual_bridge import sha
 from tools.spacefox.native_motion import build_artifact, validate_feed, PROFILE, FEED_PATH, _RepositoryCatalogOperation
 from tools.spacefox.provider import LL2Client
-from tools.spacefox.publisher import (GitState, Publisher, StateError, STATE_REF, ANCHOR_REF,
+from tools.spacefox.publisher import (GitState, Publisher, StateError, STATE_REF, ANCHOR_REF, MAX_ARTIFACT_BYTES,
                                      _schedule, _schedule_due, _live, _sha, _digest, _path, GitDeadline, bounded_git)
 from tools.spacefox.schedule import RefreshPolicy
 from tools.update_feed import executing_revision, update, utc_now, _head_tree, _tracked_bytes
@@ -193,19 +193,19 @@ def _scheduling_no_work(store, site, code, repository, now, *, root, origin=None
                 or intent['generation'] != active['generation'] or intent['artifactRevision'] != active['artifact_revision']
                 or intent['source'] != code or intent['sourceRef'] != store.source_ref or intent['repository'] != repository
                 or any(type(intent[key]) is not int or intent[key] <= 0 for key in ('generation','runId','runAttempt','artifactId'))
-                or type(manifest) is not dict or not 1 <= len(manifest) <= 512):
+                or type(manifest) is not dict or not 1 <= len(manifest) <= MAX_DELIVERY_FILES):
             return None
         for key in ('buildVersion','state','source'):
             _digest(intent[key],git=True)
         for path, meta in manifest.items():
             _path(path)
             if (type(meta) is not dict or set(meta) != {'sha256','bytes','state','generation','role'}
-                    or type(meta['bytes']) is not int or meta['bytes'] < 0
+                    or type(meta['bytes']) is not int or not 0 <= meta['bytes'] <= MAX_ARTIFACT_BYTES
                     or type(meta['generation']) is not int or meta['generation'] <= 0
                     or meta['role'] not in ('current','previous')):
                 return None
             _digest(meta['sha256']); _digest(meta['state'],git=True)
-        if sum(meta['bytes'] for meta in manifest.values()) > 1048576:
+        if sum(meta['bytes'] for meta in manifest.values()) > MAX_DELIVERY_BYTES:
             return None
         origin_doc = store._ledger_at(intent['state'])
         origin_snap = next((item for item in (origin_doc['active'], origin_doc['pending'])
