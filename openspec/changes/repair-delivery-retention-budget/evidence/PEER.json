@@ -59,5 +59,44 @@
     "read": "Complete own tool delivery on Dec19 resume."
   },
   "deployment": "OPEN. Root owns merge and actual manual/natural publication plus fresh public snapshot observation.",
-  "frozen": true
+  "frozen": true,
+  "cadence_followup": {
+    "status": "GREEN",
+    "reviewed_commit": "8caa83a7661586c92b49ed5d699fa67a1ce9deee",
+    "at": "2026-12-19T05:53:40.800758+00:00",
+    "findings": [],
+    "production_repairs": [],
+    "review": "Explicit accepted_source false is an already validated boolean restricted to successful schedule requests. It marks completed primary transport awaiting atomic source acceptance. Source admission sets true in the same persisted document as accepted data. The predicate filters the current poll batch and treats only explicit false as unaccepted. Absent flags, including304, preserve prior successful hourly behavior.",
+    "oracle": "Host lifecycle model independently derives unfinished state from its request history. Corrected schedule decision does not grant reservation, mutate quota or change provider/source epochs.",
+    "retained_author_receipts": {
+      "directory": "/Users/jekamas/.codex/tmp/spacefox-cadence-admission-author-G1zM5JGI",
+      "green": [
+        "focused-green/result.json",
+        "model-green/result.json",
+        "trace-green/result.json",
+        "exact-green/result.json",
+        "openspec/result.json"
+      ],
+      "original_red": [
+        "baseline/result.json",
+        "test-red/result.json"
+      ],
+      "scope": "4 focused connected retry/actual304/hourly/probe selectors, witness regression, seven-event lifecycle trace and exact incident ledger evaluation. Prior delivery budget proofs remain retained."
+    },
+    "independent_control": {
+      "receipt": "/Users/jekamas/.codex/tmp/spacefox-dec19-peer-ejvk7sr4/cadence-quota-result/result.json",
+      "source": "/Users/jekamas/.codex/tmp/spacefox-dec19-peer-ejvk7sr4/cadence-quota.py",
+      "status": "PASS",
+      "scope": "Real local Git admission/unaccepted completion, fill all15 shared slots, reopen, no-work decision stays false and due reservation is refused with AllowanceUnavailable. Head and original selection epoch stay fixed. Pure comparisons on this ledger confirm explicit true/absent flag hourly cadence and the hour boundary."
+    },
+    "instruction_receipt": {
+      "source": "/Users/jekamas/.codex/AGENTS.md",
+      "resolved": "/Users/jekamas/.local/share/agent-workflow/releases/c57d25047f52cc376a73752e8aa0228bfc7310b9/defaults/personal.md",
+      "bytes": 8733,
+      "sha256": "0cc417d8a0a219ec4499ac2422e8796a9098608924835fcaa0ae9196015488e1",
+      "read": "Own complete tool delivery at cadence follow-up resume."
+    },
+    "deployment": "OPEN. Root must observe actual fresh provider admission through ordinary manual and natural callbacks. Budget-only generation661 with old epoch remains qualified.",
+    "frozen": true
+  }
 }
