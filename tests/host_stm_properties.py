@@ -134,7 +134,8 @@ class BaseCase:
                    and reference_times(e['record'])[1] is not None
                    and reference_times(e['record'])[1]>self.now for e in self.records.values())
         relevant=[r for r in self.requests if r['purpose']=='schedule' and self.last is not None and r['at_utc']>=self.last]
-        success=bool(relevant) and all(r['outcome']=='success' for r in relevant)
+        unfinished=any(r.get('accepted_source') is False for r in relevant)
+        success=bool(relevant) and not unfinished and all(r['outcome']=='success' for r in relevant)
         return self.last is None or self.now<self.last or not (future and success) or self.now-self.last>=3600
 
     def common(self,event):

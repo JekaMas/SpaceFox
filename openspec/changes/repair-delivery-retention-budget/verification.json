@@ -290,5 +290,87 @@
         "green-retention-final"
       ]
     }
-  ]
+  ],
+  "cadence_followup": {
+    "previous_budget_proof_preserved_at": "e2f33914cc183ce3ef6cafb39463b563f428907c",
+    "requirement_fingerprint": "bfdfa5f436424af3f4d124a801bd99d9c2d853736be5e8e11b27e357af9bf301",
+    "spec_sha256": "940b90db94cb351a0bc7c67af014ca89b110df544004fd1fa91a7eb59539690e",
+    "source_sha256": {
+      "tools/spacefox/publisher.py": "e8602f875fe3e393ef175ea24a4315f9a8d7406c19ef944d9cb421d9d61f263b",
+      "tests/test_schedule_producer_transport.py": "5dbd6a88eda23e12ebbcb46c433d61f1e4493eea2e97fe67bbeaf80a60f4e37c",
+      "tests/host_stm_properties.py": "4b531f042b5b47eb46692ff68201ece9b3cba702a05b51de5e00b10991b60c4b",
+      "tests/test_performance021_b.py": "761e262ef2179271d239c6bb2c6d1f92a004637f3f7fe05d7e0c108979c8a604"
+    },
+    "owners": [
+      "Publisher schedule cadence",
+      "Read-only scheduling probe",
+      "Catalog source-first admission"
+    ],
+    "cases": [
+      {
+        "name": "Explicitly unaccepted response is due after reopen",
+        "observation": "Local Git RED then GREEN; exact packed hosted ledger reproduces both decisions"
+      },
+      {
+        "name": "Accepted future and 304 retain hourly cadence",
+        "observation": "Healthy and actual loopback HTTP 304 controls pass"
+      },
+      {
+        "name": "Independent lifecycle and probe preserve authority",
+        "observation": "Seven directed events with no external effects; scheduling probe controls pass"
+      }
+    ],
+    "commands": [
+      {
+        "id": "focused-green",
+        "argv": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "-v",
+          "tests.test_schedule_producer_transport.ScheduleProducerTransportTest.test_completed_unaccepted_primary_remains_due_after_reopen",
+          "tests.test_schedule_producer_transport.ScheduleProducerTransportTest.test_primary_304_keeps_hourly_cadence_without_renewing_source_age",
+          "tests.test_schedule_producer_transport.ScheduleProducerTransportTest.test_healthy_cadence_ignores_old_fast_hint",
+          "tests.test_performance021_b.GroupBTest.test_probe_decision_unit_matrix"
+        ],
+        "test_ids": [
+          "tests.test_schedule_producer_transport.ScheduleProducerTransportTest.test_completed_unaccepted_primary_remains_due_after_reopen",
+          "tests.test_schedule_producer_transport.ScheduleProducerTransportTest.test_primary_304_keeps_hourly_cadence_without_renewing_source_age",
+          "tests.test_schedule_producer_transport.ScheduleProducerTransportTest.test_healthy_cadence_ignores_old_fast_hint",
+          "tests.test_performance021_b.GroupBTest.test_probe_decision_unit_matrix"
+        ]
+      },
+      {
+        "id": "model-green",
+        "argv": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "-v",
+          "tests.test_host_stm_pbt.HostStateProperties.test_scheduling_witness_entropy_regression"
+        ],
+        "test_ids": [
+          "tests.test_host_stm_pbt.HostStateProperties.test_scheduling_witness_entropy_regression"
+        ]
+      },
+      {
+        "id": "trace-green",
+        "argv": [
+          "python3",
+          "-B",
+          "-"
+        ],
+        "test_ids": []
+      }
+    ],
+    "hosted_budget": {
+      "run": 50449496341,
+      "generation": 661,
+      "files": 277,
+      "bytes": 1064158
+    },
+    "fresh_hosted_followup": "pending"
+  }
 }

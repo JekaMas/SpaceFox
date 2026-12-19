@@ -38,3 +38,29 @@ historical intermediate failure and the final result remain distinct receipts.
 
 Strict OpenSpec validation passed. Ruff reported the same 345 findings on
 the affected pristine and repaired files, with zero introduced findings.
+
+## Hosted budget and cadence follow-up
+
+[Push run 50449496341](https://github.com/JekaMas/SpaceFox/actions/runs/50449496341)
+published the existing accepted data as generation 661. Its successful journal
+contained exactly 277 files and 1,064,158 bytes across generations 660 and 661,
+matching the reconstructed delivery. Publication preserved the prior
+provider-validation epoch. The succeeding
+[natural callback](https://github.com/JekaMas/SpaceFox/actions/runs/50449803036)
+reported no schedule work before the hourly boundary and made four metadata
+requests.
+
+[Git state 373b08b7](https://github.com/JekaMas/SpaceFox/tree/373b08b794a25d947304cc9c32288ab2721737eb)
+retained a primary result with `outcome: success` and `accepted_source: false`,
+with the rest of the batch reporting success. Its completed response at
+04:57:06 UTC predated failed delivery preflight. The primary's true flag and
+new source epoch are written only in the same CAS that admits the complete
+candidate. The earlier cadence decision saw success and waited until 05:56:52
+UTC, despite that incomplete admission.
+
+The focused local Git test reproduced the early no-work decision on the
+baseline. The corrected cadence selected immediate connected retry when
+evaluated with the exact incident ledger and packed schedule bytes. Accepted
+future data and an ordinary loopback HTTP 304 kept hourly cadence. Four
+focused selectors and an independent seven-event lifecycle trace passed with
+their existing source and quota fences.

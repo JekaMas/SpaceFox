@@ -524,7 +524,10 @@ def _schedule_due(doc, now, policy):
     last = doc['last_poll_utc']
     requests = [r for r in doc['requests'] if r['purpose'] == 'schedule'
                 and last is not None and r['at_utc'] >= last]
-    succeeded = bool(requests) and all(r['outcome'] == 'success' for r in requests)
+    # A completed primary can still be awaiting atomic schedule admission.
+    # Unmarked successful responses, including 304, retain their hourly cadence.
+    succeeded = bool(requests) and all(r['outcome'] == 'success' and r.get('accepted_source') is not False
+                                       for r in requests)
     return request_due(future, last, succeeded, True, now)
 
 

@@ -24,3 +24,23 @@ SHALL supply the mutable roots and all overlapping paths.
 - **WHEN** a third generation is prepared after the second generation has been promoted
 - **THEN** its delivery SHALL contain only the third and immediate second generation's required files
 - **AND** durable recovery SHALL use the exact saved deployment union
+
+### Requirement: An unaccepted primary response remains eligible for connected retry
+
+A primary response that has completed and still awaits atomic schedule admission
+SHALL remain eligible for connected retry. It SHALL preserve prior accepted
+data and validation times if the candidate fails. A genuinely accepted
+schedule or a successful not-modified response with a future launch SHALL
+retain the ordinary hourly cadence and shared quota.
+
+#### Scenario: Candidate preflight fails after the primary response succeeds
+
+- **WHEN** the completed primary reservation is explicitly awaiting source acceptance and the candidate fails before the atomic commit
+- **THEN** the next ordinary connected invocation SHALL treat schedule work as due and obtain a new reservation subject to the existing quota
+- **AND** the previous accepted source epoch SHALL remain unchanged until successful admission
+
+#### Scenario: The source was accepted or reported no modification
+
+- **WHEN** the ordinary poll admitted future schedule data or the source reported HTTP 304 with future data retained
+- **THEN** the hourly cadence SHALL still apply
+- **AND** a 304 SHALL preserve the existing validation epoch

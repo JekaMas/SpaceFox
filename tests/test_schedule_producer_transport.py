@@ -1160,6 +1160,49 @@ class ScheduleProducerTransportTest(unittest.TestCase):
             self.assertEqual(len(reopened.ledger['requests']),1)
             self.assertEqual(reopened.schedule.entries[0].record.source_validated_utc,NOW)
 
+    def test_completed_unaccepted_primary_remains_due_after_reopen(self):
+        with local_authority() as (pub, store, code):
+            original = normalize_launch(captured_starship(), NOW)
+            token = pub.reserve(pub.head, NOW)
+            pub.accept_source(pub.head, token, (original,), NOW, selection_validated_utc=NOW)
+            attempt = NOW + 3600
+            first = pub.reserve(pub.head, attempt)
+            pub.finish_request(pub.head, first, attempt, 'success')
+            primary = pub.reserve(pub.head, attempt + 1, trigger='extra')
+            pub.finish_request(pub.head, primary, attempt + 1, 'success', retain_for_acceptance=True)
+            detail = pub.reserve(pub.head, attempt + 2, trigger='extra')
+            pub.finish_request(pub.head, detail, attempt + 2, 'success')
+
+            reopened = Publisher(store, code)
+            reopened.reconcile(None)
+            self.assertEqual(reopened.ledger['selection_validated_utc'], NOW)
+            self.assertEqual(reopened.schedule.entries[0].record, original)
+            self.assertFalse(reopened.ledger['requests'][-2]['accepted_source'])
+            self.assertFalse(store.definitely_not_due(reopened.head, code, attempt + 3, None))
+            self.assertIsNone(reopened.catalog_ready(reopened.head, attempt + 3))
+            next_token = reopened.reserve(reopened.head, attempt + 3)
+            self.assertIsNotNone(next_token)
+            self.assertEqual(reopened.ledger['requests'][-2]['id'], detail)
+
+    def test_primary_304_keeps_hourly_cadence_without_renewing_source_age(self):
+        from tests.test_basic_publisher_clock import http_site
+        with local_authority() as (pub, store, code), http_site(lambda *_: (304, b'', {})) as (base, calls):
+            original = normalize_launch(captured_starship(), NOW)
+            token = pub.reserve(pub.head, NOW)
+            pub.accept_source(pub.head, token, (original,), NOW, selection_validated_utc=NOW)
+            attempt = NOW + 3600
+            client = LL2Client(origin=base, local_http=True)
+            result = update(pub, client, attempt, None)
+            self.assertEqual(result['result'], 'not_modified_without_record_validation')
+            reopened = Publisher(store, code)
+            reopened.reconcile(None)
+            self.assertEqual(reopened.ledger['selection_validated_utc'], NOW)
+            self.assertNotIn('accepted_source', reopened.ledger['requests'][-1])
+            self.assertEqual(len(calls), 1)
+            self.assertTrue(store.definitely_not_due(reopened.head, code, attempt + 3599, None))
+            self.assertIsNone(reopened.reserve(reopened.head, attempt + 3599))
+            self.assertIsNotNone(reopened.reserve(reopened.head, attempt + 3600))
+
     def test_missing_art_does_not_exclude_upcoming_identity(self):
         row=captured_starship();row['rocket']['configuration']['id']=999999;row['pad']['id']=999999
         with local_authority() as (pub,store,code),fresh_single_page(row=row) as (port,calls):
