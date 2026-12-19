@@ -1,0 +1,63 @@
+{
+  "status": "GREEN",
+  "reviewed_commit": "e2f33914cc183ce3ef6cafb39463b563f428907c",
+  "at": "2026-12-19T05:33:07.874557+00:00",
+  "findings": [],
+  "production_repairs": [],
+  "scope": "Exact two-generation delivery budget, per-snapshot admission, retained immutable files, current mutable roots/overlap, scheduling-only envelope and corrected no-leak oracle.",
+  "inspection": [
+    "2 MiB /512-file union derives from individually bounded1 MiB /256-file snapshots. Snapshot validation and canonical text derivation retain their existing limits.",
+    "Manifest total is refused before snapshot reads, followed by per-file size/hash/origin and exact current/prior union reconstruction.",
+    "Only immediate active predecessor is retained from the candidate origin, current paths overwrite overlaps, mutable feed/feed-sidecar/watch roots come from current.",
+    "No-work probe uses shared constants and preserves source/head/root checks. It grants no write permission or artifact admission.",
+    "Corrected three-promotion oracle explicitly checks changed/newest watch root, exact current-plus-exclusive-prior union, retirement of first-only dependencies and immutable recovery across source adoption."
+  ],
+  "retained_author_receipts": {
+    "directory": "/Users/jekamas/.codex/tmp/spacefox-delivery-budget-author-BnV95FNA",
+    "unique_host_selectors": 8,
+    "receipts": [
+      "green-affected/result.json",
+      "green-probe-final/result.json",
+      "green-retention-final/result.json",
+      "actual-green/result.json",
+      "openspec-final/result.json"
+    ],
+    "actual_pair": "277 paths /1,064,158 bytes /278 loopback GETs, preserved original validation time. Both original budget gates refused same reconstructed pair.",
+    "preserved_failures": [
+      "unit-red/result.json",
+      "actual-red/result.json",
+      "green-retention/result.json"
+    ],
+    "qualification": "Provisional reported retention pass is superseded by actual retained failure and corrected final169.967s PASS. No routine replay of unchanged test inputs."
+  },
+  "independent_controls": {
+    "unique_passed": 3,
+    "initial": "/Users/jekamas/.codex/tmp/spacefox-dec19-peer-ejvk7sr4/controls-result/result.json",
+    "corrected": "/Users/jekamas/.codex/tmp/spacefox-dec19-peer-ejvk7sr4/controls-corrected/result.json",
+    "initial_source": "/Users/jekamas/.codex/tmp/spacefox-dec19-peer-ejvk7sr4/controls-initial.py",
+    "source": "/Users/jekamas/.codex/tmp/spacefox-dec19-peer-ejvk7sr4/controls.py",
+    "properties": [
+      "current overlapping bytes and watch root win, earlier mutable feed sidecar is excluded",
+      "missing immediate-prior immutable or added third-generation entry refuses exact union",
+      "aggregate >2 MiB refuses before any snapshot read"
+    ],
+    "boundary": "Synthetic authenticated-snapshot ports exercise union reconstruction and early guards. Canonical native text validation is supplied by retained actual fixture and existing author sidecar tests.",
+    "initial_failure": "Two synthetic fixture cases accidentally entered canonical text derivation with invalid fake feed bytes. Corrected fixture scope to union-only without replacing canonical text production logic. Original source/results retained. Only those two cases rerun, PASS."
+  },
+  "retained_settings": {
+    "retained_original_submitted_arguments": "Parent reported model=gpt-6.1-sol, reasoning_effort=high, fork_turns=none at original spawn.",
+    "current_effective_backend_model_context_effort_tier": "Unexposed in this worker runtime. No assertion of current effective settings.",
+    "tool_display_limits": "Remain in force.",
+    "model_spend": "Unknown",
+    "additional_model_or_paid_api_calls": 0
+  },
+  "instruction_receipt": {
+    "source": "/Users/jekamas/.codex/AGENTS.md",
+    "resolved": "/Users/jekamas/.local/share/agent-workflow/releases/c57d25047f52cc376a73752e8aa0228bfc7310b9/defaults/personal.md",
+    "bytes": 8733,
+    "sha256": "0cc417d8a0a219ec4499ac2422e8796a9098608924835fcaa0ae9196015488e1",
+    "read": "Complete own tool delivery on Dec19 resume."
+  },
+  "deployment": "OPEN. Root owns merge and actual manual/natural publication plus fresh public snapshot observation.",
+  "frozen": true
+}
