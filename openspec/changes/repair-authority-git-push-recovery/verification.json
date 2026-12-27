@@ -1,0 +1,297 @@
+{
+  "schema_version": 2,
+  "change": "repair-authority-git-push-recovery",
+  "requirements": [
+    {
+      "id": "AUTHORITY",
+      "title": "Recover an uncertain authority push through exact readback",
+      "fingerprint": "edb6df13d5b0646907705dd9f09378aa045fc78379114f6fdbfd833ee4250bc0"
+    }
+  ],
+  "properties": [
+    {
+      "id": "AUTHORITY.ack",
+      "owner": "GitState._push_authority",
+      "statement": "Accept exact durable target while preserving its source and anchor."
+    },
+    {
+      "id": "AUTHORITY.retry",
+      "owner": "GitState._push_authority",
+      "statement": "One eligible transport retry of the original leased operation."
+    },
+    {
+      "id": "AUTHORITY.refusal",
+      "owner": "GitState._push_authority",
+      "statement": "Conflicts, unverified refs and hard refusals preserve authority."
+    }
+  ],
+  "cases": [
+    {
+      "test_id": "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_arm_observes_exact_landed_intent_after_worker_deadline",
+      "property_id": "AUTHORITY.ack",
+      "command_id": "focused-green",
+      "status": "observed_pass",
+      "source_path": "tests/test_authority_git_push_recovery.py",
+      "oracle": "Normal Git authority owner with actual bare Git or declared host-model effects; fault placement and expected ref observations are verified independently."
+    },
+    {
+      "test_id": "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_bootstrap_requires_exact_atomic_pair_when_ack_is_lost",
+      "property_id": "AUTHORITY.refusal",
+      "command_id": "focused-green",
+      "status": "observed_pass",
+      "source_path": "tests/test_authority_git_push_recovery.py",
+      "oracle": "Normal Git authority owner with actual bare Git or declared host-model effects; fault placement and expected ref observations are verified independently."
+    },
+    {
+      "test_id": "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_changed_anchor_refuses_acknowledgement_even_with_exact_state",
+      "property_id": "AUTHORITY.refusal",
+      "command_id": "anchor-green",
+      "status": "observed_pass",
+      "source_path": "tests/test_authority_git_push_recovery.py",
+      "oracle": "Normal Git authority owner with actual bare Git or declared host-model effects; fault placement and expected ref observations are verified independently."
+    },
+    {
+      "test_id": "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_explicit_permission_and_integrity_failures_take_precedence_over_disconnect",
+      "property_id": "AUTHORITY.retry",
+      "command_id": "hard-green",
+      "status": "observed_pass",
+      "source_path": "tests/test_authority_git_push_recovery.py",
+      "oracle": "Normal Git authority owner with actual bare Git or declared host-model effects; fault placement and expected ref observations are verified independently."
+    },
+    {
+      "test_id": "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_hook_refusal_reports_a_sanitized_reason_without_retry",
+      "property_id": "AUTHORITY.retry",
+      "command_id": "focused-green",
+      "status": "observed_pass",
+      "source_path": "tests/test_authority_git_push_recovery.py",
+      "oracle": "Normal Git authority owner with actual bare Git or declared host-model effects; fault placement and expected ref observations are verified independently."
+    },
+    {
+      "test_id": "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_late_first_commit_is_accepted_after_the_retry_reports_a_stale_lease",
+      "property_id": "AUTHORITY.ack",
+      "command_id": "real-transport-and-late-ack-green",
+      "status": "observed_pass",
+      "source_path": "tests/test_authority_git_push_recovery.py",
+      "oracle": "Normal Git authority owner with actual bare Git or declared host-model effects; fault placement and expected ref observations are verified independently."
+    },
+    {
+      "test_id": "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_one_bootstrap_ref_is_neither_success_nor_a_retryable_base",
+      "property_id": "AUTHORITY.refusal",
+      "command_id": "extended-green",
+      "status": "observed_pass",
+      "source_path": "tests/test_authority_git_push_recovery.py",
+      "oracle": "Normal Git authority owner with actual bare Git or declared host-model effects; fault placement and expected ref observations are verified independently."
+    },
+    {
+      "test_id": "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_real_git_receive_process_disconnects_before_update_then_recovers",
+      "property_id": "AUTHORITY.retry",
+      "command_id": "real-transport-and-late-ack-green",
+      "status": "observed_pass",
+      "source_path": "tests/test_authority_git_push_recovery.py",
+      "oracle": "Normal Git authority owner with actual bare Git or declared host-model effects; fault placement and expected ref observations are verified independently."
+    },
+    {
+      "test_id": "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_rejected_lease_cannot_overwrite_a_competing_writer",
+      "property_id": "AUTHORITY.refusal",
+      "command_id": "focused-green",
+      "status": "observed_pass",
+      "source_path": "tests/test_authority_git_push_recovery.py",
+      "oracle": "Normal Git authority owner with actual bare Git or declared host-model effects; fault placement and expected ref observations are verified independently."
+    },
+    {
+      "test_id": "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_reservation_retries_identical_push_after_remote_base_observation",
+      "property_id": "AUTHORITY.refusal",
+      "command_id": "focused-green",
+      "status": "observed_pass",
+      "source_path": "tests/test_authority_git_push_recovery.py",
+      "oracle": "Normal Git authority owner with actual bare Git or declared host-model effects; fault placement and expected ref observations are verified independently."
+    },
+    {
+      "test_id": "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_retry_exhaustion_stops_after_two_transient_pushes",
+      "property_id": "AUTHORITY.refusal",
+      "command_id": "extended-green",
+      "status": "observed_pass",
+      "source_path": "tests/test_authority_git_push_recovery.py",
+      "oracle": "Normal Git authority owner with actual bare Git or declared host-model effects; fault placement and expected ref observations are verified independently."
+    },
+    {
+      "test_id": "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_source_change_after_interruption_prevents_retry",
+      "property_id": "AUTHORITY.refusal",
+      "command_id": "focused-green",
+      "status": "observed_pass",
+      "source_path": "tests/test_authority_git_push_recovery.py",
+      "oracle": "Normal Git authority owner with actual bare Git or declared host-model effects; fault placement and expected ref observations are verified independently."
+    },
+    {
+      "test_id": "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_unknown_failure_and_unavailable_readback_do_not_retry",
+      "property_id": "AUTHORITY.refusal",
+      "command_id": "transport-final",
+      "status": "observed_pass",
+      "source_path": "tests/test_authority_git_push_recovery.py",
+      "oracle": "Normal Git authority owner with actual bare Git or declared host-model effects; fault placement and expected ref observations are verified independently."
+    },
+    {
+      "test_id": "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_witness_accepts_landed_commit_after_lost_ack_without_replaying",
+      "property_id": "AUTHORITY.ack",
+      "command_id": "focused-green",
+      "status": "observed_pass",
+      "source_path": "tests/test_authority_git_push_recovery.py",
+      "oracle": "Normal Git authority owner with actual bare Git or declared host-model effects; fault placement and expected ref observations are verified independently."
+    },
+    {
+      "test_id": "tests.test_current_motion_publisher.CurrentMotionPublisherTest.test_cloud_journal_updates_current_state_ref",
+      "property_id": "AUTHORITY.ack",
+      "command_id": "existing-green",
+      "status": "observed_pass",
+      "source_path": "tests/test_current_motion_publisher.py",
+      "oracle": "Normal Git authority owner with actual bare Git or declared host-model effects; fault placement and expected ref observations are verified independently."
+    },
+    {
+      "test_id": "tests.test_durable_delivery_whole.DurableDeliveryWholeTest.test_atomic_source_and_pending_survive_lost_push_ack",
+      "property_id": "AUTHORITY.ack",
+      "command_id": "existing-green",
+      "status": "observed_pass",
+      "source_path": "tests/test_durable_delivery_whole.py",
+      "oracle": "Normal Git authority owner with actual bare Git or declared host-model effects; fault placement and expected ref observations are verified independently."
+    },
+    {
+      "test_id": "tests.test_host_stm_pbt.HostStateProperties.test_scheduling_witness_entropy_regression",
+      "property_id": "AUTHORITY.refusal",
+      "command_id": "existing-green",
+      "status": "observed_pass",
+      "source_path": "tests/test_host_stm_pbt.py",
+      "oracle": "Normal Git authority owner with actual bare Git or declared host-model effects; fault placement and expected ref observations are verified independently."
+    }
+  ],
+  "commands": [
+    {
+      "id": "focused-green",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_authority_git_push_recovery"
+      ],
+      "exit_code": 1,
+      "receipt": "focused-green/result.json"
+    },
+    {
+      "id": "extended-green",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_retry_exhaustion_stops_after_two_transient_pushes",
+        "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_one_bootstrap_ref_is_neither_success_nor_a_retryable_base"
+      ],
+      "exit_code": 0,
+      "receipt": "extended-green/result.json"
+    },
+    {
+      "id": "hard-green",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_explicit_permission_and_integrity_failures_take_precedence_over_disconnect"
+      ],
+      "exit_code": 0,
+      "receipt": "hard-green/result.json"
+    },
+    {
+      "id": "existing-green",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_host_stm_pbt.HostStateProperties.test_scheduling_witness_entropy_regression",
+        "tests.test_current_motion_publisher.CurrentMotionPublisherTest.test_cloud_journal_updates_current_state_ref",
+        "tests.test_durable_delivery_whole.DurableDeliveryWholeTest.test_atomic_source_and_pending_survive_lost_push_ack"
+      ],
+      "exit_code": 0,
+      "receipt": "existing-green/result.json"
+    },
+    {
+      "id": "transport-final",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_real_git_receive_process_disconnects_before_update_then_recovers",
+        "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_unknown_failure_and_unavailable_readback_do_not_retry"
+      ],
+      "exit_code": 1,
+      "receipt": "transport-final/result.json"
+    },
+    {
+      "id": "anchor-green",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_changed_anchor_refuses_acknowledgement_even_with_exact_state"
+      ],
+      "exit_code": 0,
+      "receipt": "anchor-green/result.json"
+    },
+    {
+      "id": "real-transport-and-late-ack-green",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_real_git_receive_process_disconnects_before_update_then_recovers",
+        "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_late_first_commit_is_accepted_after_the_retry_reports_a_stale_lease"
+      ],
+      "exit_code": 0,
+      "receipt": "real-transport-and-late-ack-green/result.json"
+    }
+  ],
+  "source_sha256": {
+    "openspec/changes/repair-authority-git-push-recovery/specs/authority-git-push-recovery/spec.md": "edb6df13d5b0646907705dd9f09378aa045fc78379114f6fdbfd833ee4250bc0",
+    "tests/test_authority_git_push_recovery.py": "96e9e8f697fe7ae7943aa8be7e459a89e028ab0d18a6753d84dc0a07e227d02f",
+    "tests/test_current_motion_publisher.py": "7b2fe38c7799407d250d0ad02e26f8df87f5aadf17e7d7e5b23a2909c18f94e3",
+    "tests/test_durable_delivery_whole.py": "f040d4d1cd7b5e53cdbdd57c33e79a18f06603eb7b6dec92707e86aa5c8e3eb2",
+    "tests/test_host_stm_pbt.py": "c3bcf2ac027f3de3763d41160e1a0b8ad55d6aeeea37c970bf38183fdfffb158",
+    "tools/spacefox/cloud.py": "2df72ee33aac265862e0e7731c836fd0592313ed1845599f0c85a83b74d7420f",
+    "tools/spacefox/publisher.py": "138107ca2d75eac18c974c5eff43e2f364be9978143548a4273bbafb4a008530"
+  },
+  "first_failure": {
+    "hosted_run": 51996381154,
+    "status": "historical Git subtype unknown",
+    "local_receipts": [
+      "red/result.json",
+      "focused-green/result.json",
+      "transport-final/result.json"
+    ]
+  },
+  "external_evidence": [
+    {
+      "id": "ordinary-hosted-publication",
+      "status": "pending",
+      "depends_on": [
+        "focused-green",
+        "transport-final",
+        "extended-green",
+        "hard-green",
+        "existing-green",
+        "anchor-green",
+        "real-transport-and-late-ack-green"
+      ]
+    }
+  ]
+}

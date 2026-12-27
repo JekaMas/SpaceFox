@@ -15,6 +15,7 @@ import time
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
+import sys
 import tempfile
 import uuid
 
@@ -566,6 +567,35 @@ def bounded_git(path, *args, data=None, check=True):
     return result
 
 
+def _push_failure(result):
+    """Classify Git's client diagnostics without emitting any captured text."""
+    rejected = [line.split(b'\t', 2)[-1] for line in result.stdout.splitlines() if line.startswith(b'!\t')]
+    if any(status.startswith(b'[remote rejected]') for status in rejected):
+        return 'hard', 'remote rejected the update'
+    if any(status.startswith(b'[rejected]') for status in rejected):
+        return 'refused', 'Git rejected the lease or ref update'
+    errors = result.stderr.splitlines()
+    if any(re.match(rb'^(error|fatal): (bad object |missing (blob|tree|commit) |'
+                    rb'(loose|packed) object .* is corrupt|unpack failed|protocol error)', line)
+           for line in errors):
+        return 'hard', 'Git integrity or protocol check refused the update'
+    if any(re.match(rb"^fatal: (Authentication failed|could not read (Username|Password)|"
+                    rb".*Permission denied|"
+                    rb"unable to access .* (The requested URL returned error: 40[134]|SSL certificate problem))",
+                    line) for line in errors):
+        return 'hard', 'authorization or repository access refused'
+    if any(re.match(rb'^error: RPC failed; HTTP 4(?!08)\d\d(?: |$)', line) for line in errors):
+        return 'hard', 'HTTP request refused'
+    if result.returncode == -signal.SIGPIPE:
+        return 'transient', 'transport pipe closed'
+    if any(re.match(rb'^(error: RPC failed; HTTP (408|500|502|503|504)(?: |$)|'
+                    rb'error: RPC failed; curl (18|28|52|55|56|92)(?: |$)|'
+                    rb'fatal: the remote end hung up unexpectedly$|'
+                    rb'(?:error|send-pack): unexpected disconnect while reading sideband packet$)', line) for line in errors):
+        return 'transient', 'transport interrupted'
+    return 'unknown', f'exit {result.returncode}'
+
+
 class GitState:
     """Dedicated ref/object authority; never checks out the source/research tree.
 
@@ -811,6 +841,52 @@ class GitState:
             args.extend(['-p', parent])
         return self._git(*args, data=b'SpaceFox durable publisher checkpoint\n').stdout.decode().strip()
 
+    def _push_authority(self, expected, commit, running_code, *, operation):
+        """Publish one prepared commit with exact leases and reconcile a lost reply."""
+        opts = [f'--force-with-lease={STATE_REF}:{expected or ""}']
+        updates = [f'{commit}:{STATE_REF}']
+        if expected is None:
+            opts += ['--atomic', f'--force-with-lease={ANCHOR_REF}:']
+            updates.append(f'{commit}:{ANCHOR_REF}')
+
+        for attempt in range(2):
+            try:
+                result = self._git('push', '--porcelain', *opts, self.remote, *updates, check=False)
+            except GitDeadline:
+                kind, reason = 'transient', 'worker deadline exceeded'
+            except OSError:
+                raise StateError(f'{operation} Git push could not start') from None
+            else:
+                if result.returncode == 0:
+                    return
+                kind, reason = _push_failure(result)
+            failure = f'{operation} Git push: {reason}'
+            if kind == 'hard':
+                raise StateError(failure)
+
+            try:
+                anchor = None if expected is None else self._git(
+                    'rev-parse', 'refs/spacefox/anchor').stdout.decode().strip()
+                if anchor is not None:
+                    _digest(anchor, git=True)
+                refs = self._refs(STATE_REF, ANCHOR_REF, self.source_ref)
+                for ref in refs.values():
+                    _digest(ref, git=True)
+            except (ValueError, OSError, IndexError):
+                raise StateError(f'{failure}; outcome unknown because authority could not be read') from None
+            if refs.get(self.source_ref) != running_code:
+                raise Conflict(f'{failure}; source ref changed or is unavailable')
+            observed = refs.get(STATE_REF), refs.get(ANCHOR_REF)
+            committed = (commit, commit if expected is None else anchor)
+            if observed == committed:
+                print(f'{failure}; exact commit observed', file=sys.stderr)
+                return
+            if observed != (expected, anchor):
+                raise Conflict(f'{failure}; authority refs changed, reopen state')
+            if kind != 'transient' or attempt:
+                raise StateError(f'{failure}; authority remains at the expected base')
+            print(f'{failure}; authority unchanged, retrying the same commit', file=sys.stderr)
+
     def bootstrap(self, running_code, policy=DEFAULT_POLICY):
         if self._refs(STATE_REF, ANCHOR_REF):
             raise StateError('bootstrap authority already exists; recover it explicitly')
@@ -824,11 +900,7 @@ class GitState:
                    active=None, pending=None, last_event_utc=None, last_poll_utc=None,
                    backoff_until_utc=None, requests=[], selection_validated_utc=None)
         commit = self._commit(doc, None, {})
-        result = self._git('push', '--atomic', f'--force-with-lease={STATE_REF}:',
-                           f'--force-with-lease={ANCHOR_REF}:', self.remote,
-                           f'{commit}:{STATE_REF}', f'{commit}:{ANCHOR_REF}', check=False)
-        if result.returncode:
-            raise Conflict('bootstrap lost atomic create-if-absent')
+        self._push_authority(None, commit, running_code, operation='bootstrap')
         return commit
 
     def write(self, expected, doc, new_files=None, *, catalog_files=None):
@@ -885,10 +957,7 @@ class GitState:
                     ScheduleState((entry,), previous['accepted']['evaluated_at_utc'])))
         needed.update(catalog_files or {})
         commit = self._commit(candidate, head, needed, replace_catalog=catalog_files is not None)
-        result = self._git('push', f'--force-with-lease={STATE_REF}:{head}', self.remote,
-                           f'{commit}:{STATE_REF}', check=False)
-        if result.returncode:
-            raise Conflict('state CAS failed; reload authoritative ref')
+        self._push_authority(head, commit, candidate['code_revision'], operation='state')
         return commit, candidate
 
     def _history_sizes(self, head):
@@ -1053,10 +1122,7 @@ class Publisher:
             raise CloudError('cloud journal exceeds bound')
         files[JOURNAL] = raw
         commit = self.store._commit(self.ledger, head, files)
-        result = self.store._git('push', f'--force-with-lease={STATE_REF}:{head}',
-                                 self.store.remote, f'{commit}:{STATE_REF}', check=False)
-        if result.returncode:
-            raise Conflict('cloud journal CAS failed')
+        self.store._push_authority(head, commit, self.running_code, operation='cloud journal')
         updated = Publisher(self.store, self.running_code, token_source=self._token_source)
         journal(updated)
         return updated, value['intent']

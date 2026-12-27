@@ -23,7 +23,7 @@ from urllib.parse import quote, urlsplit
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 from .provider import bounded_json
-from .publisher import (Conflict, LiveRevision, MAX_ARTIFACT_BYTES, STATE_REF,
+from .publisher import (Conflict, LiveRevision, MAX_ARTIFACT_BYTES,
                         MAX_ARTIFACT_FILES, Publisher, StateError, _canonical,
                         _digest, _path, _sha, validate_snapshot_artifact)
 
@@ -543,10 +543,7 @@ def write_scheduling_witness(pub, day, catalog_source_digest):
     files = pub.store._files(head, doc)
     files[SCHEDULING_WITNESS] = encoded
     commit = pub.store._commit(doc, head, files)
-    result = pub.store._git('push', f'--force-with-lease={STATE_REF}:{head}',
-                            pub.store.remote, f'{commit}:{STATE_REF}', check=False)
-    if result.returncode:
-        raise Conflict('projection witness CAS failed')
+    pub.store._push_authority(head, commit, pub.running_code, operation='projection witness')
     return Publisher(pub.store, pub.running_code, token_source=pub._token_source)
 
 
