@@ -31,3 +31,22 @@ intermediate runs preserved their failing receiver tests. The final tests
 resolved those cases through the actual pipe/disconnect discriminator,
 including Git's POSIX SIGPIPE outcome. Default Ruff reported the same
 74 baseline findings and no introduced findings.
+
+## Hosted verification
+
+[Run 52072674470](https://github.com/JekaMas/SpaceFox/actions/runs/52072674470)
+completed successfully on reviewed source `32369903`. Prepare and metadata
+reported zero requests because both were within their existing cadence.
+There was no pending candidate, so arm, deploy and promote were skipped.
+The authenticated [state commit](https://github.com/JekaMas/SpaceFox/tree/856af3a6e2a10e9417d1f67dd987ce4e9ba4a8bb)
+contains the newly adopted source revision, active generation 826 and
+`pending: null`. This verifies the ordinary production authority write.
+
+The literal public `watch.json` endpoint returned HTTP 200 and the same
+3,233 bytes before and after the push. At 07:10:16 UTC, generation 826 had a
+provider validation age of 3,536 seconds and two upcoming entries. The
+workflow retained the existing provider epoch and generation.
+
+The hosted log contains no push-recovery warning. The directed local Git
+tests qualify uncertain outcomes and retry. The original December 26
+lower-layer Git cause remains unknown. [Hosted evidence](HOSTED.json)

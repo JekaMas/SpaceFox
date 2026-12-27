@@ -303,7 +303,7 @@
   "external_evidence": [
     {
       "id": "ordinary-hosted-publication",
-      "status": "pending",
+      "status": "observed_pass",
       "depends_on": [
         "focused-green",
         "transport-final",
@@ -313,7 +313,12 @@
         "anchor-green",
         "real-transport-and-late-ack-green",
         "peer-http-form-final"
-      ]
+      ],
+      "receipt": "evidence/HOSTED.json",
+      "sha256": "74e431b274406e087fe9ec9bd31e0a986036b0e8d3ca044fae606dff74d52fe2",
+      "source_commit": "32369903c81bd8eb15f51b67b75af432d6923a55",
+      "run": 52072674470,
+      "scope": "Hosted normal authority write and literal public schedule readback."
     }
   ]
 }

@@ -1,0 +1,99 @@
+{
+  "status": "GREEN",
+  "sourceCommit": "32369903c81bd8eb15f51b67b75af432d6923a55",
+  "run": {
+    "databaseId": 52072674470,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/JekaMas/SpaceFox/actions/runs/52072674470",
+    "jobs": {
+      "prepare": "success",
+      "metadata": "success",
+      "arm": "skipped",
+      "promote": "skipped",
+      "deploy": "skipped"
+    }
+  },
+  "prepare": {
+    "line": 314,
+    "utc": "2026-12-27T07:07:32.8426293Z",
+    "result": {
+      "head": "856af3a6e2a10e9417d1f67dd987ce4e9ba4a8bb",
+      "pending": "false",
+      "requests": 0,
+      "result": "not_due"
+    }
+  },
+  "metadata": {
+    "line": 625,
+    "utc": "2026-12-27T07:08:14.4033892Z",
+    "result": {
+      "completed": {
+        "bytes": 565864,
+        "sha256": "1928a562d630c4aa2ebb093534cb4d9dec0f2931d6729ce79f9669c7f5dbd790"
+      },
+      "head": "856af3a6e2a10e9417d1f67dd987ce4e9ba4a8bb",
+      "requests": 0,
+      "status": "not_due"
+    }
+  },
+  "authority": {
+    "ref": "refs/heads/feed-state-map-v3",
+    "commit": "856af3a6e2a10e9417d1f67dd987ce4e9ba4a8bb",
+    "codeRevision": "32369903c81bd8eb15f51b67b75af432d6923a55",
+    "activeGeneration": 826,
+    "pendingGeneration": null,
+    "sourceAdoptionObserved": true
+  },
+  "public": {
+    "url": "https://jekamas.github.io/SpaceFox/watch.json",
+    "requestAccept": "application/json",
+    "observedUtc": "2026-12-27T07:10:16.375601+00:00",
+    "http": 200,
+    "bytes": 3233,
+    "publisher": {
+      "generation": 826,
+      "instance": "40655f8a46c4c47ecb6f6d4a8608bde8396c6c440807e09d962b1f7fde006204",
+      "selectionValidatedUtc": 1798351880
+    },
+    "ageSeconds": 3536,
+    "upcomingCount": 2,
+    "bodySha256": "0f3dd8016e07346524cfe580f62fcfe3cb2b3dd6af3111da567865956c07a8c6",
+    "bodyUnchangedSincePrePushObservation": true
+  },
+  "proofScope": {
+    "normalAuthorityWrite": "Hosted source adoption verified on the production state ref.",
+    "provider": "Prepare and metadata both reported zero requests inside their existing cadence.",
+    "exceptionalGitPaths": "Qualified with directed local Git faults. The hosted log contains no recovery warning and did not exercise those paths.",
+    "historicalFailure51996381154": "Exact Git failure remains unknown.",
+    "retainedPeer": "PEER.json preserves 18 reconciled selectors plus three independent controls."
+  },
+  "evidence": {
+    "directory": "/Users/jekamas/.codex/tmp/spacefox-git-push-repair-20261227-0m9fu3xc",
+    "sha256": {
+      "published-run.json": "701ab6dc0ae2719721837aa2607d5e2dac84e66db138f1ad7559fd6eea936810",
+      "published-full-log/command.stdout.log": "8f62d8ae4a78dbdbbc2af119baf31b9bf6568e73970b82a8aa2412ec7c0864b4",
+      "after-push-state-ref.json": "8ac2852781db8b5064e29be6cb1f672a0b8cb078dc51f32969a03645542bb3a7",
+      "after-push-ledger.json": "fe41e08ce8d0388ea6c4b26943cbca41238f0ee12de52255269a4f87509ca93b",
+      "after-push-observation.json": "27144aa2f68ac6e3fd8a42f381db0b5081e37a5b5c76b82d7e3729baffaaa4e9",
+      "after-push-watch.json": "0f3dd8016e07346524cfe580f62fcfe3cb2b3dd6af3111da567865956c07a8c6",
+      "observation.json": "8d094cc8bda3d2e8972a347050eff79e6ea226f6f5987ecf0d15c3b56d2338d9",
+      "watch.json": "0f3dd8016e07346524cfe580f62fcfe3cb2b3dd6af3111da567865956c07a8c6"
+    }
+  },
+  "instructionReceipt": [
+    {
+      "source": "/Users/jekamas/.codex/AGENTS.md",
+      "resolved": "/Users/jekamas/.local/share/agent-workflow/releases/afb9b18e4a7a38905bc2bafa4f9416ca7b3e2934/defaults/personal.md",
+      "bytes": 9037,
+      "sha256": "e5a110be54ff590f1e25e1d202f41555f68e6658eb5a0701696f74e0842ad7b9"
+    },
+    {
+      "source": "/Users/jekamas/projects/SpaceFox-worktrees/restore-feed-20261214-c0jcub9o/AGENTS.md",
+      "resolved": "/Users/jekamas/projects/SpaceFox-worktrees/restore-feed-20261214-c0jcub9o/AGENTS.md",
+      "bytes": 794,
+      "sha256": "0683e117f44624af3ef9a532acd1d4049a9fa5983e2b2a3c2d37a1cbbb7d3eee"
+    }
+  ]
+}
