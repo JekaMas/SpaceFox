@@ -584,8 +584,14 @@ def _push_failure(result):
                     rb"unable to access .* (The requested URL returned error: 40[134]|SSL certificate problem))",
                     line) for line in errors):
         return 'hard', 'authorization or repository access refused'
+    if any(re.match(rb"^fatal: unable to access .* The requested URL returned error: 4(?!08)\d\d(?: |$)",
+                    line) for line in errors):
+        return 'hard', 'HTTP request refused'
     if any(re.match(rb'^error: RPC failed; HTTP 4(?!08)\d\d(?: |$)', line) for line in errors):
         return 'hard', 'HTTP request refused'
+    if any(re.match(rb"^fatal: unable to access .* The requested URL returned error: (408|500|502|503|504)(?: |$)",
+                    line) for line in errors):
+        return 'transient', 'transport interrupted'
     if result.returncode == -signal.SIGPIPE:
         return 'transient', 'transport pipe closed'
     if any(re.match(rb'^(error: RPC failed; HTTP (408|500|502|503|504)(?: |$)|'

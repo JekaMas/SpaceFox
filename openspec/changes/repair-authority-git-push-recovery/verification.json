@@ -161,6 +161,14 @@
       "status": "observed_pass",
       "source_path": "tests/test_host_stm_pbt.py",
       "oracle": "Normal Git authority owner with actual bare Git or declared host-model effects; fault placement and expected ref observations are verified independently."
+    },
+    {
+      "test_id": "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_fatal_http_status_form_preserves_retry_and_hard_refusal",
+      "property_id": "AUTHORITY.retry",
+      "command_id": "peer-http-form-final",
+      "status": "observed_pass",
+      "source_path": "tests/test_authority_git_push_recovery.py",
+      "oracle": "Known fatal HTTP status matrix, hard denial precedence over disconnect/SIGPIPE and actual bare-Git retry of the same commit with exactly one durable reservation."
     }
   ],
   "commands": [
@@ -259,16 +267,29 @@
       ],
       "exit_code": 0,
       "receipt": "real-transport-and-late-ack-green/result.json"
+    },
+    {
+      "id": "peer-http-form-final",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_authority_git_push_recovery.AuthorityGitPushRecoveryTest.test_fatal_http_status_form_preserves_retry_and_hard_refusal"
+      ],
+      "exit_code": 0,
+      "receipt": "/Users/jekamas/.codex/tmp/spacefox-dec27-peer-5hism5x9/http-form-final/result.json"
     }
   ],
   "source_sha256": {
     "openspec/changes/repair-authority-git-push-recovery/specs/authority-git-push-recovery/spec.md": "edb6df13d5b0646907705dd9f09378aa045fc78379114f6fdbfd833ee4250bc0",
-    "tests/test_authority_git_push_recovery.py": "96e9e8f697fe7ae7943aa8be7e459a89e028ab0d18a6753d84dc0a07e227d02f",
+    "tests/test_authority_git_push_recovery.py": "fb8603d2e875f5b1821102983ed4df70a9337c50c03019c1ff6623a2eae0dcb6",
     "tests/test_current_motion_publisher.py": "7b2fe38c7799407d250d0ad02e26f8df87f5aadf17e7d7e5b23a2909c18f94e3",
     "tests/test_durable_delivery_whole.py": "f040d4d1cd7b5e53cdbdd57c33e79a18f06603eb7b6dec92707e86aa5c8e3eb2",
     "tests/test_host_stm_pbt.py": "c3bcf2ac027f3de3763d41160e1a0b8ad55d6aeeea37c970bf38183fdfffb158",
     "tools/spacefox/cloud.py": "2df72ee33aac265862e0e7731c836fd0592313ed1845599f0c85a83b74d7420f",
-    "tools/spacefox/publisher.py": "138107ca2d75eac18c974c5eff43e2f364be9978143548a4273bbafb4a008530"
+    "tools/spacefox/publisher.py": "3456bf2f823918b7d56aecd8835424371133fd214d807b2afdb6ad33c6144b94"
   },
   "first_failure": {
     "hosted_run": 51996381154,
@@ -290,7 +311,8 @@
         "hard-green",
         "existing-green",
         "anchor-green",
-        "real-transport-and-late-ack-green"
+        "real-transport-and-late-ack-green",
+        "peer-http-form-final"
       ]
     }
   ]

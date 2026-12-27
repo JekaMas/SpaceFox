@@ -12,7 +12,7 @@ from tests.test_current_motion_publisher import NOW, ROOT, git
 from tools.spacefox.catalog import build_catalog
 from tools.spacefox.cloud import arm, journal, write_scheduling_witness
 from tools.spacefox.native_motion import PROFILE, build_artifact
-from tools.spacefox.publisher import ANCHOR_REF, STATE_REF, Conflict, GitDeadline, GitState, Publisher, StateError
+from tools.spacefox.publisher import ANCHOR_REF, STATE_REF, Conflict, GitDeadline, GitState, Publisher, StateError, _push_failure
 
 
 @contextmanager
@@ -337,6 +337,36 @@ class AuthorityGitPushRecoveryTest(TestCase):
                 self.assertNotIn('PRIVATE_', str(error.exception))
                 self.assertEqual(len(pushes), 1)
                 self.assertEqual(store.load()[0], initial)
+
+    def test_fatal_http_status_form_preserves_retry_and_hard_refusal(self):
+        for status, expected in ((408, 'transient'), (500, 'transient'), (502, 'transient'),
+                                 (503, 'transient'), (504, 'transient'),
+                                 (401, 'hard'), (403, 'hard'), (429, 'hard')):
+            message = f"fatal: unable to access 'https://PRIVATE_REMOTE/': The requested URL returned error: {status}\n".encode()
+            with self.subTest(status=status):
+                self.assertEqual(_push_failure(CompletedProcess([], 128, b'', message))[0], expected)
+                if expected == 'hard':
+                    combined = message + b'fatal: the remote end hung up unexpectedly\n'
+                    self.assertEqual(_push_failure(CompletedProcess([], -SIGPIPE, b'', combined))[0], 'hard')
+        for denial in (b"fatal: unable to access 'https://PRIVATE_REMOTE/': SSL certificate problem",
+                       b'fatal: protocol error: PRIVATE_PROTOCOL'):
+            combined = b"fatal: unable to access 'https://PRIVATE_REMOTE/': The requested URL returned error: 503\n" + denial
+            self.assertEqual(_push_failure(CompletedProcess([], -SIGPIPE, b'', combined))[0], 'hard')
+        with authority() as (store, _, _, code):
+            pub = ready(store, code)
+            original, pushes = store._git, []
+            def execute(*args, **kwargs):
+                if args[0] == 'push':
+                    pushes.append(args)
+                    if len(pushes) == 1:
+                        return CompletedProcess(args, 128, b'',
+                            b"fatal: unable to access 'https://PRIVATE_REMOTE/': The requested URL returned error: 503\n")
+                return original(*args, **kwargs)
+            with patch.object(store, '_git', side_effect=execute):
+                token = pub.reserve(pub.head, NOW)
+            self.assertEqual(len(pushes), 2)
+            self.assertEqual(pushes[0], pushes[1])
+            self.assertEqual([r['id'] for r in Publisher(store, code).ledger['requests']], [token])
 
     def test_retry_exhaustion_stops_after_two_transient_pushes(self):
         with authority() as (store, _, _, code):

@@ -1,0 +1,57 @@
+{
+  "status": "GREEN",
+  "reviewed_author_commit": "4eee26392a9ee2b443b39ea660752ffe1659d006",
+  "at": "2026-12-27T07:03:36.353722+00:00",
+  "scope": "All four authority Git push gates, classification precedence, exact state/anchor/source acknowledgment, same-commit one-retry policy, atomic bootstrap and sanitized diagnostics.",
+  "finding": {
+    "trigger": "Known Git fatal unable-to-access HTTP503 form was classified unknown, preventing eligible retry. Fatal429 was also unknown rather than hard.",
+    "repair": "Recognize the existing transient408/500/502/503/504 set in this exact fatal diagnostic form. Other fatal4xx except408 are hard before transient checks. Certificate, protocol, remote rejection and authorization precedence retained.",
+    "red": "/Users/jekamas/.codex/tmp/spacefox-dec27-peer-5hism5x9/http-form-red/result.json",
+    "green": "/Users/jekamas/.codex/tmp/spacefox-dec27-peer-5hism5x9/http-form-final/result.json",
+    "historical_cause": "The original hosted51996381154 lower-layer cause remains UNKNOWN. These directed controls do not attribute that failure."
+  },
+  "independent_controls": {
+    "passed": 3,
+    "receipt": "/Users/jekamas/.codex/tmp/spacefox-dec27-peer-5hism5x9/controls-result/result.json",
+    "source": "/Users/jekamas/.codex/tmp/spacefox-dec27-peer-5hism5x9/controls.py",
+    "properties": [
+      "unknown failed reply with exact observed own commit acknowledges without retry and keeps one reservation",
+      "real receiver hook denial takes precedence over a SIGPIPE result, preserves base and suppresses private diagnostic",
+      "first interrupted absent bootstrap retries identical atomic pair once, then exact state/anchor acknowledgment"
+    ]
+  },
+  "retained_author_proof": {
+    "directory": "/Users/jekamas/.codex/tmp/spacefox-authority-cas-author-XZ8LjXiY",
+    "unique_selectors": 17,
+    "scope": "14 directed push recovery selectors and3 existing host/CLI selectors. Individual PASS within retained mixed-result batches plus corrected real-transport, anchor, hard-precedence and extended receipts. Original failed whole batches remain failed.",
+    "retained_failures": [
+      "red/result.json",
+      "focused-green/result.json",
+      "transport-final/result.json"
+    ],
+    "semantic_applicability": "Peer delta adds fatal HTTP diagnostic forms only. Existing RPC transient, exact-ref acknowledgment, retry/lease/source/anchor/atomicity and normal successful writer inputs are unchanged."
+  },
+  "final_test_set": "18 reconciled host selectors including new permanent fatal-form selector, plus3 independent private local-Git controls. No unchanged whole-suite replay.",
+  "lint": {
+    "status": "74_BASELINE_FINDINGS_ZERO_INTRODUCED",
+    "receipt": "/Users/jekamas/.codex/tmp/spacefox-dec27-peer-5hism5x9/lint/result.json",
+    "comparison": "Diagnostic code/message sequence identical to author lint receipt."
+  },
+  "instruction_receipt": {
+    "source": "/Users/jekamas/.codex/AGENTS.md",
+    "resolved": "/Users/jekamas/.local/share/agent-workflow/releases/afb9b18e4a7a38905bc2bafa4f9416ca7b3e2934/defaults/personal.md",
+    "bytes": 9037,
+    "sha256": "e5a110be54ff590f1e25e1d202f41555f68e6658eb5a0701696f74e0842ad7b9",
+    "read": "Own complete tool delivery at Dec27 preparation."
+  },
+  "runtime": {
+    "original_retained_spawn_arguments": "Parent originally reported gpt-6.1-sol/high/fork_turns=none.",
+    "current_effective_model_context_effort_service_tier": "Unexposed; no current effective setting claim.",
+    "tool_display_limits": "Remain in force.",
+    "extra_model_calls": 0,
+    "model_spend": "Unknown"
+  },
+  "process_limits": "Existing60-second Git per-process deadline retained, maximum2 pushes. run-command selects no added deadline and retains full byte streams.",
+  "publication": "OPEN. Root judges and publishes reviewed source, then observes one ordinary whole workflow and public snapshot.",
+  "frozen": true
+}
