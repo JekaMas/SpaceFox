@@ -1,0 +1,228 @@
+{
+  "status": "GREEN",
+  "sourceCommit": "b744ee2f0ddfc07363e646da50f003376732abd8",
+  "scope": "Hosted acceptance of the previously failing ordered Models page and the complete staged Models table. Sites is the next collection. The previous complete catalog remains current.",
+  "runs": {
+    "push": {
+      "id": 52252313646,
+      "conclusion": "success",
+      "jobs": {
+        "prepare": "success",
+        "arm": "skipped",
+        "metadata": "success",
+        "deploy": "skipped",
+        "promote": "skipped"
+      },
+      "modelRequests": 1
+    },
+    "naturalBeforeRecovery": {
+      "id": 52253589881,
+      "conclusion": "success",
+      "jobs": {
+        "prepare": "success",
+        "arm": "skipped",
+        "metadata": "success",
+        "deploy": "skipped",
+        "promote": "skipped"
+      }
+    },
+    "timedOutManual": {
+      "id": 52254569410,
+      "conclusion": "cancelled",
+      "jobs": {
+        "prepare": "cancelled",
+        "arm": "skipped",
+        "deploy": "skipped",
+        "promote": "skipped",
+        "metadata": "skipped"
+      },
+      "catalogInputs": 760,
+      "materializationSeconds": 499.85105,
+      "successfulComparatorSeconds": 188.148781
+    },
+    "naturalRecovery": {
+      "id": 52255897589,
+      "conclusion": "success",
+      "jobs": {
+        "prepare": "success",
+        "arm": "success",
+        "deploy": "success",
+        "promote": "success",
+        "metadata": "success"
+      },
+      "scheduleRequests": 4,
+      "modelRequests": 1,
+      "publishedGeneration": 849
+    }
+  },
+  "metadataOnlyRerun": {
+    "run": 52258185281,
+    "attempt": 2,
+    "job": 161608512828,
+    "startedUtc": "2026-12-28T08:43:36Z",
+    "completedUtc": "2026-12-28T08:45:33Z",
+    "conclusion": "success",
+    "prepareReusedFromEarlierAttempt": true,
+    "providerRequests": 4,
+    "status": "partial",
+    "prepareRequestsAdded": 0,
+    "logLine": 292,
+    "quotaOverride": false
+  },
+  "authority": {
+    "ref": "refs/heads/feed-state-map-v3",
+    "commit": "f52cadfb0a879c9cb2e495fc3151257a03aad8ed",
+    "activeGeneration": 849,
+    "pendingGeneration": null,
+    "stagingPages": 30,
+    "previousPrefixPreserved": 24,
+    "lastCompleteCatalogUnchanged": {
+      "bytes": 565864,
+      "sha256": "1928a562d630c4aa2ebb093534cb4d9dec0f2931d6729ce79f9669c7f5dbd790"
+    },
+    "nextCollection": "sites"
+  },
+  "orderedModelPages": [
+    {
+      "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/?format=json&limit=100&mode=detailed&ordering=name%2Cmaiden_flight",
+      "rows": 100,
+      "count": 534,
+      "status": 200,
+      "receivedUtc": 1798444994,
+      "validatedUtc": 1798444994,
+      "body": {
+        "bytes": 1261480,
+        "sha256": "018df64d8be0fb073f01104f8512aba7534a92293b1266acd95020099e4da02a"
+      },
+      "offset": 0
+    },
+    {
+      "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/?format=json&limit=100&mode=detailed&offset=100&ordering=name%2Cmaiden_flight",
+      "rows": 100,
+      "count": 534,
+      "status": 200,
+      "receivedUtc": 1798446771,
+      "validatedUtc": 1798446771,
+      "body": {
+        "bytes": 1304763,
+        "sha256": "d0bcb3ba7ef7fea4b6f770dc462115d1fbcaab0a755d9d780fd81ae8a98317b6"
+      },
+      "offset": 100
+    },
+    {
+      "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/?format=json&limit=100&mode=detailed&offset=200&ordering=name%2Cmaiden_flight",
+      "rows": 100,
+      "count": 534,
+      "status": 200,
+      "receivedUtc": 1798447468,
+      "validatedUtc": 1798447468,
+      "body": {
+        "bytes": 1066226,
+        "sha256": "06574f3955fdc654dbb1096fa67afc50d8b163797d5dc69fd67c7ca7faf66cda"
+      },
+      "offset": 200
+    },
+    {
+      "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/?format=json&limit=100&mode=detailed&offset=300&ordering=name%2Cmaiden_flight",
+      "rows": 100,
+      "count": 534,
+      "status": 200,
+      "receivedUtc": 1798447484,
+      "validatedUtc": 1798447484,
+      "body": {
+        "bytes": 648071,
+        "sha256": "ae2df7678d40f32896e390f0bd32448721a755b7ec59c238bf7bf993ed1133a4"
+      },
+      "offset": 300
+    },
+    {
+      "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/?format=json&limit=100&mode=detailed&offset=400&ordering=name%2Cmaiden_flight",
+      "rows": 100,
+      "count": 534,
+      "status": 200,
+      "receivedUtc": 1798447500,
+      "validatedUtc": 1798447500,
+      "body": {
+        "bytes": 702824,
+        "sha256": "4a85f5132ef2da45e339e1093981d4e4f96d1d6bd1b102dde676514e3279591d"
+      },
+      "offset": 400
+    },
+    {
+      "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/?format=json&limit=100&mode=detailed&offset=500&ordering=name%2Cmaiden_flight",
+      "rows": 34,
+      "count": 534,
+      "status": 200,
+      "receivedUtc": 1798447519,
+      "validatedUtc": 1798447519,
+      "body": {
+        "bytes": 224280,
+        "sha256": "5c6b3616d7f82d50fa233b84983fe477df859ca16d972cce702f42d39ca13158"
+      },
+      "offset": 500
+    }
+  ],
+  "distinctModelIds": 534,
+  "wholeCatalogNewCompletionClaimed": false,
+  "public": {
+    "url": "https://jekamas.github.io/SpaceFox/watch.json",
+    "observedUtc": "2026-12-28T08:48:30.788056+00:00",
+    "http": 200,
+    "bytes": 3220,
+    "publisher": {
+      "generation": 849,
+      "instance": "40655f8a46c4c47ecb6f6d4a8608bde8396c6c440807e09d962b1f7fde006204",
+      "selectionValidatedUtc": 1798446502
+    },
+    "ageSeconds": 1208,
+    "upcomingCount": 2,
+    "requestAccept": "application/json",
+    "model": "Vega-C",
+    "bodySha256": "59bd03629baf2dccc3c26ce8a3c5907bfe15d620a490894a4315737ebfacc774"
+  },
+  "historicalFailure": {
+    "duplicateRuns": 24,
+    "isolatedGitFetchDeadlineRuns": 1,
+    "rejectedModelIdKnown": false
+  },
+  "artifacts": {
+    "directory": "/Users/jekamas/.codex/tmp/spacefox-failures-20261228-nxy_1v83",
+    "sha256": {
+      "failure-kinds.json": "78e5725757937e1310d68b4b059504f668fee120ffb7f89cfb930f4fa9a4ab33",
+      "materializer-diagnosis.json": "a0d90b9139898cbfa053c6edd0aaff1b3f3219fc4952144d31ebbd25e9306415",
+      "push-run.json": "f4213bee6c2b213783b159d5ff9b800a6a717eb1e843afe256b154e018e04311",
+      "after-push/summary.json": "3b4d42c285a0e8049c2cda0b7b654c3ef3eb7095e2db5dd3499e2bd05e85c173",
+      "natural-0807-run.json": "46f089205eb64cec34b01545101d646263df838877e1b2e67eb706f08fe8ec49",
+      "manual-0813-full-log/command.stdout.log": "aec1ef848a43741f30fe900f35f977cca4e00188e4c092b27b2bd20b42f9077b",
+      "manual-0813-run.json": "279aff81fcd5e471b70bee5a7f980073f8b4e8a6a244cd7d758cfdb5d8a85a1a",
+      "natural-0822-run.json": "17a5038d6a09a6974e1ce3dd524fde1914bbaacede675608cc18698409744d02",
+      "natural-0822-full-log/command.stdout.log": "37fc4c1e82a6b9571e693473b764680eb17f999e2d086e1020f7f6ac2ae2c4b6",
+      "rerun-metadata-only/result.json": "d41a776da6d0c9ec38b9878b8af821e30417e9152eb487fe6afa756b8bf239d0",
+      "metadata-rerun-connector-error.json": "8d27f4f03d67f90314369bff2ecbff5398436f598130c63beacbecad7b5bc5ab",
+      "metadata-only-attempt2.json": "6fc7ea2a1cd18076eeb745230a843b3414eb5d4d839d8f4e5a76bfb7c11b573f",
+      "metadata-only-attempt2-jobs.json": "736d12a3f5c9a8f183a97c16fa4f3c11f54801164ad92f2d8014f5434af36d90",
+      "metadata-only-full-log/command.stdout.log": "35ff4d63bf91c352c0d149436e48f71ce79f0e9a3e6583332e5b0c36a4ba62d3",
+      "catalog-journal.json": "beae923faf1f382afa0777fef62d767e61948988c67e6008ca9bf109ed2577a3",
+      "after-metadata-only/summary.json": "75e5b596802cf8b3d54e3c173a23e4c6aa32d46298a893d9cc58ec8624a2556a",
+      "after-metadata-only/ref.json": "3dc6a0c65e47ab2507ad24938e22c7188aedb0874803ea9507031d2b7fde3fc7",
+      "after-metadata-only/ledger.json": "a784d0713357167121f99ed494cf3d6659a42bc8f8460b3d4b3e08106ded7c9f",
+      "after-metadata-only/journal.json": "65d36078d75750c020800376a7f999de8d8a332c5d6bf0daa490959eab59c8bf",
+      "hosted-invariants.json": "55dea30ad0f5f2f4dede4ee760c1dcb7e82511cc16e737b7a73ab3a09ad7782c",
+      "final-public/observation.json": "f6facdd2614bddae050f4f18d7465eae9f8475654959a550045ade246e24b89e"
+    }
+  },
+  "instructionReceipt": [
+    {
+      "source": "/Users/jekamas/.codex/AGENTS.md",
+      "resolved": "/Users/jekamas/.local/share/agent-workflow/releases/f52ee0cc9b7925c60e52373999f4f19a44b9a334/defaults/personal.md",
+      "bytes": 9037,
+      "sha256": "e5a110be54ff590f1e25e1d202f41555f68e6658eb5a0701696f74e0842ad7b9"
+    },
+    {
+      "source": "/Users/jekamas/projects/SpaceFox-worktrees/restore-feed-20261214-c0jcub9o/AGENTS.md",
+      "resolved": "/Users/jekamas/projects/SpaceFox-worktrees/restore-feed-20261214-c0jcub9o/AGENTS.md",
+      "bytes": 794,
+      "sha256": "0683e117f44624af3ef9a532acd1d4049a9fa5983e2b2a3c2d37a1cbbb7d3eee"
+    }
+  ]
+}

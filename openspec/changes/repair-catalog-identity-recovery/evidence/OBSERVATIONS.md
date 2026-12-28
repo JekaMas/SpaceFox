@@ -39,3 +39,30 @@ refusal in the edited checkout. That original failure was retained. The
 same selector passed from a clean isolated Git snapshot with identical
 collector and test bytes. Nine targeted selectors passed. Ruff reported
 68 existing findings before and after the batch.
+
+## Hosted closure
+
+[Run 52252313646](https://github.com/JekaMas/SpaceFox/actions/runs/52252313646)
+accepted the first ordered Models page on reviewed source `b744ee2f`, then
+yielded to the shared allowance. The 08:07 callback made no catalog requests.
+[Manual run 52254569410](https://github.com/JekaMas/SpaceFox/actions/runs/52254569410)
+then reached its prepare job deadline. Its 760-input materialization took
+roughly 500 seconds, compared with 188 seconds for the successful push.
+The logs establish the elapsed time but do not count Git blob fetches.
+[The next natural run](https://github.com/JekaMas/SpaceFox/actions/runs/52255897589)
+completed all five jobs, published generation 849 with four ordinary schedule
+requests and accepted one more Models page.
+
+The [metadata-only rerun](https://github.com/JekaMas/SpaceFox/actions/runs/52258185281/job/161608512828)
+on attempt 2 used four charged catalog requests and reused the earlier
+prepare result. It accepted offsets 200, 300, 400 and 500 with HTTP 200,
+including the previous failing boundary at 08:45:00 UTC. Git retained all
+six ordered Models pages with 534 distinct IDs. The first 24 Countries and
+Agencies pages kept their original bytes and epochs, and the previous
+complete catalog remained current. Sites is the next collection.
+
+The literal public `watch.json` endpoint returned HTTP 200 and 3,220 bytes
+at 08:48:30 UTC. It showed generation 849, Vega-C and two upcoming launches.
+The source validation was 1,208 seconds old. The proof covers hosted catalog
+recovery at the old boundary and public schedule availability. Physical
+watch receipt remains unobserved. [Hosted evidence](HOSTED.json)

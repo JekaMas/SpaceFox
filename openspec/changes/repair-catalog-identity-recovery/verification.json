@@ -192,7 +192,7 @@
   "external_evidence": [
     {
       "id": "accepted-ordered-models-beyond-old-boundary",
-      "status": "pending",
+      "status": "observed_pass",
       "depends_on": [
         "query-green",
         "continuation",
@@ -200,7 +200,19 @@
         "affected-existing",
         "cli-ordered-green"
       ],
-      "requiredObservation": "A charged hosted ordered Models GET is admitted at or after offset 400."
+      "requiredObservation": "A charged hosted ordered Models GET is admitted at or after offset 400.",
+      "source_commit": "b744ee2f0ddfc07363e646da50f003376732abd8",
+      "run": 52258185281,
+      "attempt": 2,
+      "job": 161608512828,
+      "accepted_offsets": [
+        400,
+        500
+      ],
+      "distinct_model_ids": 534,
+      "next_collection": "sites",
+      "receipt": "evidence/HOSTED.json",
+      "sha256": "151d7a8598989b2bafa593131b9c5df0424460cbc587a8d8fe44a00210bcd448"
     }
   ]
 }
