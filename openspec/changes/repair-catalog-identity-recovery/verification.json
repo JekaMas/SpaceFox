@@ -1,0 +1,206 @@
+{
+  "schema_version": 2,
+  "change": "repair-catalog-identity-recovery",
+  "requirements": [
+    {
+      "id": "CATALOG-IDENTITY",
+      "title": "Recover catalog collection from a tied model page boundary",
+      "fingerprint": "e84e3fc0430c426521786cc96dd20ad8e52259c828cde333dff7bd1b1c8907fd"
+    }
+  ],
+  "properties": [
+    {
+      "id": "CATALOG-IDENTITY.ordering",
+      "owner": "CatalogRefresh",
+      "observation": "The canonical tie-break preserves all source IDs and its exact pagination query."
+    },
+    {
+      "id": "CATALOG-IDENTITY.restart",
+      "owner": "CatalogRefresh.run",
+      "observation": "Earlier pages and complete accepted proof persist through a bounded restart."
+    },
+    {
+      "id": "CATALOG-IDENTITY.refusal",
+      "owner": "CatalogRefresh",
+      "observation": "Mismatched links, drift, duplicates and invalid ordering refuse without false completion."
+    }
+  ],
+  "cases": [
+    {
+      "test_id": "tests.test_current_metadata_publisher.CurrentMetadataPublisherTest.test_captured_whole_traversal_reopens_preserves_ages_and_source_headroom",
+      "property_id": "CATALOG-IDENTITY.restart",
+      "command_id": "affected-existing",
+      "status": "observed_pass"
+    },
+    {
+      "test_id": "tests.test_current_metadata_publisher.CurrentMetadataPublisherTest.test_current_policy_is_the_only_default",
+      "property_id": "CATALOG-IDENTITY.ordering",
+      "command_id": "query-green",
+      "status": "observed_pass"
+    },
+    {
+      "test_id": "tests.test_current_metadata_publisher.CurrentMetadataPublisherTest.test_duplicate_inside_one_page_keeps_valid_prefix_and_failed_quota",
+      "property_id": "CATALOG-IDENTITY.refusal",
+      "command_id": "guard-green",
+      "status": "observed_pass"
+    },
+    {
+      "test_id": "tests.test_current_metadata_publisher.CurrentMetadataPublisherTest.test_ordered_model_links_cannot_drop_the_tie_break",
+      "property_id": "CATALOG-IDENTITY.refusal",
+      "command_id": "guard-green",
+      "status": "observed_pass"
+    },
+    {
+      "test_id": "tests.test_current_metadata_publisher.CurrentMetadataPublisherTest.test_restarts_unordered_models_and_completes_with_an_exact_retained_prefix",
+      "property_id": "CATALOG-IDENTITY.restart",
+      "command_id": "continuation",
+      "status": "observed_pass"
+    },
+    {
+      "test_id": "tests.test_metadata_page_policy.MetadataPagePolicyTest.test_captured_page_rejects_count_drift_and_unsafe_or_truncated_next",
+      "property_id": "CATALOG-IDENTITY.refusal",
+      "command_id": "guard-green",
+      "status": "observed_pass"
+    },
+    {
+      "test_id": "tests.test_metadata_page_policy.MetadataPagePolicyTest.test_duplicate_discards_only_current_collection_and_preserves_epochs",
+      "property_id": "CATALOG-IDENTITY.restart",
+      "command_id": "affected-existing",
+      "status": "observed_pass"
+    },
+    {
+      "test_id": "tests.test_metadata_page_policy.MetadataPagePolicyTest.test_nonincreasing_captured_pad_ids_are_rejected",
+      "property_id": "CATALOG-IDENTITY.refusal",
+      "command_id": "guard-green",
+      "status": "observed_pass"
+    },
+    {
+      "test_id": "tests.test_metadata_page_policy.MetadataPagePolicyTest.test_url_scoped_304_reuses_exact_bodies_and_source_dates",
+      "property_id": "CATALOG-IDENTITY.ordering",
+      "command_id": "cli-ordered-green",
+      "status": "observed_pass"
+    }
+  ],
+  "commands": [
+    {
+      "id": "query-green",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_current_metadata_publisher.CurrentMetadataPublisherTest.test_current_policy_is_the_only_default"
+      ],
+      "exit_code": 0,
+      "receipt": "query-green/result.json"
+    },
+    {
+      "id": "continuation",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_current_metadata_publisher.CurrentMetadataPublisherTest.test_restarts_unordered_models_and_completes_with_an_exact_retained_prefix"
+      ],
+      "exit_code": 0,
+      "receipt": "continuation/result.json"
+    },
+    {
+      "id": "guard-green",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_current_metadata_publisher.CurrentMetadataPublisherTest.test_ordered_model_links_cannot_drop_the_tie_break",
+        "tests.test_current_metadata_publisher.CurrentMetadataPublisherTest.test_duplicate_inside_one_page_keeps_valid_prefix_and_failed_quota",
+        "tests.test_metadata_page_policy.MetadataPagePolicyTest.test_nonincreasing_captured_pad_ids_are_rejected",
+        "tests.test_metadata_page_policy.MetadataPagePolicyTest.test_captured_page_rejects_count_drift_and_unsafe_or_truncated_next"
+      ],
+      "exit_code": 0,
+      "receipt": "guard-green/result.json"
+    },
+    {
+      "id": "affected-existing",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_current_metadata_publisher.CurrentMetadataPublisherTest.test_captured_whole_traversal_reopens_preserves_ages_and_source_headroom",
+        "tests.test_metadata_page_policy.MetadataPagePolicyTest.test_url_scoped_304_reuses_exact_bodies_and_source_dates",
+        "tests.test_metadata_page_policy.MetadataPagePolicyTest.test_duplicate_discards_only_current_collection_and_preserves_epochs"
+      ],
+      "exit_code": 1,
+      "receipt": "affected-existing/result.json"
+    },
+    {
+      "id": "cli-ordered-green",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_metadata_page_policy.MetadataPagePolicyTest.test_url_scoped_304_reuses_exact_bodies_and_source_dates"
+      ],
+      "exit_code": 0,
+      "receipt": "cli-ordered-green/result.json"
+    }
+  ],
+  "source_sha256": {
+    "tools/spacefox/catalog_refresh.py": "cf42c1ecb06997ed00f254eb7db942258a31c908ed256427b57e7c5c52b301d7",
+    "tests/test_current_metadata_publisher.py": "561dadfbd59261d257019618eee949868993fef4d4978baba145c90fcbb903c1",
+    "tests/test_metadata_page_policy.py": "602457795f75df800e2bf9b030ca9522d4c59dcf4e2bcdb215df0ad808a10668",
+    "openspec/changes/repair-catalog-identity-recovery/specs/catalog-identity-recovery/spec.md": "e84e3fc0430c426521786cc96dd20ad8e52259c828cde333dff7bd1b1c8907fd"
+  },
+  "incidentReplay": {
+    "prefix": 28,
+    "oldModelNext": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/?format=json&limit=100&mode=detailed&offset=400",
+    "offset": 400,
+    "sourceCount": 534,
+    "oldTie": [
+      72,
+      171
+    ],
+    "modeledDuplicate": 72,
+    "modeledFailure": "duplicate source identity",
+    "replayedUnique": 534,
+    "exactOtherCollections": true,
+    "currentOrder": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/?format=json&limit=100&mode=detailed&ordering=name%2Cmaiden_flight",
+    "note": "Rejected live bytes were not persisted; this is the retained-data discriminator.",
+    "receipt": "incident-replay/result.json",
+    "exactCensus": "model-order-census.json",
+    "failedState": "ca3f843a7719fb2854953d500105e5188f0f8a5e"
+  },
+  "priorFailures": [
+    {
+      "id": "canonical-query-red",
+      "receipt": "query-red/result.json"
+    },
+    {
+      "id": "dirty-checkout-cli-refusal",
+      "receipt": "affected-existing/result.json",
+      "superseded_selector": "cli-ordered-green"
+    }
+  ],
+  "external_evidence": [
+    {
+      "id": "accepted-ordered-models-beyond-old-boundary",
+      "status": "pending",
+      "depends_on": [
+        "query-green",
+        "continuation",
+        "guard-green",
+        "affected-existing",
+        "cli-ordered-green"
+      ],
+      "requiredObservation": "A charged hosted ordered Models GET is admitted at or after offset 400."
+    }
+  ]
+}

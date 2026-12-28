@@ -20,7 +20,11 @@ refuses without another provider request or authority mutation.
 The exact2.3.0 paths are `config/countries/`, `agencies/` in normal mode,
 `launcher_configurations/` in detailed mode and `pads/` in detailed mode. Queries
 are **unfiltered tables**, with `format=json`, the current per-table limit and validated
-`offset`; they retain inactive/pending/placeholder and unknown IDs. They are
+`offset`; they retain inactive/pending/placeholder and unknown IDs. Model
+collection orders by name and then maiden-flight date. Accepted raw proofs
+keep the exact query that produced them. If a staged Models prefix uses the
+previous ordering, the next collection restarts Models and later staged
+tables while preserving earlier verified pages and the last complete catalog. They are
 broader than the original November11 active-model UNION inactive-pending-model /
 active-pad audit. Twelve cached original page bodies were matched to that audit's
 SHA/count/next before checking consumed field types. This does not turn the old

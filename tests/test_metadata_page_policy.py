@@ -78,7 +78,7 @@ class MetadataPagePolicyTest(unittest.TestCase):
             collector.objects["catalog-refresh/objects/" + digest + ".json"] = body
             before = pub.head
             with self.assertRaisesRegex(RefreshError, "misordered sites identity"):
-                collector._assemble(pages)
+                collector._assemble(pages, model_order=None)
             self.assertEqual(before, store.load()[0])
             self.assertIsNone(collector.current())
 
@@ -249,7 +249,7 @@ class MetadataPagePolicyTest(unittest.TestCase):
         paths = [
             "/2.3.0/config/countries/?format=json&limit=20",
             "/2.3.0/agencies/?format=json&limit=20&mode=normal",
-            "/2.3.0/launcher_configurations/?format=json&limit=100&mode=detailed",
+            "/2.3.0/launcher_configurations/?format=json&limit=100&mode=detailed&ordering=name%2Cmaiden_flight",
             "/2.3.0/pads/?format=json&limit=100&mode=detailed&ordering=id",
         ]
         kinds = ["countries", "organizations", "models", "sites"]
@@ -293,7 +293,7 @@ class MetadataPagePolicyTest(unittest.TestCase):
         try:
             helper = fixture.CurrentMetadataPublisherTest()
             with helper.authority() as (pub, store, code):
-                helper.primary(pub, NOW, accept=True)
+                helper.accept_future_source(pub, NOW)
                 preserved = deepcopy(helper.preserved(pub))
                 opts = dict(origin=origin, local_http=True)
                 self.assertEqual(
@@ -791,7 +791,7 @@ class MetadataPagePolicyTest(unittest.TestCase):
                     server.server_close()
 
     def test_duplicate_discards_only_current_collection_and_preserves_epochs(self):
-        expected, files = fixture.captured()
+        expected, files = fixture.ordered_model_fixture(*fixture.captured())
         pages = expected["coverage"]["pages"]
         calls = []
         state = {"now": NOW, "bad": False}
@@ -839,7 +839,7 @@ class MetadataPagePolicyTest(unittest.TestCase):
         try:
             helper = fixture.CurrentMetadataPublisherTest()
             with helper.authority() as (pub, store, code):
-                helper.primary(pub, NOW, accept=True)
+                helper.accept_future_source(pub, NOW)
                 preserved = deepcopy(helper.preserved(pub))
                 opts = dict(origin=origin, local_http=True)
                 # Six country pages use the available catalog headroom.

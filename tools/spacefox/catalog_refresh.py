@@ -42,6 +42,7 @@ PATHS = {'countries': '/2.3.0/config/countries/',
          'models': '/2.3.0/launcher_configurations/', 'sites': '/2.3.0/pads/'}
 MODES = {'countries': None, 'organizations': 'normal', 'models': 'detailed', 'sites': 'detailed'}
 PAGE_SIZES = {'countries': 20, 'organizations': 20, 'models': 100, 'sites': 100}
+MODEL_ORDERING = 'name,maiden_flight'
 
 
 class RefreshError(StateError):
@@ -389,8 +390,8 @@ class CatalogRefresh:
                 require(candidate.get('complete') is True and type(candidate.get('schemaVersion')) is int
                         and candidate['schemaVersion'] == 3,
                         'referenced catalog candidate is not complete')
-                self._candidate_sizes(candidate)
-                data, remaining, _, _, _ = self._assemble(candidate['coverage']['pages'])
+                model_order = self._candidate_policy(candidate)
+                data, remaining, _, _, _ = self._assemble(candidate['coverage']['pages'], model_order=model_order)
                 require(remaining is None, 'complete candidate has incomplete pages')
                 for collection in COLLECTIONS:
                     data[collection].sort(key=lambda row: row['sourceId'])
@@ -412,14 +413,15 @@ class CatalogRefresh:
             require(type(stage) is dict and set(stage) == {'startedUtc', 'pages', 'pageSizes'}, 'invalid catalog staging')
             _utc(stage['startedUtc'])
             require(type(stage['pages']) is list and len(stage['pages']) <= MAX_PAGES, 'catalog page bound exceeded')
-            self._assemble(stage['pages'])
+            self._assemble(stage['pages'], model_order=self._saved_model_order(stage['pages']))
         for url, meta in j['cache'].items():
             require(type(meta) is dict and set(meta) == {'body', 'etag', 'pageSize'}, 'invalid catalog cache entry')
             size = self._size(meta['pageSize'])
             self._etag(meta['etag'])
             self._read(meta['body'])
-            require(any(size == PAGE_SIZES[c] and self._valid_url(c, url)
-                        for c in COLLECTIONS), 'unsafe cache URL/query policy')
+            require(any(size == PAGE_SIZES[c] and self._valid_url(c, url) for c in COLLECTIONS)
+                    or size == PAGE_SIZES['models'] and self._valid_url('models', url, model_order=None),
+                    'unsafe cache URL/query policy')
 
     @staticmethod
     def _size(value):
@@ -434,10 +436,13 @@ class CatalogRefresh:
                 'current collection query policy required')
         return dict(sizes)
 
-    def _candidate_sizes(self, candidate):
+    def _candidate_policy(self, candidate):
         queries = candidate['coverage']['queries']
-        require(type(queries) is dict and set(queries) == set(COLLECTIONS)
-                and all(self._valid_url(c, queries[c], 0) for c in COLLECTIONS),
+        require(type(queries) is dict and set(queries) == set(COLLECTIONS), 'invalid current candidate queries')
+        # Historical complete candidates retain the query that produced their
+        # exact pages. New acquisitions always use the explicit tie-break.
+        model_order = None if self._valid_url('models', queries['models'], 0, model_order=None) else MODEL_ORDERING
+        require(all(self._valid_url(c, queries[c], 0, model_order=model_order) for c in COLLECTIONS),
                 'invalid current candidate queries')
         source = candidate['source']
         require(source['baseUrl'] == self.origin + '/2.3.0/' and type(source['maxSourceAgeSeconds']) is int
@@ -448,7 +453,7 @@ class CatalogRefresh:
                 and all(type(v) is int for v in policy['pageSizes'].values())
                 and policy == dict(origin=self.origin, pageSizes=PAGE_SIZES,
                     maxSourceAgeSeconds=self.max_age, sitesOrdering='id'), 'candidate query policy mismatch')
-        return dict(PAGE_SIZES)
+        return model_order
 
     def _read(self, ref):
         path = object_path(ref)
@@ -467,17 +472,25 @@ class CatalogRefresh:
         self.objects[object_path(ref)] = raw
         return ref
 
-    def _url(self, collection, offset):
+    def _saved_model_order(self, pages):
+        first = next((p for p in pages if isinstance(p, dict) and p.get('collection') == 'models'), None)
+        if first is not None and self._valid_url('models', first.get('url'), 0, model_order=None):
+            return None
+        return MODEL_ORDERING
+
+    def _url(self, collection, offset, *, model_order=MODEL_ORDERING):
         query = {'format': 'json', 'limit': str(PAGE_SIZES[collection])}
         if MODES[collection] is not None:
             query['mode'] = MODES[collection]
         if collection == 'sites':
             query['ordering'] = 'id'
+        elif collection == 'models' and model_order is not None:
+            query['ordering'] = model_order
         if offset:
             query['offset'] = str(offset)
         return self.origin + PATHS[collection] + '?' + urlencode(query)
 
-    def _valid_url(self, collection, url, offset=None):
+    def _valid_url(self, collection, url, offset=None, *, model_order=MODEL_ORDERING):
         try:
             if type(url) is not str or any(ord(c) <= 32 or ord(c) == 127 for c in url):
                 return False
@@ -492,7 +505,7 @@ class CatalogRefresh:
             value = int(supplied[0])
             if offset is not None and value != offset:
                 return False
-            expected = parse_qs(urlsplit(self._url(collection, value)).query)
+            expected = parse_qs(urlsplit(self._url(collection, value, model_order=model_order)).query)
             return query == expected
         except (ValueError, TypeError):
             return False
@@ -503,7 +516,7 @@ class CatalogRefresh:
                 and bool(re.fullmatch(r'(?:W/)?"[\x21\x23-\x7e]*"', value)), 'invalid ETag')
         return value
 
-    def _page(self, collection, raw, offset, expected):
+    def _page(self, collection, raw, offset, expected, *, model_order=MODEL_ORDERING):
         page_size = PAGE_SIZES[collection]
         page = strict_json(raw)
         require(type(page) is dict and {'count', 'next', 'previous', 'results'} <= page.keys(), 'incomplete collection page')
@@ -515,17 +528,17 @@ class CatalogRefresh:
         received = offset + len(rows)
         require(received <= total, 'collection exceeds declared count')
         following = page['next']
-        require(following is None or type(following) is str and self._valid_url(collection, following, received)
+        require(following is None or type(following) is str and self._valid_url(collection, following, received, model_order=model_order)
                 and len(rows) > 0, 'unsafe/nonadvancing pagination')
         require(following is not None or received == total, 'truncated collection')
         require(following is None or received < total, 'next page after declared count')
         prior = page['previous']
         require(prior is None if offset == 0 else type(prior) is str and
-                self._valid_url(collection, prior, max(0, offset - page_size)), 'invalid previous page link')
+                self._valid_url(collection, prior, max(0, offset - page_size), model_order=model_order), 'invalid previous page link')
         normalized = [normalize_row(collection, row, self.origin) for row in rows]
         return total, following, normalized
 
-    def _assemble(self, pages):
+    def _assemble(self, pages, *, model_order=MODEL_ORDERING):
         self._stage_sizes()
         data = {c: [] for c in COLLECTIONS}
         seen = {c: set() for c in COLLECTIONS}
@@ -536,13 +549,13 @@ class CatalogRefresh:
                                                        'receivedUtc', 'status', 'count', 'rows', 'next'}, 'invalid page checkpoint')
             require(index < len(COLLECTIONS), 'page after collection completion')
             collection = COLLECTIONS[index]
-            require(page['collection'] == collection and self._valid_url(collection, page['url'], offset),
+            require(page['collection'] == collection and self._valid_url(collection, page['url'], offset, model_order=model_order),
                     'checkpoint page sequence mismatch')
             _utc(page['validatedUtc'])
             _utc(page['receivedUtc'])
             require(page['validatedUtc'] <= page['receivedUtc'] and page['status'] in (200, 304), 'invalid page source epoch/status')
             self._etag(page['etag'])
-            total, following, rows = self._page(collection, self._read(page['body']), offset, expected)
+            total, following, rows = self._page(collection, self._read(page['body']), offset, expected, model_order=model_order)
             require((total, len(rows), following) == (page['count'], page['rows'], page['next']), 'page checkpoint facts mismatch')
             ids = [row['sourceId'] for row in rows]
             require(len(set(ids)) == len(ids) and not seen[collection].intersection(ids), 'duplicate source identity')
@@ -555,7 +568,7 @@ class CatalogRefresh:
             if following is None:
                 index += 1
                 offset, expected = 0, None
-                url = None if index == len(COLLECTIONS) else self._url(COLLECTIONS[index], 0)
+                url = None if index == len(COLLECTIONS) else self._url(COLLECTIONS[index], 0, model_order=model_order)
             else:
                 url = following
         return data, (None if index == len(COLLECTIONS) else COLLECTIONS[index]), url, offset, expected
@@ -659,13 +672,14 @@ class CatalogRefresh:
                         missing[collection].append(identity)
                         retained[collection].append(deepcopy(item))
             data[collection].sort(key=lambda r: r['sourceId'])
+        model_order = self._saved_model_order(pages)
         candidate = dict(schemaVersion=self.journal['schemaVersion'], complete=True,
                     source=dict(provider='The Space Devs Launch Library 2', apiVersion='2.3.0', baseUrl=self.origin + '/2.3.0/',
                                 observedFromUtc=min(p['validatedUtc'] for p in pages), observedToUtc=max(p['validatedUtc'] for p in pages),
                                 completedUtc=now, maxSourceAgeSeconds=self.max_age,
                                 scope='Complete unfiltered typed provider-table pagination; multi-request nontransactional traversal, not worldwide official operational completeness.'),
                     reference=data, retainedMissing=retained, missingComparedToPrevious=missing,
-                    coverage=dict(pages=deepcopy(pages), queries={c: self._url(c, 0) for c in COLLECTIONS},
+                    coverage=dict(pages=deepcopy(pages), queries={c: self._url(c, 0, model_order=model_order) for c in COLLECTIONS},
                                   counts={c: len(data[c]) for c in COLLECTIONS}, distinctIds={c: sorted(ids[c]) for c in COLLECTIONS},
                                   recordValidatedUtc=record_epochs,
                                   relations=sorted(edges), upcomingReferences=upcoming,
@@ -715,6 +729,15 @@ class CatalogRefresh:
         # without changing any page's source date or accepted schedule age.
         stage = self.journal['staging']
         checked_at = sample()
+        if self._saved_model_order(stage['pages']) is None:
+            # Offset checkpoints from another ordering cannot be combined.
+            # The journal was fully checked before removing the incompatible
+            # table and any later table that depends on its completed prefix.
+            first = next(i for i, page in enumerate(stage['pages']) if page['collection'] == 'models')
+            stage['pages'] = stage['pages'][:first]
+            self.journal['cache'] = {url: meta for url, meta in self.journal['cache'].items()
+                                     if not self._valid_url('models', url, model_order=None)}
+            self._save(checked_at)
         if any(p['validatedUtc'] < checked_at - self.max_age for p in stage['pages']):
             for page in stage['pages']:
                 self.journal['cache'].pop(page['url'], None)
@@ -759,8 +782,12 @@ class CatalogRefresh:
                 total, following, rows = self._page(collection, body, offset, expected)
                 old_ids = {row['sourceId'] for row in data[collection]}
                 new_ids = [row['sourceId'] for row in rows]
-                if len(new_ids) != len(set(new_ids)) or old_ids.intersection(new_ids):
-                    raise DuplicateSourceIdentity('duplicate source identity')
+                if len(new_ids) != len(set(new_ids)):
+                    raise RefreshError(f'duplicate source identity within {collection} page at offset {offset}')
+                overlaps = old_ids.intersection(new_ids)
+                if overlaps:
+                    raise DuplicateSourceIdentity(
+                        f'duplicate source identity across {collection} pages at offset {offset}: {sorted(overlaps)}')
                 if collection == 'sites':
                     require(all(a < b for a, b in zip(new_ids, new_ids[1:]))
                             and (not data[collection] or not new_ids
