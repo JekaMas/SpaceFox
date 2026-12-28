@@ -1,0 +1,68 @@
+{
+  "status": "GREEN",
+  "reviewed_commit": "8fcdb2089958b31b4ce96b49bd8f06ac9289c152",
+  "at": "2026-12-28T07:56:06.850484+00:00",
+  "findings": [],
+  "production_repairs": [],
+  "scope": "Current ordered Models acquisition, temporal draft invalidation, exact historical proof URL identity, completeness/duplicate guards, retained source and quota.",
+  "review": [
+    "New GETs use the single name,maiden_flight query; next/previous links must preserve it.",
+    "Historical complete proofs are normalized against their exact original query and hash-bound raw pages. New policy cannot relabel old proof bytes.",
+    "A verified unordered Models prefix is removed together with staged downstream pages before acquisition. Earlier Countries/Agencies pages, their epochs and complete catalog remain preserved. Old Models cache URLs are excluded from new acquisition.",
+    "Within-page duplicate is hard and retains valid prefix. Cross-page overlap refuses the page, preserves failed quota and resets the affected table. Counts, IDs, page bounds, source age, shared15/hour and invocation4-request limits remain enforced.",
+    "The captured534-row composite-order replay is finite evidence. Equal composite keys remain within one page in that corpus. Rejected historical response bytes are unavailable and its exact repeated ID is unknown."
+  ],
+  "author_evidence": {
+    "directory": "/Users/jekamas/.codex/tmp/spacefox-catalog-identity-author-lPJcKMQ9",
+    "unique_selectors": 9,
+    "receipts": [
+      "query-green/result.json",
+      "guard-green/result.json",
+      "continuation/result.json",
+      "affected-existing/result.json",
+      "cli-ordered-green/result.json",
+      "incident-replay/result.json",
+      "preserve-model-pages/result.json"
+    ],
+    "scope": "Nine individual selector PASS observations, including the two passing selectors retained from mixed-result affected-existing. Corrected clean-snapshot CLI receipt replaces that selector source-fence failure. Actual534-row replay preserves all normalized references and exact ID inventory; local Git recovery makes4+4+1 requests, retains24 earlier pages and last good complete candidate.",
+    "preserved_failures": [
+      "query-red/result.json",
+      "affected-existing/result.json"
+    ],
+    "lint": "68 baseline findings, no introduced findings in author comparison. Production and test code unchanged by peer."
+  },
+  "independent_controls": {
+    "unique_passed": 2,
+    "receipt": "/Users/jekamas/.codex/tmp/spacefox-dec28-peer-pwb07ol7/controls-selected/result.json",
+    "source": "/Users/jekamas/.codex/tmp/spacefox-dec28-peer-pwb07ol7/controls.py",
+    "properties": [
+      "An old complete proof passes its original URL policy, but relabelling its claimed Models query as ordered without changing raw page identities refuses.",
+      "Mixing a hash-bound legacy first Models page with an ordered second page refuses; legacy URL permission is explicit proof-only and not the acquisition default."
+    ],
+    "boundary": "Actual captured raw fixtures, normal collector proof validators and local Git authority. No live HTTP or source mutation."
+  },
+  "peer_runner_failure": {
+    "receipt": "/Users/jekamas/.codex/tmp/spacefox-dec28-peer-pwb07ol7/controls-result/result.json",
+    "status": "INTERRUPTED_WITH_SIGINT",
+    "duration_seconds": 47.09805320901796,
+    "cause": "unittest.main discovered an imported fixture TestCase and started its retained full traversal before the intended controls.",
+    "correction": "Stopped the owned process, retained its complete logs, and invoked the two exact control selectors. Both passed in1.833 seconds. This receipt is not credited as a passing test.",
+    "remaining_processes": "None"
+  },
+  "instruction_receipt": {
+    "source": "/Users/jekamas/.codex/AGENTS.md",
+    "resolved": "/Users/jekamas/.local/share/agent-workflow/releases/f52ee0cc9b7925c60e52373999f4f19a44b9a334/defaults/personal.md",
+    "bytes": 9037,
+    "sha256": "e5a110be54ff590f1e25e1d202f41555f68e6658eb5a0701696f74e0842ad7b9",
+    "read": "Own complete tool delivery at Dec28 preparation."
+  },
+  "runtime": {
+    "retained_original_spawn": "Parent originally reported gpt-6.1-sol/high/fork_turns=none.",
+    "current_effective_model_context_effort_tier": "Unexposed.",
+    "tool_display_limits": "Remain in force.",
+    "extra_model_calls": 0,
+    "model_spend": "Unknown"
+  },
+  "publication": "OPEN. Root must observe an actual accepted ordered Models page at or beyond offset400 through ordinary charged collection. Zero-request yields do not prove recovery progress.",
+  "frozen": true
+}
